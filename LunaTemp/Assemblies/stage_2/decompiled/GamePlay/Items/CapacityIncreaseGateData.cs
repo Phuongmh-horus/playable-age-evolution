@@ -1,0 +1,34 @@
+using System;
+using System.Collections.Generic;
+using GamePlay.Crushers;
+using UnityEngine;
+
+namespace GamePlay.Items
+{
+	[Serializable]
+	public class CapacityIncreaseGateData : StatModifierData
+	{
+		public List<CardSpawnRequestData> RequestDataList = new List<CardSpawnRequestData>();
+
+		public void AdjustValue(int level, int amount)
+		{
+			if (RequestDataList == null)
+			{
+				Debug.LogError("[GateData] RequestDataList is NULL! Creating new list.");
+				RequestDataList = new List<CardSpawnRequestData>();
+			}
+			int count = RequestDataList.Count;
+			for (int i = 0; i < count; i++)
+			{
+				if (RequestDataList[i].Level == level)
+				{
+					CardSpawnRequestData data = RequestDataList[i];
+					data.Amount += amount;
+					RequestDataList[i] = data;
+					return;
+				}
+			}
+			RequestDataList.Add(new CardSpawnRequestData(level, amount));
+		}
+	}
+}
