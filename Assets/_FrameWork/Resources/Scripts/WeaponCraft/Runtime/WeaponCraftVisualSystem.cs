@@ -122,13 +122,21 @@ namespace WeaponCraft
             for (int i = 0; i < orderedOperations.Count; i++)
             {
                 var operation = orderedOperations[i];
-                var entry = CreateEntry(operation.Item, operation.FlyFromPosition);
                 var targetIndex = Mathf.Max(0, operation.TargetIndex);
+                var startLocalPosition = ConvertWorldToRootLocalPosition(operation.FlyFromPosition);
+                var entry = CreateEntry(operation.Item, startLocalPosition);
+                var slot = GetSlotTransform(targetIndex);
+
+                if (slot != null)
+                {
+                    SetEntryParent(entry, slot);
+                    SetEntryPosition(entry, startLocalPosition);
+                }
 
                 movingEntries.Add(entry);
                 pendingAdds.Add(new PendingAddEntry { Entry = entry, TargetIndex = targetIndex });
-                startPositions[i] = operation.FlyFromPosition;
-                targetPositions[i] = GetSlotLocalPosition(targetIndex);
+                startPositions[i] = slot != null ? GetEntryPosition(entry) : startLocalPosition;
+                targetPositions[i] = Vector3.zero;
             }
 
             yield return StartCoroutine(AnimateEntries(movingEntries, startPositions, targetPositions, GetAddDuration()));
@@ -406,6 +414,36 @@ namespace WeaponCraft
             return itemRoot.InverseTransformPoint(slot.position);
         }
 
+        private Vector3 ConvertWorldToRootLocalPosition(Vector3 worldPosition)
+        {
+            if (itemRoot == null)
+            {
+                return worldPosition;
+            }
+
+            Canvas canvas = itemRoot.GetComponentInParent<Canvas>();
+            if (canvas != null)
+            {
+                Camera sourceCamera = Camera.main;
+                if (sourceCamera != null)
+                {
+                    Vector3 screenPoint = sourceCamera.WorldToScreenPoint(worldPosition);
+                    Camera eventCamera = null;
+                    if (canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+                    {
+                        eventCamera = canvas.worldCamera != null ? canvas.worldCamera : sourceCamera;
+                    }
+
+                    if (RectTransformUtility.ScreenPointToLocalPointInRectangle(itemRoot, screenPoint, eventCamera, out Vector2 localPoint))
+                    {
+                        return new Vector3(localPoint.x, localPoint.y, 0f);
+                    }
+                }
+            }
+
+            return itemRoot.InverseTransformPoint(worldPosition);
+        }
+
         private RectTransform GetSlotTransform(int index)
         {
             if (slots == null || slots.Count == 0)
@@ -466,6 +504,35 @@ namespace WeaponCraft
                 entry.Transform.localRotation = Quaternion.identity;
                 entry.Transform.localScale = Vector3.one;
             }
+        }
+
+        private void SetEntryParent(VisualEntry entry, Transform parent)
+        {
+            if (entry == null || parent == null)
+            {
+                return;
+            }
+
+            if (entry.RectTransform != null)
+            {
+                entry.RectTransform.SetParent(parent, false);
+                return;
+            }
+
+            if (entry.Transform != null)
+            {
+                entry.Transform.SetParent(parent, false);
+            }
+        }
+
+        private Vector3 GetSlotLocalStartPosition(Transform slot, Vector3 worldPosition)
+        {
+            if (slot == null)
+            {
+                return Vector3.zero;
+            }
+
+            return slot.InverseTransformPoint(worldPosition);
         }
 
         private Vector3 GetEntryPosition(VisualEntry entry)

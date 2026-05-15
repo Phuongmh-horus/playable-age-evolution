@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WaitingCameraState
   m_EditorClassIdentifier: 
   CameraStateName: 1
-  fieldOfView: 60
+  fieldOfView: 70
   position: {x: 0, y: 15, z: 0}
   rotation: {x: 45.5, y: 0, z: 0}
   useCustomLookAt: 0

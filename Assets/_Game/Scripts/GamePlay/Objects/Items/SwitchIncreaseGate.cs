@@ -211,7 +211,7 @@ namespace GamePlay.Items
             }
 
             int cost = Mathf.Max(0, rewardConfig.Cost);
-            if (!gameplayManager.TrySpendGold(cost))
+            if (!gameplayManager.TrySpendCurrency(CurrencyType.Gold, cost))
             {
                 RaiseFailAnimation();
                 return;

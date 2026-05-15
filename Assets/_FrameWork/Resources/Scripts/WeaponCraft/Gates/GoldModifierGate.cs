@@ -382,7 +382,7 @@ namespace WeaponCraft
             var gameplayManager = GameplayManager.Instance;
             if (gameplayManager != null)
             {
-                gameplayManager.AddGold(amount);
+                gameplayManager.AddCurrency(CurrencyType.Gold, amount, transform.position);
             }
 
             _valueCollect = 0;

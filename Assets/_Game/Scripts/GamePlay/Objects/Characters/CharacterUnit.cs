@@ -28,6 +28,7 @@ namespace GamePlay.Characters
         [Header("Weapons")]
         [SerializeField] protected Transform weaponHolder;
         [SerializeField] private Transform projectilePoint;
+        [SerializeField] private Transform bodyscalable;
 
         [Header("Effects")]
         [FormerlySerializedAs("effectCaster")]
@@ -101,6 +102,7 @@ namespace GamePlay.Characters
                 weaponHolder = FindChildByNameContains(transform, "Vu_khi");
 
             EnsureProjectilePoint();
+            EnsureBodyScalable();
 
             // --- Force Physics Removed for Playable (Back to Custom CombatSystem) ---
             // We strip Rigidbody/Collider and rely on CombatSystem manual update.
@@ -124,6 +126,7 @@ namespace GamePlay.Characters
                 weaponHolder = FindChildByNameContains(transform, "Vu_khi");
 
             EnsureProjectilePoint();
+            EnsureBodyScalable();
 
             CacheMainRendererIfNeeded();
 
@@ -623,6 +626,21 @@ namespace GamePlay.Characters
             return projectilePoint;
         }
 
+        private Transform EnsureBodyScalable()
+        {
+            if (bodyscalable != null)
+            {
+                return bodyscalable;
+            }
+
+            if (transform.childCount > 0)
+            {
+                bodyscalable = transform.GetChild(0);
+            }
+
+            return bodyscalable;
+        }
+
         public WeaponUnit DetachWeaponForProjectile()
         {
             if (_currentWeapon == null)
@@ -688,6 +706,15 @@ namespace GamePlay.Characters
         public bool IsActive => isActiveAndEnabled;
 
         public Vector3 Position => Transform.position;
+
+        public Vector3 SelfScale
+        {
+            get
+            {
+                var scaleTarget = EnsureBodyScalable();
+                return scaleTarget != null ? scaleTarget.localScale : transform.localScale;
+            }
+        }
 
         public void OnHit(IAttacker source)
         {

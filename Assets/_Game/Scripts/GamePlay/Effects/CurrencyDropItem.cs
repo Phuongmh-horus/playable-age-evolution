@@ -10,7 +10,7 @@ public class CurrencyDropItem : ItemUnit
     public float Amount;
 
     [Header("Playable Settings")]
-[Tooltip("Nếu true: chạm đất sẽ tự claim và despawn.")]
+    [Tooltip("Nếu true: chạm đất sẽ tự claim và despawn.")]
     [SerializeField] private bool autoClaimOnGround = true;
 
     [Tooltip("Giữ nguyên Amount hoặc random thêm (playable dễ tùy biến).")]
@@ -97,15 +97,7 @@ public class CurrencyDropItem : ItemUnit
         var gameplayManager = GameplayManager.Instance;
         if (gameplayManager != null)
         {
-            switch (Type)
-            {
-                case CurrencyType.Gold:
-                    gameplayManager.AddGold(amountInt);
-                    break;
-                case CurrencyType.Cash:
-                    gameplayManager.AddCash(amountInt);
-                    break;
-            }
+            gameplayManager.AddCurrency(Type, amountInt, transform.position);
         }
 
         OnClaimed?.Invoke(Type, amountInt);
@@ -259,4 +251,6 @@ public enum CurrencyType
 {
     Gold = 1,
     Cash = 3,
+    Gem = 5,
+    Diamond = 7
 }

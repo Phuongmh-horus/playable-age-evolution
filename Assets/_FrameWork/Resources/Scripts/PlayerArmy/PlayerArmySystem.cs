@@ -73,6 +73,7 @@ namespace PlayerArmy
         [SerializeField, Min(0.1f)] private float projectileDistance = 6f;
         [SerializeField, Min(0.05f)] private float projectileDuration = 0.55f;
         [SerializeField] private float projectileRotationSpeed = 540f;
+        [SerializeField, Min(0f)] private float unitscalevalue = 1.35f;
         [SerializeField] private WeaponUnit weaponProjectilePrefab;
 
         [Header("Refs")]
@@ -1133,6 +1134,7 @@ namespace PlayerArmy
                     return;
                 }
 
+                projectile.transform.localScale = unit.SelfScale * Mathf.Max(0f, unitscalevalue);
                 projectile.SetFly();
 
                 if (!projectile.Launch(

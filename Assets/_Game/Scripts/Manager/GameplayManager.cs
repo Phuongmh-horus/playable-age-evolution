@@ -74,81 +74,44 @@ public class GameplayManager : MonoSingleton<GameplayManager>, GamePlay.Managers
     public static bool IsGameStarted;
     private bool _endGameSfxPlayed;
     private WeaponCraft.WeaponItem _mainWeapon;
-    private int gold;
-    private int gem;
-    public int Gold => gold;
-    public int Gem => gem;
+    private Dictionary<CurrencyType, int> _currencyValues = new Dictionary<CurrencyType, int>();
     public WeaponCraft.WeaponItem MainWeapon => _mainWeapon;
     public UnityAction<WeaponCraft.WeaponItem> OnWeaponChange;
-    public UnityAction<int> OnGoldChanged;
-    public UnityAction<int> OnGemChanged;
+    public UnityAction<CurrencyType, int, Vector3> OnCurrencyChanged;
 
-    public void AddGold(int amount)
+    public int GetCurrency(CurrencyType type)
     {
-        if (amount <= 0)
-        {
-            return;
-        }
-
-        gold += amount;
-        OnGoldChanged?.Invoke(gold);
+        _currencyValues.TryGetValue(type, out int val);
+        return val;
     }
 
-    public void AddCash(int amount)
+    public void AddCurrency(CurrencyType type, int amount, Vector3 worldPosition)
     {
-        if (amount <= 0)
-        {
-            return;
-        }
+        if (amount <= 0) return;
 
-        gem += amount;
-        OnGemChanged?.Invoke(gem);
+        if (!_currencyValues.ContainsKey(type))
+            _currencyValues[type] = 0;
+
+        _currencyValues[type] += amount;
+        OnCurrencyChanged?.Invoke(type, _currencyValues[type], worldPosition);
     }
 
-    public bool TrySpendGold(int amount)
+    public bool TrySpendCurrency(CurrencyType type, int amount)
     {
-        if (amount <= 0)
-        {
-            return true;
-        }
+        if (amount <= 0) return true;
 
-        if (gold < amount)
-        {
-            return false;
-        }
+        int current = GetCurrency(type);
+        if (current < amount) return false;
 
-        gold -= amount;
-        OnGoldChanged?.Invoke(gold);
+        _currencyValues[type] = current - amount;
+        OnCurrencyChanged?.Invoke(type, _currencyValues[type], Vector3.zero);
         return true;
     }
 
-    public bool TrySpendGem(int amount)
+    public void ResetCurrency(CurrencyType type, int value = 0)
     {
-        if (amount <= 0)
-        {
-            return true;
-        }
-
-        if (gem < amount)
-        {
-            return false;
-        }
-
-        gem -= amount;
-        OnGemChanged?.Invoke(gem);
-        return true;
-    }
-
-    public void ResetGold(int value = 0)
-    {
-        gold = Mathf.Max(0, value);
-        OnGoldChanged?.Invoke(gold);
-    }
-
-    public void ResetGem(int value = 0)
-    {
-        gem = Mathf.Max(0, value);
-        OnGemChanged?.Invoke(gem);
+        _currencyValues[type] = Mathf.Max(0, value);
+        OnCurrencyChanged?.Invoke(type, _currencyValues[type], Vector3.zero);
     }
     private Coroutine _startGameRoutine;
     private Coroutine _endGameRoutine;
@@ -479,8 +442,8 @@ public class GameplayManager : MonoSingleton<GameplayManager>, GamePlay.Managers
         // Reset wheel/character variables
         gamePlayVariable?.ResetCharacterVariable();
         gamePlayVariable?.ResetWheelVariable();
-        ResetGold();
-        ResetGem();
+        ResetCurrency(CurrencyType.Gold);
+        ResetCurrency(CurrencyType.Cash);
 
         EnsureWeaponCraftStarterItem();
 

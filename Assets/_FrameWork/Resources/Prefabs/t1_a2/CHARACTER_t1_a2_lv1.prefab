@@ -26,7 +26,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.35, y: 1.35, z: 1.35}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 982288831939532840}
@@ -47,6 +47,7 @@ GameObject:
   - component: {fileID: 3576125457001674655}
   - component: {fileID: 1021345108365670819}
   - component: {fileID: 7653922534937092537}
+  - component: {fileID: 6068085011932002464}
   m_Layer: 0
   m_Name: CHARACTER_t1_a2_lv1
   m_TagString: Untagged
@@ -151,8 +152,10 @@ MonoBehaviour:
   - {fileID: 4417471376574478791}
   - {fileID: 3576125457001674655}
   - {fileID: 7653922534937092537}
+  - {fileID: 6068085011932002464}
   weaponHolder: {fileID: 8554040555522088685}
   projectilePoint: {fileID: 1591043960985145119}
+  bodyscalable: {fileID: 953234283720203941}
   effectComponent: {fileID: 7653922534937092537}
   attackSfx: 1
   maxAttackSfxPerFrame: 6
@@ -199,6 +202,25 @@ MonoBehaviour:
   audioSource: {fileID: 0}
   useGlobalSoundManagerFallback: 1
   warnIfNoAudioRouteInEditor: 0
+--- !u!114 &6068085011932002464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1635127642740311610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91f10e903d7445fdb9cd35cf919687a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CacheTransform: {fileID: 0}
+  poolEntity: {fileID: 0}
+  shapeType: 1
+  colliderSize: {x: 1, y: 3, z: 1}
+  isActive: 1
+  isCustomCaster: 0
+  hitTransform: {fileID: 0}
 --- !u!1 &6105783015756869457
 GameObject:
   m_ObjectHideFlags: 0
@@ -313,7 +335,7 @@ PrefabInstance:
     - target: {fileID: 8928797977735332193, guid: e688f560390a77d43a3ff22c31e101fe, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: 11f280544c5822642a25592daf49f256, type: 2}
+      objectReference: {fileID: 2100000, guid: 303f44be25d3dbe4d8239dbc30cd0849, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

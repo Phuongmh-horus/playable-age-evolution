@@ -89,7 +89,7 @@ MonoBehaviour:
   characterList: {fileID: 11400000, guid: a0a4046a522e97b4ca8b615cafd20aa6, type: 2}
   fallbackCharacterLevel: 1
   maxActiveSpawnedUnits: 17
-  unitSpacing: 1.8
+  unitSpacing: 1.5
   attackMode: 2
   meleeAttackSize: {x: 1.4, y: 2.2}
   rangedAttackSize: {x: 1.8, y: 6}
@@ -99,6 +99,7 @@ MonoBehaviour:
   projectileDistance: 21
   projectileDuration: 0.55
   projectileRotationSpeed: -600
+  unitscalevalue: 1.35
   weaponProjectilePrefab: {fileID: 1917486832313472047, guid: fe6ba220336818b499668d75f44cceda, type: 3}
   inputManager: {fileID: 0}
   effectSystem: {fileID: 16920303580411128}

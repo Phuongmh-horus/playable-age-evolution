@@ -1,7 +1,7 @@
 {
     "version": "7.2.0",
     "projectId": "63ccf8777b0e90446b06eab6c8eae0c6",
-    "applicationID": 39342,
+    "applicationID": 39714,
     "creativeName": "Age_Evolution",
     "pgServer": "EU",
     "window": {
@@ -358,7 +358,6 @@
                 "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/runner_anim_victory.anim",
                 "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/runner_anim_walk.anim",
                 "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/runner_anim_walk_atk.anim",
-                "Assets/_FrameWork/Resources/Configs/",
                 "Assets/_FrameWork/Resources/Configs/CharacterList_Era 2_T1.asset",
                 "Assets/_FrameWork/Resources/Configs/Content_T2E1_8.asset",
                 "Assets/_FrameWork/Resources/Configs/Era 1_T2.asset",
@@ -499,6 +498,10 @@
                 "Assets/_FrameWork/Resources/UILayers/",
                 "Assets/_FrameWork/Resources/UILayers/CapacityBar.prefab",
                 "Assets/_FrameWork/Resources/UILayers/CardBar.prefab",
+                "Assets/_FrameWork/Resources/UILayers/CashIcon.prefab",
+                "Assets/_FrameWork/Resources/UILayers/CoinIcon.prefab",
+                "Assets/_FrameWork/Resources/UILayers/DiamonIcon.prefab",
+                "Assets/_FrameWork/Resources/UILayers/GemIcon.prefab",
                 "Assets/_FrameWork/Scenes/",
                 "Assets/_FrameWork/Scenes/S_GamePlay_2.unity",
                 "Assets/_Game/Animations/",
@@ -506,6 +509,12 @@
                 "Assets/_Game/Resources/Variables/GamePlay/",
                 "Assets/_Game/Resources/Variables/GamePlay/GamePlayVariable.asset",
                 "Assets/_Game/Resources_moved/CapacityBrick.prefab",
+                "Assets/_Game/Resources_moved/CashDropItem.prefab",
+                "Assets/_Game/Resources_moved/Desert_CashTower_LV1.prefab",
+                "Assets/_Game/Resources_moved/Desert_CashTower_LV2.prefab",
+                "Assets/_Game/Resources_moved/Desert_CashTower_LV3.prefab",
+                "Assets/_Game/Resources_moved/DiamonDropItem.prefab",
+                "Assets/_Game/Resources_moved/GemDropItem.prefab",
                 "Assets/_Game/Scripts/GamePlay/Effects/DebrisBlock.cs",
                 "Assets/_Game/Scripts/Manager/GamePlayVariable.cs",
                 "Assets/_Game/Shaders/",
@@ -671,12 +680,16 @@
                 "Assets/_FrameWork/Resources/UILayers/",
                 "Assets/_FrameWork/Resources/UILayers/CapacityBar.prefab",
                 "Assets/_FrameWork/Resources/UILayers/CardBar.prefab",
+                "Assets/_FrameWork/Resources/UILayers/CashIcon.prefab",
+                "Assets/_FrameWork/Resources/UILayers/CoinIcon.prefab",
                 "Assets/_FrameWork/Scenes/",
                 "Assets/_FrameWork/Scenes/S_GamePlay_2.unity",
                 "Assets/_Game/Animations/",
                 "Assets/_Game/Animations/CharacterAnimtor_Enemy.controller",
                 "Assets/_Game/Resources/Variables/GamePlay/",
                 "Assets/_Game/Resources/Variables/GamePlay/GamePlayVariable.asset",
+                "Assets/_Game/Resources_moved/CapacityBrick.prefab",
+                "Assets/_Game/Scripts/GamePlay/Effects/DebrisBlock.cs",
                 "Assets/_Game/Scripts/Manager/GamePlayVariable.cs",
                 "Assets/_Game/Shaders/",
                 "Assets/_Game/Shaders/Dissolve/",
@@ -9294,10 +9307,6 @@
                 "excluded": false
             },
             {
-                "name": "ItemUnitPropertyOverride",
-                "excluded": false
-            },
-            {
                 "name": "PlayerArmy.PlayerArmyAttackMode",
                 "excluded": false
             },
@@ -9414,8 +9423,12 @@
                 "excluded": true
             },
             {
-                "name": "GoldAmountText.CurrencyKind",
-                "excluded": false
+                "name": "ShuffleLocationSystem",
+                "excluded": true
+            },
+            {
+                "name": "ShuffleLocationSystem.RowAxis",
+                "excluded": true
             }
         ],
         "unusedMethods": [
@@ -20857,7 +20870,7 @@
                     },
                     {
                         "name": "name#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "root#get",
@@ -21901,7 +21914,7 @@
                     },
                     {
                         "name": "WorldToScreenPoint",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ScreenToWorldPoint",
@@ -34514,48 +34527,6 @@
                 ]
             },
             {
-                "className": "GoldAmountText",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnEnable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnDisable",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Subscribe",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Unsubscribe",
-                        "excluded": true
-                    },
-                    {
-                        "name": "RefreshFromManager",
-                        "excluded": false
-                    },
-                    {
-                        "name": "HandleAmountChanged",
-                        "excluded": false
-                    },
-                    {
-                        "name": "InitializeAfterFrames",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
                 "className": "HitTextFlyEffect",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -35308,6 +35279,18 @@
                     {
                         "name": "ClearEntries",
                         "excluded": true
+                    },
+                    {
+                        "name": "ConvertWorldToRootLocalPosition",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetEntryParent",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetSlotLocalStartPosition",
+                        "excluded": true
                     }
                 ]
             },
@@ -35711,11 +35694,11 @@
                     },
                     {
                         "name": "SpawnCurrency$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SpawnCurrency",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SpawnCurrencyAt",
@@ -35723,11 +35706,11 @@
                     },
                     {
                         "name": "SpawnCurrencyItem",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetRandomPositionInRadius",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SpawnItem",
@@ -35986,10 +35969,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "Gold#get",
-                        "excluded": false
-                    },
-                    {
                         "name": "MainWeapon#get",
                         "excluded": true
                     },
@@ -35999,18 +35978,6 @@
                     },
                     {
                         "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AddGold",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TrySpendGold",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResetGold",
                         "excluded": false
                     },
                     {
@@ -36130,23 +36097,23 @@
                         "excluded": false
                     },
                     {
-                        "name": "Gem#get",
-                        "excluded": false
-                    },
-                    {
                         "name": "PlayerTransform#get",
                         "excluded": false
                     },
                     {
-                        "name": "AddCash",
+                        "name": "GetCurrency",
                         "excluded": false
                     },
                     {
-                        "name": "TrySpendGem",
-                        "excluded": true
+                        "name": "AddCurrency",
+                        "excluded": false
                     },
                     {
-                        "name": "ResetGem",
+                        "name": "TrySpendCurrency",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResetCurrency",
                         "excluded": false
                     }
                 ]
@@ -36903,6 +36870,14 @@
                     },
                     {
                         "name": "PlayAttackEffect",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SelfScale#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EnsureBodyScalable",
                         "excluded": false
                     }
                 ]
@@ -37949,7 +37924,7 @@
                     },
                     {
                         "name": "DespawnInterval",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -38729,7 +38704,7 @@
                     },
                     {
                         "name": "insideUnitSphere#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "state#get",
@@ -38749,7 +38724,7 @@
                     },
                     {
                         "name": "SpherePoint",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Range$1",
@@ -39118,6 +39093,86 @@
                     {
                         "name": "IsName",
                         "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "ItemUnitPropertyOverride",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ApplyOverrides",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "CurrencyAmountText",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnEnable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDisable",
+                        "excluded": true
+                    },
+                    {
+                        "name": "InitializeAfterFrames",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Subscribe",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Unsubscribe",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RefreshFromManager",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HandleCurrencyChanged",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HandleAmountChanged",
+                        "excluded": true
+                    },
+                    {
+                        "name": "HandleAmountChanged$1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateTextDisplay",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayGainAnimation",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AnimateIconsBurst",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetMainCamera",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetOrCreateIcon",
+                        "excluded": false
                     }
                 ]
             }

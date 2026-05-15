@@ -57,7 +57,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.35, y: 1.35, z: 1.35}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 3889477268052752703}
@@ -78,6 +78,7 @@ GameObject:
   - component: {fileID: 3771928765232257352}
   - component: {fileID: 440069439194356736}
   - component: {fileID: 6111798385394057569}
+  - component: {fileID: 5108581379673052342}
   m_Layer: 0
   m_Name: CHARACTER_t1_a2_lv2
   m_TagString: Untagged
@@ -182,8 +183,10 @@ MonoBehaviour:
   - {fileID: 1515030042059872915}
   - {fileID: 3771928765232257352}
   - {fileID: 6111798385394057569}
+  - {fileID: 5108581379673052342}
   weaponHolder: {fileID: 5687472501614362618}
   projectilePoint: {fileID: 3131520135725335186}
+  bodyscalable: {fileID: 8762558784888911842}
   effectComponent: {fileID: 6111798385394057569}
   attackSfx: 1
   maxAttackSfxPerFrame: 6
@@ -230,6 +233,25 @@ MonoBehaviour:
   audioSource: {fileID: 0}
   useGlobalSoundManagerFallback: 1
   warnIfNoAudioRouteInEditor: 0
+--- !u!114 &5108581379673052342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5465383460026487389}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91f10e903d7445fdb9cd35cf919687a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CacheTransform: {fileID: 0}
+  poolEntity: {fileID: 0}
+  shapeType: 1
+  colliderSize: {x: 1, y: 3, z: 1}
+  isActive: 1
+  isCustomCaster: 0
+  hitTransform: {fileID: 0}
 --- !u!1001 &3634558327104528084
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -6,10 +6,10 @@ using GamePlay.Items;
 /// Base class cho việc override properties của ItemUnit khi spawn
 /// </summary>
 [Serializable]
-public abstract class ItemUnitPropertyOverride
+public class ItemUnitPropertyOverride
 {
     /// <summary>
     /// Apply các override lên ItemUnit instance
     /// </summary>
-    public abstract void ApplyOverrides(ItemUnit itemUnit);
+    public virtual void ApplyOverrides(ItemUnit itemUnit) { }
 }

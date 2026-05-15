@@ -43,6 +43,7 @@ namespace GamePlay.Items
         [SerializeField] private HitTextFlyEffect hitTextFlyEffect;
 
         [Header("Visuals")]
+        [SerializeField] private bool isOverrideVisual = true;
         [SerializeField] private MeshRenderer baseMesh;
         [SerializeField] private Color baseColor = Color.white;
         [SerializeField] private Transform towerVisualRoot;
@@ -135,7 +136,8 @@ namespace GamePlay.Items
 
             CacheMoneyItems();
             BuildColorRendererCache();
-            ApplyColor(baseColor);
+            if (isOverrideVisual)
+                ApplyColor(baseColor);
 
             _originalScale = transform.localScale;
 
@@ -221,7 +223,7 @@ namespace GamePlay.Items
             Debug.Log($"[CashTowerController] Tower destroyed. Current HP: {current}/{max}", this);
             HandleDead();
             Debug.Log($"[CashTowerController] Calling DespawnInterval after death handling.", this);
-            DespawnInterval();
+            DespawnInterval();  
         }
 
         protected override void HandleNonWheelCollision(IAttacker source)
