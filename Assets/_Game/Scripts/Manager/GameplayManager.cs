@@ -194,7 +194,21 @@ public class GameplayManager : MonoSingleton<GameplayManager>, GamePlay.Managers
 
     private IEnumerator CoBootPlayable()
     {
+        if (!HasPlayableBootstrapData())
+        {
+            Debug.LogError("[GameplayManager] Boot aborted: missing playableEra/playableContent. Assign both in Inspector.");
+            yield break;
+        }
+
         yield return StartCoroutine(CoLoadPlayableLevel());
+
+        // CoLoadPlayableLevel may abort early (scene setup invalid); do not continue.
+        if (!CanStartRuntimeFlow())
+        {
+            Debug.LogError("[GameplayManager] Boot aborted after load: required runtime refs are missing.");
+            yield break;
+        }
+
         yield return StartCoroutine(CoInitializeGeneratedContent());
         StartGame();
     }
@@ -226,7 +240,19 @@ public class GameplayManager : MonoSingleton<GameplayManager>, GamePlay.Managers
     {
         IsGameStarted = false;
 
+        if (!HasPlayableBootstrapData())
+        {
+            Debug.LogError("[GameplayManager] Reload aborted: missing playableEra/playableContent. Assign both in Inspector.");
+            yield break;
+        }
+
         yield return StartCoroutine(CoLoadPlayableLevel());
+        if (!CanStartRuntimeFlow())
+        {
+            Debug.LogError("[GameplayManager] Reload aborted after load: required runtime refs are missing.");
+            yield break;
+        }
+
         yield return StartCoroutine(CoInitializeGeneratedContent());
 
         CameraManager.Instance.SetCameraStateByName(CameraFollow.CameraStateName.Waiting, CameraFollow.TransitionMode.Instant);
@@ -413,6 +439,13 @@ public class GameplayManager : MonoSingleton<GameplayManager>, GamePlay.Managers
 
     public void StartGame(bool activeTurnable = true)
     {
+        if (!CanStartRuntimeFlow())
+        {
+            Debug.LogError("[GameplayManager] StartGame aborted: runtime refs missing. Ensure map/content/player setup is complete.");
+            IsGameStarted = false;
+            return;
+        }
+
         gamePlayVariable?.ResetNewGame();
 
         // Smooth transition from Waiting to FollowPlayer (avoid abrupt jump).
@@ -446,7 +479,10 @@ public class GameplayManager : MonoSingleton<GameplayManager>, GamePlay.Managers
         CollisionSystem.RegisterBatch(_collisionHitablesBuffer, _collisionTransformsBuffer);
 
         // Setup conveyor gates
-        ConveyorManager.Instance.SetGatePositions(contentGenerator.generatedObjects);
+        if (ConveyorManager.Instance != null)
+        {
+            ConveyorManager.Instance.SetGatePositions(contentGenerator.generatedObjects);
+        }
 
         // Reset wheel/character variables
         gamePlayVariable?.ResetCharacterVariable();
@@ -768,6 +804,19 @@ public class GameplayManager : MonoSingleton<GameplayManager>, GamePlay.Managers
     #endregion
 
     #region Modifier
+
+    private bool HasPlayableBootstrapData()
+    {
+        return playableEra != null && playableContent != null;
+    }
+
+    private bool CanStartRuntimeFlow()
+    {
+        if (contentGenerator == null) return false;
+        if (mapGenerator == null) return false;
+        if (contentGenerator.generatedObjects == null) return false;
+        return true;
+    }
 
     public void ChangeStatModifierData<TData>(TData statModifierData, System.Action onItemArrived) where TData : StatModifierData
     {
