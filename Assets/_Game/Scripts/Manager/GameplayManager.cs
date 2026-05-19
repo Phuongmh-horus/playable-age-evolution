@@ -74,10 +74,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, GamePlay.Managers
     [SerializeField] private float milestoneEndcardDelay = 1.0f;
 
     public static bool IsGameStarted;
-    public static int StartCoin;
-    public static int StartCoinPending;
-    public static int CoinAbsorb;
-    public static int GateCoinExcess;
     private bool _endGameSfxPlayed;
     private WeaponCraft.WeaponItem _mainWeapon;
     private Dictionary<CurrencyType, int> _currencyValues = new Dictionary<CurrencyType, int>();
@@ -194,21 +190,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, GamePlay.Managers
 
     private IEnumerator CoBootPlayable()
     {
-        if (!HasPlayableBootstrapData())
-        {
-            Debug.LogError("[GameplayManager] Boot aborted: missing playableEra/playableContent. Assign both in Inspector.");
-            yield break;
-        }
-
         yield return StartCoroutine(CoLoadPlayableLevel());
-
-        // CoLoadPlayableLevel may abort early (scene setup invalid); do not continue.
-        if (!CanStartRuntimeFlow())
-        {
-            Debug.LogError("[GameplayManager] Boot aborted after load: required runtime refs are missing.");
-            yield break;
-        }
-
         yield return StartCoroutine(CoInitializeGeneratedContent());
         StartGame();
     }
@@ -240,19 +222,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, GamePlay.Managers
     {
         IsGameStarted = false;
 
-        if (!HasPlayableBootstrapData())
-        {
-            Debug.LogError("[GameplayManager] Reload aborted: missing playableEra/playableContent. Assign both in Inspector.");
-            yield break;
-        }
-
         yield return StartCoroutine(CoLoadPlayableLevel());
-        if (!CanStartRuntimeFlow())
-        {
-            Debug.LogError("[GameplayManager] Reload aborted after load: required runtime refs are missing.");
-            yield break;
-        }
-
         yield return StartCoroutine(CoInitializeGeneratedContent());
 
         CameraManager.Instance.SetCameraStateByName(CameraFollow.CameraStateName.Waiting, CameraFollow.TransitionMode.Instant);
@@ -439,13 +409,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, GamePlay.Managers
 
     public void StartGame(bool activeTurnable = true)
     {
-        if (!CanStartRuntimeFlow())
-        {
-            Debug.LogError("[GameplayManager] StartGame aborted: runtime refs missing. Ensure map/content/player setup is complete.");
-            IsGameStarted = false;
-            return;
-        }
-
         gamePlayVariable?.ResetNewGame();
 
         // Smooth transition from Waiting to FollowPlayer (avoid abrupt jump).
@@ -479,20 +442,13 @@ public class GameplayManager : MonoSingleton<GameplayManager>, GamePlay.Managers
         CollisionSystem.RegisterBatch(_collisionHitablesBuffer, _collisionTransformsBuffer);
 
         // Setup conveyor gates
-        if (ConveyorManager.Instance != null)
-        {
-            ConveyorManager.Instance.SetGatePositions(contentGenerator.generatedObjects);
-        }
+        ConveyorManager.Instance.SetGatePositions(contentGenerator.generatedObjects);
 
         // Reset wheel/character variables
         gamePlayVariable?.ResetCharacterVariable();
         gamePlayVariable?.ResetWheelVariable();
         ResetCurrency(CurrencyType.Gold);
         ResetCurrency(CurrencyType.Cash);
-        StartCoin = 0;
-        StartCoinPending = 0;
-        CoinAbsorb = 0;
-        GateCoinExcess = 0;
 
         EnsureWeaponCraftStarterItem();
 
@@ -661,9 +617,9 @@ public class GameplayManager : MonoSingleton<GameplayManager>, GamePlay.Managers
             else
                 GameEventBus.OnShowCTA?.Invoke();
 
-                // Spawn a fresh player at the start position for this mode.
-                if (playableEra != null)
-                    StartCoroutine(IsArmyMode ? CoSpawnPlayerArmy(playableEra) : CoSpawnTurnTable(playableEra));
+            // Spawn a fresh player at the start position for this mode.
+            if (playableEra != null)
+                StartCoroutine(IsArmyMode ? CoSpawnPlayerArmy(playableEra) : CoSpawnTurnTable(playableEra));
 
             return;
         }
@@ -805,69 +761,8 @@ public class GameplayManager : MonoSingleton<GameplayManager>, GamePlay.Managers
 
     #region Modifier
 
-    private bool HasPlayableBootstrapData()
-    {
-        return playableEra != null && playableContent != null;
-    }
-
-    private bool CanStartRuntimeFlow()
-    {
-        if (contentGenerator == null) return false;
-        if (mapGenerator == null) return false;
-        if (contentGenerator.generatedObjects == null) return false;
-        return true;
-    }
-
-    public void ChangeStatModifierData<TData>(TData statModifierData, System.Action onItemArrived) where TData : StatModifierData
-    {
-        if (statModifierData == null) return;
-        if (statModifierData.Type is StatType.None || statModifierData.Armor > 0) return;
-
-        if (statModifierData.Type == StatType.Character && statModifierData is CapacityIncreaseGateData gateData)
-        {
-            int temp = StartCoin;
-            StartCoin = 0;
-
-            if (gateData.MaxCoinsToSpawn >= 0 && temp > gateData.MaxCoinsToSpawn)
-            {
-                GateCoinExcess = temp - gateData.MaxCoinsToSpawn;
-                temp = gateData.MaxCoinsToSpawn;
-            }
-            else
-            {
-                GateCoinExcess = 0;
-            }
-
-            int pending = StartCoinPending;
-            StartCoinPending = 0;
-            CoinAbsorb += pending;
-
-            if (Turnable != null)
-            {
-                Turnable.SpawnCurrencyItem(temp, delegate
-                {
-                    GameEventBus.OnCoinChange?.Invoke(-1);
-                    onItemArrived?.Invoke();
-                });
-            }
-            else
-            {
-                // Playable fallback (army mode or stripped wheel): consume coins instantly.
-                for (int i = 0; i < temp; i++)
-                {
-                    GameEventBus.OnCoinChange?.Invoke(-1);
-                    onItemArrived?.Invoke();
-                }
-            }
-            return;
-        }
-
-        ChangeStatModifierData(statModifierData);
-    }
-
     public void ChangeStatModifierData<TData>(TData statModifierData) where TData : StatModifierData
     {
-        if (statModifierData == null) return;
         if (statModifierData.Type is StatType.None || statModifierData.Armor > 0) return;
 
         switch (statModifierData.Type)
@@ -893,13 +788,22 @@ public class GameplayManager : MonoSingleton<GameplayManager>, GamePlay.Managers
                 {
                     if (gateData.RequestDataList != null && gateData.RequestDataList.Count > 0)
                     {
+                        for (int i = 0; i < gateData.RequestDataList.Count; i++)
+                        {
+                            var req = gateData.RequestDataList[i];
+                        }
                         AddCardsToPlayer(gateData.RequestDataList, CardSpawnEffectType.Drop);
+                    }
+                    else
+                    {
+                        Debug.LogError($"[GameplayManager] ERROR: RequestDataList is EMPTY! No cards will be added from Gate!");
                     }
                 }
                 else if (statModifierData is CapacityIncreaseFactoryData factoryData)
                 {
-                    StartCoin += factoryData.Coin;
-                    StartCoinPending += factoryData.Coin;
+                    _singleRequestBuffer.Clear();
+                    _singleRequestBuffer.Add(new CardSpawnRequestData { Amount = factoryData.Value, Level = factoryData.Level });
+                    AddCardsToPlayer(_singleRequestBuffer, CardSpawnEffectType.Drop);
                 }
                 else
                 {
@@ -913,10 +817,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, GamePlay.Managers
 
             case StatType.EvolutionPoint:
                 gamePlayVariable.ChangeEvolutionPointVariable(statModifierData.Value);
-                break;
-
-            case StatType.EvolveRate:
-                gamePlayVariable.ChangeEvolveRateVariable(statModifierData.Value);
                 break;
         }
     }

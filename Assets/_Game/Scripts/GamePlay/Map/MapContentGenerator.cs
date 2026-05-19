@@ -196,8 +196,59 @@ namespace GamePlay.Map
             }
 
             ClearGeneratedContent(destroyImmediate);
-            SpawnFromDataList(contentData, initializeItems);
-            SpawnFromDataList(contentTowerZoneData, initializeItems);
+            SpawnFromContentData(contentData, initializeItems);
+            SpawnFromContentData(contentTowerZoneData, initializeItems);
+        }
+
+        private void SpawnFromContentData(ContentDataSO sourceData, bool initializeItems)
+        {
+            if (sourceData == null || sourceData.SpawnableObjects == null || sourceData.SpawnableObjects.Count == 0)
+                return;
+
+            for (int i = 0; i < sourceData.SpawnableObjects.Count; i++)
+            {
+                var spawnable = sourceData.SpawnableObjects[i];
+                if (spawnable == null || spawnable.Prefab == null) continue;
+
+                // Track milestone points (FinishTower)
+                if (spawnable.Prefab.EntityType == EntityType.FinishTower)
+                    MilestonePoints.Add(spawnable.PositionOnMap);
+
+                // Position purely by Z distance from generator origin
+                Vector3 spawnPosition = Position + Vector3.forward * spawnable.PositionOnMap + spawnable.PositionOffset;
+                Quaternion spawnRotation = Quaternion.Euler(spawnable.Rotation);
+
+                // Spawn (prefer Pools Spawn if exists on ItemUnit)
+                ItemUnit itemUnit = null;
+                try
+                {
+                    itemUnit = spawnable.Prefab.Spawn(spawnPosition, spawnRotation, transform);
+                }
+                catch
+                {
+                    itemUnit = Instantiate(spawnable.Prefab, spawnPosition, spawnRotation, transform);
+                }
+
+                if (itemUnit == null)
+                {
+                    Debug.LogError($"[MapContentGenerator] Failed to spawn object at index {i} from data '{sourceData.name}'.");
+                    continue;
+                }
+
+                itemUnit.transform.localScale = spawnable.Scale;
+
+                // Apply overrides (if supported)
+                spawnable.ApplyPropertyOverrides(itemUnit);
+
+                if (initializeItems && Application.isPlaying)
+                    itemUnit.Initialize();
+
+                generatedObjects.Add(itemUnit);
+                instanceToPrefabMap[itemUnit.gameObject] = spawnable.Prefab.gameObject;
+
+                if (itemUnit.EntityType == EntityType.GateNewEra)
+                    GateNewEraTrans = itemUnit.transform;
+            }
         }
 
         private IEnumerator CoSpawnObjectsFromContentBatched(bool destroyImmediate, bool initializeItems, int batchSize)
@@ -212,15 +263,24 @@ namespace GamePlay.Map
 
             int safeBatchSize = Mathf.Max(1, batchSize);
             int spawnedThisBatch = 0;
-            int totalSpawnables =
-                (contentData != null ? contentData.SpawnableObjects.Count : 0) +
-                (contentTowerZoneData != null ? contentTowerZoneData.SpawnableObjects.Count : 0);
+            int totalSpawnables = 0;
+            if (contentData != null && contentData.SpawnableObjects != null)
+                totalSpawnables += contentData.SpawnableObjects.Count;
+            if (contentTowerZoneData != null && contentTowerZoneData.SpawnableObjects != null)
+                totalSpawnables += contentTowerZoneData.SpawnableObjects.Count;
             if (generatedObjects.Capacity < totalSpawnables)
             {
                 generatedObjects.Capacity = totalSpawnables;
             }
 
-            foreach (var spawnable in EnumerateSpawnables(contentData, contentTowerZoneData))
+            IEnumerable<SpawnableObject> Enumerate(ContentDataSO src)
+            {
+                if (src == null || src.SpawnableObjects == null) yield break;
+                for (int i = 0; i < src.SpawnableObjects.Count; i++)
+                    yield return src.SpawnableObjects[i];
+            }
+
+            foreach (var spawnable in Enumerate(contentData))
             {
                 if (spawnable == null || spawnable.Prefab == null) continue;
 
@@ -265,27 +325,9 @@ namespace GamePlay.Map
                     yield return null;
                 }
             }
-        }
 
-        private static IEnumerable<SpawnableObject> EnumerateSpawnables(params ContentDataSO[] sources)
-        {
-            for (int s = 0; s < sources.Length; s++)
+            foreach (var spawnable in Enumerate(contentTowerZoneData))
             {
-                var source = sources[s];
-                if (source == null || source.SpawnableObjects == null) continue;
-                for (int i = 0; i < source.SpawnableObjects.Count; i++)
-                    yield return source.SpawnableObjects[i];
-            }
-        }
-
-        private void SpawnFromDataList(ContentDataSO sourceData, bool initializeItems)
-        {
-            if (sourceData == null || sourceData.SpawnableObjects == null || sourceData.SpawnableObjects.Count == 0)
-                return;
-
-            for (int i = 0; i < sourceData.SpawnableObjects.Count; i++)
-            {
-                var spawnable = sourceData.SpawnableObjects[i];
                 if (spawnable == null || spawnable.Prefab == null) continue;
 
                 if (spawnable.Prefab.EntityType == EntityType.FinishTower)
@@ -306,7 +348,7 @@ namespace GamePlay.Map
 
                 if (itemUnit == null)
                 {
-                    Debug.LogError($"[MapContentGenerator] Failed to spawn object at index {i} from '{sourceData.name}'.");
+                    Debug.LogError("[MapContentGenerator] Failed to spawn object.");
                     continue;
                 }
 
@@ -321,6 +363,13 @@ namespace GamePlay.Map
 
                 if (itemUnit.EntityType == EntityType.GateNewEra)
                     GateNewEraTrans = itemUnit.transform;
+
+                spawnedThisBatch++;
+                if (spawnedThisBatch >= safeBatchSize)
+                {
+                    spawnedThisBatch = 0;
+                    yield return null;
+                }
             }
         }
 
