@@ -6,11 +6,8 @@ using Random = UnityEngine.Random;
 public class BrickFallMotion : MonoBehaviour
 {
     [SerializeField] private BrickFallSettings settings;
-
     private static readonly List<BrickFallMotion> activeMotions = new List<BrickFallMotion>(64);
-
     public float TotalMotionTime { get; private set; }
-
     public event Action OnReachedCapacityBar;
 
     private bool _active;
@@ -21,14 +18,11 @@ public class BrickFallMotion : MonoBehaviour
 
     private Vector3 _fallStartPosition;
     private Vector3 _fallTargetPosition;
-
     private Vector3 _bounceStartPosition;
     private Vector3 _bounceEndPosition;
-
     private Vector3 _angularVelocity;
     private Vector3 _initialScale;
     private float _calculatedFallDuration;
-
     private float _elapsedLifetime;
     private bool _isFlyingToCapacity;
     private float _flyElapsed;
@@ -261,16 +255,84 @@ public class BrickFallMotion : MonoBehaviour
         _flyDurationWithOffset = Mathf.Max(0.1f, settings.FlyDuration + offset);
         _invFlyDuration = 1f / Mathf.Max(0.0001f, _flyDurationWithOffset);
 
-        if (CameraFollow.Instance != null)
-        {
-            _flyTargetPosition = CameraFollow.Instance.GetCapacityBarWorldPosition();
-        }
-        else
+        if (!TryResolveCapacityBarTarget(out _flyTargetPosition))
         {
             _flyTargetPosition = _transform.position + Vector3.up * 2f;
         }
 
         _angularVelocity = Vector3.zero;
+    }
+
+    private bool TryResolveCapacityBarTarget(out Vector3 target)
+    {
+        target = Vector3.zero;
+
+        // Prefer CameraFollow's normalized world target first.
+        // It already encapsulates UI callback + screen conversion + safe fallbacks.
+        if (CameraFollow.Instance != null)
+        {
+            target = CameraFollow.Instance.GetCapacityBarWorldPosition();
+            if (IsFiniteVector(target))
+            {
+                return true;
+            }
+        }
+
+        Camera cam = null;
+        if (CameraFollow.Instance != null)
+        {
+            cam = CameraFollow.Instance.GetCamera();
+        }
+        if (cam == null)
+        {
+            cam = Camera.main;
+        }
+
+        if (GameEventBus.GetCapacityBarPosition != null)
+        {
+            Vector3 pos = GameEventBus.GetCapacityBarPosition.Invoke();
+            if (!IsFiniteVector(pos))
+            {
+                pos = Vector3.zero;
+            }
+
+            // UI callback may return (0,0,0) in early frames before bar is fully initialized.
+            // Treat it as unresolved so we can use stable fallback instead of flying to wrong spot.
+            bool unresolvedScreenPoint = Mathf.Abs(pos.x) < 0.001f && Mathf.Abs(pos.y) < 0.001f;
+            if (!unresolvedScreenPoint)
+            {
+                bool looksLikeScreenPoint =
+                    pos.x >= -16f && pos.x <= Screen.width + 16f &&
+                    pos.y >= -16f && pos.y <= Screen.height + 16f;
+
+                if (looksLikeScreenPoint && cam != null)
+                {
+                    float depth = Vector3.Dot(_flyStartPosition - cam.transform.position, cam.transform.forward);
+                    depth = Mathf.Max(5f, Mathf.Abs(depth));
+                    pos.z = depth;
+                    target = cam.ScreenToWorldPoint(pos);
+                    if (IsFiniteVector(target))
+                    {
+                        return true;
+                    }
+                }
+
+                target = pos;
+                if (IsFiniteVector(target))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private static bool IsFiniteVector(Vector3 value)
+    {
+        return !float.IsNaN(value.x) && !float.IsInfinity(value.x) &&
+               !float.IsNaN(value.y) && !float.IsInfinity(value.y) &&
+               !float.IsNaN(value.z) && !float.IsInfinity(value.z);
     }
 
     private bool StepFlyToCapacity(float dt)
@@ -287,7 +349,8 @@ public class BrickFallMotion : MonoBehaviour
 
         _transform.position = new Vector3(flatPos.x, currentHeight, flatPos.z);
 
-        float scaleT = Mathf.Clamp01(_flyElapsed / settings.FlyScaleDownDuration);
+        float safeScaleDuration = Mathf.Max(0.0001f, settings.FlyScaleDownDuration);
+        float scaleT = Mathf.Clamp01(_flyElapsed / safeScaleDuration);
         _transform.localScale = Vector3.Lerp(_initialScale, Vector3.zero, scaleT);
 
         if (t < 1f)

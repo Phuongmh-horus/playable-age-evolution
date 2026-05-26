@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using GamePlay.Entities;
 using GamePlay.Items;
 using GamePlay.Roads;
@@ -15,16 +14,7 @@ namespace GamePlay.Map
 {
     /// <summary>
     /// Runtime content spawner for a generated map.
-    ///
-    /// Playable/Luna goals:
-    /// - No dependency on Alchemy/KBCore inspector helpers.
-    /// - Keep only runtime-relevant API used by GameplayManager:
-    ///   - generatedObjects
-    ///   - GateNewEraTrans
-    ///   - MilestonePoints
-    ///   - GenerateContentData(...)
-    ///   - ClearContent()
-    /// </summary>
+    /// [FIX] All PoolManager.Get() calls are now wrapped with try-catch fallback to Instantiate()
     public class MapContentGenerator : MonoBehaviour
     {
         public Vector3 Position => transform.position;
@@ -36,25 +26,46 @@ namespace GamePlay.Map
         [Header("Startup Performance")]
         [SerializeField, Min(1)] private int spawnItemsPerFrame = 20;
 
-        // Public API expected by GameplayManager (legacy naming kept)
         public readonly List<ItemUnit> generatedObjects = new List<ItemUnit>();
         public readonly HashSet<float> MilestonePoints = new HashSet<float>();
 
-        /// <summary>
-        /// If your content contains a "GateNewEra" item, this will reference its transform.
-        /// GameplayManager can use it to aim a finish camera state.
-        /// </summary>
         public Transform GateNewEraTrans { get; private set; }
 
-        // Optional random generation (kept because it exists in the original flow)
         [Header("Random Content Generation (Optional)")]
         [SerializeField] private List<GameObject> spawnablePrefabs;
         [SerializeField] private float laneWidth = 4f;
         [SerializeField] private float spawnChance = 0.3f;
         [SerializeField] private float minDistanceBetweenObjects = 5f;
 
-        // Internal
         private readonly Dictionary<GameObject, GameObject> instanceToPrefabMap = new Dictionary<GameObject, GameObject>();
+
+        private static ItemUnit SafeSpawnItemUnit(ItemUnit prefab, Vector3 pos, Quaternion rot, Transform parent)
+        {
+            if (prefab == null) return null;
+
+            // Try Pools.Spawn extension first (if it exists on the type)
+            try
+            {
+                var spawned = prefab.Spawn(pos, rot, parent);
+                if (spawned != null) return spawned;
+            }
+            catch { }
+
+            // Direct Instantiate fallback — always works in Luna
+            return Object.Instantiate(prefab, pos, rot, parent);
+        }
+
+        private static MilestoneOnMap SafeSpawnMilestone(MilestoneOnMap prefab)
+        {
+            if (prefab == null) return null;
+            try
+            {
+                var spawned = prefab.Spawn();
+                if (spawned != null) return spawned;
+            }
+            catch { }
+            return Object.Instantiate(prefab);
+        }
 
         public void GenerateContentData(ContentDataSO contentDataSo, bool initializeItems = true)
         {
@@ -115,14 +126,15 @@ namespace GamePlay.Map
             instanceToPrefabMap.Clear();
             GateNewEraTrans = null;
 
-            for (int i = 0; i < transform.childCount; i++)
+            var prebakedItems = GetComponentsInChildren<ItemUnit>(true);
+            for (int i = 0; i < prebakedItems.Length; i++)
             {
-                var child = transform.GetChild(i);
-                if (child == null) continue;
-                if (child.GetComponent<RoadSegment>() != null) continue;
-
-                var item = child.GetComponent<ItemUnit>();
+                var item = prebakedItems[i];
                 if (item == null) continue;
+                if (item.transform == transform) continue;
+
+                if (IsRoadSegmentRoot(item.transform))
+                    continue;
 
                 if (initializeItems && Application.isPlaying)
                     item.Initialize();
@@ -140,9 +152,13 @@ namespace GamePlay.Map
             }
         }
 
-        /// <summary>
-        /// Helper used by GameplayManager for positioning things "along the map".
-        /// </summary>
+        private static bool IsRoadSegmentRoot(Transform target)
+        {
+            if (target == null) return false;
+            var segment = target.GetComponent<RoadSegment>();
+            return segment != null;
+        }
+
         public void SetPositionOnMap(Transform trans, float positionOnMap)
         {
             if (trans == null) return;
@@ -151,28 +167,26 @@ namespace GamePlay.Map
             trans.rotation = Quaternion.identity;
         }
 
-        /// <summary>
-        /// Spawn milestone item (if your project still uses it).
-        /// Keeps original Spawn() usage (Pools) if available; falls back to Instantiate.
-        /// </summary>
+        // [FIX] Use SafeSpawnMilestone to avoid pool registry exceptions
         public MilestoneOnMap SpawnMilestoneItem(MilestoneOnMap milestonePrefab)
         {
             if (milestonePrefab == null) return null;
 
-            // If MilestonePoints not ready, just spawn at generator origin.
-            float positionOnMap = MilestonePoints.Count > 0 ? MilestonePoints.Min() : 0f;
-
-            MilestoneOnMap result = null;
-
-            // Use pool Spawn() if milestonePrefab inherits PoolEntity and has Spawn extension.
-            try
+            float positionOnMap = 0f;
+            if (MilestonePoints.Count > 0)
             {
-                result = milestonePrefab.Spawn();
+                bool hasValue = false;
+                foreach (float value in MilestonePoints)
+                {
+                    if (!hasValue || value < positionOnMap)
+                    {
+                        positionOnMap = value;
+                        hasValue = true;
+                    }
+                }
             }
-            catch
-            {
-                result = Instantiate(milestonePrefab);
-            }
+
+            MilestoneOnMap result = SafeSpawnMilestone(milestonePrefab);
 
             result.transform.SetParent(transform);
             SetPositionOnMap(result.transform, positionOnMap);
@@ -210,24 +224,14 @@ namespace GamePlay.Map
                 var spawnable = sourceData.SpawnableObjects[i];
                 if (spawnable == null || spawnable.Prefab == null) continue;
 
-                // Track milestone points (FinishTower)
                 if (spawnable.Prefab.EntityType == EntityType.FinishTower)
                     MilestonePoints.Add(spawnable.PositionOnMap);
 
-                // Position purely by Z distance from generator origin
                 Vector3 spawnPosition = Position + Vector3.forward * spawnable.PositionOnMap + spawnable.PositionOffset;
                 Quaternion spawnRotation = Quaternion.Euler(spawnable.Rotation);
 
-                // Spawn (prefer Pools Spawn if exists on ItemUnit)
-                ItemUnit itemUnit = null;
-                try
-                {
-                    itemUnit = spawnable.Prefab.Spawn(spawnPosition, spawnRotation, transform);
-                }
-                catch
-                {
-                    itemUnit = Instantiate(spawnable.Prefab, spawnPosition, spawnRotation, transform);
-                }
+                // [FIX] SafeSpawnItemUnit avoids Luna pool registry exceptions
+                ItemUnit itemUnit = SafeSpawnItemUnit(spawnable.Prefab, spawnPosition, spawnRotation, transform);
 
                 if (itemUnit == null)
                 {
@@ -236,8 +240,6 @@ namespace GamePlay.Map
                 }
 
                 itemUnit.transform.localScale = spawnable.Scale;
-
-                // Apply overrides (if supported)
                 spawnable.ApplyPropertyOverrides(itemUnit);
 
                 if (initializeItems && Application.isPlaying)
@@ -290,15 +292,8 @@ namespace GamePlay.Map
                 Vector3 spawnPosition = Position + Vector3.forward * spawnable.PositionOnMap + spawnable.PositionOffset;
                 Quaternion spawnRotation = Quaternion.Euler(spawnable.Rotation);
 
-                ItemUnit itemUnit = null;
-                try
-                {
-                    itemUnit = spawnable.Prefab.Spawn(spawnPosition, spawnRotation, transform);
-                }
-                catch
-                {
-                    itemUnit = Instantiate(spawnable.Prefab, spawnPosition, spawnRotation, transform);
-                }
+                // [FIX] SafeSpawnItemUnit
+                ItemUnit itemUnit = SafeSpawnItemUnit(spawnable.Prefab, spawnPosition, spawnRotation, transform);
 
                 if (itemUnit == null)
                 {
@@ -336,15 +331,8 @@ namespace GamePlay.Map
                 Vector3 spawnPosition = Position + Vector3.forward * spawnable.PositionOnMap + spawnable.PositionOffset;
                 Quaternion spawnRotation = Quaternion.Euler(spawnable.Rotation);
 
-                ItemUnit itemUnit = null;
-                try
-                {
-                    itemUnit = spawnable.Prefab.Spawn(spawnPosition, spawnRotation, transform);
-                }
-                catch
-                {
-                    itemUnit = Instantiate(spawnable.Prefab, spawnPosition, spawnRotation, transform);
-                }
+                // [FIX] SafeSpawnItemUnit
+                ItemUnit itemUnit = SafeSpawnItemUnit(spawnable.Prefab, spawnPosition, spawnRotation, transform);
 
                 if (itemUnit == null)
                 {
@@ -378,7 +366,6 @@ namespace GamePlay.Map
 #if UNITY_EDITOR
             if (!Application.isPlaying && destroyImmediate)
             {
-                // In editor: remove all ItemUnit children except RoadSegment.
                 var toDelete = new List<GameObject>();
                 foreach (Transform child in transform)
                 {
@@ -397,9 +384,6 @@ namespace GamePlay.Map
             else
 #endif
             {
-                // Runtime: destroy objects; clear pools first to avoid stale references.
-                PoolSystem.ClearAllPools();
-
                 foreach (var item in generatedObjects)
                 {
                     if (item != null)
@@ -415,7 +399,7 @@ namespace GamePlay.Map
 
         #endregion
 
-        #region Optional random generation (kept for parity; safe no-op if map not generated)
+        #region Optional random generation
 
         [Header("Grid Spawn Settings (Optional)")]
         [SerializeField] private GameObject gridPrefab;
@@ -434,12 +418,19 @@ namespace GamePlay.Map
 
             if (spawnablePrefabs == null || spawnablePrefabs.Count == 0)
             {
-                // Default: use prefabs from existing content data if available
-                spawnablePrefabs = contentData.SpawnableObjects?
-                    .Where(x => x != null && x.Prefab != null)
-                    .Select(x => x.Prefab.gameObject)
-                    .Distinct()
-                    .ToList();
+                if (contentData.SpawnableObjects != null)
+                {
+                    spawnablePrefabs = new List<GameObject>();
+                    for (int i = 0; i < contentData.SpawnableObjects.Count; i++)
+                    {
+                        var entry = contentData.SpawnableObjects[i];
+                        if (entry == null || entry.Prefab == null) continue;
+                        GameObject prefabGo = entry.Prefab.gameObject;
+                        if (prefabGo == null) continue;
+                        if (!spawnablePrefabs.Contains(prefabGo))
+                            spawnablePrefabs.Add(prefabGo);
+                    }
+                }
             }
 
             if (spawnablePrefabs == null || spawnablePrefabs.Count == 0)
@@ -470,7 +461,6 @@ namespace GamePlay.Map
                 var segment = activeSegments[segmentIndex];
                 if (segment == null) continue;
 
-                // Skip first and last
                 if (segmentIndex < 1) continue;
                 if (segmentIndex >= totalSegments - 1) continue;
 

@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using GamePlay.CollisionSystems;
 using GamePlay.CombatSystems;
 using GamePlay.ComponentSystems;
@@ -31,6 +30,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     [SerializeField] private int maxBricksInFlight = 28;
     [SerializeField] private int maxVisualBricksPerBurst = 3;
     [SerializeField] private float minVisualSpawnInterval = 0.05f;
+    [SerializeField] private bool forceVisualBricksMatchDamage = true;
     [SerializeField] private bool batchCapacityGainPerFrame = true;
     [SerializeField] private BrickLayer brickLayer;
     [SerializeField] private BrickFallSettings _brickFallSettings;
@@ -68,20 +68,21 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     private int _bricksInFlight;
     private int _bricksReachedCapacity;
     private int _pendingCapacityGain;
+    private int _inFlightCapacityGain;
+    private bool _ignoreBrickCallbacks;
     private float _nextVisualSpawnTime;
     private bool _warnedMissingChain;
     private readonly StatModifierCapacityData _capacityGainData = new StatModifierCapacityData();
 
     private void Awake()
     {
-        // [FIX] Auto-set EntityType in Awake (earlier than Start) for collision registration
         if (_entityType == GamePlay.Entities.EntityType.None || _entityType == GamePlay.Entities.EntityType.Item)
         {
             _entityType = GamePlay.Entities.EntityType.ResourceTower;
         }
 
         ResolveChain();
-        EnsureHitTextEffect(false);
+        EnsureHitTextEffect(true);
     }
 
     private void Start()
@@ -101,14 +102,20 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         _bricksInFlight = 0;
         _bricksReachedCapacity = 0;
         _pendingCapacityGain = 0;
+        _inFlightCapacityGain = 0;
+        _ignoreBrickCallbacks = false;
         _nextVisualSpawnTime = 0f;
+    }
+
+    private void OnEnable()
+    {
+        _ignoreBrickCallbacks = false;
     }
 
     public override void Initialize()
     {
         _entityType = GamePlay.Entities.EntityType.ResourceTower;
 
-        // [FIX] Find HitComponent FIRST - this is the visual collider we want to use!
         var hitComp = hitComponent;
         if (hitComp != null)
         {
@@ -135,7 +142,6 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         if (TryGetComponent<Rigidbody>(out var rb)) Destroy(rb);
         if (TryGetComponent<Collider>(out var col)) Destroy(col);
 
-        // [FIX] Register HitComponent DIRECTLY if found, bypassing Pack.Hitable which may be ItemUnit(self)
         if (hitComp != null)
         {
             var colData = hitComp.GetColliderData();
@@ -143,11 +149,8 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         }
         else if ((ActiveFlags & CapabilityFlags.Hit) != 0 && Pack.Hitable != null)
         {
-            // Fallback to Pack.Hitable (which is ItemUnit)
             CollisionSystem.Register(Pack.Hitable, transform);
         }
-        // -----------------------------------------------
-
         RegisterEvents(true);
 
         PrepareInitialBrickLayer();
@@ -158,9 +161,11 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         _bricksInFlight = 0;
         _bricksReachedCapacity = 0;
         _pendingCapacityGain = 0;
+        _inFlightCapacityGain = 0;
+        _ignoreBrickCallbacks = false;
         _nextVisualSpawnTime = 0f;
 
-        EnsureHitTextEffect(false);
+        EnsureHitTextEffect(true);
         if (hitTextFlyEffect != null)
         {
             hitTextFlyEffect.enabled = true;
@@ -175,13 +180,15 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         if (brickLayer != null)
         {
             brickLayer.ResetLayer();
-            brickLayer.Despawn(layerReturnDelay);
+            if (Application.isPlaying) Destroy(brickLayer.gameObject);
+            else DestroyImmediate(brickLayer.gameObject);
             brickLayer = null;
         }
 
-        if (replacementLayerPrefabs != null && replacementLayerPrefabs.Count > 0 && replacementLayerPrefabs[0] != null)
+        if (replacementLayerPrefabs != null && replacementLayerPrefabs.Count > 0
+        && replacementLayerPrefabs[0] != null)
         {
-            brickLayer = replacementLayerPrefabs[0].Spawn(parent: bricksRoot);
+            brickLayer = Instantiate(replacementLayerPrefabs[0], bricksRoot);
             brickLayer.transform.localPosition = Vector3.zero;
             brickLayer.transform.localRotation = Quaternion.identity;
             brickLayer.transform.localScale = Vector3.one;
@@ -197,24 +204,10 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
 
     protected override void HandleNonWheelCollision(IAttacker source)
     {
-        // Pillars ARE HP-based (usually), so we KEEP source.Damage.
-        // User said "Gate and Factory were wrong", implies Pillar might be different or was "scaled wrongly" too?
-        // If Pillar is HP-based, and Character Dmg is 6, it takes 6 damage. This is correct scaling.
-        // If User says "Pillar is also wrong", maybe they want Pillar to react to 1 hit = 1 brick?
-        // Looking at `bricksPerDamage = 1`. If damage is 6, it spawns 6 bricks?
-        // If `bricksPerDamage` is used, high damage spawns MANY bricks.
-        // If intention is "1 Hit = 1 Brick", then we should ALSO force 1.
-        // But Pillars usually have HP. Let's assume High Damage = Good for Pillar (breaks faster).
-        
-        // HOWEVER, if the user complains "Damage scale logic is wrong... each different", 
-        // and Luna build shows x10 or x6...
-        // Perhaps Pillar Logic (Brick Trigger) is OVERWHELMING the game if damage is 50 or 6?
-        
-        // Let's stick to RAW DAMAGE for Pillar (as it has `Data.Armor`), but ensure visual text is synced.
-        
+        int shownDamage = source != null ? Mathf.Max(1, source.Damage) : 1;
         if (isChainedPillar && chain)
         {
-            HandleChainHit();
+            HandleChainHit(shownDamage);
             return;
         }
 
@@ -223,10 +216,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         if (brickLayer == null) return;
         if (!brickLayer.isActivated) brickLayer.isActivated = true;
 
-        int damage = source != null ? source.Damage : 1;
-        if (hitTextFlyEffect != null)
-            hitTextFlyEffect.OnHit(Mathf.Max(1, damage));
-        
+        int damage = shownDamage;
         TriggerBrickFall(source != null ? source.Position : transform.position, damage);
         PlayScalePulse();
     }
@@ -235,7 +225,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     {
         if (isChainedPillar && chain)
         {
-            HandleChainHit();
+            HandleChainHit(1);
             return;
         }
 
@@ -243,11 +233,12 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         base.HandleWheelCollision();
     }
 
-    private void HandleChainHit()
+    private void HandleChainHit(int shownDamage)
     {
         if (chain == null) return;
 
         chain.ApplyDamage();
+        hitTextFlyEffect?.OnHit(Mathf.Max(1, shownDamage));
         if (Data != null)
             Data.Armor = Mathf.Max(0, chain.RemainingHealth);
 
@@ -301,26 +292,29 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         int logicalBrickCount = Mathf.Max(1, bricksPerDamage * safeDamage);
         int visualBrickCount = logicalBrickCount;
 
-        // Performance mode: reduce only visual bricks, keep total capacity reward equivalent.
-        if (reduceBricksPerDamage)
+        if (!forceVisualBricksMatchDamage)
         {
-            visualBrickCount = Mathf.Max(1, Mathf.CeilToInt(logicalBrickCount * 0.2f));
-        }
+            // Performance mode: reduce only visual bricks, keep total capacity reward equivalent.
+            if (reduceBricksPerDamage)
+            {
+                visualBrickCount = Mathf.Max(1, Mathf.CeilToInt(logicalBrickCount * 0.2f));
+            }
 
-        if (maxVisualBricksPerHit > 0)
-        {
-            visualBrickCount = Mathf.Min(visualBrickCount, maxVisualBricksPerHit);
-        }
+            if (maxVisualBricksPerHit > 0)
+            {
+                visualBrickCount = Mathf.Min(visualBrickCount, maxVisualBricksPerHit);
+            }
 
-        if (maxBricksInFlight > 0)
-        {
-            int room = Mathf.Max(0, maxBricksInFlight - _bricksInFlight);
-            visualBrickCount = Mathf.Min(visualBrickCount, room);
-        }
+            if (maxBricksInFlight > 0)
+            {
+                int room = Mathf.Max(0, maxBricksInFlight - _bricksInFlight);
+                visualBrickCount = Mathf.Min(visualBrickCount, room);
+            }
 
-        if (maxVisualBricksPerBurst > 0)
-        {
-            visualBrickCount = Mathf.Min(visualBrickCount, maxVisualBricksPerBurst);
+            if (maxVisualBricksPerBurst > 0)
+            {
+                visualBrickCount = Mathf.Min(visualBrickCount, maxVisualBricksPerBurst);
+            }
         }
 
         int capacityUnit = 1;
@@ -330,7 +324,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         }
 
         int logicalCapacity = logicalBrickCount * capacityUnit;
-        float spawnInterval = Mathf.Max(0f, minVisualSpawnInterval);
+        float spawnInterval = forceVisualBricksMatchDamage ? 0f : Mathf.Max(0f, minVisualSpawnInterval);
         if (spawnInterval > 0f && Time.time < _nextVisualSpawnTime)
         {
             QueueCapacityGain(logicalCapacity);
@@ -376,6 +370,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
             int bricksLeftIncludingCurrent = Mathf.Max(1, visualBrickCount - i);
             int capacityForThisBrick = Mathf.Max(1, Mathf.CeilToInt((float)remainingCapacity / bricksLeftIncludingCurrent));
             remainingCapacity = Mathf.Max(0, remainingCapacity - capacityForThisBrick);
+            _inFlightCapacityGain += capacityForThisBrick;
 
             brick.SetCapacityValue(capacityForThisBrick);
             brick.StartFall(brickOutward);
@@ -444,12 +439,14 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
 
     private void OnDisable()
     {
+        _ignoreBrickCallbacks = false;
         FlushQueuedCapacityGain();
     }
 
     private void OnBrickReachedCapacity(int gained)
     {
         _bricksInFlight = Mathf.Max(0, _bricksInFlight - 1);
+        _inFlightCapacityGain = Mathf.Max(0, _inFlightCapacityGain - Mathf.Max(1, gained));
         _bricksReachedCapacity++;
         QueueCapacityGain(gained);
 
@@ -460,7 +457,9 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     {
         int safeGain = Mathf.Max(1, gained);
 
-        if (!batchCapacityGainPerFrame)
+        // Pillar can be disabled/despawned while spawned bricks are still flying to the capacity bar.
+        // In that case Update() won't run to flush batched gain, so apply immediately to keep UI/gameplay in sync.
+        if (!batchCapacityGainPerFrame || !isActiveAndEnabled)
         {
             ApplyCapacityGain(safeGain);
             return;
@@ -504,7 +503,10 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         {
             finishedLayer.isActivated = true;
             finishedLayer.isCached = true;
-            finishedLayer.Despawn(layerReturnDelay);
+            if (Application.isPlaying)
+                Destroy(finishedLayer.gameObject, Mathf.Max(0f, layerReturnDelay));
+            else
+                DestroyImmediate(finishedLayer.gameObject);
         }
 
         if (replacementLayerPrefabs == null || replacementLayerPrefabs.Count == 0) return;
@@ -513,7 +515,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         if (_nextReplacementIndex >= replacementLayerPrefabs.Count)
             _nextReplacementIndex = replacementLayerPrefabs.Count - 1;
 
-        var newLayer = replacementLayerPrefabs[_nextReplacementIndex].Spawn(parent: bricksRoot);
+        var newLayer = Instantiate(replacementLayerPrefabs[_nextReplacementIndex], bricksRoot);
         newLayer.transform.localPosition = Vector3.zero;
         newLayer.transform.localRotation = Quaternion.identity;
         newLayer.transform.localScale = bricksRoot.localScale;
@@ -554,3 +556,4 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     }
 #endif
 }
+

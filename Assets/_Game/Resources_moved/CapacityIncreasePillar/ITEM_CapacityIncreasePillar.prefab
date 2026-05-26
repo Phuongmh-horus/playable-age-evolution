@@ -606,13 +606,13 @@ MonoBehaviour:
     m_Bits: 4294967295
   size: {x: 1, y: 1}
   shapeType: 2
+  colliderOffsets: {x: 0, y: 0, z: 0}
   colliderSize: {x: 5.13, y: 4.46, z: 3.5}
   _components:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1050903430189031241}
+  - {fileID: 3685822354733380185}
+  - {fileID: 8150801666140739055}
+  - {fileID: 475358875061819522}
   ActiveFlags: 0
   LeftOffset: 0
   RightOffset: 0
@@ -625,11 +625,12 @@ MonoBehaviour:
     Armor: 0
   bricksRoot: {fileID: 8308781305436913712}
   bricksPerDamage: 1
-  reduceBricksPerDamage: 0
-  maxVisualBricksPerHit: 8
-  maxBricksInFlight: 28
+  reduceBricksPerDamage: 1
+  maxVisualBricksPerHit: 20
+  maxBricksInFlight: 20
   maxVisualBricksPerBurst: 3
   minVisualSpawnInterval: 0.05
+  forceVisualBricksMatchDamage: 1
   batchCapacityGainPerFrame: 1
   brickLayer: {fileID: 0}
   _brickFallSettings: {fileID: 11400000, guid: ae5815c2f7e34d94ab4c52c5b5ed9abf, type: 2}
@@ -730,10 +731,10 @@ MonoBehaviour:
   CacheTransform: {fileID: 5097109414927324780}
   poolEntity: {fileID: 2151603510769025371}
   effects:
-  - Type: 0
+  - Type: 14
     VfxPrefab: {fileID: 0}
     ParentToTarget: 1
-    SfxClip: {fileID: 0}
+    SfxClip: {fileID: 8300000, guid: 16f84bf77323c5f46bebc99242292f42, type: 3}
     WaitForAction: 0.5
   audioSource: {fileID: 0}
   useGlobalSoundManagerFallback: 1
@@ -754,6 +755,7 @@ MonoBehaviour:
   poolEntity: {fileID: 2151603510769025371}
   animator: {fileID: 2331974963944913210}
   mappings: []
+  defaultCrossFadeTime: 0.08
 --- !u!1 &8379840075149381673
 GameObject:
   m_ObjectHideFlags: 0

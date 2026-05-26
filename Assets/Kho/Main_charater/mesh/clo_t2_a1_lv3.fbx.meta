@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 7e7fc9732eb657747beba63ec3bf0b53
+guid: b03e5de64dbeb954aaad8320bcfe8d80
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -86,7 +86,7 @@ ModelImporter:
     normalCalculationMode: 4
     legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
     blendShapeNormalImportMode: 1
-    normalSmoothingSource: 0
+    normalSmoothingSource: 2
   referencedClips: []
   importAnimation: 0
   humanDescription:
