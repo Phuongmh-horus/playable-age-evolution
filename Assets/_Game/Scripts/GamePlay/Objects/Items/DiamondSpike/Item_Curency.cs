@@ -25,9 +25,9 @@ namespace GamePlay.Items
         // Static event replacing DataManager references for Playable Ads compatibility
         public static Action<int, CurrencyType> OnCurrencyCollected;
 
-        public override void OnDespawn()
+        public override void Despawn()
         {
-            base.OnDespawn();
+            Free();
 
             // Called automatically by PoolManager when despawned
             CancelAllMotions();
@@ -183,7 +183,7 @@ namespace GamePlay.Items
             // Keep Buff calculation if needed, otherwise fallback to GemGainPerPiece
             if (_currencyType == CurrencyType.Cash)
             {
-                claimAmount = CardBuffApplier.ApplyIncomeBuff(GemGainPerPiece);
+                // claimAmount = CardBuffApplier.ApplyIncomeBuff(GemGainPerPiece);
             }
 
             // Trigger static event instead of DataManager

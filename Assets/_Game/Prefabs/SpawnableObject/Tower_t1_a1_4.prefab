@@ -433,7 +433,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5291765111413347149, guid: ab145eacd4766f44093bd3b8580e0f58, type: 3}
   minCurrencyItems: 1
   maxCurrencyItems: 1
-  CurrencyValue: {x: 2, y: 2}
+  CurrencyValue: {x: 5, y: 5}
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -458,6 +458,7 @@ MonoBehaviour:
     ParentToTarget: 1
     SfxClip: {fileID: 0}
     LoopSfx: 0
+    SfxVolume: 1
     WaitForAction: 0.5
   audioSource: {fileID: 4381953799355293058}
   warnIfNoAudioRouteInEditor: 0

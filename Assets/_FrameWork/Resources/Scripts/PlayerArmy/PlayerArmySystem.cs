@@ -61,7 +61,7 @@ namespace PlayerArmy
         [SerializeField] private CharacterListDataSO characterList;
         [SerializeField, Min(1)] private int fallbackCharacterLevel = 1;
         [SerializeField, Min(1)] private int maxActiveSpawnedUnits = 32;
-        [SerializeField, Min(0f)] private float unitSpacing = 1.1f;
+        [SerializeField, Min(0f)] private float unitSpacing = 1.2f;
 
         [Header("Attack")]
         [SerializeField] private PlayerArmyAttackMode attackMode = PlayerArmyAttackMode.ForwardRanged;
@@ -103,6 +103,10 @@ namespace PlayerArmy
         private float _baseFireRange;
         private float _fireRangeBonus;
         private static readonly Dictionary<int, Vector2Int[]> s_honeycombRingCache = new Dictionary<int, Vector2Int[]>(16);
+
+        // FinishTower collision: track which towers have been hit to avoid repeat triggers per frame
+        private readonly HashSet<int> _finishTowerHitIdsThisFrame = new HashSet<int>();
+        private int _finishTowerLastHitFrame = -1;
 
         public IReadOnlyList<CharacterUnit> Units => characterUnits;
         public PlayerArmyEffectSystem EffectSystem => effectSystem;
@@ -1083,6 +1087,10 @@ namespace PlayerArmy
                         ResolveEnemyContact(target, tPos);
                     }
                 }
+                else if (target.EntityType == EntityType.FinishTower)
+                {
+                    ResolveFinishTowerContact(target, tPos, tHalfX, tHalfZ);
+                }
                 else if (IsEnvironmentTarget(target.EntityType))
                 {
                     target.OnHit(this);
@@ -1444,7 +1452,6 @@ namespace PlayerArmy
                    entityType == EntityType.PowerGate ||
                    entityType == EntityType.Item ||
                    entityType == EntityType.FinishTrigger ||
-                   entityType == EntityType.FinishTower ||
                    entityType == EntityType.GateNewEra;
         }
 
@@ -1461,6 +1468,92 @@ namespace PlayerArmy
             }
 
             enemyTarget.OnHit(this);
+        }
+
+        /// <summary>
+        /// Khi army va chạm với FinishTower:
+        /// - Lấy tất cả các unit có vị trí giao với tháp (cộng thêm unitRadius).
+        /// - Giết các unit chạm tháp. Nếu số lượng unit <= số lượng va chạm, giữ lại 1 unit cuối.
+        /// - Khi unit cuối cùng chạm tháp, trigger EndGame.
+        /// </summary>
+        private void ResolveFinishTowerContact(IHitable towerTarget, Vector3 towerPos, float tHalfX, float tHalfZ)
+        {
+            if (towerTarget == null)
+            {
+                return;
+            }
+
+            int activeCount = CountActiveUnits();
+            if (activeCount == 0)
+            {
+                towerTarget.OnHit(this);
+                return;
+            }
+
+            float unitRadius = 0.6f; // Dựa trên unitSpacing / 2 
+            List<CharacterUnit> hitUnits = new List<CharacterUnit>();
+
+            for (int i = 0; i < characterUnits.Count; i++)
+            {
+                var unit = characterUnits[i];
+                if (unit == null || !unit.IsActive) continue;
+
+                Vector3 unitPos = unit.Position;
+                float distX = Mathf.Abs(unitPos.x - towerPos.x);
+                float distZ = Mathf.Abs(unitPos.z - towerPos.z);
+
+                if (distX <= (tHalfX + unitRadius) && distZ <= (tHalfZ + unitRadius))
+                {
+                    hitUnits.Add(unit);
+                }
+            }
+
+            if (hitUnits.Count == 0)
+            {
+                return; // Army bounding box chạm nhưng không có unit nào thực sự chạm
+            }
+
+            // Nếu số unit đang active <= số unit va chạm => giữ lại 1 unit
+            int unitsToKill = Mathf.Min(hitUnits.Count, activeCount - 1);
+
+            for (int i = 0; i < unitsToKill; i++)
+            {
+                hitUnits[i].RecycleImmediate(true);
+            }
+
+            // Nếu đây là unit cuối cùng chạm vào tháp
+            if (activeCount - unitsToKill <= 1)
+            {
+                int towerId = towerTarget.GetHashCode();
+                int frame = Time.frameCount;
+                if (_finishTowerLastHitFrame != frame)
+                {
+                    _finishTowerLastHitFrame = frame;
+                    _finishTowerHitIdsThisFrame.Clear();
+                }
+
+                if (_finishTowerHitIdsThisFrame.Add(towerId))
+                {
+                    towerTarget.OnHit(this);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Đếm số unit đang active trong characterUnits.
+        /// </summary>
+        private int CountActiveUnits()
+        {
+            int count = 0;
+            for (int i = 0; i < characterUnits.Count; i++)
+            {
+                var unit = characterUnits[i];
+                if (unit != null && unit.IsActive)
+                {
+                    count++;
+                }
+            }
+            return count;
         }
 
         private bool TryGetClosestActiveCharacterUnit(Vector3 enemyPos, out CharacterUnit victim)
@@ -1541,4 +1634,3 @@ namespace PlayerArmy
         }
     }
 }
-

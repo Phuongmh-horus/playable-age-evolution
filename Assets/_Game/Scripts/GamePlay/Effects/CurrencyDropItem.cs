@@ -9,6 +9,17 @@ public class CurrencyDropItem : ItemUnit
 {
     private static readonly List<CurrencyDropItem> s_activeDrops = new List<CurrencyDropItem>(128);
     public CurrencyType Type;
+using System;
+using System.Collections.Generic;
+using GamePlay.Entities;
+using GamePlay.Items;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+public class CurrencyDropItem : ItemUnit
+{
+    private static readonly List<CurrencyDropItem> s_activeDrops = new List<CurrencyDropItem>(128);
+    public CurrencyType Type;
     public float Amount;
 
     [Header("Playable Settings")]
@@ -17,6 +28,9 @@ public class CurrencyDropItem : ItemUnit
 
     [Tooltip("Giữ nguyên Amount hoặc random thêm (playable dễ tùy biến).")]
     [SerializeField] private Vector2 randomBonusRange = Vector2.zero;
+    
+    [Tooltip("Thời gian delay (giây) trước khi claim (bay lên panel) sau khi chạm đất.")]
+    [SerializeField] private float claimDelayOnGround = 0.5f;
 
     [Header("Sound Effects")]
     [SerializeField] private AudioClip claimClip; // [FIX] Direct reference for Luna
@@ -56,190 +70,6 @@ public class CurrencyDropItem : ItemUnit
 
         for (int i = s_activeDrops.Count - 1; i >= 0; i--)
         {
-            var item = s_activeDrops[i];
-            if (item == null || !item._isSimulating || !item.gameObject.activeInHierarchy)
-            {
-                if (item != null) item._registeredForTick = false;
-                RemoveAtSwapBack(i);
-                continue;
-            }
-
-            if (!item.StepSimulation(dt))
-            {
-                item._registeredForTick = false;
-                RemoveAtSwapBack(i);
-            }
-        }
-    }
-
-    private void Awake()
-    {
-        if (_entityType == EntityType.None)
-        {
-            _entityType = EntityType.Item;
-        }
-
-        if ((int)Type == 0)
-        {
-            Type = CurrencyType.Gold;
-        }
-
-        // [FIX] Luna Audio Robustness:
-        // AudioSource must be assigned via Inspector to avoid runtime auto-find.
-        if (ownAudioSource == null)
-        {
-            Debug.LogWarning($"[CurrencyDropItem] Missing AudioSource on {name}. Assign in Inspector.");
-        }
-
-        // 2. Aggressively cache the clip
-        if (claimClip == null)
-        {
-            // Try to load cached static first
-            if (_cachedMoneyClip == null)
-            {
-                _cachedMoneyClip = Resources.Load<AudioClip>("Sound/SFX_MoneyCollect");
-            }
-            claimClip = _cachedMoneyClip;
-        }
-    }
-
-    protected override void HandleWheelCollision()
-    {
-        base.HandleWheelCollision();
-        ClaimReward();
-    }
-
-    public void ClaimReward()
-    {
-        if (!canClaim) return;
-
-        canClaim = false;
-
-        // [FIX] Sound - Luna-safe with multiple fallbacks
-        PlayClaimSound();
-
-        int amountInt = Mathf.CeilToInt(Amount);
-
-        var gameplayManager = GameplayManager.Instance;
-        if (gameplayManager != null)
-        {
-            gameplayManager.AddCurrency(Type, amountInt, transform.position);
-        }
-
-        OnClaimed?.Invoke(Type, amountInt);
-
-        // Base item flow (giữ logic despawn của bạn)
-        DespawnInterval();
-    }
-
-    private void PlayClaimSound()
-    {
-        var sfx = claimSfx != AudioClipName.None ? claimSfx : AudioClipName.SFX_MoneyCollect;
-        if (SoundManager.Instance != null)
-        {
-            SoundManager.Instance.PlayOneShot(sfx);
-            return;
-        }
-
-        AudioClip clipToUse = claimClip;
-        if (clipToUse == null)
-        {
-            if (_cachedMoneyClip == null) _cachedMoneyClip = Resources.Load<AudioClip>("Sound/SFX_MoneyCollect");
-            clipToUse = _cachedMoneyClip;
-        }
-
-        if (clipToUse == null) return;
-
-        if (ownAudioSource != null)
-        {
-            ownAudioSource.PlayOneShot(clipToUse, 1f);
-            return;
-        }
-
-        var cam = CameraFollow.Instance != null ? CameraFollow.Instance.GetCamera() : null;
-        var pos = cam != null ? cam.transform.position : transform.position;
-        AudioSource.PlayClipAtPoint(clipToUse, pos, 1f);
-    }
-
-    /// <summary>
-    /// Playable-safe init:
-    /// - Không cộng income theo era/config/save.
-    /// - Có random bonus để tùy biến.
-    /// - Nếu flyUp = true thì mô phỏng rơi với gravity bằng Coroutine.
-    /// </summary>
-    public void Initialize(Vector3 initialVelocity, float value, bool flyUp = false)
-    {
-        canClaim = true;
-
-        _initialVelocity = initialVelocity;
-
-        Amount = value;
-        if (randomBonusRange != Vector2.zero)
-            Amount += Random.Range(randomBonusRange.x, randomBonusRange.y);
-
-        // Reset rotation về zero để nhất quán
-        transform.rotation = Quaternion.Euler(Vector3.zero);
-
-        // Đảm bảo y không < groundY
-        var p = transform.position;
-        if (p.y < groundY)
-        {
-            p.y = groundY;
-            transform.position = p;
-        }
-
-        StopSimulation();
-
-        if (flyUp)
-        {
-            _isSimulating = true;
-            _simVelocity = _initialVelocity;
-            _simPosition = transform.position;
-            RegisterActiveDrop();
-        }
-    }
-
-    public void SetAutoClaimOnGround(bool value)
-    {
-        autoClaimOnGround = value;
-    }
-
-    public void SetClaimType(CurrencyType type)
-    {
-        Type = type;
-    }
-
-    public void SetGroundY(float value)
-    {
-        groundY = value;
-    }
-
-    private bool StepSimulation(float dt)
-    {
-        _simVelocity.y -= _gravity * dt;
-        _simPosition += _simVelocity * dt;
-
-        if (_simPosition.y <= groundY)
-        {
-            _simPosition.y = groundY;
-            transform.position = _simPosition;
-            transform.rotation = Quaternion.Euler(Vector3.zero);
-            _isSimulating = false;
-
-            if (autoClaimOnGround)
-                ClaimReward();
-
-            return false;
-        }
-
-        transform.position = _simPosition;
-        return true;
-    }
-
-    private void StopSimulation()
-    {
-        _isSimulating = false;
-    }
 
     private void OnDisable()
     {

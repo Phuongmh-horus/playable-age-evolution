@@ -6311,7 +6311,7 @@
             },
             {
                 "name": "UnityEngine.MotionVectorGenerationMode",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.NativeFallbackException",
@@ -9308,6 +9308,90 @@
             {
                 "name": "WeaponCraft.WeaponCraftGate",
                 "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.JsonException",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.JsonPropertyAttribute",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.JsonSerializerSettings",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.Utils.AssemblyVersion",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.JsonSerializationException",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.DefaultValueHandling",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.Formatting",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.JsonConstructorAttribute",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.JsonIgnoreAttribute",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.NullValueHandling",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.ObjectCreationHandling",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.Required",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.Serialization.IContractResolver",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.Serialization.ISerializationBinder",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.TypeNameHandling",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.Serialization.CamelCasePropertyNamesContractResolver",
+                "excluded": true
+            },
+            {
+                "name": "CardSystem.Data.SamuraiSkillConfigSO",
+                "excluded": true
+            },
+            {
+                "name": "DiamondPieceConfig",
+                "excluded": true
+            },
+            {
+                "name": "GamePlay.Items.Item_Curency",
+                "excluded": true
+            },
+            {
+                "name": "PlayerArmy.ArmyUnit.WeaponPoolMarker",
+                "excluded": true
+            },
+            {
+                "name": "CashSpike",
+                "excluded": false
             }
         ],
         "unusedMethods": [
@@ -9733,7 +9817,7 @@
                     },
                     {
                         "name": "getDefaultValue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "createInstance",
@@ -18295,7 +18379,7 @@
                     },
                     {
                         "name": "timeScale#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "realtimeSinceStartup#get",
@@ -20773,7 +20857,7 @@
                     },
                     {
                         "name": "up#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "up#set",
@@ -22217,7 +22301,7 @@
                     },
                     {
                         "name": "motionVectorGenerationMode#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "probeAnchor#get",
@@ -34006,20 +34090,36 @@
                         "excluded": false
                     },
                     {
-                        "name": "PhysicsRoutine",
-                        "excluded": false
-                    },
-                    {
-                        "name": "StopRoutine",
-                        "excluded": false
-                    },
-                    {
                         "name": "OnDisable",
                         "excluded": false
                     },
                     {
                         "name": "OnDestroy",
                         "excluded": true
+                    },
+                    {
+                        "name": "TickActiveBlocks",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ClearActiveBlocks",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RemoveAtSwapBack",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Step",
+                        "excluded": false
+                    },
+                    {
+                        "name": "StopSimulation",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RegisterActiveBlock",
+                        "excluded": false
                     }
                 ]
             },
@@ -34510,6 +34610,14 @@
                     {
                         "name": "Complete",
                         "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResetRuntimeState",
+                        "excluded": false
                     }
                 ]
             },
@@ -34713,7 +34821,7 @@
                     },
                     {
                         "name": "PlayEffectAt",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "PlayOnUnit",
@@ -35360,14 +35468,6 @@
                     {
                         "name": "Despawn",
                         "excluded": false
-                    },
-                    {
-                        "name": "OnSpawn",
-                        "excluded": true
-                    },
-                    {
-                        "name": "OnDespawn",
-                        "excluded": true
                     }
                 ]
             },
@@ -35572,6 +35672,34 @@
                     {
                         "name": "ShiftProjectileTimes",
                         "excluded": true
+                    },
+                    {
+                        "name": "IsInsideRadius",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyExplosionShotIfAvailable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShouldApplyAoeToTarget",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShouldSpawnExplosionShotVfx",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SpawnExplosionShotVfx",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResolveExplosionShotVfxPrefab",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EnsureExplosionVfxPlayback",
+                        "excluded": true
                     }
                 ]
             },
@@ -35605,7 +35733,7 @@
                     },
                     {
                         "name": "SpawnCurrencyAt",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SpawnItem",
@@ -35675,6 +35803,10 @@
                     },
                     {
                         "name": "CompactInactiveEnemies",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
                         "excluded": false
                     }
                 ]
@@ -35801,6 +35933,10 @@
                     },
                     {
                         "name": "RotateYOnly",
+                        "excluded": true
+                    },
+                    {
+                        "name": "HasActiveBeltItems",
                         "excluded": true
                     }
                 ]
@@ -36038,6 +36174,70 @@
                     {
                         "name": "AddCharacterCardsFromGate",
                         "excluded": false
+                    },
+                    {
+                        "name": "ClearRuntimeTickCaches",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsPrimaryBuffType",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OptimizeRenderHierarchy",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TrySetSkinnedProperties",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ForceLodIfAvailable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ExplosionShotRadius#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ExplosionShotBasePercent#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ExplosionShotUpgradePercent#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ExplosionShotDamagePercent#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsExplosionShotUnlocked#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RunUpgradeEffect$1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RunUpgradeEffectAt",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CanOfferExplosionShotThisRun",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HasAppliedPrimaryBuffThisRun",
+                        "excluded": false
+                    },
+                    {
+                        "name": "MarkExplosionShotOffered",
+                        "excluded": false
+                    },
+                    {
+                        "name": "MarkPrimaryBuffAppliedIfNeeded",
+                        "excluded": false
                     }
                 ]
             },
@@ -36123,6 +36323,10 @@
                     },
                     {
                         "name": "GetFallbackAudioPosition",
+                        "excluded": true
+                    },
+                    {
+                        "name": "TryPlayOneShot",
                         "excluded": true
                     }
                 ]
@@ -36388,6 +36592,14 @@
                     {
                         "name": "TryEquipIfHigher",
                         "excluded": false
+                    },
+                    {
+                        "name": "PlayLocalUpgradeEffect",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResolveUpgradeEffectComponent",
+                        "excluded": false
                     }
                 ]
             },
@@ -36564,6 +36776,14 @@
                     {
                         "name": "ComputeAnimationClipLength",
                         "excluded": true
+                    },
+                    {
+                        "name": "GetWaitInstruction",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayStateIfNeeded",
+                        "excluded": false
                     }
                 ]
             },
@@ -36964,6 +37184,46 @@
                     {
                         "name": "SafePoolGet",
                         "excluded": true
+                    },
+                    {
+                        "name": "ResolveCanvasTransform",
+                        "excluded": true
+                    },
+                    {
+                        "name": "IsUiVfxPrefab",
+                        "excluded": true
+                    },
+                    {
+                        "name": "PlayParticles",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnDisable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResolveOrCreateAudioSource",
+                        "excluded": false
+                    },
+                    {
+                        "name": "StopEffect",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryConsumeVfxPlayback",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayVfx",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResolveVfxParent",
+                        "excluded": true
+                    },
+                    {
+                        "name": "StopActiveLoopingSfx",
+                        "excluded": false
                     }
                 ]
             },
@@ -37557,7 +37817,7 @@
                     },
                     {
                         "name": "PlayEffectAt",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnAttackSucceed",
@@ -37602,6 +37862,42 @@
                     {
                         "name": "ResolveCurrentArmyLevel",
                         "excluded": false
+                    },
+                    {
+                        "name": "GetOrBuildHoneycombRingPositions",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CompareHoneycombPosition",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HasExplosionShot#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ExplosionRadius#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ApplyDamageModifier",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ApplyExplosionShotModifier",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ResolveExplosionDamage",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ResolveFinishTowerContact",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CountActiveUnits",
+                        "excluded": true
                     }
                 ]
             },
@@ -37672,10 +37968,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "PhysicsSimRoutine",
-                        "excluded": false
-                    },
-                    {
                         "name": "StopSimulation",
                         "excluded": false
                     },
@@ -37689,6 +37981,26 @@
                     },
                     {
                         "name": "SetClaimType",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TickActiveDrops",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RemoveAtSwapBack",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ClearActiveDrops",
+                        "excluded": false
+                    },
+                    {
+                        "name": "StepSimulation",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RegisterActiveDrop",
                         "excluded": false
                     }
                 ]
@@ -37884,6 +38196,10 @@
                     {
                         "name": "DespawnInterval",
                         "excluded": false
+                    },
+                    {
+                        "name": "PlayNonWheelHitEffect",
+                        "excluded": false
                     }
                 ]
             },
@@ -38029,6 +38345,50 @@
                     },
                     {
                         "name": "GetRandomEligibleElement",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BuildDefaultElementDataList",
+                        "excluded": true
+                    },
+                    {
+                        "name": "IsPrimaryBuffAlreadyApplied",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsPrimaryBuffType",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsExplosionShotElement",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EnsureGateSetup",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetNextEligibleElement",
+                        "excluded": true
+                    },
+                    {
+                        "name": "AddEligibleByBuffPriority",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PickRandomFromPrioritizedEligible",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetEligibleExplosionShotElement",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsBlockedExplosionElement",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShouldDeferExplosionShotElement",
                         "excluded": false
                     }
                 ]
@@ -38230,6 +38590,18 @@
                     {
                         "name": "ApplyDamageAcrossProgressCycles",
                         "excluded": false
+                    },
+                    {
+                        "name": "StopScalePulse",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EnsureDespawnScaleEffect",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DespawnInterval",
+                        "excluded": false
                     }
                 ]
             },
@@ -38327,6 +38699,22 @@
                     },
                     {
                         "name": "EnsureHitTextEffect",
+                        "excluded": false
+                    },
+                    {
+                        "name": "StopScalePulse",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayNonWheelHitEffect",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EnsureDespawnScaleEffect",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DespawnInterval",
                         "excluded": false
                     }
                 ]
@@ -38619,7 +39007,7 @@
                     },
                     {
                         "name": "IsActivated",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ResetBrick",
@@ -38653,15 +39041,15 @@
                     },
                     {
                         "name": "RemoveAtSwapBack",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "EaseInQuad",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "EaseOutBack",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Reset",
@@ -38669,31 +39057,39 @@
                     },
                     {
                         "name": "Awake",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "PlayDeathEffect",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Step",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Complete",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnDisable",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "RegisterTick",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "UnregisterTick",
-                        "excluded": true
+                        "excluded": false
+                    },
+                    {
+                        "name": "ClearAll",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Configure",
+                        "excluded": false
                     }
                 ]
             },
@@ -38727,7 +39123,7 @@
                     },
                     {
                         "name": "onUnitSphere#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "state#get",
@@ -39219,7 +39615,7 @@
                     },
                     {
                         "name": "OnDisable",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnDidApplyAnimationProperties",
@@ -39762,6 +40158,34 @@
                     {
                         "name": "GetNextUpgradeCost",
                         "excluded": false
+                    },
+                    {
+                        "name": "GetUpgradeCostForLevel",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsMaxLevel",
+                        "excluded": true
+                    },
+                    {
+                        "name": "IsLevelMaxed",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowGoldDrainFeedback",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RefreshLockVisual",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryAutoResolveLockVisuals",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FindChildByNameContains",
+                        "excluded": true
                     }
                 ]
             },
@@ -39920,16 +40344,36 @@
                         "excluded": true
                     },
                     {
-                        "name": "DespawnVFXSprite",
-                        "excluded": true
-                    },
-                    {
                         "name": "EnsureVfxSpriteLoaded",
                         "excluded": false
                     },
                     {
                         "name": "GetCapacityBarPosition",
                         "excluded": false
+                    },
+                    {
+                        "name": "TriggerUpgradeFeedback",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResolveUpgradeEffectComponent",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetWait",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TickVfxSprites",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RentVfxImage",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ReturnVfxImage",
+                        "excluded": true
                     }
                 ]
             },
@@ -39965,7 +40409,7 @@
                     },
                     {
                         "name": "ResetLayer",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -40069,6 +40513,38 @@
                     },
                     {
                         "name": "DespawnInterval",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayNonWheelHitEffect",
+                        "excluded": false
+                    },
+                    {
+                        "name": "StopScalePulse",
+                        "excluded": false
+                    },
+                    {
+                        "name": "QueueDeliveredEvent",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FlushDeliveredEvent",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EnsureReplacementLayerPools",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetLayerFromPool",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ReturnLayerToPool",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EnsureDespawnScaleEffect",
                         "excluded": false
                     }
                 ]
@@ -41385,6 +41861,264 @@
                     },
                     {
                         "name": "KillAllTweens",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Newtonsoft.Json.JsonConvert",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "stringify",
+                        "excluded": true
+                    },
+                    {
+                        "name": "parse",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getEnumerableElementType",
+                        "excluded": true
+                    },
+                    {
+                        "name": "validateReflectable",
+                        "excluded": true
+                    },
+                    {
+                        "name": "defaultGuard",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getCacheByType",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getMembers",
+                        "excluded": true
+                    },
+                    {
+                        "name": "preRawProcess",
+                        "excluded": true
+                    },
+                    {
+                        "name": "preProcess",
+                        "excluded": true
+                    },
+                    {
+                        "name": "PopulateObject",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BindToName",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BindToType",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SplitFullyQualifiedTypeName",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetAssemblyDelimiterIndex",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Trim",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SerializeObject",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getInstanceBuilder",
+                        "excluded": true
+                    },
+                    {
+                        "name": "createInstance",
+                        "excluded": true
+                    },
+                    {
+                        "name": "needReuse",
+                        "excluded": true
+                    },
+                    {
+                        "name": "tryToGetCastOperator",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DeserializeObject",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "StatModifierDiamondSpikeData",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "EndcardClickHandler",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Awake",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnPointerClick",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "GamePlay.Items.CapacityIncreaseGate.UpgradeResolution",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UICapacityBar.ActiveVfxSprite",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "DiamondSpike",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake$1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Initialize",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HandleNonWheelCollision",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HandleWheelCollision",
+                        "excluded": true
+                    },
+                    {
+                        "name": "HandleHealthChange",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ProcessPieceDrops",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoDeathScaleDownAndDespawn",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "GamePlay.CombatSystems.EnemyProjectileSystem.ExplosionShotAttacker",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Transform#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "IsEnabled#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Initialize",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnUpdate",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Dispose",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Setup",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnAttackSucceed",
                         "excluded": true
                     }
                 ]

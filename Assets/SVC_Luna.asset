@@ -78,102 +78,100 @@ MonoBehaviour:
     upToDate: 0
     keywords: []
   - shaderCompilerPlatform: 5
-    shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-    passType: 4
+    shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+    passType: 13
     passId: 0
     subShaderIndex: 0
     upToDate: 0
     keywords: []
   - shaderCompilerPlatform: 9
-    shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-    passType: 4
+    shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+    passType: 13
     passId: 0
     subShaderIndex: 0
     upToDate: 0
     keywords: []
   - shaderCompilerPlatform: 5
-    shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-    passType: 4
+    shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+    passType: 13
     passId: 0
     subShaderIndex: 0
     upToDate: 0
     keywords:
-    - _ALPHABLEND_ON
     - _FADING_ON
     - _
   - shaderCompilerPlatform: 9
-    shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-    passType: 4
+    shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+    passType: 13
     passId: 0
     subShaderIndex: 0
     upToDate: 0
     keywords:
-    - _ALPHABLEND_ON
-    - _FADING_ON
-    - _
-  - shaderCompilerPlatform: 5
-    shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-    passType: 4
-    passId: 0
-    subShaderIndex: 0
-    upToDate: 0
-    keywords:
-    - _ALPHABLEND_ON
-    - _CFXR_DISSOLVE
-    - _CFXR_SECONDCOLOR_LERP
-    - _FADING_ON
-    - _
-  - shaderCompilerPlatform: 9
-    shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-    passType: 4
-    passId: 0
-    subShaderIndex: 0
-    upToDate: 0
-    keywords:
-    - _ALPHABLEND_ON
-    - _CFXR_DISSOLVE
-    - _CFXR_SECONDCOLOR_LERP
     - _FADING_ON
     - _
   - shaderCompilerPlatform: 5
-    shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
+    shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
     passType: 8
-    passId: 1
+    passId: 2
     subShaderIndex: 0
     upToDate: 0
     keywords:
-    - _ALPHABLEND_ON
     - _
   - shaderCompilerPlatform: 9
-    shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
+    shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
     passType: 8
-    passId: 1
+    passId: 2
     subShaderIndex: 0
     upToDate: 0
     keywords:
-    - _ALPHABLEND_ON
     - _
   - shaderCompilerPlatform: 5
-    shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-    passType: 8
-    passId: 1
-    subShaderIndex: 0
+    shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+    passType: 4
+    passId: 0
+    subShaderIndex: 1
+    upToDate: 0
+    keywords: []
+  - shaderCompilerPlatform: 9
+    shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+    passType: 4
+    passId: 0
+    subShaderIndex: 1
+    upToDate: 0
+    keywords: []
+  - shaderCompilerPlatform: 5
+    shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+    passType: 4
+    passId: 0
+    subShaderIndex: 1
     upToDate: 0
     keywords:
-    - _ALPHABLEND_ON
-    - _CFXR_DISSOLVE
-    - _CFXR_DITHERED_SHADOWS_ON
+    - _FADING_ON
     - _
   - shaderCompilerPlatform: 9
-    shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-    passType: 8
-    passId: 1
-    subShaderIndex: 0
+    shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+    passType: 4
+    passId: 0
+    subShaderIndex: 1
     upToDate: 0
     keywords:
-    - _ALPHABLEND_ON
-    - _CFXR_DISSOLVE
-    - _CFXR_DITHERED_SHADOWS_ON
+    - _FADING_ON
+    - _
+  - shaderCompilerPlatform: 5
+    shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+    passType: 8
+    passId: 1
+    subShaderIndex: 1
+    upToDate: 0
+    keywords:
+    - _
+  - shaderCompilerPlatform: 9
+    shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+    passType: 8
+    passId: 1
+    subShaderIndex: 1
+    upToDate: 0
+    keywords:
     - _
   - shaderCompilerPlatform: 5
     shader: {fileID: 4800000, guid: d612fe0b788248e448f666def628e9ec, type: 3}
@@ -1550,12 +1548,390 @@ MonoBehaviour:
     keywords: []
   _includedShaderVariants: []
   _excludedShaderVariants: []
-  version: 1051
+  version: 1132
   _shaderParsedShaders:
   - ParsedSubShaders:
     - Index: 0
       Passes:
-      - Shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
+      - Shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+        ShaderVariants: []
+        DefinedKeywords:
+        - __
+        - FOG_LINEAR
+        - FOG_EXP
+        - FOG_EXP2
+        - _
+        - _CFXR_DISSOLVE
+        - _CFXR_SECONDCOLOR_LERP
+        - _CFXR_FONT_COLORS
+        - _CFXR_EDGE_FADING
+        - _CFXR_LIGHTING_DIRECT
+        - _CFXR_LIGHTING_INDIRECT
+        - _CFXR_LIGHTING_ALL
+        - _CFXR_LIGHTING_WPOS_OFFSET
+        - _CFXR_LIGHTING_BACK
+        - _NORMALMAP
+        - _EMISSION
+        - _FADING_ON
+        KeywordGroups:
+        - Keywords:
+          - __
+          - FOG_LINEAR
+          - FOG_EXP
+          - FOG_EXP2
+          hasDiscard: 1
+        - Keywords:
+          - _
+          - _CFXR_DISSOLVE
+          hasDiscard: 1
+        - Keywords:
+          - _
+          - _CFXR_SECONDCOLOR_LERP
+          - _CFXR_FONT_COLORS
+          hasDiscard: 1
+        - Keywords:
+          - _
+          - _CFXR_EDGE_FADING
+          hasDiscard: 1
+        - Keywords:
+          - _
+          - _CFXR_LIGHTING_DIRECT
+          - _CFXR_LIGHTING_INDIRECT
+          - _CFXR_LIGHTING_ALL
+          hasDiscard: 1
+        - Keywords:
+          - _
+          - _CFXR_LIGHTING_WPOS_OFFSET
+          hasDiscard: 1
+        - Keywords:
+          - _
+          - _CFXR_LIGHTING_BACK
+          hasDiscard: 1
+        - Keywords:
+          - _
+          - _NORMALMAP
+          hasDiscard: 1
+        - Keywords:
+          - _
+          - _EMISSION
+          hasDiscard: 1
+        - Keywords:
+          - _
+          - _FADING_ON
+          hasDiscard: 1
+        KeywordsMinimalCardinality: 0
+        ContainsInvalidVariant: 0
+        VariantStructures:
+        - shaderCompilerPlatform: 5
+          shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+          passType: 13
+          passId: 0
+          subShaderIndex: 0
+          upToDate: 0
+          keywords: []
+        - shaderCompilerPlatform: 9
+          shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+          passType: 13
+          passId: 0
+          subShaderIndex: 0
+          upToDate: 0
+          keywords: []
+        - shaderCompilerPlatform: 5
+          shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+          passType: 13
+          passId: 0
+          subShaderIndex: 0
+          upToDate: 0
+          keywords:
+          - _FADING_ON
+          - _
+        - shaderCompilerPlatform: 9
+          shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+          passType: 13
+          passId: 0
+          subShaderIndex: 0
+          upToDate: 0
+          keywords:
+          - _FADING_ON
+          - _
+        CompilationErrors:
+        - Variant: 1
+          ShaderName: Cartoon FX/Remaster/Particle Ubershader
+          Details:
+          - SubShaderIndex: 0
+            PassId: 0
+            ShaderVariantKeywords: []
+            Messages:
+            - Couldn't open include file 'CFXR_URP.cginc'.
+        - Variant: 1
+          ShaderName: Cartoon FX/Remaster/Particle Ubershader
+          Details:
+          - SubShaderIndex: 0
+            PassId: 0
+            ShaderVariantKeywords: []
+            Messages:
+            - Couldn't open include file 'CFXR_URP.cginc'.
+        - Variant: 1
+          ShaderName: Cartoon FX/Remaster/Particle Ubershader
+          Details:
+          - SubShaderIndex: 0
+            PassId: 0
+            ShaderVariantKeywords:
+            - _FADING_ON
+            - _
+            Messages:
+            - Couldn't open include file 'CFXR_URP.cginc'.
+        - Variant: 1
+          ShaderName: Cartoon FX/Remaster/Particle Ubershader
+          Details:
+          - SubShaderIndex: 0
+            PassId: 0
+            ShaderVariantKeywords:
+            - _FADING_ON
+            - _
+            Messages:
+            - Couldn't open include file 'CFXR_URP.cginc'.
+        HasDepthReader: 0
+        Id: 0
+        SubShaderIndex: 0
+        SerializedObjectId: 0
+        Tags:
+        - Key: IGNOREPROJECTOR
+          Value: true
+        - Key: LIGHTMODE
+          Value: UniversalForward
+        - Key: PreviewType
+          Value: Plane
+        - Key: QUEUE
+          Value: Transparent
+        - Key: RenderType
+          Value: Transparent
+        UsePass:
+          shader: 
+          pass: 
+        GrabPassTextureName: 
+        PlatformMask: -1
+      - Shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+        ShaderVariants:
+        - ShaderCompilerPlatform: 5
+          NoShaderVariant: 0
+          VertexProgram: "\n#version 100\n\nuniform \tvec4 _WorldSpaceLightPos0;\nuniform
+            \tvec4 unity_LightShadowBias;\nuniform \tvec4 hlslcc_mtx4x4unity_ObjectToWorld[4];\nuniform
+            \tvec4 hlslcc_mtx4x4unity_WorldToObject[4];\nuniform \tvec4 hlslcc_mtx4x4unity_MatrixVP[4];\nattribute
+            highp vec4 in_POSITION0;\nattribute mediump vec4 in_COLOR0;\nattribute
+            highp vec4 in_TEXCOORD0;\nattribute highp vec4 in_TEXCOORD1;\nattribute
+            highp vec3 in_NORMAL0;\nvarying mediump vec4 vs_COLOR0;\nvarying highp
+            vec4 vs_TEXCOORD1;\nvarying highp vec4 vs_TEXCOORD2;\nvec4 u_xlat0;\nvec4
+            u_xlat1;\nvec4 u_xlat2;\nfloat u_xlat6;\nfloat u_xlat9;\nbool u_xlatb9;\nvoid
+            main()\n{\n    vs_COLOR0 = in_COLOR0;\n    vs_TEXCOORD1 = in_TEXCOORD0.xyxy;\n   
+            vs_TEXCOORD2 = in_TEXCOORD1;\n    u_xlat0.x = dot(in_NORMAL0.xyz, hlslcc_mtx4x4unity_WorldToObject[0].xyz);\n   
+            u_xlat0.y = dot(in_NORMAL0.xyz, hlslcc_mtx4x4unity_WorldToObject[1].xyz);\n   
+            u_xlat0.z = dot(in_NORMAL0.xyz, hlslcc_mtx4x4unity_WorldToObject[2].xyz);\n   
+            u_xlat9 = dot(u_xlat0.xyz, u_xlat0.xyz);\n    u_xlat9 = inversesqrt(u_xlat9);\n   
+            u_xlat0.xyz = vec3(u_xlat9) * u_xlat0.xyz;\n    u_xlat1 = in_POSITION0.yyyy
+            * hlslcc_mtx4x4unity_ObjectToWorld[1];\n    u_xlat1 = hlslcc_mtx4x4unity_ObjectToWorld[0]
+            * in_POSITION0.xxxx + u_xlat1;\n    u_xlat1 = hlslcc_mtx4x4unity_ObjectToWorld[2]
+            * in_POSITION0.zzzz + u_xlat1;\n    u_xlat1 = hlslcc_mtx4x4unity_ObjectToWorld[3]
+            * in_POSITION0.wwww + u_xlat1;\n    u_xlat2.xyz = (-u_xlat1.xyz) * _WorldSpaceLightPos0.www
+            + _WorldSpaceLightPos0.xyz;\n    u_xlat9 = dot(u_xlat2.xyz, u_xlat2.xyz);\n   
+            u_xlat9 = inversesqrt(u_xlat9);\n    u_xlat2.xyz = vec3(u_xlat9) * u_xlat2.xyz;\n   
+            u_xlat9 = dot(u_xlat0.xyz, u_xlat2.xyz);\n    u_xlat9 = (-u_xlat9) *
+            u_xlat9 + 1.0;\n    u_xlat9 = sqrt(u_xlat9);\n    u_xlat9 = u_xlat9 *
+            unity_LightShadowBias.z;\n    u_xlat0.xyz = (-u_xlat0.xyz) * vec3(u_xlat9)
+            + u_xlat1.xyz;\n    u_xlatb9 = unity_LightShadowBias.z!=0.0;\n    u_xlat0.xyz
+            = (bool(u_xlatb9)) ? u_xlat0.xyz : u_xlat1.xyz;\n    u_xlat2 = u_xlat0.yyyy
+            * hlslcc_mtx4x4unity_MatrixVP[1];\n    u_xlat2 = hlslcc_mtx4x4unity_MatrixVP[0]
+            * u_xlat0.xxxx + u_xlat2;\n    u_xlat0 = hlslcc_mtx4x4unity_MatrixVP[2]
+            * u_xlat0.zzzz + u_xlat2;\n    u_xlat0 = hlslcc_mtx4x4unity_MatrixVP[3]
+            * u_xlat1.wwww + u_xlat0;\n    u_xlat1.x = unity_LightShadowBias.x /
+            u_xlat0.w;\n    u_xlat1.x = clamp(u_xlat1.x, 0.0, 1.0);\n    u_xlat6
+            = u_xlat0.z + u_xlat1.x;\n    u_xlat1.x = max((-u_xlat0.w), u_xlat6);\n   
+            gl_Position.xyw = u_xlat0.xyw;\n    u_xlat0.x = (-u_xlat6) + u_xlat1.x;\n   
+            gl_Position.z = unity_LightShadowBias.y * u_xlat0.x + u_xlat6;\n    return;\n}\n\n"
+          FragmentProgram: "\n#version 100\n\n#ifdef GL_FRAGMENT_PRECISION_HIGH\n   
+            precision highp float;\n#else\n    precision mediump float;\n#endif\nprecision
+            highp int;\nuniform \tmediump float _SingleChannel;\nuniform lowp sampler2D
+            _MainTex;\nvarying mediump vec4 vs_COLOR0;\nvarying highp vec4 vs_TEXCOORD1;\n#define
+            SV_Target0 gl_FragData[0]\nlowp vec2 u_xlat10_0;\nbool u_xlatb0;\nmediump
+            float u_xlat16_1;\nbool u_xlatb4;\nvoid main()\n{\n    u_xlat10_0.xy
+            = texture2D(_MainTex, vs_TEXCOORD1.xy).xw;\n    u_xlatb4 = 0.0<_SingleChannel;\n   
+            u_xlat16_1 = (u_xlatb4) ? u_xlat10_0.x : u_xlat10_0.y;\n    u_xlat16_1
+            = u_xlat16_1 * vs_COLOR0.w;\n    u_xlat16_1 = min(u_xlat16_1, 1.0);\n   
+            u_xlat16_1 = u_xlat16_1 + -0.00999999978;\n    u_xlatb0 = u_xlat16_1<0.0;\n   
+            if(u_xlatb0){discard;}\n    SV_Target0 = vec4(0.0, 0.0, 0.0, 0.0);\n   
+            return;\n}\n\n"
+          LOD: 0
+          readDepth: 0
+          PassId: 2
+          SubShaderIndex: 0
+          Keywords:
+          - _
+          Tags:
+          - Key: IGNOREPROJECTOR
+            Value: true
+          - Key: LIGHTMODE
+            Value: SHADOWCASTER
+          - Key: PreviewType
+            Value: Plane
+          - Key: QUEUE
+            Value: Transparent
+          - Key: RenderType
+            Value: Transparent
+          - Key: SHADOWSUPPORT
+            Value: true
+        - ShaderCompilerPlatform: 9
+          NoShaderVariant: 0
+          VertexProgram: "\n#version 300 es\n\n#define HLSLCC_ENABLE_UNIFORM_BUFFERS
+            0\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\n#define UNITY_UNIFORM\n#else\n#define
+            UNITY_UNIFORM uniform\n#endif\n#define UNITY_SUPPORTS_UNIFORM_LOCATION
+            0\n#if UNITY_SUPPORTS_UNIFORM_LOCATION\n#define UNITY_LOCATION(x) layout(location
+            = x)\n#define UNITY_BINDING(x) layout(binding = x, std140)\n#else\n#define
+            UNITY_LOCATION(x)\n#define UNITY_BINDING(x) layout(std140)\n#endif\nuniform
+            \tvec4 _WorldSpaceLightPos0;\nuniform \tvec4 unity_LightShadowBias;\nuniform
+            \tvec4 hlslcc_mtx4x4unity_ObjectToWorld[4];\nuniform \tvec4 hlslcc_mtx4x4unity_WorldToObject[4];\nuniform
+            \tvec4 hlslcc_mtx4x4unity_MatrixVP[4];\nin highp vec4 in_POSITION0;\nin
+            mediump vec4 in_COLOR0;\nin highp vec4 in_TEXCOORD0;\nin highp vec4 in_TEXCOORD1;\nin
+            highp vec3 in_NORMAL0;\nout mediump vec4 vs_COLOR0;\nout highp vec4 vs_TEXCOORD1;\nout
+            highp vec4 vs_TEXCOORD2;\nvec4 u_xlat0;\nvec4 u_xlat1;\nvec4 u_xlat2;\nfloat
+            u_xlat6;\nfloat u_xlat9;\nbool u_xlatb9;\nvoid main()\n{\n    vs_COLOR0
+            = in_COLOR0;\n    vs_TEXCOORD1 = in_TEXCOORD0.xyxy;\n    vs_TEXCOORD2
+            = in_TEXCOORD1;\n    u_xlat0.x = dot(in_NORMAL0.xyz, hlslcc_mtx4x4unity_WorldToObject[0].xyz);\n   
+            u_xlat0.y = dot(in_NORMAL0.xyz, hlslcc_mtx4x4unity_WorldToObject[1].xyz);\n   
+            u_xlat0.z = dot(in_NORMAL0.xyz, hlslcc_mtx4x4unity_WorldToObject[2].xyz);\n   
+            u_xlat9 = dot(u_xlat0.xyz, u_xlat0.xyz);\n    u_xlat9 = inversesqrt(u_xlat9);\n   
+            u_xlat0.xyz = vec3(u_xlat9) * u_xlat0.xyz;\n    u_xlat1 = in_POSITION0.yyyy
+            * hlslcc_mtx4x4unity_ObjectToWorld[1];\n    u_xlat1 = hlslcc_mtx4x4unity_ObjectToWorld[0]
+            * in_POSITION0.xxxx + u_xlat1;\n    u_xlat1 = hlslcc_mtx4x4unity_ObjectToWorld[2]
+            * in_POSITION0.zzzz + u_xlat1;\n    u_xlat1 = hlslcc_mtx4x4unity_ObjectToWorld[3]
+            * in_POSITION0.wwww + u_xlat1;\n    u_xlat2.xyz = (-u_xlat1.xyz) * _WorldSpaceLightPos0.www
+            + _WorldSpaceLightPos0.xyz;\n    u_xlat9 = dot(u_xlat2.xyz, u_xlat2.xyz);\n   
+            u_xlat9 = inversesqrt(u_xlat9);\n    u_xlat2.xyz = vec3(u_xlat9) * u_xlat2.xyz;\n   
+            u_xlat9 = dot(u_xlat0.xyz, u_xlat2.xyz);\n    u_xlat9 = (-u_xlat9) *
+            u_xlat9 + 1.0;\n    u_xlat9 = sqrt(u_xlat9);\n    u_xlat9 = u_xlat9 *
+            unity_LightShadowBias.z;\n    u_xlat0.xyz = (-u_xlat0.xyz) * vec3(u_xlat9)
+            + u_xlat1.xyz;\n    u_xlatb9 = unity_LightShadowBias.z!=0.0;\n    u_xlat0.xyz
+            = (bool(u_xlatb9)) ? u_xlat0.xyz : u_xlat1.xyz;\n    u_xlat2 = u_xlat0.yyyy
+            * hlslcc_mtx4x4unity_MatrixVP[1];\n    u_xlat2 = hlslcc_mtx4x4unity_MatrixVP[0]
+            * u_xlat0.xxxx + u_xlat2;\n    u_xlat0 = hlslcc_mtx4x4unity_MatrixVP[2]
+            * u_xlat0.zzzz + u_xlat2;\n    u_xlat0 = hlslcc_mtx4x4unity_MatrixVP[3]
+            * u_xlat1.wwww + u_xlat0;\n    u_xlat1.x = unity_LightShadowBias.x /
+            u_xlat0.w;\n    u_xlat1.x = clamp(u_xlat1.x, 0.0, 1.0);\n    u_xlat6
+            = u_xlat0.z + u_xlat1.x;\n    u_xlat1.x = max((-u_xlat0.w), u_xlat6);\n   
+            gl_Position.xyw = u_xlat0.xyw;\n    u_xlat0.x = (-u_xlat6) + u_xlat1.x;\n   
+            gl_Position.z = unity_LightShadowBias.y * u_xlat0.x + u_xlat6;\n    return;\n}\n\n"
+          FragmentProgram: "\n#version 300 es\n\nprecision highp float;\nprecision
+            highp int;\n#define HLSLCC_ENABLE_UNIFORM_BUFFERS 0\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\n#define
+            UNITY_UNIFORM\n#else\n#define UNITY_UNIFORM uniform\n#endif\n#define
+            UNITY_SUPPORTS_UNIFORM_LOCATION 0\n#if UNITY_SUPPORTS_UNIFORM_LOCATION\n#define
+            UNITY_LOCATION(x) layout(location = x)\n#define UNITY_BINDING(x) layout(binding
+            = x, std140)\n#else\n#define UNITY_LOCATION(x)\n#define UNITY_BINDING(x)
+            layout(std140)\n#endif\nuniform \tmediump float _SingleChannel;\nUNITY_LOCATION(0)
+            uniform mediump sampler2D _MainTex;\nin mediump vec4 vs_COLOR0;\nin highp
+            vec4 vs_TEXCOORD1;\nlayout(location = 0) out highp vec4 SV_Target0;\nmediump
+            vec2 u_xlat16_0;\nbool u_xlatb0;\nmediump float u_xlat16_1;\nbool u_xlatb4;\nvoid
+            main()\n{\n    u_xlat16_0.xy = texture(_MainTex, vs_TEXCOORD1.xy).xw;\n   
+            u_xlatb4 = 0.0<_SingleChannel;\n    u_xlat16_1 = (u_xlatb4) ? u_xlat16_0.x
+            : u_xlat16_0.y;\n    u_xlat16_1 = u_xlat16_1 * vs_COLOR0.w;\n    u_xlat16_1
+            = min(u_xlat16_1, 1.0);\n    u_xlat16_1 = u_xlat16_1 + -0.00999999978;\n   
+            u_xlatb0 = u_xlat16_1<0.0;\n    if(u_xlatb0){discard;}\n    SV_Target0
+            = vec4(0.0, 0.0, 0.0, 0.0);\n    return;\n}\n\n"
+          LOD: 0
+          readDepth: 0
+          PassId: 2
+          SubShaderIndex: 0
+          Keywords:
+          - _
+          Tags:
+          - Key: IGNOREPROJECTOR
+            Value: true
+          - Key: LIGHTMODE
+            Value: SHADOWCASTER
+          - Key: PreviewType
+            Value: Plane
+          - Key: QUEUE
+            Value: Transparent
+          - Key: RenderType
+            Value: Transparent
+          - Key: SHADOWSUPPORT
+            Value: true
+        DefinedKeywords:
+        - _
+        - _CFXR_DISSOLVE
+        - _CFXR_DITHERED_SHADOWS_ON
+        - _CFXR_DITHERED_SHADOWS_CUSTOMTEXTURE
+        - SHADOWS_DEPTH
+        - SHADOWS_CUBE
+        KeywordGroups:
+        - Keywords:
+          - _
+          - _CFXR_DISSOLVE
+          hasDiscard: 1
+        - Keywords:
+          - _
+          - _CFXR_DITHERED_SHADOWS_ON
+          - _CFXR_DITHERED_SHADOWS_CUSTOMTEXTURE
+          hasDiscard: 1
+        - Keywords:
+          - SHADOWS_DEPTH
+          hasDiscard: 0
+        - Keywords:
+          - SHADOWS_CUBE
+          hasDiscard: 0
+        KeywordsMinimalCardinality: 2
+        ContainsInvalidVariant: 0
+        VariantStructures:
+        - shaderCompilerPlatform: 5
+          shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+          passType: 8
+          passId: 2
+          subShaderIndex: 0
+          upToDate: 0
+          keywords:
+          - _
+        - shaderCompilerPlatform: 9
+          shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+          passType: 8
+          passId: 2
+          subShaderIndex: 0
+          upToDate: 0
+          keywords:
+          - _
+        CompilationErrors: []
+        HasDepthReader: 0
+        Id: 2
+        SubShaderIndex: 0
+        SerializedObjectId: 2
+        Tags:
+        - Key: IGNOREPROJECTOR
+          Value: true
+        - Key: LIGHTMODE
+          Value: SHADOWCASTER
+        - Key: PreviewType
+          Value: Plane
+        - Key: QUEUE
+          Value: Transparent
+        - Key: RenderType
+          Value: Transparent
+        - Key: SHADOWSUPPORT
+          Value: true
+        UsePass:
+          shader: 
+          pass: 
+        GrabPassTextureName: 
+        PlatformMask: -1
+      Shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+      Tags:
+      - Key: IGNOREPROJECTOR
+        Value: true
+      - Key: PreviewType
+        Value: Plane
+      - Key: QUEUE
+        Value: Transparent
+      - Key: RenderType
+        Value: Transparent
+    - Index: 1
+      Passes:
+      - Shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
         ShaderVariants:
         - ShaderCompilerPlatform: 5
           NoShaderVariant: 0
@@ -1590,7 +1966,7 @@ MonoBehaviour:
           LOD: 0
           readDepth: 0
           PassId: 0
-          SubShaderIndex: 0
+          SubShaderIndex: 1
           Keywords: []
           Tags:
           - Key: IGNOREPROJECTOR
@@ -1645,7 +2021,7 @@ MonoBehaviour:
           LOD: 0
           readDepth: 0
           PassId: 0
-          SubShaderIndex: 0
+          SubShaderIndex: 1
           Keywords: []
           Tags:
           - Key: IGNOREPROJECTOR
@@ -1691,9 +2067,8 @@ MonoBehaviour:
           LOD: 0
           readDepth: 0
           PassId: 0
-          SubShaderIndex: 0
+          SubShaderIndex: 1
           Keywords:
-          - _ALPHABLEND_ON
           - _FADING_ON
           - _
           Tags:
@@ -1749,216 +2124,8 @@ MonoBehaviour:
           LOD: 0
           readDepth: 0
           PassId: 0
-          SubShaderIndex: 0
+          SubShaderIndex: 1
           Keywords:
-          - _ALPHABLEND_ON
-          - _FADING_ON
-          - _
-          Tags:
-          - Key: IGNOREPROJECTOR
-            Value: true
-          - Key: LIGHTMODE
-            Value: FORWARDBASE
-          - Key: PreviewType
-            Value: Plane
-          - Key: QUEUE
-            Value: Transparent
-          - Key: RenderType
-            Value: Transparent
-        - ShaderCompilerPlatform: 5
-          NoShaderVariant: 0
-          VertexProgram: "\n#version 100\n\nuniform \tvec4 hlslcc_mtx4x4unity_ObjectToWorld[4];\nuniform
-            \tvec4 hlslcc_mtx4x4unity_MatrixVP[4];\nattribute highp vec4 in_POSITION0;\nattribute
-            mediump vec4 in_COLOR0;\nattribute highp vec4 in_TEXCOORD0;\nattribute
-            highp vec4 in_TEXCOORD1;\nattribute highp vec4 in_TEXCOORD2;\nvarying
-            mediump vec4 vs_COLOR0;\nvarying highp vec4 vs_TEXCOORD0;\nvarying highp
-            vec4 vs_TEXCOORD1;\nvarying highp vec4 vs_TEXCOORD2;\nvec4 u_xlat0;\nvec4
-            u_xlat1;\nvoid main()\n{\n    u_xlat0 = in_POSITION0.yyyy * hlslcc_mtx4x4unity_ObjectToWorld[1];\n   
-            u_xlat0 = hlslcc_mtx4x4unity_ObjectToWorld[0] * in_POSITION0.xxxx + u_xlat0;\n   
-            u_xlat0 = hlslcc_mtx4x4unity_ObjectToWorld[2] * in_POSITION0.zzzz + u_xlat0;\n   
-            u_xlat0 = u_xlat0 + hlslcc_mtx4x4unity_ObjectToWorld[3];\n    u_xlat1
-            = u_xlat0.yyyy * hlslcc_mtx4x4unity_MatrixVP[1];\n    u_xlat1 = hlslcc_mtx4x4unity_MatrixVP[0]
-            * u_xlat0.xxxx + u_xlat1;\n    u_xlat1 = hlslcc_mtx4x4unity_MatrixVP[2]
-            * u_xlat0.zzzz + u_xlat1;\n    gl_Position = hlslcc_mtx4x4unity_MatrixVP[3]
-            * u_xlat0.wwww + u_xlat1;\n    vs_COLOR0 = in_COLOR0;\n    vs_TEXCOORD0
-            = in_TEXCOORD0.xyxy;\n    vs_TEXCOORD1 = in_TEXCOORD1;\n    vs_TEXCOORD2
-            = in_TEXCOORD2;\n    return;\n}\n\n"
-          FragmentProgram: "\n#version 100\n\n#ifdef GL_FRAGMENT_PRECISION_HIGH\n   
-            precision highp float;\n#else\n    precision mediump float;\n#endif\nprecision
-            highp int;\nuniform \tvec4 _Time;\nuniform \tmediump float _SingleChannel;\nuniform
-            \tmediump float _UseDissolveOffsetUV;\nuniform \tmediump float _InvertDissolveTex;\nuniform
-            \tmediump float _DoubleDissolve;\nuniform \tmediump vec2 _DissolveScroll;\nuniform
-            \tmediump float _DissolveSmooth;\nuniform \tmediump float _SecondColorSmooth;\nuniform
-            \tmediump float _HdrMultiply;\nuniform \tmediump vec4 _DissolveTex_ST;\nuniform
-            lowp sampler2D _MainTex;\nuniform lowp sampler2D _SecondColorTex;\nuniform
-            lowp sampler2D _DissolveTex;\nvarying mediump vec4 vs_COLOR0;\nvarying
-            highp vec4 vs_TEXCOORD0;\nvarying highp vec4 vs_TEXCOORD1;\nvarying highp
-            vec4 vs_TEXCOORD2;\n#define SV_Target0 gl_FragData[0]\nvec2 u_xlat0;\nmediump
-            vec4 u_xlat16_0;\nlowp float u_xlat10_0;\nbool u_xlatb0;\nmediump vec3
-            u_xlat16_1;\nmediump float u_xlat16_2;\nlowp vec4 u_xlat10_2;\nmediump
-            vec4 u_xlat16_3;\nvec3 u_xlat4;\nlowp float u_xlat10_4;\nbool u_xlatb4;\nfloat
-            u_xlat5;\nmediump float u_xlat16_6;\nfloat u_xlat9;\nvec2 u_xlat10;\nbvec2
-            u_xlatb10;\nmediump float u_xlat16_11;\nmediump float u_xlat16_16;\nbool
-            u_xlatb19;\nvoid main()\n{\n    u_xlat0.xy = _Time.yy * vec2(_DissolveScroll.x,
-            _DissolveScroll.y);\n    u_xlat0.xy = fract(u_xlat0.xy);\n    u_xlat10.xy
-            = vs_TEXCOORD0.xy * _DissolveTex_ST.xy + _DissolveTex_ST.zw;\n    u_xlat0.xy
-            = u_xlat0.xy + u_xlat10.xy;\n    u_xlatb10.xy = lessThan(vec4(0.0, 0.0,
-            0.0, 0.0), vec4(_SingleChannel, _UseDissolveOffsetUV, _SingleChannel,
-            _UseDissolveOffsetUV)).xy;\n    u_xlat0.xy = (u_xlatb10.y) ? u_xlat0.xy
-            : vs_TEXCOORD0.xy;\n    u_xlat10_0 = texture2D(_DissolveTex, u_xlat0.xy).x;\n   
-            u_xlat16_1.x = u_xlat10_0 * 2.0 + -1.0;\n    u_xlat5 = u_xlat16_1.x *
-            vs_TEXCOORD1.z + vs_TEXCOORD0.x;\n    u_xlat16_1.x = (u_xlatb10.y) ?
-            u_xlat5 : u_xlat10_0;\n    u_xlat16_6 = (-u_xlat16_1.x) + 1.0;\n    u_xlatb0
-            = 0.0>=_InvertDissolveTex;\n    u_xlat16_1.x = (u_xlatb0) ? u_xlat16_6
-            : u_xlat16_1.x;\n    u_xlat16_6 = u_xlat16_1.x + _DissolveSmooth;\n   
-            u_xlat16_1.x = u_xlat16_1.x + (-_DissolveSmooth);\n    u_xlat16_6 = (-u_xlat16_1.x)
-            + u_xlat16_6;\n    u_xlat16_6 = float(1.0) / u_xlat16_6;\n    u_xlat16_11
-            = _DissolveSmooth * 2.0 + 1.0;\n    u_xlat16_11 = vs_TEXCOORD1.x * u_xlat16_11
-            + (-_DissolveSmooth);\n    u_xlat16_16 = (-u_xlat16_1.x) + u_xlat16_11;\n   
-            u_xlat16_16 = u_xlat16_6 * u_xlat16_16;\n    u_xlat16_16 = clamp(u_xlat16_16,
-            0.0, 1.0);\n    u_xlat16_2 = u_xlat16_16 * -2.0 + 3.0;\n    u_xlat16_16
-            = u_xlat16_16 * u_xlat16_16;\n    u_xlat16_16 = u_xlat16_16 * u_xlat16_2;\n   
-            u_xlat10_2 = texture2D(_MainTex, vs_TEXCOORD0.xy);\n    u_xlat16_3.xyz
-            = (u_xlatb10.x) ? vec3(1.0, 1.0, 1.0) : u_xlat10_2.xyz;\n    u_xlat16_3.w
-            = (u_xlatb10.x) ? u_xlat10_2.x : u_xlat10_2.w;\n    u_xlat16_0 = u_xlat16_3
-            * vs_COLOR0;\n    u_xlat16_16 = u_xlat16_16 * u_xlat16_0.w;\n    u_xlatb4
-            = 0.0<_DoubleDissolve;\n    u_xlat16_3.x = (u_xlatb4) ? vs_TEXCOORD1.y
-            : 0.0;\n    u_xlat16_11 = u_xlat16_11 + (-u_xlat16_3.x);\n    u_xlatb4
-            = 0.0<u_xlat16_3.x;\n    u_xlat16_1.x = (-u_xlat16_1.x) + u_xlat16_11;\n   
-            u_xlat16_1.x = u_xlat16_6 * u_xlat16_1.x;\n    u_xlat16_1.x = clamp(u_xlat16_1.x,
-            0.0, 1.0);\n    u_xlat16_6 = u_xlat16_1.x * -2.0 + 3.0;\n    u_xlat16_1.x
-            = u_xlat16_1.x * u_xlat16_1.x;\n    u_xlat16_1.x = (-u_xlat16_6) * u_xlat16_1.x
-            + u_xlat16_16;\n    u_xlat16_1.x = clamp(u_xlat16_1.x, 0.0, 1.0);\n   
-            u_xlat16_1.x = (u_xlatb4) ? u_xlat16_1.x : u_xlat16_16;\n    SV_Target0.w
-            = min(u_xlat16_1.x, 1.0);\n    u_xlat10_4 = texture2D(_SecondColorTex,
-            vs_TEXCOORD0.xy).x;\n    u_xlat16_1.x = u_xlat10_4 + _SecondColorSmooth;\n   
-            u_xlat16_6 = u_xlat10_4 + (-_SecondColorSmooth);\n    u_xlat4.x = (-u_xlat16_6)
-            + u_xlat16_1.x;\n    u_xlat4.x = float(1.0) / u_xlat4.x;\n    u_xlat9
-            = _SecondColorSmooth * 2.0 + 1.0;\n    u_xlat9 = vs_TEXCOORD2.w * u_xlat9
-            + (-_SecondColorSmooth);\n    u_xlat9 = (-u_xlat16_6) + u_xlat9;\n   
-            u_xlat4.x = u_xlat4.x * u_xlat9;\n    u_xlat4.x = clamp(u_xlat4.x, 0.0,
-            1.0);\n    u_xlat9 = u_xlat4.x * -2.0 + 3.0;\n    u_xlat4.x = u_xlat4.x
-            * u_xlat4.x;\n    u_xlat4.x = u_xlat4.x * u_xlat9;\n    u_xlat4.xyz =
-            vs_TEXCOORD2.xyz * u_xlat4.xxx + u_xlat16_0.xyz;\n    u_xlat16_1.xyz
-            = u_xlat4.xyz * vec3(vec3(_HdrMultiply, _HdrMultiply, _HdrMultiply));\n   
-            u_xlatb19 = 0.0<_HdrMultiply;\n    SV_Target0.xyz = (bool(u_xlatb19))
-            ? u_xlat16_1.xyz : u_xlat4.xyz;\n    return;\n}\n\n"
-          LOD: 0
-          readDepth: 0
-          PassId: 0
-          SubShaderIndex: 0
-          Keywords:
-          - _ALPHABLEND_ON
-          - _CFXR_DISSOLVE
-          - _CFXR_SECONDCOLOR_LERP
-          - _FADING_ON
-          - _
-          Tags:
-          - Key: IGNOREPROJECTOR
-            Value: true
-          - Key: LIGHTMODE
-            Value: FORWARDBASE
-          - Key: PreviewType
-            Value: Plane
-          - Key: QUEUE
-            Value: Transparent
-          - Key: RenderType
-            Value: Transparent
-        - ShaderCompilerPlatform: 9
-          NoShaderVariant: 0
-          VertexProgram: "\n#version 300 es\n\n#define HLSLCC_ENABLE_UNIFORM_BUFFERS
-            0\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\n#define UNITY_UNIFORM\n#else\n#define
-            UNITY_UNIFORM uniform\n#endif\n#define UNITY_SUPPORTS_UNIFORM_LOCATION
-            0\n#if UNITY_SUPPORTS_UNIFORM_LOCATION\n#define UNITY_LOCATION(x) layout(location
-            = x)\n#define UNITY_BINDING(x) layout(binding = x, std140)\n#else\n#define
-            UNITY_LOCATION(x)\n#define UNITY_BINDING(x) layout(std140)\n#endif\nuniform
-            \tvec4 hlslcc_mtx4x4unity_ObjectToWorld[4];\nuniform \tvec4 hlslcc_mtx4x4unity_MatrixVP[4];\nin
-            highp vec4 in_POSITION0;\nin mediump vec4 in_COLOR0;\nin highp vec4 in_TEXCOORD0;\nin
-            highp vec4 in_TEXCOORD1;\nin highp vec4 in_TEXCOORD2;\nout mediump vec4
-            vs_COLOR0;\nout highp vec4 vs_TEXCOORD0;\nout highp vec4 vs_TEXCOORD1;\nout
-            highp vec4 vs_TEXCOORD2;\nvec4 u_xlat0;\nvec4 u_xlat1;\nvoid main()\n{\n   
-            u_xlat0 = in_POSITION0.yyyy * hlslcc_mtx4x4unity_ObjectToWorld[1];\n   
-            u_xlat0 = hlslcc_mtx4x4unity_ObjectToWorld[0] * in_POSITION0.xxxx + u_xlat0;\n   
-            u_xlat0 = hlslcc_mtx4x4unity_ObjectToWorld[2] * in_POSITION0.zzzz + u_xlat0;\n   
-            u_xlat0 = u_xlat0 + hlslcc_mtx4x4unity_ObjectToWorld[3];\n    u_xlat1
-            = u_xlat0.yyyy * hlslcc_mtx4x4unity_MatrixVP[1];\n    u_xlat1 = hlslcc_mtx4x4unity_MatrixVP[0]
-            * u_xlat0.xxxx + u_xlat1;\n    u_xlat1 = hlslcc_mtx4x4unity_MatrixVP[2]
-            * u_xlat0.zzzz + u_xlat1;\n    gl_Position = hlslcc_mtx4x4unity_MatrixVP[3]
-            * u_xlat0.wwww + u_xlat1;\n    vs_COLOR0 = in_COLOR0;\n    vs_TEXCOORD0
-            = in_TEXCOORD0.xyxy;\n    vs_TEXCOORD1 = in_TEXCOORD1;\n    vs_TEXCOORD2
-            = in_TEXCOORD2;\n    return;\n}\n\n"
-          FragmentProgram: "\n#version 300 es\n\nprecision highp float;\nprecision
-            highp int;\n#define HLSLCC_ENABLE_UNIFORM_BUFFERS 0\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\n#define
-            UNITY_UNIFORM\n#else\n#define UNITY_UNIFORM uniform\n#endif\n#define
-            UNITY_SUPPORTS_UNIFORM_LOCATION 0\n#if UNITY_SUPPORTS_UNIFORM_LOCATION\n#define
-            UNITY_LOCATION(x) layout(location = x)\n#define UNITY_BINDING(x) layout(binding
-            = x, std140)\n#else\n#define UNITY_LOCATION(x)\n#define UNITY_BINDING(x)
-            layout(std140)\n#endif\nuniform \tvec4 _Time;\nuniform \tmediump float
-            _SingleChannel;\nuniform \tmediump float _UseDissolveOffsetUV;\nuniform
-            \tmediump float _InvertDissolveTex;\nuniform \tmediump float _DoubleDissolve;\nuniform
-            \tmediump vec2 _DissolveScroll;\nuniform \tmediump float _DissolveSmooth;\nuniform
-            \tmediump float _SecondColorSmooth;\nuniform \tmediump float _HdrMultiply;\nuniform
-            \tmediump vec4 _DissolveTex_ST;\nUNITY_LOCATION(0) uniform mediump sampler2D
-            _MainTex;\nUNITY_LOCATION(1) uniform mediump sampler2D _SecondColorTex;\nUNITY_LOCATION(2)
-            uniform mediump sampler2D _DissolveTex;\nin mediump vec4 vs_COLOR0;\nin
-            highp vec4 vs_TEXCOORD0;\nin highp vec4 vs_TEXCOORD1;\nin highp vec4
-            vs_TEXCOORD2;\nlayout(location = 0) out mediump vec4 SV_Target0;\nvec2
-            u_xlat0;\nmediump vec4 u_xlat16_0;\nbool u_xlatb0;\nmediump vec3 u_xlat16_1;\nmediump
-            vec4 u_xlat16_2;\nmediump vec4 u_xlat16_3;\nvec3 u_xlat4;\nmediump float
-            u_xlat16_4;\nbool u_xlatb4;\nfloat u_xlat5;\nmediump float u_xlat16_6;\nfloat
-            u_xlat9;\nvec2 u_xlat10;\nbvec2 u_xlatb10;\nmediump float u_xlat16_11;\nmediump
-            float u_xlat16_16;\nbool u_xlatb19;\nvoid main()\n{\n    u_xlat0.xy =
-            _Time.yy * vec2(_DissolveScroll.x, _DissolveScroll.y);\n    u_xlat0.xy
-            = fract(u_xlat0.xy);\n    u_xlat10.xy = vs_TEXCOORD0.xy * _DissolveTex_ST.xy
-            + _DissolveTex_ST.zw;\n    u_xlat0.xy = u_xlat0.xy + u_xlat10.xy;\n   
-            u_xlatb10.xy = lessThan(vec4(0.0, 0.0, 0.0, 0.0), vec4(_SingleChannel,
-            _UseDissolveOffsetUV, _SingleChannel, _UseDissolveOffsetUV)).xy;\n   
-            u_xlat0.xy = (u_xlatb10.y) ? u_xlat0.xy : vs_TEXCOORD0.xy;\n    u_xlat16_0.x
-            = texture(_DissolveTex, u_xlat0.xy).x;\n    u_xlat16_1.x = u_xlat16_0.x
-            * 2.0 + -1.0;\n    u_xlat5 = u_xlat16_1.x * vs_TEXCOORD1.z + vs_TEXCOORD0.x;\n   
-            u_xlat16_1.x = (u_xlatb10.y) ? u_xlat5 : u_xlat16_0.x;\n    u_xlat16_6
-            = (-u_xlat16_1.x) + 1.0;\n    u_xlatb0 = 0.0>=_InvertDissolveTex;\n   
-            u_xlat16_1.x = (u_xlatb0) ? u_xlat16_6 : u_xlat16_1.x;\n    u_xlat16_6
-            = u_xlat16_1.x + _DissolveSmooth;\n    u_xlat16_1.x = u_xlat16_1.x +
-            (-_DissolveSmooth);\n    u_xlat16_6 = (-u_xlat16_1.x) + u_xlat16_6;\n   
-            u_xlat16_6 = float(1.0) / u_xlat16_6;\n    u_xlat16_11 = _DissolveSmooth
-            * 2.0 + 1.0;\n    u_xlat16_11 = vs_TEXCOORD1.x * u_xlat16_11 + (-_DissolveSmooth);\n   
-            u_xlat16_16 = (-u_xlat16_1.x) + u_xlat16_11;\n    u_xlat16_16 = u_xlat16_6
-            * u_xlat16_16;\n    u_xlat16_16 = clamp(u_xlat16_16, 0.0, 1.0);\n   
-            u_xlat16_2.x = u_xlat16_16 * -2.0 + 3.0;\n    u_xlat16_16 = u_xlat16_16
-            * u_xlat16_16;\n    u_xlat16_16 = u_xlat16_16 * u_xlat16_2.x;\n    u_xlat16_2
-            = texture(_MainTex, vs_TEXCOORD0.xy);\n    u_xlat16_3.xyz = (u_xlatb10.x)
-            ? vec3(1.0, 1.0, 1.0) : u_xlat16_2.xyz;\n    u_xlat16_3.w = (u_xlatb10.x)
-            ? u_xlat16_2.x : u_xlat16_2.w;\n    u_xlat16_0 = u_xlat16_3 * vs_COLOR0;\n   
-            u_xlat16_16 = u_xlat16_16 * u_xlat16_0.w;\n    u_xlatb4 = 0.0<_DoubleDissolve;\n   
-            u_xlat16_3.x = (u_xlatb4) ? vs_TEXCOORD1.y : 0.0;\n    u_xlat16_11 =
-            u_xlat16_11 + (-u_xlat16_3.x);\n    u_xlatb4 = 0.0<u_xlat16_3.x;\n   
-            u_xlat16_1.x = (-u_xlat16_1.x) + u_xlat16_11;\n    u_xlat16_1.x = u_xlat16_6
-            * u_xlat16_1.x;\n    u_xlat16_1.x = clamp(u_xlat16_1.x, 0.0, 1.0);\n   
-            u_xlat16_6 = u_xlat16_1.x * -2.0 + 3.0;\n    u_xlat16_1.x = u_xlat16_1.x
-            * u_xlat16_1.x;\n    u_xlat16_1.x = (-u_xlat16_6) * u_xlat16_1.x + u_xlat16_16;\n   
-            u_xlat16_1.x = clamp(u_xlat16_1.x, 0.0, 1.0);\n    u_xlat16_1.x = (u_xlatb4)
-            ? u_xlat16_1.x : u_xlat16_16;\n    SV_Target0.w = min(u_xlat16_1.x, 1.0);\n   
-            u_xlat16_4 = texture(_SecondColorTex, vs_TEXCOORD0.xy).x;\n    u_xlat16_1.x
-            = u_xlat16_4 + _SecondColorSmooth;\n    u_xlat16_6 = u_xlat16_4 + (-_SecondColorSmooth);\n   
-            u_xlat4.x = (-u_xlat16_6) + u_xlat16_1.x;\n    u_xlat4.x = float(1.0)
-            / u_xlat4.x;\n    u_xlat9 = _SecondColorSmooth * 2.0 + 1.0;\n    u_xlat9
-            = vs_TEXCOORD2.w * u_xlat9 + (-_SecondColorSmooth);\n    u_xlat9 = (-u_xlat16_6)
-            + u_xlat9;\n    u_xlat4.x = u_xlat4.x * u_xlat9;\n    u_xlat4.x = clamp(u_xlat4.x,
-            0.0, 1.0);\n    u_xlat9 = u_xlat4.x * -2.0 + 3.0;\n    u_xlat4.x = u_xlat4.x
-            * u_xlat4.x;\n    u_xlat4.x = u_xlat4.x * u_xlat9;\n    u_xlat4.xyz =
-            vs_TEXCOORD2.xyz * u_xlat4.xxx + u_xlat16_0.xyz;\n    u_xlat16_1.xyz
-            = u_xlat4.xyz * vec3(vec3(_HdrMultiply, _HdrMultiply, _HdrMultiply));\n   
-            u_xlatb19 = 0.0<_HdrMultiply;\n    SV_Target0.xyz = (bool(u_xlatb19))
-            ? u_xlat16_1.xyz : u_xlat4.xyz;\n    return;\n}\n\n"
-          LOD: 0
-          readDepth: 0
-          PassId: 0
-          SubShaderIndex: 0
-          Keywords:
-          - _ALPHABLEND_ON
-          - _CFXR_DISSOLVE
-          - _CFXR_SECONDCOLOR_LERP
           - _FADING_ON
           - _
           Tags:
@@ -1973,37 +2140,24 @@ MonoBehaviour:
           - Key: RenderType
             Value: Transparent
         DefinedKeywords:
+        - __
+        - SOFTPARTICLES_ON
+        - FOG_LINEAR
         - FOG_EXP
         - FOG_EXP2
-        - FOG_LINEAR
-        - SOFTPARTICLES_ON
-        - STEREO_CUBEMAP_RENDER_ON
-        - STEREO_INSTANCING_ON
-        - STEREO_MULTIVIEW_ON
-        - UNITY_SINGLE_PASS_STEREO
-        - _ALPHABLEND_ON
-        - _ALPHAMODULATE_ON
-        - _ALPHAPREMULTIPLY_ON
-        - _ALPHATEST_ON
-        - _CFXR_ADDITIVE
+        - _
         - _CFXR_DISSOLVE
-        - _CFXR_EDGE_FADING
+        - _CFXR_SECONDCOLOR_LERP
         - _CFXR_FONT_COLORS
-        - _CFXR_LIGHTING_ALL
-        - _CFXR_LIGHTING_BACK
+        - _CFXR_EDGE_FADING
         - _CFXR_LIGHTING_DIRECT
         - _CFXR_LIGHTING_INDIRECT
+        - _CFXR_LIGHTING_ALL
         - _CFXR_LIGHTING_WPOS_OFFSET
-        - _CFXR_OVERLAYTEX_1X
-        - _CFXR_OVERLAYTEX_2X
-        - _CFXR_SECONDCOLOR_LERP
-        - _CFXR_UV_DISTORTION
+        - _CFXR_LIGHTING_BACK
+        - _NORMALMAP
         - _EMISSION
         - _FADING_ON
-        - _FLIPBOOK_BLENDING
-        - _NORMALMAP
-        - __
-        - _
         KeywordGroups:
         - Keywords:
           - __
@@ -2058,67 +2212,41 @@ MonoBehaviour:
         ContainsInvalidVariant: 0
         VariantStructures:
         - shaderCompilerPlatform: 5
-          shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
+          shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
           passType: 4
           passId: 0
-          subShaderIndex: 0
+          subShaderIndex: 1
           upToDate: 0
           keywords: []
         - shaderCompilerPlatform: 9
-          shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
+          shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
           passType: 4
           passId: 0
-          subShaderIndex: 0
+          subShaderIndex: 1
           upToDate: 0
           keywords: []
         - shaderCompilerPlatform: 5
-          shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
+          shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
           passType: 4
           passId: 0
-          subShaderIndex: 0
+          subShaderIndex: 1
           upToDate: 0
           keywords:
-          - _ALPHABLEND_ON
           - _FADING_ON
           - _
         - shaderCompilerPlatform: 9
-          shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
+          shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
           passType: 4
           passId: 0
-          subShaderIndex: 0
+          subShaderIndex: 1
           upToDate: 0
           keywords:
-          - _ALPHABLEND_ON
-          - _FADING_ON
-          - _
-        - shaderCompilerPlatform: 5
-          shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-          passType: 4
-          passId: 0
-          subShaderIndex: 0
-          upToDate: 0
-          keywords:
-          - _ALPHABLEND_ON
-          - _CFXR_DISSOLVE
-          - _CFXR_SECONDCOLOR_LERP
-          - _FADING_ON
-          - _
-        - shaderCompilerPlatform: 9
-          shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-          passType: 4
-          passId: 0
-          subShaderIndex: 0
-          upToDate: 0
-          keywords:
-          - _ALPHABLEND_ON
-          - _CFXR_DISSOLVE
-          - _CFXR_SECONDCOLOR_LERP
           - _FADING_ON
           - _
         CompilationErrors: []
         HasDepthReader: 0
         Id: 0
-        SubShaderIndex: 0
+        SubShaderIndex: 1
         SerializedObjectId: 0
         Tags:
         - Key: IGNOREPROJECTOR
@@ -2136,7 +2264,7 @@ MonoBehaviour:
           pass: 
         GrabPassTextureName: 
         PlatformMask: -1
-      - Shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
+      - Shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
         ShaderVariants:
         - ShaderCompilerPlatform: 5
           NoShaderVariant: 0
@@ -2188,9 +2316,8 @@ MonoBehaviour:
           LOD: 0
           readDepth: 0
           PassId: 1
-          SubShaderIndex: 0
+          SubShaderIndex: 1
           Keywords:
-          - _ALPHABLEND_ON
           - _
           Tags:
           - Key: IGNOREPROJECTOR
@@ -2264,226 +2391,8 @@ MonoBehaviour:
           LOD: 0
           readDepth: 0
           PassId: 1
-          SubShaderIndex: 0
+          SubShaderIndex: 1
           Keywords:
-          - _ALPHABLEND_ON
-          - _
-          Tags:
-          - Key: IGNOREPROJECTOR
-            Value: true
-          - Key: LIGHTMODE
-            Value: SHADOWCASTER
-          - Key: PreviewType
-            Value: Plane
-          - Key: QUEUE
-            Value: Transparent
-          - Key: RenderType
-            Value: Transparent
-          - Key: SHADOWSUPPORT
-            Value: true
-        - ShaderCompilerPlatform: 5
-          NoShaderVariant: 0
-          VertexProgram: "\n#version 100\n\nuniform \tvec4 _WorldSpaceLightPos0;\nuniform
-            \tvec4 unity_LightShadowBias;\nuniform \tvec4 hlslcc_mtx4x4unity_ObjectToWorld[4];\nuniform
-            \tvec4 hlslcc_mtx4x4unity_WorldToObject[4];\nuniform \tvec4 hlslcc_mtx4x4unity_MatrixVP[4];\nattribute
-            highp vec4 in_POSITION0;\nattribute mediump vec4 in_COLOR0;\nattribute
-            highp vec4 in_TEXCOORD0;\nattribute highp vec4 in_TEXCOORD1;\nattribute
-            highp vec3 in_NORMAL0;\nvarying mediump vec4 vs_COLOR0;\nvarying highp
-            vec4 vs_TEXCOORD1;\nvarying highp vec4 vs_TEXCOORD2;\nvec4 u_xlat0;\nvec4
-            u_xlat1;\nvec4 u_xlat2;\nfloat u_xlat6;\nfloat u_xlat9;\nbool u_xlatb9;\nvoid
-            main()\n{\n    vs_COLOR0 = in_COLOR0;\n    vs_TEXCOORD1 = in_TEXCOORD0.xyxy;\n   
-            vs_TEXCOORD2 = in_TEXCOORD1;\n    u_xlat0.x = dot(in_NORMAL0.xyz, hlslcc_mtx4x4unity_WorldToObject[0].xyz);\n   
-            u_xlat0.y = dot(in_NORMAL0.xyz, hlslcc_mtx4x4unity_WorldToObject[1].xyz);\n   
-            u_xlat0.z = dot(in_NORMAL0.xyz, hlslcc_mtx4x4unity_WorldToObject[2].xyz);\n   
-            u_xlat9 = dot(u_xlat0.xyz, u_xlat0.xyz);\n    u_xlat9 = inversesqrt(u_xlat9);\n   
-            u_xlat0.xyz = vec3(u_xlat9) * u_xlat0.xyz;\n    u_xlat1 = in_POSITION0.yyyy
-            * hlslcc_mtx4x4unity_ObjectToWorld[1];\n    u_xlat1 = hlslcc_mtx4x4unity_ObjectToWorld[0]
-            * in_POSITION0.xxxx + u_xlat1;\n    u_xlat1 = hlslcc_mtx4x4unity_ObjectToWorld[2]
-            * in_POSITION0.zzzz + u_xlat1;\n    u_xlat1 = hlslcc_mtx4x4unity_ObjectToWorld[3]
-            * in_POSITION0.wwww + u_xlat1;\n    u_xlat2.xyz = (-u_xlat1.xyz) * _WorldSpaceLightPos0.www
-            + _WorldSpaceLightPos0.xyz;\n    u_xlat9 = dot(u_xlat2.xyz, u_xlat2.xyz);\n   
-            u_xlat9 = inversesqrt(u_xlat9);\n    u_xlat2.xyz = vec3(u_xlat9) * u_xlat2.xyz;\n   
-            u_xlat9 = dot(u_xlat0.xyz, u_xlat2.xyz);\n    u_xlat9 = (-u_xlat9) *
-            u_xlat9 + 1.0;\n    u_xlat9 = sqrt(u_xlat9);\n    u_xlat9 = u_xlat9 *
-            unity_LightShadowBias.z;\n    u_xlat0.xyz = (-u_xlat0.xyz) * vec3(u_xlat9)
-            + u_xlat1.xyz;\n    u_xlatb9 = unity_LightShadowBias.z!=0.0;\n    u_xlat0.xyz
-            = (bool(u_xlatb9)) ? u_xlat0.xyz : u_xlat1.xyz;\n    u_xlat2 = u_xlat0.yyyy
-            * hlslcc_mtx4x4unity_MatrixVP[1];\n    u_xlat2 = hlslcc_mtx4x4unity_MatrixVP[0]
-            * u_xlat0.xxxx + u_xlat2;\n    u_xlat0 = hlslcc_mtx4x4unity_MatrixVP[2]
-            * u_xlat0.zzzz + u_xlat2;\n    u_xlat0 = hlslcc_mtx4x4unity_MatrixVP[3]
-            * u_xlat1.wwww + u_xlat0;\n    u_xlat1.x = unity_LightShadowBias.x /
-            u_xlat0.w;\n    u_xlat1.x = clamp(u_xlat1.x, 0.0, 1.0);\n    u_xlat6
-            = u_xlat0.z + u_xlat1.x;\n    u_xlat1.x = max((-u_xlat0.w), u_xlat6);\n   
-            gl_Position.xyw = u_xlat0.xyw;\n    u_xlat0.x = (-u_xlat6) + u_xlat1.x;\n   
-            gl_Position.z = unity_LightShadowBias.y * u_xlat0.x + u_xlat6;\n    return;\n}\n\n"
-          FragmentProgram: "\n#version 100\n\n#ifdef GL_FRAGMENT_PRECISION_HIGH\n   
-            precision highp float;\n#else\n    precision mediump float;\n#endif\nprecision
-            highp int;\nuniform \tvec4 _Time;\nuniform \tmediump float _SingleChannel;\nuniform
-            \tmediump float _UseDissolveOffsetUV;\nuniform \tmediump float _InvertDissolveTex;\nuniform
-            \tmediump float _DoubleDissolve;\nuniform \tmediump vec2 _DissolveScroll;\nuniform
-            \tmediump float _DissolveSmooth;\nuniform \tmediump vec4 _DissolveTex_ST;\nuniform
-            lowp sampler2D _MainTex;\nuniform lowp sampler2D _DissolveTex;\nvarying
-            mediump vec4 vs_COLOR0;\nvarying highp vec4 vs_TEXCOORD1;\nvarying highp
-            vec4 vs_TEXCOORD2;\n#define SV_Target0 gl_FragData[0]\nvec2 u_xlat0;\nlowp
-            vec2 u_xlat10_0;\nbool u_xlatb0;\nmediump float u_xlat16_1;\nmediump
-            float u_xlat16_2;\nfloat u_xlat3;\nmediump float u_xlat16_4;\nvec2 u_xlat6;\nbvec2
-            u_xlatb6;\nmediump float u_xlat16_7;\nmediump float u_xlat16_10;\nvoid
-            main()\n{\n    u_xlat0.xy = _Time.yy * vec2(_DissolveScroll.x, _DissolveScroll.y);\n   
-            u_xlat0.xy = fract(u_xlat0.xy);\n    u_xlat6.xy = vs_TEXCOORD1.xy * _DissolveTex_ST.xy
-            + _DissolveTex_ST.zw;\n    u_xlat0.xy = u_xlat0.xy + u_xlat6.xy;\n   
-            u_xlatb6.xy = lessThan(vec4(0.0, 0.0, 0.0, 0.0), vec4(_SingleChannel,
-            _UseDissolveOffsetUV, _SingleChannel, _UseDissolveOffsetUV)).xy;\n   
-            u_xlat0.xy = (u_xlatb6.y) ? u_xlat0.xy : vs_TEXCOORD1.xy;\n    u_xlat10_0.x
-            = texture2D(_DissolveTex, u_xlat0.xy).x;\n    u_xlat16_1 = u_xlat10_0.x
-            * 2.0 + -1.0;\n    u_xlat3 = u_xlat16_1 * vs_TEXCOORD2.z + vs_TEXCOORD1.x;\n   
-            u_xlat16_1 = (u_xlatb6.y) ? u_xlat3 : u_xlat10_0.x;\n    u_xlat16_4 =
-            (-u_xlat16_1) + 1.0;\n    u_xlatb0 = 0.0>=_InvertDissolveTex;\n    u_xlat16_1
-            = (u_xlatb0) ? u_xlat16_4 : u_xlat16_1;\n    u_xlat16_4 = u_xlat16_1
-            + _DissolveSmooth;\n    u_xlat16_1 = u_xlat16_1 + (-_DissolveSmooth);\n   
-            u_xlat16_4 = (-u_xlat16_1) + u_xlat16_4;\n    u_xlat16_4 = float(1.0)
-            / u_xlat16_4;\n    u_xlat16_7 = _DissolveSmooth * 2.0 + 1.0;\n    u_xlat16_7
-            = vs_TEXCOORD2.x * u_xlat16_7 + (-_DissolveSmooth);\n    u_xlat16_10
-            = (-u_xlat16_1) + u_xlat16_7;\n    u_xlat16_10 = u_xlat16_4 * u_xlat16_10;\n   
-            u_xlat16_10 = clamp(u_xlat16_10, 0.0, 1.0);\n    u_xlat16_2 = u_xlat16_10
-            * -2.0 + 3.0;\n    u_xlat16_10 = u_xlat16_10 * u_xlat16_10;\n    u_xlat16_10
-            = u_xlat16_10 * u_xlat16_2;\n    u_xlat10_0.xy = texture2D(_MainTex,
-            vs_TEXCOORD1.xy).xw;\n    u_xlat16_2 = (u_xlatb6.x) ? u_xlat10_0.x :
-            u_xlat10_0.y;\n    u_xlat16_2 = u_xlat16_2 * vs_COLOR0.w;\n    u_xlat16_10
-            = u_xlat16_10 * u_xlat16_2;\n    u_xlatb0 = 0.0<_DoubleDissolve;\n   
-            u_xlat16_2 = (u_xlatb0) ? vs_TEXCOORD2.y : 0.0;\n    u_xlat16_7 = u_xlat16_7
-            + (-u_xlat16_2);\n    u_xlatb0 = 0.0<u_xlat16_2;\n    u_xlat16_1 = (-u_xlat16_1)
-            + u_xlat16_7;\n    u_xlat16_1 = u_xlat16_4 * u_xlat16_1;\n    u_xlat16_1
-            = clamp(u_xlat16_1, 0.0, 1.0);\n    u_xlat16_4 = u_xlat16_1 * -2.0 +
-            3.0;\n    u_xlat16_1 = u_xlat16_1 * u_xlat16_1;\n    u_xlat16_1 = (-u_xlat16_4)
-            * u_xlat16_1 + u_xlat16_10;\n    u_xlat16_1 = clamp(u_xlat16_1, 0.0,
-            1.0);\n    u_xlat16_1 = (u_xlatb0) ? u_xlat16_1 : u_xlat16_10;\n    u_xlat16_1
-            = min(u_xlat16_1, 1.0);\n    u_xlat16_1 = u_xlat16_1 + -0.00999999978;\n   
-            u_xlatb0 = u_xlat16_1<0.0;\n    if(u_xlatb0){discard;}\n    SV_Target0
-            = vec4(0.0, 0.0, 0.0, 0.0);\n    return;\n}\n\n"
-          LOD: 0
-          readDepth: 0
-          PassId: 1
-          SubShaderIndex: 0
-          Keywords:
-          - _ALPHABLEND_ON
-          - _CFXR_DISSOLVE
-          - _CFXR_DITHERED_SHADOWS_ON
-          - _
-          Tags:
-          - Key: IGNOREPROJECTOR
-            Value: true
-          - Key: LIGHTMODE
-            Value: SHADOWCASTER
-          - Key: PreviewType
-            Value: Plane
-          - Key: QUEUE
-            Value: Transparent
-          - Key: RenderType
-            Value: Transparent
-          - Key: SHADOWSUPPORT
-            Value: true
-        - ShaderCompilerPlatform: 9
-          NoShaderVariant: 0
-          VertexProgram: "\n#version 300 es\n\n#define HLSLCC_ENABLE_UNIFORM_BUFFERS
-            0\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\n#define UNITY_UNIFORM\n#else\n#define
-            UNITY_UNIFORM uniform\n#endif\n#define UNITY_SUPPORTS_UNIFORM_LOCATION
-            0\n#if UNITY_SUPPORTS_UNIFORM_LOCATION\n#define UNITY_LOCATION(x) layout(location
-            = x)\n#define UNITY_BINDING(x) layout(binding = x, std140)\n#else\n#define
-            UNITY_LOCATION(x)\n#define UNITY_BINDING(x) layout(std140)\n#endif\nuniform
-            \tvec4 _WorldSpaceLightPos0;\nuniform \tvec4 unity_LightShadowBias;\nuniform
-            \tvec4 hlslcc_mtx4x4unity_ObjectToWorld[4];\nuniform \tvec4 hlslcc_mtx4x4unity_WorldToObject[4];\nuniform
-            \tvec4 hlslcc_mtx4x4unity_MatrixVP[4];\nin highp vec4 in_POSITION0;\nin
-            mediump vec4 in_COLOR0;\nin highp vec4 in_TEXCOORD0;\nin highp vec4 in_TEXCOORD1;\nin
-            highp vec3 in_NORMAL0;\nout mediump vec4 vs_COLOR0;\nout highp vec4 vs_TEXCOORD1;\nout
-            highp vec4 vs_TEXCOORD2;\nvec4 u_xlat0;\nvec4 u_xlat1;\nvec4 u_xlat2;\nfloat
-            u_xlat6;\nfloat u_xlat9;\nbool u_xlatb9;\nvoid main()\n{\n    vs_COLOR0
-            = in_COLOR0;\n    vs_TEXCOORD1 = in_TEXCOORD0.xyxy;\n    vs_TEXCOORD2
-            = in_TEXCOORD1;\n    u_xlat0.x = dot(in_NORMAL0.xyz, hlslcc_mtx4x4unity_WorldToObject[0].xyz);\n   
-            u_xlat0.y = dot(in_NORMAL0.xyz, hlslcc_mtx4x4unity_WorldToObject[1].xyz);\n   
-            u_xlat0.z = dot(in_NORMAL0.xyz, hlslcc_mtx4x4unity_WorldToObject[2].xyz);\n   
-            u_xlat9 = dot(u_xlat0.xyz, u_xlat0.xyz);\n    u_xlat9 = inversesqrt(u_xlat9);\n   
-            u_xlat0.xyz = vec3(u_xlat9) * u_xlat0.xyz;\n    u_xlat1 = in_POSITION0.yyyy
-            * hlslcc_mtx4x4unity_ObjectToWorld[1];\n    u_xlat1 = hlslcc_mtx4x4unity_ObjectToWorld[0]
-            * in_POSITION0.xxxx + u_xlat1;\n    u_xlat1 = hlslcc_mtx4x4unity_ObjectToWorld[2]
-            * in_POSITION0.zzzz + u_xlat1;\n    u_xlat1 = hlslcc_mtx4x4unity_ObjectToWorld[3]
-            * in_POSITION0.wwww + u_xlat1;\n    u_xlat2.xyz = (-u_xlat1.xyz) * _WorldSpaceLightPos0.www
-            + _WorldSpaceLightPos0.xyz;\n    u_xlat9 = dot(u_xlat2.xyz, u_xlat2.xyz);\n   
-            u_xlat9 = inversesqrt(u_xlat9);\n    u_xlat2.xyz = vec3(u_xlat9) * u_xlat2.xyz;\n   
-            u_xlat9 = dot(u_xlat0.xyz, u_xlat2.xyz);\n    u_xlat9 = (-u_xlat9) *
-            u_xlat9 + 1.0;\n    u_xlat9 = sqrt(u_xlat9);\n    u_xlat9 = u_xlat9 *
-            unity_LightShadowBias.z;\n    u_xlat0.xyz = (-u_xlat0.xyz) * vec3(u_xlat9)
-            + u_xlat1.xyz;\n    u_xlatb9 = unity_LightShadowBias.z!=0.0;\n    u_xlat0.xyz
-            = (bool(u_xlatb9)) ? u_xlat0.xyz : u_xlat1.xyz;\n    u_xlat2 = u_xlat0.yyyy
-            * hlslcc_mtx4x4unity_MatrixVP[1];\n    u_xlat2 = hlslcc_mtx4x4unity_MatrixVP[0]
-            * u_xlat0.xxxx + u_xlat2;\n    u_xlat0 = hlslcc_mtx4x4unity_MatrixVP[2]
-            * u_xlat0.zzzz + u_xlat2;\n    u_xlat0 = hlslcc_mtx4x4unity_MatrixVP[3]
-            * u_xlat1.wwww + u_xlat0;\n    u_xlat1.x = unity_LightShadowBias.x /
-            u_xlat0.w;\n    u_xlat1.x = clamp(u_xlat1.x, 0.0, 1.0);\n    u_xlat6
-            = u_xlat0.z + u_xlat1.x;\n    u_xlat1.x = max((-u_xlat0.w), u_xlat6);\n   
-            gl_Position.xyw = u_xlat0.xyw;\n    u_xlat0.x = (-u_xlat6) + u_xlat1.x;\n   
-            gl_Position.z = unity_LightShadowBias.y * u_xlat0.x + u_xlat6;\n    return;\n}\n\n"
-          FragmentProgram: "\n#version 300 es\n\nprecision highp float;\nprecision
-            highp int;\n#define HLSLCC_ENABLE_UNIFORM_BUFFERS 0\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\n#define
-            UNITY_UNIFORM\n#else\n#define UNITY_UNIFORM uniform\n#endif\n#define
-            UNITY_SUPPORTS_UNIFORM_LOCATION 0\n#if UNITY_SUPPORTS_UNIFORM_LOCATION\n#define
-            UNITY_LOCATION(x) layout(location = x)\n#define UNITY_BINDING(x) layout(binding
-            = x, std140)\n#else\n#define UNITY_LOCATION(x)\n#define UNITY_BINDING(x)
-            layout(std140)\n#endif\nuniform \tvec4 _Time;\nuniform \tmediump float
-            _SingleChannel;\nuniform \tmediump float _UseDissolveOffsetUV;\nuniform
-            \tmediump float _InvertDissolveTex;\nuniform \tmediump float _DoubleDissolve;\nuniform
-            \tmediump vec2 _DissolveScroll;\nuniform \tmediump float _DissolveSmooth;\nuniform
-            \tmediump vec4 _DissolveTex_ST;\nuniform \tfloat _ShadowStrength;\nUNITY_LOCATION(0)
-            uniform mediump sampler2D _MainTex;\nUNITY_LOCATION(1) uniform mediump
-            sampler2D _DissolveTex;\nUNITY_LOCATION(2) uniform mediump sampler3D
-            _DitherMaskLOD;\nin mediump vec4 vs_COLOR0;\nin highp vec4 vs_TEXCOORD1;\nin
-            highp vec4 vs_TEXCOORD2;\nlayout(location = 0) out highp vec4 SV_Target0;\nvec2
-            u_xlat0;\nmediump vec2 u_xlat16_0;\nbool u_xlatb0;\nvec3 u_xlat1;\nmediump
-            float u_xlat16_1;\nmediump float u_xlat16_2;\nfloat u_xlat3;\nmediump
-            float u_xlat16_4;\nvec2 u_xlat6;\nbvec2 u_xlatb6;\nmediump float u_xlat16_7;\nmediump
-            float u_xlat16_10;\nvoid main()\n{\nvec4 hlslcc_FragCoord = vec4(gl_FragCoord.xyz,
-            1.0/gl_FragCoord.w);\n    u_xlat0.xy = _Time.yy * vec2(_DissolveScroll.x,
-            _DissolveScroll.y);\n    u_xlat0.xy = fract(u_xlat0.xy);\n    u_xlat6.xy
-            = vs_TEXCOORD1.xy * _DissolveTex_ST.xy + _DissolveTex_ST.zw;\n    u_xlat0.xy
-            = u_xlat0.xy + u_xlat6.xy;\n    u_xlatb6.xy = lessThan(vec4(0.0, 0.0,
-            0.0, 0.0), vec4(_SingleChannel, _UseDissolveOffsetUV, _SingleChannel,
-            _UseDissolveOffsetUV)).xy;\n    u_xlat0.xy = (u_xlatb6.y) ? u_xlat0.xy
-            : vs_TEXCOORD1.xy;\n    u_xlat16_0.x = texture(_DissolveTex, u_xlat0.xy).x;\n   
-            u_xlat16_1 = u_xlat16_0.x * 2.0 + -1.0;\n    u_xlat3 = u_xlat16_1 * vs_TEXCOORD2.z
-            + vs_TEXCOORD1.x;\n    u_xlat16_1 = (u_xlatb6.y) ? u_xlat3 : u_xlat16_0.x;\n   
-            u_xlat16_4 = (-u_xlat16_1) + 1.0;\n    u_xlatb0 = 0.0>=_InvertDissolveTex;\n   
-            u_xlat16_1 = (u_xlatb0) ? u_xlat16_4 : u_xlat16_1;\n    u_xlat16_4 =
-            u_xlat16_1 + _DissolveSmooth;\n    u_xlat16_1 = u_xlat16_1 + (-_DissolveSmooth);\n   
-            u_xlat16_4 = (-u_xlat16_1) + u_xlat16_4;\n    u_xlat16_4 = float(1.0)
-            / u_xlat16_4;\n    u_xlat16_7 = _DissolveSmooth * 2.0 + 1.0;\n    u_xlat16_7
-            = vs_TEXCOORD2.x * u_xlat16_7 + (-_DissolveSmooth);\n    u_xlat16_10
-            = (-u_xlat16_1) + u_xlat16_7;\n    u_xlat16_10 = u_xlat16_4 * u_xlat16_10;\n   
-            u_xlat16_10 = clamp(u_xlat16_10, 0.0, 1.0);\n    u_xlat16_2 = u_xlat16_10
-            * -2.0 + 3.0;\n    u_xlat16_10 = u_xlat16_10 * u_xlat16_10;\n    u_xlat16_10
-            = u_xlat16_10 * u_xlat16_2;\n    u_xlat16_0.xy = texture(_MainTex, vs_TEXCOORD1.xy).xw;\n   
-            u_xlat16_2 = (u_xlatb6.x) ? u_xlat16_0.x : u_xlat16_0.y;\n    u_xlat16_2
-            = u_xlat16_2 * vs_COLOR0.w;\n    u_xlat16_10 = u_xlat16_10 * u_xlat16_2;\n   
-            u_xlatb0 = 0.0<_DoubleDissolve;\n    u_xlat16_2 = (u_xlatb0) ? vs_TEXCOORD2.y
-            : 0.0;\n    u_xlat16_7 = u_xlat16_7 + (-u_xlat16_2);\n    u_xlatb0 =
-            0.0<u_xlat16_2;\n    u_xlat16_1 = (-u_xlat16_1) + u_xlat16_7;\n    u_xlat16_1
-            = u_xlat16_4 * u_xlat16_1;\n    u_xlat16_1 = clamp(u_xlat16_1, 0.0, 1.0);\n   
-            u_xlat16_4 = u_xlat16_1 * -2.0 + 3.0;\n    u_xlat16_1 = u_xlat16_1 *
-            u_xlat16_1;\n    u_xlat16_1 = (-u_xlat16_4) * u_xlat16_1 + u_xlat16_10;\n   
-            u_xlat16_1 = clamp(u_xlat16_1, 0.0, 1.0);\n    u_xlat16_1 = (u_xlatb0)
-            ? u_xlat16_1 : u_xlat16_10;\n    u_xlat16_1 = min(u_xlat16_1, 1.0);\n   
-            u_xlat0.x = min(u_xlat16_1, _ShadowStrength);\n    u_xlat16_7 = u_xlat0.x
-            * 0.9375;\n    u_xlat1.z = u_xlat16_7;\n    u_xlat1.xy = hlslcc_FragCoord.xy
-            * vec2(0.25, 0.25);\n    u_xlat16_0.x = texture(_DitherMaskLOD, u_xlat1.xyz).w;\n   
-            u_xlat16_2 = u_xlat16_0.x + -0.00999999978;\n    u_xlatb0 = u_xlat16_2<0.0;\n   
-            if(u_xlatb0){discard;}\n    SV_Target0 = vec4(0.0, 0.0, 0.0, 0.0);\n   
-            return;\n}\n\n"
-          LOD: 0
-          readDepth: 0
-          PassId: 1
-          SubShaderIndex: 0
-          Keywords:
-          - _ALPHABLEND_ON
-          - _CFXR_DISSOLVE
-          - _CFXR_DITHERED_SHADOWS_ON
           - _
           Tags:
           - Key: IGNOREPROJECTOR
@@ -2499,25 +2408,12 @@ MonoBehaviour:
           - Key: SHADOWSUPPORT
             Value: true
         DefinedKeywords:
-        - SHADOWS_CUBE
-        - SHADOWS_DEPTH
-        - STEREO_CUBEMAP_RENDER_ON
-        - STEREO_INSTANCING_ON
-        - STEREO_MULTIVIEW_ON
-        - UNITY_SINGLE_PASS_STEREO
-        - _ALPHABLEND_ON
-        - _ALPHAMODULATE_ON
-        - _ALPHAPREMULTIPLY_ON
-        - _ALPHATEST_ON
-        - _CFXR_ADDITIVE
-        - _CFXR_DISSOLVE
-        - _CFXR_DITHERED_SHADOWS_CUSTOMTEXTURE
-        - _CFXR_DITHERED_SHADOWS_ON
-        - _CFXR_OVERLAYTEX_1X
-        - _CFXR_OVERLAYTEX_2X
-        - _CFXR_UV_DISTORTION
-        - _FLIPBOOK_BLENDING
         - _
+        - _CFXR_DISSOLVE
+        - _CFXR_DITHERED_SHADOWS_ON
+        - _CFXR_DITHERED_SHADOWS_CUSTOMTEXTURE
+        - SHADOWS_DEPTH
+        - SHADOWS_CUBE
         KeywordGroups:
         - Keywords:
           - _
@@ -2538,49 +2434,25 @@ MonoBehaviour:
         ContainsInvalidVariant: 0
         VariantStructures:
         - shaderCompilerPlatform: 5
-          shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
+          shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
           passType: 8
           passId: 1
-          subShaderIndex: 0
+          subShaderIndex: 1
           upToDate: 0
           keywords:
-          - _ALPHABLEND_ON
           - _
         - shaderCompilerPlatform: 9
-          shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
+          shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
           passType: 8
           passId: 1
-          subShaderIndex: 0
+          subShaderIndex: 1
           upToDate: 0
           keywords:
-          - _ALPHABLEND_ON
-          - _
-        - shaderCompilerPlatform: 5
-          shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-          passType: 8
-          passId: 1
-          subShaderIndex: 0
-          upToDate: 0
-          keywords:
-          - _ALPHABLEND_ON
-          - _CFXR_DISSOLVE
-          - _CFXR_DITHERED_SHADOWS_ON
-          - _
-        - shaderCompilerPlatform: 9
-          shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-          passType: 8
-          passId: 1
-          subShaderIndex: 0
-          upToDate: 0
-          keywords:
-          - _ALPHABLEND_ON
-          - _CFXR_DISSOLVE
-          - _CFXR_DITHERED_SHADOWS_ON
           - _
         CompilationErrors: []
         HasDepthReader: 0
         Id: 1
-        SubShaderIndex: 0
+        SubShaderIndex: 1
         SerializedObjectId: 1
         Tags:
         - Key: IGNOREPROJECTOR
@@ -2600,7 +2472,7 @@ MonoBehaviour:
           pass: 
         GrabPassTextureName: 
         PlatformMask: -1
-      Shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
+      Shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
       Tags:
       - Key: IGNOREPROJECTOR
         Value: true
@@ -2610,145 +2482,129 @@ MonoBehaviour:
         Value: Transparent
       - Key: RenderType
         Value: Transparent
-    Shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-    ShaderPath: Assets/_Game/Plugins/Cartoon FX Remaster/CFXR Assets/Shaders/CFXR
-      Particle Ubershader.cfxrshader
+    Shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+    ShaderPath: Assets/_Game/Plugins/JMO Assets/Cartoon FX Remaster/CFXR Assets/Shaders/Ubershader.shader
     ShaderDefinedKeywords:
+    - __
+    - FOG_LINEAR
     - FOG_EXP
     - FOG_EXP2
-    - FOG_LINEAR
-    - _ALPHABLEND_ON
-    - _ALPHAMODULATE_ON
-    - _ALPHAPREMULTIPLY_ON
-    - _ALPHATEST_ON
-    - _CFXR_ADDITIVE
+    - _
     - _CFXR_DISSOLVE
-    - _CFXR_EDGE_FADING
+    - _CFXR_SECONDCOLOR_LERP
     - _CFXR_FONT_COLORS
-    - _CFXR_LIGHTING_ALL
-    - _CFXR_LIGHTING_BACK
+    - _CFXR_EDGE_FADING
     - _CFXR_LIGHTING_DIRECT
     - _CFXR_LIGHTING_INDIRECT
+    - _CFXR_LIGHTING_ALL
     - _CFXR_LIGHTING_WPOS_OFFSET
-    - _CFXR_OVERLAYTEX_1X
-    - _CFXR_OVERLAYTEX_2X
-    - _CFXR_SECONDCOLOR_LERP
-    - _CFXR_UV_DISTORTION
+    - _CFXR_LIGHTING_BACK
+    - _NORMALMAP
     - _EMISSION
     - _FADING_ON
-    - _FLIPBOOK_BLENDING
-    - _NORMALMAP
-    - SHADOWS_DEPTH
-    - _CFXR_DITHERED_SHADOWS_CUSTOMTEXTURE
     - _CFXR_DITHERED_SHADOWS_ON
-    - SOFTPARTICLES_ON
-    - STEREO_CUBEMAP_RENDER_ON
-    - STEREO_INSTANCING_ON
-    - STEREO_MULTIVIEW_ON
-    - UNITY_SINGLE_PASS_STEREO
-    - __
-    - _
+    - _CFXR_DITHERED_SHADOWS_CUSTOMTEXTURE
+    - SHADOWS_DEPTH
     - SHADOWS_CUBE
+    - SOFTPARTICLES_ON
     fallbackShader: {fileID: 0}
     CompilationErrors: []
     Variants:
     - shaderCompilerPlatform: 5
-      shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-      passType: 4
+      shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+      passType: 13
       passId: 0
       subShaderIndex: 0
       upToDate: 0
       keywords: []
     - shaderCompilerPlatform: 9
-      shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-      passType: 4
+      shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+      passType: 13
       passId: 0
       subShaderIndex: 0
       upToDate: 0
       keywords: []
     - shaderCompilerPlatform: 5
-      shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-      passType: 4
+      shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+      passType: 13
       passId: 0
       subShaderIndex: 0
       upToDate: 0
       keywords:
-      - _ALPHABLEND_ON
       - _FADING_ON
       - _
     - shaderCompilerPlatform: 9
-      shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-      passType: 4
+      shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+      passType: 13
       passId: 0
       subShaderIndex: 0
       upToDate: 0
       keywords:
-      - _ALPHABLEND_ON
-      - _FADING_ON
-      - _
-    - shaderCompilerPlatform: 5
-      shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-      passType: 4
-      passId: 0
-      subShaderIndex: 0
-      upToDate: 0
-      keywords:
-      - _ALPHABLEND_ON
-      - _CFXR_DISSOLVE
-      - _CFXR_SECONDCOLOR_LERP
-      - _FADING_ON
-      - _
-    - shaderCompilerPlatform: 9
-      shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-      passType: 4
-      passId: 0
-      subShaderIndex: 0
-      upToDate: 0
-      keywords:
-      - _ALPHABLEND_ON
-      - _CFXR_DISSOLVE
-      - _CFXR_SECONDCOLOR_LERP
       - _FADING_ON
       - _
     - shaderCompilerPlatform: 5
-      shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
+      shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
       passType: 8
-      passId: 1
+      passId: 2
       subShaderIndex: 0
       upToDate: 0
       keywords:
-      - _ALPHABLEND_ON
       - _
     - shaderCompilerPlatform: 9
-      shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
+      shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
       passType: 8
-      passId: 1
+      passId: 2
       subShaderIndex: 0
       upToDate: 0
       keywords:
-      - _ALPHABLEND_ON
       - _
     - shaderCompilerPlatform: 5
-      shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-      passType: 8
-      passId: 1
-      subShaderIndex: 0
+      shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+      passType: 4
+      passId: 0
+      subShaderIndex: 1
+      upToDate: 0
+      keywords: []
+    - shaderCompilerPlatform: 9
+      shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+      passType: 4
+      passId: 0
+      subShaderIndex: 1
+      upToDate: 0
+      keywords: []
+    - shaderCompilerPlatform: 5
+      shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+      passType: 4
+      passId: 0
+      subShaderIndex: 1
       upToDate: 0
       keywords:
-      - _ALPHABLEND_ON
-      - _CFXR_DISSOLVE
-      - _CFXR_DITHERED_SHADOWS_ON
+      - _FADING_ON
       - _
     - shaderCompilerPlatform: 9
-      shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
-      passType: 8
-      passId: 1
-      subShaderIndex: 0
+      shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+      passType: 4
+      passId: 0
+      subShaderIndex: 1
       upToDate: 0
       keywords:
-      - _ALPHABLEND_ON
-      - _CFXR_DISSOLVE
-      - _CFXR_DITHERED_SHADOWS_ON
+      - _FADING_ON
+      - _
+    - shaderCompilerPlatform: 5
+      shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+      passType: 8
+      passId: 1
+      subShaderIndex: 1
+      upToDate: 0
+      keywords:
+      - _
+    - shaderCompilerPlatform: 9
+      shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
+      passType: 8
+      passId: 1
+      subShaderIndex: 1
+      upToDate: 0
+      keywords:
       - _
   - ParsedSubShaders:
     - Index: 0
@@ -22254,13 +22110,13 @@ MonoBehaviour:
       upToDate: 0
       keywords: []
   _modifiedShaders: []
-  invalidShaders: 1
+  invalidShaders: 0
   _sceneLightData:
     PointLightCount: 0
     SpotLightCount: 0
-    DirectionalLightCount: 2
-    LightmapOn: 1
-    DirlightmapCombined: 1
+    DirectionalLightCount: 0
+    LightmapOn: 0
+    DirlightmapCombined: 0
     DirectionalCookieExists: 0
     PointCookieExists: 0
     SpotCookieExists: 0

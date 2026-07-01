@@ -409,7 +409,7 @@ Shader "Cartoon FX/Remaster/Particle Ubershader"
 
 				#define PASS_SHADOW_CASTER
 				#define CFXR_UBERSHADER
-				#include "CFXR_PASSES.cginc"
+				#include "Assets/_Game/Plugins/JMO Assets/Cartoon FX Remaster/CFXR Assets/Shaders/CFXR_PASSES.cginc"
 
 				ENDCG
 			}

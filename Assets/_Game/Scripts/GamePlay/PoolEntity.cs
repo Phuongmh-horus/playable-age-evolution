@@ -36,16 +36,10 @@ namespace GamePlay.Entities
         /// <summary>
         /// Trả entity về pool.
         /// </summary>
-        public void Despawn()
+        public virtual void Despawn()
         {
             PoolSystem.Despawn(this);
         }
 
-        // Backward compatibility
-        [System.Obsolete("Use New() instead.")]
-        public void OnSpawn() => New();
-
-        [System.Obsolete("Use Free() instead.")]
-        public void OnDespawn() => Free();
     }
 }

@@ -283,7 +283,8 @@ namespace GamePlay.Items
             }
 
             if (selected == null)
-            {                // Phase 3: tip RootAnimTrans 90° then apply config
+            {
+                // Phase 3: tip RootAnimTrans 90° then apply config
                 yield return StartCoroutine(Phase3());
                 EndOfPhase();
                 yield break;
