@@ -6,6 +6,8 @@ namespace GamePlay.Effects
     public class DebrisBlock : MonoBehaviour
     {
         private static readonly int ColorProp = Shader.PropertyToID("_Color");
+        private static readonly System.Collections.Generic.List<DebrisBlock> s_activeBlocks =
+            new System.Collections.Generic.List<DebrisBlock>(64);
 
         public MeshRenderer meshRenderer;
 
@@ -18,8 +20,42 @@ namespace GamePlay.Effects
         private Vector3 _startPosition;
         private bool _hasBounced;
 
-        private Coroutine _routine;
         private MaterialPropertyBlock _propBlock;
+        private bool _simulating;
+        private bool _registeredForTick;
+        private Vector3 _currentVelocity;
+        private Vector3 _currentPosition;
+        private float _elapsedTime;
+
+        public static void TickActiveBlocks(float dt)
+        {
+            if (s_activeBlocks.Count == 0) return;
+
+            for (int i = s_activeBlocks.Count - 1; i >= 0; i--)
+            {
+                var block = s_activeBlocks[i];
+                if (block == null || !block._simulating || !block.gameObject.activeInHierarchy)
+                {
+                    if (block != null) block._registeredForTick = false;
+                    RemoveAtSwapBack(i);
+                    continue;
+                }
+
+                if (block.Step(dt))
+                {
+                    continue;
+                }
+
+                block._registeredForTick = false;
+                RemoveAtSwapBack(i);
+            }
+        }
+
+        public static void ClearActiveBlocks()
+        {
+            s_activeBlocks.Clear();
+            s_activeBlocks.TrimExcess();
+        }
 
         public void SetColor(Color color)
         {
@@ -37,8 +73,7 @@ namespace GamePlay.Effects
             _lifetime = Mathf.Max(0.01f, lifetime);
             _hasBounced = false;
             _startPosition = transform.position;
-
-            StopRoutine();
+            _elapsedTime = 0f;
 
             _angularVelocity = new Vector3(
                 Random.Range(-360f, 360f),
@@ -46,70 +81,84 @@ namespace GamePlay.Effects
                 Random.Range(-360f, 360f)
             );
 
-            _routine = StartCoroutine(PhysicsRoutine());
+            _currentVelocity = _initialVelocity;
+            _currentPosition = _startPosition;
+            _simulating = true;
+            RegisterActiveBlock();
         }
 
-        private System.Collections.IEnumerator PhysicsRoutine()
+        private bool Step(float dt)
         {
-            float elapsedTime = 0f;
-            Vector3 currentVelocity = _initialVelocity;
-            Vector3 currentPosition = _startPosition;
-
-            while (elapsedTime < _lifetime)
+            if (dt <= 0f)
             {
-                float dt = Time.deltaTime;
-                elapsedTime += dt;
+                dt = Time.unscaledDeltaTime;
+            }
 
-                currentVelocity.y -= _gravity * dt;
-                currentPosition += currentVelocity * dt;
+            _elapsedTime += dt;
 
-                // ground collision only when x in [-7, 7] (giữ logic gốc)
-                bool isWithinXRange = currentPosition.x >= -7f && currentPosition.x <= 7f;
+            _currentVelocity.y -= _gravity * dt;
+            _currentPosition += _currentVelocity * dt;
 
-                if (currentPosition.y <= 0f && isWithinXRange)
+            bool isWithinXRange = _currentPosition.x >= -7f && _currentPosition.x <= 7f;
+            if (_currentPosition.y <= 0f && isWithinXRange)
+            {
+                if (!_hasBounced)
                 {
-                    if (!_hasBounced)
-                    {
-                        currentVelocity.y = Mathf.Abs(currentVelocity.y) * _bounceMultiplier;
-                        currentVelocity.x *= _bounceMultiplier;
-                        currentVelocity.z *= _bounceMultiplier;
-                        _hasBounced = true;
-                        currentPosition.y = 0f;
-                    }
-                    else
-                    {
-                        currentVelocity = Vector3.zero;
-                        currentPosition.y = 0f;
-                    }
+                    _currentVelocity.y = Mathf.Abs(_currentVelocity.y) * _bounceMultiplier;
+                    _currentVelocity.x *= _bounceMultiplier;
+                    _currentVelocity.z *= _bounceMultiplier;
+                    _hasBounced = true;
+                    _currentPosition.y = 0f;
                 }
-
-                transform.position = currentPosition;
-                transform.Rotate(_angularVelocity * dt, Space.Self);
-
-                yield return null;
+                else
+                {
+                    _currentVelocity = Vector3.zero;
+                    _currentPosition.y = 0f;
+                }
             }
 
-            _routine = null;
+            transform.position = _currentPosition;
+            transform.Rotate(_angularVelocity * dt, Space.Self);
+
+            if (_elapsedTime < _lifetime)
+            {
+                return true;
+            }
+
+            _simulating = false;
             gameObject.SetActive(false);
+            return false;
         }
 
-        private void StopRoutine()
+        private void StopSimulation()
         {
-            if (_routine != null)
-            {
-                StopCoroutine(_routine);
-                _routine = null;
-            }
+            _simulating = false;
         }
 
         private void OnDisable()
         {
-            StopRoutine();
+            StopSimulation();
         }
 
         private void OnDestroy()
         {
-            StopRoutine();
+            StopSimulation();
+        }
+
+        private void RegisterActiveBlock()
+        {
+            if (_registeredForTick) return;
+            _registeredForTick = true;
+            s_activeBlocks.Add(this);
+        }
+
+        private static void RemoveAtSwapBack(int index)
+        {
+            int last = s_activeBlocks.Count - 1;
+            if (index < 0 || index > last) return;
+
+            s_activeBlocks[index] = s_activeBlocks[last];
+            s_activeBlocks.RemoveAt(last);
         }
     }
 }

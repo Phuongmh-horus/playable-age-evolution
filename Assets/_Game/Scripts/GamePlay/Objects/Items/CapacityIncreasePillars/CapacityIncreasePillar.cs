@@ -1,16 +1,13 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using GamePlay.CollisionSystems;
 using GamePlay.CombatSystems;
 using GamePlay.ComponentSystems;
 using GamePlay.Items;
-using Pools;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 #if UNITY_EDITOR
-using UnityEditor;
 #endif
 
 public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
@@ -24,7 +21,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     [Header("Brick Fall Trigger")]
     [SerializeField] private Transform bricksRoot;
     [SerializeField] private int bricksPerDamage = 1;
-    [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("halveBricksPerDamage")]
+    [SerializeField, FormerlySerializedAs("halveBricksPerDamage")]
     private bool reduceBricksPerDamage = false;
     [SerializeField] private int maxVisualBricksPerHit = 8;
     [SerializeField] private int maxBricksInFlight = 28;
@@ -46,9 +43,16 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     [SerializeField] private float scaleUpDuration = 0.1f;
     [SerializeField] private float scaleDownDuration = 0.2f;
 
+    [Header("Despawn Scale FX")]
+    [SerializeField] private bool ensureDespawnScaleEffect = true;
+    [SerializeField, Min(1f)] private float despawnScaleMultiplier = 1.08f;
+    [SerializeField, Min(0.01f)] private float despawnExpandDuration = 0.06f;
+    [SerializeField, Min(0.01f)] private float despawnShrinkDuration = 0.12f;
+
     [Header("Hit Fly Text")]
     [SerializeField] private HitTextFlyEffect hitTextFlyEffect;
     [SerializeField] private HitComponent hitComponent;
+    [SerializeField] private EffectType nonWheelHitEffectType = EffectType.Hit;
 
     [Header("Chain")]
     [SerializeField] private bool isChainedPillar = false;
@@ -68,14 +72,19 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     private int _bricksInFlight;
     private int _bricksReachedCapacity;
     private int _pendingCapacityGain;
+    private int _pendingDeliveredEventGain;
     private int _inFlightCapacityGain;
     private bool _ignoreBrickCallbacks;
     private float _nextVisualSpawnTime;
     private bool _warnedMissingChain;
+    private int _lastHitFxFrame = -1;
     private readonly StatModifierCapacityData _capacityGainData = new StatModifierCapacityData();
+    private readonly List<Stack<BrickLayer>> _replacementLayerPools = new List<Stack<BrickLayer>>(8);
 
     private void Awake()
     {
+        EnsureDespawnScaleEffect();
+
         if (_entityType == GamePlay.Entities.EntityType.None || _entityType == GamePlay.Entities.EntityType.Item)
         {
             _entityType = GamePlay.Entities.EntityType.ResourceTower;
@@ -88,6 +97,8 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     private void Start()
     {
         _nextReplacementIndex = 0;
+        EnsureReplacementLayerPools();
+        _lastHitFxFrame = -1;
 
         SetupChainFromData();
 
@@ -102,6 +113,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         _bricksInFlight = 0;
         _bricksReachedCapacity = 0;
         _pendingCapacityGain = 0;
+        _pendingDeliveredEventGain = 0;
         _inFlightCapacityGain = 0;
         _ignoreBrickCallbacks = false;
         _nextVisualSpawnTime = 0f;
@@ -110,11 +122,13 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     private void OnEnable()
     {
         _ignoreBrickCallbacks = false;
+        _lastHitFxFrame = -1;
     }
 
     public override void Initialize()
     {
         _entityType = GamePlay.Entities.EntityType.ResourceTower;
+        _lastHitFxFrame = -1;
 
         var hitComp = hitComponent;
         if (hitComp != null)
@@ -161,6 +175,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         _bricksInFlight = 0;
         _bricksReachedCapacity = 0;
         _pendingCapacityGain = 0;
+        _pendingDeliveredEventGain = 0;
         _inFlightCapacityGain = 0;
         _ignoreBrickCallbacks = false;
         _nextVisualSpawnTime = 0f;
@@ -176,19 +191,19 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     private void PrepareInitialBrickLayer()
     {
         _nextReplacementIndex = 0;
+        EnsureReplacementLayerPools();
 
         if (brickLayer != null)
         {
-            brickLayer.ResetLayer();
-            if (Application.isPlaying) Destroy(brickLayer.gameObject);
-            else DestroyImmediate(brickLayer.gameObject);
+            brickLayer.ResetLayer(forceResetFlying: true);
+            ReturnLayerToPool(brickLayer, 0);
             brickLayer = null;
         }
 
         if (replacementLayerPrefabs != null && replacementLayerPrefabs.Count > 0
         && replacementLayerPrefabs[0] != null)
         {
-            brickLayer = Instantiate(replacementLayerPrefabs[0], bricksRoot);
+            brickLayer = GetLayerFromPool(0);
             brickLayer.transform.localPosition = Vector3.zero;
             brickLayer.transform.localRotation = Quaternion.identity;
             brickLayer.transform.localScale = Vector3.one;
@@ -211,6 +226,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
             return;
         }
 
+        PlayNonWheelHitEffect();
         Pack.Healable?.TakeDamage(source);
 
         if (brickLayer == null) return;
@@ -229,7 +245,6 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
             return;
         }
 
-        PlayScalePulse();
         base.HandleWheelCollision();
     }
 
@@ -239,15 +254,31 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
 
         chain.ApplyDamage();
         hitTextFlyEffect?.OnHit(Mathf.Max(1, shownDamage));
+        PlayNonWheelHitEffect();
         if (Data != null)
             Data.Armor = Mathf.Max(0, chain.RemainingHealth);
 
         if (chain.RemainingHealth < 1)
         {
             chain.PlayBreakAnimation();
-            Pack.Effector.PlayEffect(EffectType.Break);
             isChainedPillar = false;
         }
+    }
+
+    private void PlayNonWheelHitEffect()
+    {
+        if (nonWheelHitEffectType == EffectType.None)
+        {
+            return;
+        }
+
+        if (_lastHitFxFrame == Time.frameCount)
+        {
+            return;
+        }
+
+        _lastHitFxFrame = Time.frameCount;
+        Pack.Effector?.PlayEffect(nonWheelHitEffectType, transform.position + transform.up * 2.7f + transform.forward * -2.5f, Quaternion.identity, transform);
     }
 
     private void SetupChainFromData()
@@ -328,7 +359,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         if (spawnInterval > 0f && Time.time < _nextVisualSpawnTime)
         {
             QueueCapacityGain(logicalCapacity);
-            OnCapacityBrickDelivered?.Invoke(logicalCapacity);
+            QueueDeliveredEvent(logicalCapacity);
             return;
         }
 
@@ -382,7 +413,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         if (remainingCapacity > 0)
         {
             QueueCapacityGain(remainingCapacity);
-            OnCapacityBrickDelivered?.Invoke(remainingCapacity);
+            QueueDeliveredEvent(remainingCapacity);
         }
 
         // Safety: if no visual brick was actually spawned, flush immediately so reward is never delayed.
@@ -397,6 +428,17 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         _scaleStage = 1;
         _scaleTimer = 0f;
         _baseScale = transform.localScale;
+    }
+
+    private void StopScalePulse()
+    {
+        _scaleStage = 0;
+        _scaleTimer = 0f;
+
+        if (_originalScale != Vector3.zero)
+        {
+            transform.localScale = _originalScale;
+        }
     }
 
     private void Update()
@@ -435,12 +477,14 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
 
         // Capacity updates are batched once per frame to reduce heavy UI/event churn on Luna.
         FlushQueuedCapacityGain();
+        FlushDeliveredEvent();
     }
 
     private void OnDisable()
     {
         _ignoreBrickCallbacks = false;
         FlushQueuedCapacityGain();
+        FlushDeliveredEvent();
     }
 
     private void OnBrickReachedCapacity(int gained)
@@ -449,8 +493,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         _inFlightCapacityGain = Mathf.Max(0, _inFlightCapacityGain - Mathf.Max(1, gained));
         _bricksReachedCapacity++;
         QueueCapacityGain(gained);
-
-        OnCapacityBrickDelivered?.Invoke(gained);
+        QueueDeliveredEvent(gained);
     }
 
     private void QueueCapacityGain(int gained)
@@ -477,13 +520,36 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         ApplyCapacityGain(gain);
     }
 
+    private void QueueDeliveredEvent(int gained)
+    {
+        _pendingDeliveredEventGain += Mathf.Max(1, gained);
+        if (!isActiveAndEnabled)
+        {
+            FlushDeliveredEvent();
+        }
+    }
+
+    private void FlushDeliveredEvent()
+    {
+        if (_pendingDeliveredEventGain <= 0) return;
+        int gain = _pendingDeliveredEventGain;
+        _pendingDeliveredEventGain = 0;
+        OnCapacityBrickDelivered?.Invoke(gain);
+    }
+
     private void ApplyCapacityGain(int gained)
     {
         if (GameplayManager.Instance == null) return;
 
         if (_brickFallSettings != null && _brickFallSettings.CapacityData != null)
         {
-            _capacityGainData.Type = _brickFallSettings.CapacityData.Type;
+            var rewardType = _brickFallSettings.CapacityData.Type;
+            if (rewardType != StatType.EvolutionPoint)
+            {
+                rewardType = StatType.EvolutionPoint;
+            }
+
+            _capacityGainData.Type = rewardType;
             _capacityGainData.Value = Mathf.Max(1, gained);
             _capacityGainData.Armor = 0;
             GameplayManager.Instance.ChangeStatModifierData(_capacityGainData);
@@ -503,10 +569,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         {
             finishedLayer.isActivated = true;
             finishedLayer.isCached = true;
-            if (Application.isPlaying)
-                Destroy(finishedLayer.gameObject, Mathf.Max(0f, layerReturnDelay));
-            else
-                DestroyImmediate(finishedLayer.gameObject);
+            ReturnLayerToPool(finishedLayer, layerIndex);
         }
 
         if (replacementLayerPrefabs == null || replacementLayerPrefabs.Count == 0) return;
@@ -515,7 +578,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         if (_nextReplacementIndex >= replacementLayerPrefabs.Count)
             _nextReplacementIndex = replacementLayerPrefabs.Count - 1;
 
-        var newLayer = Instantiate(replacementLayerPrefabs[_nextReplacementIndex], bricksRoot);
+        var newLayer = GetLayerFromPool(_nextReplacementIndex);
         newLayer.transform.localPosition = Vector3.zero;
         newLayer.transform.localRotation = Quaternion.identity;
         newLayer.transform.localScale = bricksRoot.localScale;
@@ -534,6 +597,62 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         _currentBrickIndex = newLayer.bricks != null ? newLayer.bricks.Count - 1 : 0;
     }
 
+    private void EnsureReplacementLayerPools()
+    {
+        int targetCount = replacementLayerPrefabs != null ? replacementLayerPrefabs.Count : 0;
+        while (_replacementLayerPools.Count < targetCount)
+        {
+            _replacementLayerPools.Add(new Stack<BrickLayer>(2));
+        }
+    }
+
+    private BrickLayer GetLayerFromPool(int prefabIndex)
+    {
+        EnsureReplacementLayerPools();
+        if (replacementLayerPrefabs == null || prefabIndex < 0 || prefabIndex >= replacementLayerPrefabs.Count)
+            return null;
+
+        var stack = _replacementLayerPools[prefabIndex];
+        BrickLayer layer = null;
+        while (stack.Count > 0 && layer == null)
+        {
+            layer = stack.Pop();
+        }
+
+        if (layer == null)
+        {
+            var prefab = replacementLayerPrefabs[prefabIndex];
+            if (prefab == null) return null;
+            layer = Instantiate(prefab, bricksRoot);
+        }
+        else
+        {
+            layer.transform.SetParent(bricksRoot, false);
+            layer.gameObject.SetActive(true);
+        }
+
+        layer.ResetLayer();
+        layer.isCached = false;
+        layer.isActivated = true;
+        return layer;
+    }
+
+    private void ReturnLayerToPool(BrickLayer layer, int poolIndexHint)
+    {
+        if (layer == null)
+            return;
+
+        layer.ResetLayer(forceResetFlying: false);
+        layer.isActivated = false;
+        layer.isCached = true;
+        layer.gameObject.SetActive(false);
+        layer.transform.SetParent(bricksRoot, false);
+
+        EnsureReplacementLayerPools();
+        int safeIndex = Mathf.Clamp(poolIndexHint, 0, Mathf.Max(0, _replacementLayerPools.Count - 1));
+        _replacementLayerPools[safeIndex].Push(layer);
+    }
+
     private void EnsureHitTextEffect(bool allowAddRuntime)
     {
         if (hitTextFlyEffect != null) return;
@@ -542,8 +661,32 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
             hitTextFlyEffect = gameObject.AddComponent<HitTextFlyEffect>();
     }
 
+    private void EnsureDespawnScaleEffect()
+    {
+        if (!ensureDespawnScaleEffect) return;
+
+        if (deathScaleEffect == null)
+        {
+            deathScaleEffect = GetComponent<DeathScaleEffect>();
+        }
+
+        if (deathScaleEffect == null)
+        {
+            deathScaleEffect = gameObject.AddComponent<DeathScaleEffect>();
+        }
+
+        if (deathScaleEffect.Transform == null)
+        {
+            deathScaleEffect.Transform = transform;
+        }
+
+        deathScaleEffect.Configure(despawnScaleMultiplier, despawnExpandDuration, despawnShrinkDuration);
+    }
+
     protected override void DespawnInterval()
     {
+        StopScalePulse();
+        EnsureDespawnScaleEffect();
         base.DespawnInterval();
     }
 

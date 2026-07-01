@@ -105,20 +105,11 @@ public static class PoolSystem
         {
             var root = GetOrCreateRoot();
             var poolName = $"[Pool]_{prefab.name}";
-            Transform existing = null;
-            if (root != null)
-            {
-                var existingGo = GameObject.Find(poolName);
-                if (existingGo != null)
-                {
-                    existing = existingGo.transform;
-                }
-            }
 
             pool = new Pool
             {
                 PrefabComponent = prefab,
-                Root = existing != null ? existing : new GameObject(poolName).transform
+                Root = new GameObject(poolName).transform
             };
             if (root != null && pool.Root.parent != root)
             {
@@ -188,11 +179,7 @@ public static class PoolSystem
     {
         if (_root != null) return _root;
 
-        var rootGo = GameObject.Find(RootName);
-        if (rootGo == null)
-        {
-            rootGo = new GameObject(RootName);
-        }
+        var rootGo = new GameObject(RootName);
         _root = rootGo.transform;
         return _root;
     }

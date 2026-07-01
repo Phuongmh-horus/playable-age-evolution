@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: BrickFallSettings
   m_EditorClassIdentifier: 
   bounceOnGroundDuration: 0.3
-  bounceCount: 1
-  bounceHeight: 0.2
-  bounceDamping: 0.8
+  bounceCount: 2
+  bounceHeight: 0.4
+  bounceDamping: 0.6
   horizontalDistance: 3
   fallArcHeight: 1.5
   groundY: 0
-  launchDistanceMultiplier: 1
+  launchDistanceMultiplier: 0.8
   maxPillarHeight: 10
   minDistanceRatio: 0.3
   maxDistanceRatio: 1
@@ -27,13 +27,13 @@ MonoBehaviour:
   tiltSpeedRange: {x: 120, y: 220}
   spinSpeedRange: {x: 60, y: 140}
   randomizeTiltDirection: 0
-  flyDuration: 0.2
+  flyDuration: 0.35
   flyArcHeight: 2
   flyScaleDownDuration: 0.4
   flyDurationOffset: 0.1
   capacityPerBrick: 1
   capacityData:
-    Type: 5
+    Type: 6
     Value: 1
     Armor: 0
-  totalMotionDuration: 1.0532833
+  totalMotionDuration: 1.2032833

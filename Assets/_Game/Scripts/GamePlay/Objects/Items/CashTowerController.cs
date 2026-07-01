@@ -54,6 +54,9 @@ namespace GamePlay.Items
         [SerializeField] private AudioClipName destroySfx;
         [SerializeField] private AudioClipName hitByWheelSfx;
 
+        [Header("Hit Effect")]
+        [SerializeField] private EffectType nonWheelHitEffectType = EffectType.Break;
+
         [Header("Money Drop")]
         [SerializeField] private Transform moneyRoot;
         [SerializeField] private float moneyDropImpulse = 1.5f;
@@ -81,6 +84,9 @@ namespace GamePlay.Items
         private readonly List<int> _cachedColorPropertyIds = new List<int>(16);
         private MaterialPropertyBlock _colorMpb;
         private bool _warnedMissingHitComponentRuntime;
+        private int _lastShownCurrentHp = int.MinValue;
+        private int _lastShownMaxHp = int.MinValue;
+        private int _lastNonWheelHitFxFrame = -1;
 
 #if UNITY_EDITOR
         protected override void OnValidate()
@@ -132,6 +138,7 @@ namespace GamePlay.Items
             }
 
             _deathHandled = false;
+            _lastNonWheelHitFxFrame = -1;
             if (hitTextFlyEffect != null)
                 hitTextFlyEffect.enabled = true;
 
@@ -212,8 +219,16 @@ namespace GamePlay.Items
 
         private void HandleHealthChanged(int current, int max)
         {
-            if (currentHpText != null) currentHpText.text = TextUtility.ToShortNumberString(current);
-            if (maxHpText != null) maxHpText.text = TextUtility.ToShortNumberString(max);
+            if (current == _lastShownCurrentHp && max == _lastShownMaxHp) return;
+
+            if (current != _lastShownCurrentHp && currentHpText != null)
+                currentHpText.text = TextUtility.ToShortNumberString(current);
+
+            if (max != _lastShownMaxHp && maxHpText != null)
+                maxHpText.text = TextUtility.ToShortNumberString(max);
+
+            _lastShownCurrentHp = current;
+            _lastShownMaxHp = max;
         }
 
         protected override void HandleHealthChange(int current, int max)
@@ -221,14 +236,13 @@ namespace GamePlay.Items
             if (current > 0 || _deathHandled) return;
 
             _deathHandled = true;
-            Debug.Log($"[CashTowerController] Tower destroyed. Current HP: {current}/{max}", this);
             HandleDead();
-            Debug.Log($"[CashTowerController] Calling DespawnInterval after death handling.", this);
-            DespawnInterval();  
+            DespawnInterval();
         }
 
         protected override void HandleNonWheelCollision(IAttacker source)
         {
+            PlayNonWheelHitEffect();
             base.HandleNonWheelCollision(source);
             PlayScalePulse();
 
@@ -236,11 +250,18 @@ namespace GamePlay.Items
             if (!_deathHandled && healthComponent != null && healthComponent.CurrentHealth <= 0)
             {
                 _deathHandled = true;
-                Debug.Log($"[CashTowerController] Tower destroyed. Current HP: Unknow", this);
                 HandleDead();
-                Debug.Log($"[CashTowerController] Calling DespawnInterval after death handling.", this);
                 DespawnInterval();
             }
+        }
+
+        private void PlayNonWheelHitEffect()
+        {
+            if (nonWheelHitEffectType == EffectType.None) return;
+            if (_lastNonWheelHitFxFrame == Time.frameCount) return;
+
+            _lastNonWheelHitFxFrame = Time.frameCount;
+            Pack.Effector?.PlayEffect(nonWheelHitEffectType, transform.position + transform.up * 2.2f + transform.forward * -1f, Quaternion.identity, transform);
         }
 
         private void HandleDead()
@@ -409,7 +430,19 @@ namespace GamePlay.Items
                 t.gameObject.SetActive(true);
 
                 var rb = t.GetComponent<Rigidbody>();
-                if (rb != null) Destroy(rb);
+                if (rb != null)
+                {
+                    rb.velocity = Vector3.zero;
+                    rb.angularVelocity = Vector3.zero;
+                    rb.isKinematic = true;
+                    rb.useGravity = false;
+                }
+
+                var col = t.GetComponent<Collider>();
+                if (col != null)
+                {
+                    col.enabled = false;
+                }
 
                 var currency = existingCurrency != null ? existingCurrency : t.gameObject.AddComponent<CurrencyDropItem>();
 
@@ -449,7 +482,7 @@ namespace GamePlay.Items
         {
             if (towerVisualRoot == null)
                 towerVisualRoot = transform.Find("Tower") ?? transform;
-                
+
             if (towerVisualRoot == null)
                 return;
 

@@ -71,13 +71,19 @@ public class SoundManager : MonoSingleton<SoundManager>
     }
 
     private bool _isLoopRandomBGM;
+    private float _nextBgmCheckTime;
+    private const float BgmPollInterval = 0.2f;
 
     private void Update()
     {
+        if (!_isLoopRandomBGM) return;
         if (backgroundMusics == null || backgroundMusics.Count <= 0)
         {
             return;
         }
+        if (Time.unscaledTime < _nextBgmCheckTime) return;
+        _nextBgmCheckTime = Time.unscaledTime + BgmPollInterval;
+
         if (_isLoopRandomBGM && !bgMusicSource.isPlaying)
         {
             AudioClip clip = RandomBGM();
@@ -173,6 +179,18 @@ public class SoundManager : MonoSingleton<SoundManager>
 
         if (!TryResolveSfx(clipName, out var clipToPlay, out var volume)) return;
         PlayOneShot(clipToPlay, volume);
+    }
+
+    public bool TryPlayOneShot(AudioClipName clipName)
+    {
+        if (clipName != AudioClipName.None &&
+            TryResolveSfx(clipName, out var primaryClip, out var primaryVolume))
+        {
+            PlayOneShot(primaryClip, primaryVolume);
+            return true;
+        }
+
+        return false;
     }
 
     public void StopOneShot()

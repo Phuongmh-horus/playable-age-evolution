@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using GamePlay.ComponentSystems;
 
 public class UICapacityBar : MonoBehaviour
 {
@@ -29,8 +30,9 @@ public class UICapacityBar : MonoBehaviour
     [SerializeField] private float vfxBatchWindow = 0.06f;
     [SerializeField] private bool enableVfx = false;
 
-    [Header("Sound Effects")]
-    [SerializeField] private AudioClipName levelUpSfx = AudioClipName.None;
+    [Header("Upgrade Feedback")]
+    [SerializeField] private EffectComponent upgradeEffectComponent;
+    [SerializeField] private AudioClipName fallbackUpgradeSfx = AudioClipName.SFX_Ingame_Capacity_LevelUp;
 
     private int _previousLevel = -1;
     private int _previousPoints = -1;
@@ -54,10 +56,25 @@ public class UICapacityBar : MonoBehaviour
     private bool _warnedMissingEvolutionConfig;
     private bool _warnedInvalidPointsRequired;
     private bool _warnedMissingVfxSprite;
+    private GamePlayVariable _cachedGamePlayVariable;
+    private EraDataSO _cachedEraConfig;
+    private readonly System.Collections.Generic.Stack<Image> _vfxImagePool = new System.Collections.Generic.Stack<Image>(16);
+    private readonly System.Collections.Generic.Dictionary<float, WaitForSeconds> _waitCache = new System.Collections.Generic.Dictionary<float, WaitForSeconds>(8);
+    private struct ActiveVfxSprite
+    {
+        public Image Image;
+        public Vector3 StartScale;
+        public Vector3 EndScale;
+        public Color StartColor;
+        public float Duration;
+        public float Elapsed;
+    }
+    private readonly System.Collections.Generic.List<ActiveVfxSprite> _activeVfxSprites = new System.Collections.Generic.List<ActiveVfxSprite>(32);
 
     private void Awake()
     {
         if (canvas == null) canvas = GetComponentInParent<Canvas>();
+        ResolveUpgradeEffectComponent();
     }
 
     private void OnEnable()
@@ -78,6 +95,9 @@ public class UICapacityBar : MonoBehaviour
 
     private void LateUpdate()
     {
+        TickVfxSprites(Time.unscaledDeltaTime);
+
+        if (!GameplayManager.IsGameStarted) return;
         if (Time.unscaledTime - _lastFallbackPollTime < FALLBACK_POLL_INTERVAL) return;
         _lastFallbackPollTime = Time.unscaledTime;
 
@@ -132,7 +152,7 @@ public class UICapacityBar : MonoBehaviour
 
     private IEnumerator DelayedUpdate(float waitTime)
     {
-        yield return new WaitForSeconds(waitTime);
+        yield return GetWait(waitTime);
         _updateCoroutine = null;
         UpdateData();
         _lastUpdateTime = Time.time;
@@ -223,6 +243,11 @@ public class UICapacityBar : MonoBehaviour
                 currentLevel.text = currentCapacity.ToString();
                 nextLevel.text = nextCapacity.ToString();
 
+                if (!_isFirstSetup && currentCapacity > _previousLevel)
+                {
+                    TriggerUpgradeFeedback();
+                }
+
                 if (_isFirstSetup || currentCapacity != _previousLevel || currentPoints < _previousPoints)
                 {
                     // Level-up or reset: snap instantly to current progress.
@@ -242,24 +267,71 @@ public class UICapacityBar : MonoBehaviour
         }
     }
 
+    private void TriggerUpgradeFeedback()
+    {
+        var effectComponent = ResolveUpgradeEffectComponent();
+        if (effectComponent != null)
+        {
+            Transform target = capacityBarTransform != null ? capacityBarTransform : transform;
+            effectComponent.PlayEffect(EffectType.Upgrade, target.position, target.rotation, target, 0f);
+            return;
+        }
+
+        if (fallbackUpgradeSfx != AudioClipName.None &&
+            SoundManager.Instance != null &&
+            SoundManager.Instance.TryPlayOneShot(fallbackUpgradeSfx))
+        {
+            // Keep the legacy gameplay-side visual fallback even when audio is played globally.
+        }
+
+        GameplayManager.Instance?.RunUpgradeEffect();
+    }
+
+    private EffectComponent ResolveUpgradeEffectComponent()
+    {
+        if (upgradeEffectComponent != null)
+            return upgradeEffectComponent;
+
+        upgradeEffectComponent = GetComponentInChildren<EffectComponent>(true);
+        return upgradeEffectComponent;
+    }
+
     private GamePlayVariable ResolveGamePlayVariable()
     {
+        if (_cachedGamePlayVariable != null)
+            return _cachedGamePlayVariable;
+
         if (GameplayManager.Instance != null && GameplayManager.Instance.gamePlayVariable != null)
-            return GameplayManager.Instance.gamePlayVariable;
+        {
+            _cachedGamePlayVariable = GameplayManager.Instance.gamePlayVariable;
+            return _cachedGamePlayVariable;
+        }
 
         if (ConfigHolder.Instance != null)
-            return ConfigHolder.Instance.GamePlayVariable;
+        {
+            _cachedGamePlayVariable = ConfigHolder.Instance.GamePlayVariable;
+            return _cachedGamePlayVariable;
+        }
 
         return null;
     }
 
     private EraDataSO ResolveEraConfig()
     {
+        if (_cachedEraConfig != null)
+            return _cachedEraConfig;
+
         if (GameplayManager.Instance != null && GameplayManager.Instance.PlayableEra != null)
-            return GameplayManager.Instance.PlayableEra;
+        {
+            _cachedEraConfig = GameplayManager.Instance.PlayableEra;
+            return _cachedEraConfig;
+        }
 
         if (ConfigHolder.Instance != null)
-            return ConfigHolder.Instance.GetCurrentEraConfig();
+        {
+            _cachedEraConfig = ConfigHolder.Instance.GetCurrentEraConfig();
+            return _cachedEraConfig;
+        }
 
         return null;
     }
@@ -269,6 +341,17 @@ public class UICapacityBar : MonoBehaviour
     private void OnDestroy()
     {
         StopAllCoroutines();
+        for (int i = _activeVfxSprites.Count - 1; i >= 0; i--)
+        {
+            var entry = _activeVfxSprites[i];
+            ReturnVfxImage(entry.Image);
+        }
+        _activeVfxSprites.Clear();
+        while (_vfxImagePool.Count > 0)
+        {
+            var img = _vfxImagePool.Pop();
+            if (img != null) Destroy(img.gameObject);
+        }
     }
 
     private void OnDisable()
@@ -308,7 +391,7 @@ public class UICapacityBar : MonoBehaviour
     {
         if (vfxBatchWindow > 0f)
         {
-            yield return new WaitForSeconds(vfxBatchWindow);
+            yield return GetWait(vfxBatchWindow);
         }
 
         int startPoints = _pendingVfxStartPoints;
@@ -367,51 +450,98 @@ public class UICapacityBar : MonoBehaviour
 
             _activeVFXCount++;
 
-            var go = new GameObject("VFX_IncreaseCapacityBar_Sprite", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-            var img = go.GetComponent<Image>();
+            var img = RentVfxImage();
             img.sprite = vfxSprite;
             img.color = vfxSpriteColor;
             img.raycastTarget = false;
             img.preserveAspect = true;
             img.maskable = false;
 
-            var rt = go.GetComponent<RectTransform>();
+            var rt = img.rectTransform;
             rt.SetParent(capacityBarTransform, false);
             rt.localPosition = new Vector3(centerX + randomOffsetX, progressY + randomOffsetY, 0);
             float scale = UnityEngine.Random.Range(vfxSpriteScaleRange.x, vfxSpriteScaleRange.y);
             rt.localScale = new Vector3(scale, scale, scale);
+            img.gameObject.SetActive(true);
 
-            StartCoroutine(DespawnVFXSprite(img, vfxLifetime));
+            _activeVfxSprites.Add(new ActiveVfxSprite
+            {
+                Image = img,
+                StartScale = rt.localScale,
+                EndScale = rt.localScale * vfxSpriteScaleUp,
+                StartColor = img.color,
+                Duration = Mathf.Max(0.01f, vfxLifetime),
+                Elapsed = 0f
+            });
 
-            if (i < vfxToSpawn - 1) yield return new WaitForSeconds(delay);
+            if (i < vfxToSpawn - 1) yield return GetWait(delay);
         }
     }
 
-    private IEnumerator DespawnVFXSprite(Image img, float delay)
+    private WaitForSeconds GetWait(float seconds)
     {
-        if (img == null)
+        if (seconds <= 0f) seconds = 0.0001f;
+        if (_waitCache.TryGetValue(seconds, out var wait))
+            return wait;
+
+        wait = new WaitForSeconds(seconds);
+        _waitCache[seconds] = wait;
+        return wait;
+    }
+
+    private void TickVfxSprites(float dt)
+    {
+        if (_activeVfxSprites.Count == 0)
+            return;
+
+        for (int i = _activeVfxSprites.Count - 1; i >= 0; i--)
         {
-            _activeVFXCount = Mathf.Max(0, _activeVFXCount - 1);
-            yield break;
+            var entry = _activeVfxSprites[i];
+            var img = entry.Image;
+            if (img == null)
+            {
+                _activeVfxSprites.RemoveAt(i);
+                _activeVFXCount = Mathf.Max(0, _activeVFXCount - 1);
+                continue;
+            }
+
+            entry.Elapsed += dt;
+            float k = Mathf.Clamp01(entry.Elapsed / entry.Duration);
+            var rt = img.rectTransform;
+            rt.localScale = Vector3.Lerp(entry.StartScale, entry.EndScale, k);
+            img.color = new Color(entry.StartColor.r, entry.StartColor.g, entry.StartColor.b, Mathf.Lerp(entry.StartColor.a, 0f, k));
+
+            if (k >= 1f)
+            {
+                ReturnVfxImage(img);
+                _activeVfxSprites.RemoveAt(i);
+                _activeVFXCount = Mathf.Max(0, _activeVFXCount - 1);
+                continue;
+            }
+
+            _activeVfxSprites[i] = entry;
+        }
+    }
+
+    private Image RentVfxImage()
+    {
+        while (_vfxImagePool.Count > 0)
+        {
+            var pooled = _vfxImagePool.Pop();
+            if (pooled != null)
+                return pooled;
         }
 
-        float t = 0f;
-        RectTransform rt = img.rectTransform;
-        Vector3 startScale = rt.localScale;
-        Vector3 endScale = startScale * vfxSpriteScaleUp;
-        Color startColor = img.color;
+        var go = new GameObject("VFX_IncreaseCapacityBar_Sprite", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        return go.GetComponent<Image>();
+    }
 
-        while (t < delay)
-        {
-            t += Time.unscaledDeltaTime;
-            float k = Mathf.Clamp01(t / delay);
-            rt.localScale = Vector3.Lerp(startScale, endScale, k);
-            img.color = new Color(startColor.r, startColor.g, startColor.b, Mathf.Lerp(startColor.a, 0f, k));
-            yield return null;
-        }
-
-        Destroy(img.gameObject);
-        _activeVFXCount = Mathf.Max(0, _activeVFXCount - 1);
+    private void ReturnVfxImage(Image img)
+    {
+        if (img == null) return;
+        img.gameObject.SetActive(false);
+        img.transform.SetParent(capacityBarTransform, false);
+        _vfxImagePool.Push(img);
     }
 
     private void EnsureVfxSpriteLoaded()
