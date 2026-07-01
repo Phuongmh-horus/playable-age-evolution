@@ -49,7 +49,7 @@ MonoBehaviour:
     WeaponPrefab: {fileID: 6706172149129167379, guid: ac620bd7ef9461640aab55d7aafce25c, type: 3}
     UnitDamage: 45
     WeaponDamage: 12
-    FireRange: 25
+    FireRange: 28
   - characterLevel: 5
     CharacterPrefab: {fileID: 6269225836784746350, guid: 84048d40d6e22a542880a79087b52656, type: 3}
     CardData:

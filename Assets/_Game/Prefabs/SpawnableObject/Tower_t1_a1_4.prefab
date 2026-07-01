@@ -267,7 +267,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _transform: {fileID: 0}
-  _entityType: 0
+  _entityType: 18
   damage: 0
   targetMask:
     serializedVersion: 2

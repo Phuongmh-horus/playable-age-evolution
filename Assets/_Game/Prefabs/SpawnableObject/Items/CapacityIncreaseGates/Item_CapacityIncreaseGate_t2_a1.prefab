@@ -2686,19 +2686,19 @@ MonoBehaviour:
       ValueUpgrade: 5
       StartLevel: 0
       Cost: 20
-      UpgradeRequire: 25
+      UpgradeRequire: 15
     - Type: 8
       Value: 50
       ValueUpgrade: 10
       StartLevel: 0
       Cost: 20
-      UpgradeRequire: 60
+      UpgradeRequire: 35
     - Type: 4
       Value: 1
       ValueUpgrade: 1
       StartLevel: 0
       Cost: 20
-      UpgradeRequire: 50
+      UpgradeRequire: 30
     - Type: 3
       Value: 8
       ValueUpgrade: 8

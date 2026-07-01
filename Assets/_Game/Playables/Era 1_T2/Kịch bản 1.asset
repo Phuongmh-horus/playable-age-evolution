@@ -17,7 +17,7 @@ MonoBehaviour:
   Description: 
   SpawnableObjects:
   - Prefab: {fileID: 2151603510769025371, guid: bcac58a34dc112a4bb3d58c344cac776, type: 3}
-    PositionOnMap: 35
+    PositionOnMap: 40
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -25,7 +25,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 2151603510769025371, guid: bcac58a34dc112a4bb3d58c344cac776, type: 3}
-    PositionOnMap: 70
+    PositionOnMap: 75
     PositionOffset: {x: 3.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -33,7 +33,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 3153615525941649065, guid: fb2213d0d7344574c8c32142f2e3f24f, type: 3}
-    PositionOnMap: 105
+    PositionOnMap: 110
     PositionOffset: {x: 3.3, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -41,7 +41,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 9201111111111111111, guid: 57dd6fff5df9941469f418d309a0cff4, type: 3}
-    PositionOnMap: 140
+    PositionOnMap: 150
     PositionOffset: {x: -3.3, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -64,16 +64,8 @@ MonoBehaviour:
     propertyOverrides: []
     overrideMaxHp: 0
     maxHp: 10
-  - Prefab: {fileID: 1145068897005646162, guid: 8d23b19a6e20f6443841519cf68b4b69, type: 3}
-    PositionOnMap: 210
-    PositionOffset: {x: 3.3, y: 0, z: 0}
-    Rotation: {x: -0, y: 0, z: 0}
-    Scale: {x: 1, y: 1, z: 1}
-    propertyOverrides: []
-    overrideMaxHp: 1
-    maxHp: 2000
   - Prefab: {fileID: 9201111111111111111, guid: 57dd6fff5df9941469f418d309a0cff4, type: 3}
-    PositionOnMap: 240
+    PositionOnMap: 250
     PositionOffset: {x: 3.3, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -88,14 +80,22 @@ MonoBehaviour:
     propertyOverrides: []
     overrideMaxHp: 0
     maxHp: 10
-  - Prefab: {fileID: 1776284816366546494, guid: 896b01924f6b7b94fb948759b943424a, type: 3}
-    PositionOnMap: 300
-    PositionOffset: {x: 0, y: 0, z: 0}
+  - Prefab: {fileID: 1145068897005646162, guid: 8d23b19a6e20f6443841519cf68b4b69, type: 3}
+    PositionOnMap: 310
+    PositionOffset: {x: 3.3, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides: []
     overrideMaxHp: 1
-    maxHp: 3000
+    maxHp: 1000
+  - Prefab: {fileID: 1776284816366546494, guid: 896b01924f6b7b94fb948759b943424a, type: 3}
+    PositionOnMap: 310
+    PositionOffset: {x: -3.3, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides: []
+    overrideMaxHp: 1
+    maxHp: 1000
   references:
     version: 2
     RefIds: []

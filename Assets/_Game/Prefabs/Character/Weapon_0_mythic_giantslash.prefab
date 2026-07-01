@@ -75,7 +75,6 @@ GameObject:
   - component: {fileID: 4626203107061952460}
   - component: {fileID: 7514185764433527146}
   - component: {fileID: 5597132513452181035}
-  - component: {fileID: 8037790418237553542}
   m_Layer: 0
   m_Name: Weapon_0_mythic_giantslash
   m_TagString: Untagged
@@ -112,27 +111,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87b295f8cfbe4f62b53f34a68f6cfc70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Transform: {fileID: 3361959927832847556}
-  EntityType: 22
+  _transform: {fileID: 3361959927832847556}
+  _entityType: 7
   components:
-  - _underlyingValue: {fileID: 7514185764433527146}
-  - _underlyingValue: {fileID: 5597132513452181035}
-  - _underlyingValue: {fileID: 8037790418237553542}
-  meshTransform: {fileID: 0}
-  PivotTransform: {fileID: 4712467636517019392}
-  WeaponRotationAxis: 0
-  RotationSpeed: -6
-  InitialRotationOffset: {x: 0, y: 0, z: 0}
+  - {fileID: 5597132513452181035}
+  childrenRoot: {fileID: 4712467636517019392}
+  renderPosition: {x: 0, y: 0, z: 0}
+  renderEulerAngle: {x: 0, y: 0, z: 0}
   ActiveFlags: 0
-  _haveTrailEff: 1
-  _trailEffects:
-  - {fileID: 3418691322874578864}
-  stopWithChildren: 1
-  detachTrailOnDespawn: 1
-  clearTrailOnDespawn: 0
-  attackEffectOffset: {x: 0, y: 0, z: 0}
-  isSpawnFlying: 0
-  IsFlying: 0
 --- !u!114 &7514185764433527146
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164,41 +150,11 @@ MonoBehaviour:
   poolEntity: {fileID: 4626203107061952460}
   damage: 50
   size: {x: 3, y: 0.5}
-  targetMask: 286524752
-  enableStyle: 0
-  removeOnHit: 1
-  hitTextStyle:
-    TextColor: {r: 0, g: 0, b: 0, a: 0}
-    FontSize: 0
-    Icon: {fileID: 0}
-    IconScale: 0
-  debugMode: 1
-  isCustomCaster: 1
+  attackTarget: 7
+  targetPreset: 0
+  targetMask: 128
+  isCustomCaster: 0
   casterTransform: {fileID: 556379865185027912}
---- !u!114 &8037790418237553542
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6706172149129167379}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d25183edf72403999233d1b63044158, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CacheTransform: {fileID: 3361959927832847556}
-  poolEntity: {fileID: 4626203107061952460}
-  effects:
-    _serializedList:
-    - Key: 10
-      Value:
-        Sfx: 1
-        Vfx: {fileID: -5997253212878709535, guid: 285fb53922afad341b016d11032d75ea, type: 3}
-        effects: []
-  references:
-    version: 2
-    RefIds: []
 --- !u!1001 &4135834984691137927
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -295,10 +251,5 @@ PrefabInstance:
 --- !u!4 &2917457573774951981 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1232178929289460650, guid: 72c618c2d2aa09f41a12893ccd49e2e3, type: 3}
-  m_PrefabInstance: {fileID: 4135834984691137927}
-  m_PrefabAsset: {fileID: 0}
---- !u!198 &3418691322874578864 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 1591127073366456887, guid: 72c618c2d2aa09f41a12893ccd49e2e3, type: 3}
   m_PrefabInstance: {fileID: 4135834984691137927}
   m_PrefabAsset: {fileID: 0}

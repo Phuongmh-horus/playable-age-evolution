@@ -348,12 +348,6 @@ namespace GamePlay.Items
                 _lastAttacker = source;
             }
 
-            // Playable: Add missing visual feedback from Reference
-            if ((ActiveFlags & CapabilityFlags.Effector) != 0)
-            {
-                Pack.Effector.PlayEffect(EffectType.Hit);
-            }
-
             // Debug.Log($"[ItemUnit] {gameObject.name} HandleHitComplete from {source.EntityType}");
 
             if (source.EntityType == GamePlay.Entities.EntityType.Wheel)

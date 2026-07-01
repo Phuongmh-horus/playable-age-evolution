@@ -442,7 +442,7 @@ MonoBehaviour:
     Type: 0
     Value: 0
     Armor: 0
-    GemGainPerPierce: 30
+    GemGainPerPierce: 20
   healthComponent: {fileID: 7199493790759161465}
   dropCurrencyEffect: {fileID: 4324322324450395437}
   pieceVisuals:
@@ -454,7 +454,7 @@ MonoBehaviour:
   - {fileID: 2554579148795326107}
   - {fileID: 2367440205374703216}
   - {fileID: 2897312484934711071}
-  currencyPerPiece: 30
+  currencyPerPiece: 20
   scaleDownDuration: 0.15
 --- !u!114 &549135698182384725
 MonoBehaviour:
@@ -500,7 +500,7 @@ MonoBehaviour:
     ParentToTarget: 0
     SfxClip: {fileID: 8300000, guid: 9091e30ab02c322468d630ec56e3ce3b, type: 3}
     LoopSfx: 0
-    SfxVolume: 0.955
+    SfxVolume: 1
     WaitForAction: 0.5
   audioSource: {fileID: 0}
   warnIfNoAudioRouteInEditor: 0
@@ -534,8 +534,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currencyDropItemPrefab: {fileID: 5291765111413347149, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   minCurrencyItems: 1
-  maxCurrencyItems: 1
-  CurrencyValue: {x: 30, y: 30}
+  maxCurrencyItems: 2
+  CurrencyValue: {x: 20, y: 20}
   explosionForce: 10
   upwardForce: 5
   spawnRadius: 1

@@ -45,9 +45,8 @@ GameObject:
   - component: {fileID: 4626203107061952460}
   - component: {fileID: 7514185764433527146}
   - component: {fileID: 5597132513452181035}
-  - component: {fileID: 8037790418237553542}
   m_Layer: 0
-  m_Name: Weapon_0_legend1_swordthrow
+  m_Name: Weapon_0_epic1_swordthrow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -81,13 +80,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87b295f8cfbe4f62b53f34a68f6cfc70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _transform: {fileID: 0}
-  _entityType: 0
+  _transform: {fileID: 3361959927832847556}
+  _entityType: 7
   components:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  childrenRoot: {fileID: 0}
+  - {fileID: 5597132513452181035}
+  childrenRoot: {fileID: 4712467636517019392}
   renderPosition: {x: 0, y: 0, z: 0}
   renderEulerAngle: {x: 0, y: 0, z: 0}
   ActiveFlags: 0
@@ -122,35 +119,11 @@ MonoBehaviour:
   poolEntity: {fileID: 4626203107061952460}
   damage: 50
   size: {x: 0.5, y: 0.6}
-  attackTarget: 4
+  attackTarget: 7
   targetPreset: 0
-  targetMask: 16
+  targetMask: 128
   isCustomCaster: 0
   casterTransform: {fileID: 0}
---- !u!114 &8037790418237553542
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6706172149129167379}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d25183edf72403999233d1b63044158, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CacheTransform: {fileID: 3361959927832847556}
-  poolEntity: {fileID: 4626203107061952460}
-  effects:
-  - Type: 0
-    VfxPrefab: {fileID: 0}
-    ParentToTarget: 1
-    SfxClip: {fileID: 0}
-    LoopSfx: 0
-    SfxVolume: 1
-    WaitForAction: 0.5
-  audioSource: {fileID: 0}
-  warnIfNoAudioRouteInEditor: 0
 --- !u!1 &8371285128012307294
 GameObject:
   m_ObjectHideFlags: 0

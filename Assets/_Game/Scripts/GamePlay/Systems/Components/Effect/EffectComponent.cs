@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using GamePlay.Effects;
@@ -38,6 +38,7 @@ namespace GamePlay.ComponentSystems
         private bool _cacheBuilt;
         private EffectType _activeLoopingEffectType = EffectType.None;
         private AudioClip _activeLoopingClip;
+        private readonly Dictionary<EffectType, float> _lastPlayTimes = new Dictionary<EffectType, float>();
 
         [Header("Audio (Optional)")]
         [SerializeField] private AudioSource audioSource;
@@ -158,6 +159,21 @@ namespace GamePlay.ComponentSystems
             {
                 if (!_cacheBuilt)
                     BuildCache();
+
+                if (_lastPlayTimes.TryGetValue(effectType, out float lastTime))
+                {
+                    if (Time.time - lastTime < 0.05f)
+                    {
+                        // Rapid fire block
+                        if (onComplete != null)
+                        {
+                            if (waitForAction <= 0f) onComplete.Invoke();
+                            else StartCoroutine(WaitThenCallback(waitForAction, onComplete));
+                        }
+                        return;
+                    }
+                }
+                _lastPlayTimes[effectType] = Time.time;
 
                 bool hasEntry = _runtime.TryGetValue(effectType, out var entry) && entry != null;
                 if (hasEntry)

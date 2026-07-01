@@ -77,7 +77,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     private bool _ignoreBrickCallbacks;
     private float _nextVisualSpawnTime;
     private bool _warnedMissingChain;
-    private int _lastHitFxFrame = -1;
+    private float _lastHitFxTime = -1f;
     private readonly StatModifierCapacityData _capacityGainData = new StatModifierCapacityData();
     private readonly List<Stack<BrickLayer>> _replacementLayerPools = new List<Stack<BrickLayer>>(8);
 
@@ -98,7 +98,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     {
         _nextReplacementIndex = 0;
         EnsureReplacementLayerPools();
-        _lastHitFxFrame = -1;
+        _lastHitFxTime = -1f;
 
         SetupChainFromData();
 
@@ -122,13 +122,13 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     private void OnEnable()
     {
         _ignoreBrickCallbacks = false;
-        _lastHitFxFrame = -1;
+        _lastHitFxTime = -1f;
     }
 
     public override void Initialize()
     {
         _entityType = GamePlay.Entities.EntityType.ResourceTower;
-        _lastHitFxFrame = -1;
+        _lastHitFxTime = -1f;
 
         var hitComp = hitComponent;
         if (hitComp != null)
@@ -272,12 +272,12 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
             return;
         }
 
-        if (_lastHitFxFrame == Time.frameCount)
+        if (Time.time - _lastHitFxTime < 0.1f)
         {
             return;
         }
 
-        _lastHitFxFrame = Time.frameCount;
+        _lastHitFxTime = Time.time;
         Pack.Effector?.PlayEffect(nonWheelHitEffectType, transform.position + transform.up * 2.7f + transform.forward * -2.5f, Quaternion.identity, transform);
     }
 

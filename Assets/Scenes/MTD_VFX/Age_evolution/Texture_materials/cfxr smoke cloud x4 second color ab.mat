@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: cfxr smoke cloud x4 second color ab
-  m_Shader: {fileID: -6465566751694194690, guid: c650f5c581a1f2a4282156121cda6aba, type: 3}
+  m_Shader: {fileID: 4800000, guid: 73ee4b5b9c5c16940967757f0f2449e4, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
@@ -19,6 +19,7 @@ Material:
   - _FADING_ON
   m_InvalidKeywords:
   - _
+  - _BLENDINGTYPE_ALPHABLEND
   - _CFXR_OVERLAYBLEND_RGBA
   - _CFXR_OVERLAYTEX_OFF
   m_LightmapFlags: 0

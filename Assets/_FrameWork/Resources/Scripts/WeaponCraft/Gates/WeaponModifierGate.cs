@@ -53,7 +53,7 @@ namespace WeaponCraft
         private int _lastScalePulseFrame = -1;
         private bool _awaitingCraftReset;
         private int _lastBreakFxFrame = -1;
-        private int _lastHitFxFrame = -1;
+        private float _lastHitFxTime = -1f;
 
         protected void Awake()
         {
@@ -130,7 +130,7 @@ namespace WeaponCraft
 
             _awaitingCraftReset = false;
             _lastBreakFxFrame = -1;
-            _lastHitFxFrame = -1;
+            _lastHitFxTime = -1f;
             _valueCollect = 0;
             _countCollect = 0;
             _originalScale = transform.localScale;
@@ -267,7 +267,7 @@ namespace WeaponCraft
             {
                 bool canPlayBreakFx = !_awaitingCraftReset &&
                                       _lastBreakFxFrame != Time.frameCount &&
-                                      _lastHitFxFrame != Time.frameCount;
+                                      Time.time - _lastHitFxTime > 0.05f;
                 _awaitingCraftReset = true;
                 if (canPlayBreakFx)
                 {
@@ -419,12 +419,12 @@ namespace WeaponCraft
                 return;
             }
 
-            if (_lastHitFxFrame == Time.frameCount)
+            if (Time.time - _lastHitFxTime < 0.1f)
             {
                 return;
             }
 
-            _lastHitFxFrame = Time.frameCount;
+            _lastHitFxTime = Time.time;
             Pack.Effector?.PlayEffect(nonWheelHitEffectType, transform.position + transform.up * 3f + transform.forward * -1f, Quaternion.identity, transform);
         }
 

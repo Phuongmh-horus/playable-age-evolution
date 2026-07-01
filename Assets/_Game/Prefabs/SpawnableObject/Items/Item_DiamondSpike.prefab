@@ -116,10 +116,10 @@ MonoBehaviour:
   dropCurrencyEffect: {fileID: 8579595045294046121}
   pieceVisuals:
   - {fileID: 2720640627935519066}
-  - {fileID: 8776487499166342146}
-  - {fileID: 280691121553755069}
   - {fileID: 7800858286304638306}
   - {fileID: 7388000433632374497}
+  - {fileID: 280691121553755069}
+  - {fileID: 0}
   currencyPerPiece: 3
   scaleDownDuration: 0.15
 --- !u!114 &549135698182384725
@@ -166,7 +166,7 @@ MonoBehaviour:
     ParentToTarget: 0
     SfxClip: {fileID: 8300000, guid: 9091e30ab02c322468d630ec56e3ce3b, type: 3}
     LoopSfx: 0
-    SfxVolume: 0.537
+    SfxVolume: 1
     WaitForAction: 0.5
   audioSource: {fileID: 0}
   warnIfNoAudioRouteInEditor: 0
@@ -200,7 +200,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currencyDropItemPrefab: {fileID: 5291765111413347149, guid: ab145eacd4766f44093bd3b8580e0f58, type: 3}
   minCurrencyItems: 1
-  maxCurrencyItems: 1
+  maxCurrencyItems: 2
   CurrencyValue: {x: 3, y: 3}
   explosionForce: 10
   upwardForce: 5
@@ -394,10 +394,5 @@ Transform:
 --- !u!4 &7800858286304638306 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5141179404186787720, guid: 28b8323ae9dda114b9807a26d878b263, type: 3}
-  m_PrefabInstance: {fileID: 3106098538812156650}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &8776487499166342146 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -3254047768973052184, guid: 28b8323ae9dda114b9807a26d878b263, type: 3}
   m_PrefabInstance: {fileID: 3106098538812156650}
   m_PrefabAsset: {fileID: 0}

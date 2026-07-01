@@ -86,7 +86,7 @@ namespace GamePlay.Items
         private bool _warnedMissingHitComponentRuntime;
         private int _lastShownCurrentHp = int.MinValue;
         private int _lastShownMaxHp = int.MinValue;
-        private int _lastNonWheelHitFxFrame = -1;
+        private float _lastNonWheelHitFxTime = -1f;
 
 #if UNITY_EDITOR
         protected override void OnValidate()
@@ -138,7 +138,7 @@ namespace GamePlay.Items
             }
 
             _deathHandled = false;
-            _lastNonWheelHitFxFrame = -1;
+            _lastNonWheelHitFxTime = -1f;
             if (hitTextFlyEffect != null)
                 hitTextFlyEffect.enabled = true;
 
@@ -258,9 +258,9 @@ namespace GamePlay.Items
         private void PlayNonWheelHitEffect()
         {
             if (nonWheelHitEffectType == EffectType.None) return;
-            if (_lastNonWheelHitFxFrame == Time.frameCount) return;
+            if (Time.time - _lastNonWheelHitFxTime < 0.1f) return;
 
-            _lastNonWheelHitFxFrame = Time.frameCount;
+            _lastNonWheelHitFxTime = Time.time;
             Pack.Effector?.PlayEffect(nonWheelHitEffectType, transform.position + transform.up * 2.2f + transform.forward * -1f, Quaternion.identity, transform);
         }
 
