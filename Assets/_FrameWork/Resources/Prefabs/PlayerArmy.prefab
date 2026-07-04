@@ -96,7 +96,7 @@ MonoBehaviour:
   attackOriginOffset: 0.9
   attackInterval: 1
   attackDamage: 1
-  projectileDistance: 25
+  projectileDistance: 26
   projectileDuration: 0.55
   projectileRotationSpeed: -600
   unitscalevalue: 1.35
@@ -104,6 +104,7 @@ MonoBehaviour:
   inputManager: {fileID: 0}
   effectSystem: {fileID: 16920303580411128}
   characterUnits: []
+  GlobalAttackCounter: 0
 --- !u!114 &6950826998701772421
 MonoBehaviour:
   m_ObjectHideFlags: 0

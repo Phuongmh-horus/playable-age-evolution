@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: samurai_swordthrow_config
   m_EditorClassIdentifier: 
   ShotThreshold: 3
-  ProjectileSpeed: 40
-  SlashWidth: 5
+  ProjectileSpeed: 50
+  SlashWidth: 2

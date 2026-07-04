@@ -2684,22 +2684,22 @@ MonoBehaviour:
       Value: 200
       ValueUpgrade: 20
       StartLevel: 0
-      Cost: 20
+      Cost: 10
       UpgradeRequire: 15
       BuffDef: {fileID: 11400000, guid: 8159d8b7d5b5f3f439f183f36f3a9743, type: 2}
     - Type: 8
       Value: 50
       ValueUpgrade: 10
       StartLevel: 0
-      Cost: 20
-      UpgradeRequire: 15
+      Cost: 10
+      UpgradeRequire: 5
       BuffDef: {fileID: 0}
     - Type: 4
       Value: 1
       ValueUpgrade: 1
       StartLevel: 0
-      Cost: 20
-      UpgradeRequire: 15
+      Cost: 10
+      UpgradeRequire: 5
       BuffDef: {fileID: 0}
     UpgradeSteps: 0
   slots: []
