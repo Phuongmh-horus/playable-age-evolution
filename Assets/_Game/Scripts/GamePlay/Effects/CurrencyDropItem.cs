@@ -17,14 +17,10 @@ public class CurrencyDropItem : ItemUnit
 
     [Tooltip("Giữ nguyên Amount hoặc random thêm (playable dễ tùy biến).")]
     [SerializeField] private Vector2 randomBonusRange = Vector2.zero;
-    
+
     [Tooltip("Thời gian delay (giây) trước khi claim (bay lên panel) sau khi chạm đất.")]
     [SerializeField] private float claimDelayOnGround = 0.5f;
 
-    [Header("Sound Effects")]
-    [SerializeField] private AudioClip claimClip; // [FIX] Direct reference for Luna
-    [SerializeField] private AudioClipName claimSfx;
-    [SerializeField] private AudioSource ownAudioSource;
 
     // [FIX] Cache loaded clip for Luna (Resources.Load can be slow/fail on repeated calls)
     private static AudioClip _cachedMoneyClip;
@@ -82,28 +78,11 @@ public class CurrencyDropItem : ItemUnit
             _entityType = EntityType.Item;
         }
 
-        if ((int)Type == 0)
+        if (Type == 0)
         {
             Type = CurrencyType.Gold;
         }
 
-        // [FIX] Luna Audio Robustness:
-        // AudioSource must be assigned via Inspector to avoid runtime auto-find.
-        if (ownAudioSource == null)
-        {
-            Debug.LogWarning($"[CurrencyDropItem] Missing AudioSource on {name}. Assign in Inspector.");
-        }
-
-        // 2. Aggressively cache the clip
-        if (claimClip == null)
-        {
-            // Try to load cached static first
-            if (_cachedMoneyClip == null)
-            {
-                _cachedMoneyClip = Resources.Load<AudioClip>("Sound/SFX_MoneyCollect");
-            }
-            claimClip = _cachedMoneyClip;
-        }
     }
 
     protected override void HandleWheelCollision()
@@ -137,31 +116,16 @@ public class CurrencyDropItem : ItemUnit
 
     private void PlayClaimSound()
     {
-        var sfx = claimSfx != AudioClipName.None ? claimSfx : AudioClipName.SFX_MoneyCollect;
+
         if (SoundManager.Instance != null)
         {
-            SoundManager.Instance.PlayOneShot(sfx);
-            return;
-        }
-
-        AudioClip clipToUse = claimClip;
-        if (clipToUse == null)
-        {
-            if (_cachedMoneyClip == null) _cachedMoneyClip = Resources.Load<AudioClip>("Sound/SFX_MoneyCollect");
-            clipToUse = _cachedMoneyClip;
-        }
-
-        if (clipToUse == null) return;
-
-        if (ownAudioSource != null)
-        {
-            ownAudioSource.PlayOneShot(clipToUse, 1f);
+            SoundManager.Instance.PlayOneShot(AudioClipName.SFX_MoneyCollect);
             return;
         }
 
         var cam = CameraFollow.Instance != null ? CameraFollow.Instance.GetCamera() : null;
         var pos = cam != null ? cam.transform.position : transform.position;
-        AudioSource.PlayClipAtPoint(clipToUse, pos, 1f);
+
     }
 
     /// <summary>
@@ -247,7 +211,7 @@ public class CurrencyDropItem : ItemUnit
         transform.position = _simPosition;
         return true;
     }
-    
+
     private System.Collections.IEnumerator CoClaimWithDelay(float delay)
     {
         yield return new WaitForSeconds(delay);

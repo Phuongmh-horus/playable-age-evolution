@@ -140,15 +140,17 @@ namespace GamePlay.CombatSystems
         private sealed class ExplosionShotAttacker : IAttacker
         {
             public event System.Action<IHitable> OnAttackComplete = delegate { };
-            public EntityType EntityType { get; }
+            public EntityType EntityType { get; private set; }
             public Vector2 Size { get; } = Vector2.zero;
             public int Damage { get; private set; }
-            public uint TargetMask { get; }
+            public uint TargetMask { get; private set; }
             public Vector3 Position { get; private set; }
             public Transform Transform => null;
             public bool IsEnabled => true;
 
-            public ExplosionShotAttacker(int damage, uint targetMask, EntityType entityType, Vector3 position)
+            public ExplosionShotAttacker() { }
+
+            public void Setup(int damage, uint targetMask, EntityType entityType, Vector3 position)
             {
                 Damage = Mathf.Max(1, damage);
                 TargetMask = targetMask;
@@ -158,9 +160,27 @@ namespace GamePlay.CombatSystems
 
             public void Initialize() { }
             public void OnUpdate(float dt) { }
-            public void Dispose() { }
+            public void Dispose()
+            {
+                EnemyProjectileSystem.Instance?.ReturnExplosionShotAttacker(this);
+            }
             public void Setup(int damage) { Damage = Mathf.Max(1, damage); }
             public void OnAttackSucceed(IHitable target) { OnAttackComplete?.Invoke(target); }
+        }
+
+        private readonly Queue<ExplosionShotAttacker> _explosionShotAttackerPool = new Queue<ExplosionShotAttacker>(32);
+
+        private ExplosionShotAttacker GetExplosionShotAttacker()
+        {
+            return _explosionShotAttackerPool.Count > 0 ? _explosionShotAttackerPool.Dequeue() : new ExplosionShotAttacker();
+        }
+
+        private void ReturnExplosionShotAttacker(ExplosionShotAttacker attacker)
+        {
+            if (attacker != null)
+            {
+                _explosionShotAttackerPool.Enqueue(attacker);
+            }
         }
 
         private readonly List<ProjectileEntry> _projectiles = new List<ProjectileEntry>(64);
@@ -672,7 +692,8 @@ namespace GamePlay.CombatSystems
             if (percent <= 0 || radius <= 0f) return;
 
             int splashDamage = Mathf.Max(1, Mathf.CeilToInt(projectile.Attacker.Damage * (percent / 100f)));
-            var splashAttacker = new ExplosionShotAttacker(splashDamage, projectile.Attacker.TargetMask, projectile.Attacker.EntityType, hitPosition);
+            var splashAttacker = GetExplosionShotAttacker();
+            splashAttacker.Setup(splashDamage, projectile.Attacker.TargetMask, projectile.Attacker.EntityType, hitPosition);
             if (ShouldSpawnExplosionShotVfx(primaryTarget, hitPosition))
             {
                 SpawnExplosionShotVfx(hitPosition);
@@ -707,6 +728,7 @@ namespace GamePlay.CombatSystems
                 target.OnHit(splashAttacker);
                 _aoeAppliedTargets.Add(target);
             }
+            splashAttacker.Dispose();
         }
 
         private bool ShouldApplyAoeToTarget(IHitable target, IHitable primaryTarget, uint targetMask)

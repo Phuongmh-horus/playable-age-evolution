@@ -147,6 +147,8 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     private bool _isExplosionShotUnlocked;
     private int _explosionShotDamagePercent;
     private readonly HashSet<StatType> _appliedPrimaryBuffTypes = new HashSet<StatType>();
+    public HashSet<string> AcquiredSwordSkills = new HashSet<string>();
+    public List<CardSystem.Data.BuffDefinition> ActiveSamuraiBuffs = new List<CardSystem.Data.BuffDefinition>();
     private MilestoneOnMap _currentMilestone;
     private bool _hasMilestoneOverride;
     private Vector3 _milestoneWorldPosOverride;
@@ -224,6 +226,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     {
         ClearRuntimeTickCaches();
         DataManager.ResetToDefault();
+        GamePlay.CardSystem.WeaponCardSystem.Instance?.Clear();
         yield return StartCoroutine(CoLoadPlayableLevel());
         yield return StartCoroutine(CoInitializeGeneratedContent());
         StartGame();
@@ -239,6 +242,8 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         BrickFallMotion.TickActiveMotions(dt);
         CurrencyDropItem.TickActiveDrops(dt);
         DebrisBlock.TickActiveBlocks(dt);
+        GamePlay.Effects.TimedAutoDisable.TickActiveInstances(dt);
+        
         if (!IsGameStarted) return;
 
         OscillationSystem.Instance?.ManualUpdate();
@@ -502,6 +507,8 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         _isExplosionShotUnlocked = false;
         _explosionShotDamagePercent = 0;
         _appliedPrimaryBuffTypes.Clear();
+        AcquiredSwordSkills.Clear();
+        ActiveSamuraiBuffs.Clear();
         gamePlayVariable?.ResetNewGame();
         gamePlayVariable?.ResetEvolutionVariable();
         StartCoin = 0;
@@ -857,6 +864,16 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     #endregion
 
     #region Modifier
+    public void ApplySwordSkillBuff(CardSystem.Data.BuffDefinition buffDef)
+    {
+        if (buffDef == null) return;
+        AcquiredSwordSkills.Add(buffDef.BuffId);
+        if (!ActiveSamuraiBuffs.Contains(buffDef))
+        {
+            ActiveSamuraiBuffs.Add(buffDef);
+        }
+        // Có thể spawn UI thông báo buff
+    }
 
     public void ChangeStatModifierData<TData>(TData statModifierData) where TData : StatModifierData
     {
@@ -1139,7 +1156,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     public int GetGoldGateRewardPerProgressTick(int baseReward = 3)
     {
-        int safeBase = Mathf.Max(1, baseReward);
+        int safeBase = Mathf.Max(0, baseReward);
         int capacity = 1;
         if (gamePlayVariable != null && gamePlayVariable.EvolutionVariable != null)
         {

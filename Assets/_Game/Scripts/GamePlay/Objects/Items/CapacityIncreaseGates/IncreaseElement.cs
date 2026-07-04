@@ -13,15 +13,15 @@ namespace GamePlay.Items
         [SerializeField] private Slider slider;
         [SerializeField] private Image icon;
         [SerializeField] private Image iconBackground;
-        
+
         [SerializeField] private SpriteCardTypeData spriteCardTypeData;
         [SerializeField] private StatsUpgradeIcon statsUpgradeIcon;
         [SerializeField] private BackgroundGradientData bgGradientData;
         [SerializeField] private GameObject LockImage;
         [SerializeField] private GameObject UnlockImage;
-        
+
         [SerializeField] private TextMeshProUGUI goldText;
-        
+
         private StatModifierData _statData;
         private IncreaseElementData elementData;
 
@@ -124,15 +124,15 @@ namespace GamePlay.Items
         {
             elementData = data;
             if (elementData == null) return;
-            
+
             if (goldText != null)
                 goldText.text = data.Cost.ToString();
-            
+
             _statData = new CapacityIncreaseGateData()
             {
                 Type = elementData.Type,
                 Value = elementData.Value,
-                
+
                 ElementDataList = new List<IncreaseElementData>() { elementData },
             };
 

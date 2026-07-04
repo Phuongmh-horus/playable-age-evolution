@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7583438b750a7b499edfaa30005ebde, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _transform: {fileID: 0}
+  _transform: {fileID: 5758147707504516460}
   _entityType: 0
   damage: 0
   targetMask:
@@ -70,7 +70,7 @@ MonoBehaviour:
   autoClaimOnGround: 1
   randomBonusRange: {x: 0, y: 0}
   claimDelayOnGround: 0.3
-  claimClip: {fileID: 8300000, guid: 73cc3c1de9bdd0f4dab79abc50b71d6d, type: 3}
+  claimClip: {fileID: 8300000, guid: b87dd0b5dd4dd2645aa0c905be5fda3e, type: 3}
   claimSfx: 10
   ownAudioSource: {fileID: 4893640322163411761}
   groundY: 0

@@ -104,9 +104,11 @@ namespace PlayerArmy
         private float _fireRangeBonus;
         private static readonly Dictionary<int, Vector2Int[]> s_honeycombRingCache = new Dictionary<int, Vector2Int[]>(16);
 
-        // FinishTower collision: track which towers have been hit to avoid repeat triggers per frame
         private readonly HashSet<int> _finishTowerHitIdsThisFrame = new HashSet<int>();
         private int _finishTowerLastHitFrame = -1;
+
+        public int GlobalAttackCounter = 0;
+        private float _lastSwordSkillIncrementTime = -1f;
 
         public IReadOnlyList<CharacterUnit> Units => characterUnits;
         public PlayerArmyEffectSystem EffectSystem => effectSystem;
@@ -121,7 +123,7 @@ namespace PlayerArmy
         public EntityType EntityType => EntityType.Wheel;
         public Vector2 Size => collisionSize;
         public int Damage => ResolveEffectiveAttackDamage();
-        public uint TargetMask => (uint)(1 << (int)EntityType.Item |
+        public uint TargetMask => 1 << (int)EntityType.Item |
                                          1 << (int)EntityType.Enemy |
                                          1 << (int)EntityType.ResourceTower |
                                          1 << (int)EntityType.CapacityFactory |
@@ -129,7 +131,7 @@ namespace PlayerArmy
                                          1 << (int)EntityType.PowerGate |
                                          1 << (int)EntityType.FinishTrigger |
                                          1 << (int)EntityType.FinishTower |
-                                         1 << (int)EntityType.GateNewEra);
+                                         1 << (int)EntityType.GateNewEra;
 
         private void Awake()
         {
@@ -492,6 +494,44 @@ namespace PlayerArmy
             }
 
             return lowestLevel != int.MaxValue ? lowestLevel : desiredLevel;
+        }
+
+        private System.Collections.IEnumerator CoDelayLaunchSwordSkill(
+            WeaponUnit weaponPrefab,
+            CardSystem.Data.SamuraiSkillConfigSO samuraiConfig,
+            CharacterUnit unit,
+            Vector3 startPoint,
+            Vector3 forward,
+            Quaternion rotation,
+            float distance,
+            int damage,
+            float delay)
+        {
+            yield return new WaitForSeconds(delay);
+
+            // Double check if system and unit are still valid
+            if (this == null || !IsActive || unit == null || weaponPrefab == null || samuraiConfig == null) yield break;
+
+            float duration = Mathf.Max(0.55f, projectileDuration);
+            var swordProjectile = weaponPrefab.Spawn(startPoint, rotation, null);
+            if (swordProjectile != null)
+            {
+                swordProjectile.transform.localScale = unit.SelfScale * Mathf.Max(0f, unitscalevalue);
+                swordProjectile.SetFly();
+                if (!swordProjectile.Launch(
+                    startPoint,
+                    forward,
+                    distance,
+                    duration,
+                    0f,
+                    0f,
+                    damage,
+                    EnemyProjectileSystem.ProjectileSpinAxis.X,
+                    EnemyProjectileSystem.ProjectileMotionMode.Straight))
+                {
+                    swordProjectile.Despawn();
+                }
+            }
         }
 
         private void SpawnUnits(int level, int amount, float? nextAttackTime = null, bool playMoveAnimation = false)
@@ -1156,10 +1196,12 @@ namespace PlayerArmy
             unit.PlayAnimation(AnimationType.Attack, 0f, null);
 
             int effectiveDamage = ResolveEffectiveAttackDamage();
-            var attackSource = new UnitAttackSource(unit.transform, origin, attackWindow, effectiveDamage, TargetMask);
+            var attackSource = GetUnitAttackSource();
+            attackSource.SetupSource(unit.transform, origin, attackWindow, effectiveDamage, TargetMask);
             attackSource.OnAttackSucceed(targetInfo.Target);
             targetInfo.Target.OnHit(attackSource);
             OnAttackComplete?.Invoke(targetInfo.Target);
+            attackSource.Dispose();
             if (effectSystem != null)
             {
                 effectSystem.PlayEffectAt(EffectType.Attack, targetInfo.Position, Quaternion.identity, unit.transform, null, 0f);
@@ -1221,6 +1263,39 @@ namespace PlayerArmy
                     projectile.Despawn();
                     TryPerformDirectAttack(unit);
                 }
+
+                // Samurai Sword Skill Logic
+                if (GameplayManager.Instance != null && GameplayManager.Instance.ActiveSamuraiBuffs.Count > 0)
+                {
+                    if (Time.time - _lastSwordSkillIncrementTime >= _baseAttackInterval * 0.5f)
+                    {
+                        _lastSwordSkillIncrementTime = Time.time;
+                        GlobalAttackCounter++;
+                        if (GlobalAttackCounter >= 3) // Ngưỡng Threshold chung
+                        {
+                            GlobalAttackCounter = 0;
+                            for (int i = 0; i < GameplayManager.Instance.ActiveSamuraiBuffs.Count; i++)
+                            {
+                                var samuraiBuff = GameplayManager.Instance.ActiveSamuraiBuffs[i];
+                                if (samuraiBuff != null && samuraiBuff.SamuraiConfig != null && samuraiBuff.AssociatedWeapon != null)
+                                {
+                                    // Phóng từng skill với delay nhỉnh hơn nhau để không bị trùng (0.15s, 0.3s...)
+                                    StartCoroutine(CoDelayLaunchSwordSkill(
+                                        samuraiBuff.AssociatedWeapon,
+                                        samuraiBuff.SamuraiConfig,
+                                        unit,
+                                        startPoint,
+                                        forward,
+                                        rotation,
+                                        distance,
+                                        damage * 2,
+                                        0.15f + (i * 0.15f)));
+                                }
+                            }
+                        }
+                    }
+                }
+
                 unit.PlayAttackEffect();
                 unit.HideWeapon();
             });
@@ -1584,6 +1659,21 @@ namespace PlayerArmy
             return victim != null;
         }
 
+        private static readonly Queue<UnitAttackSource> _attackSourcePool = new Queue<UnitAttackSource>(64);
+
+        private UnitAttackSource GetUnitAttackSource()
+        {
+            return _attackSourcePool.Count > 0 ? _attackSourcePool.Dequeue() : new UnitAttackSource(this);
+        }
+
+        private static void ReturnUnitAttackSource(UnitAttackSource source)
+        {
+            if (source != null)
+            {
+                _attackSourcePool.Enqueue(source);
+            }
+        }
+
         private Transform GetBodyRoot()
         {
             return bodyRoot != null ? bodyRoot : transform;
@@ -1593,13 +1683,19 @@ namespace PlayerArmy
         {
             public event Action<IHitable> OnAttackComplete = delegate { };
 
-            private readonly Transform _transform;
-            private readonly Vector3 _position;
-            private readonly Vector2 _size;
-            private readonly int _damage;
-            private readonly uint _targetMask;
+            private readonly PlayerArmySystem _owner;
+            private Transform _transform;
+            private Vector3 _position;
+            private Vector2 _size;
+            private int _damage;
+            private uint _targetMask;
 
-            public UnitAttackSource(Transform transform, Vector3 position, Vector2 size, int damage, uint targetMask)
+            public UnitAttackSource(PlayerArmySystem owner)
+            {
+                _owner = owner;
+            }
+
+            public void SetupSource(Transform transform, Vector3 position, Vector2 size, int damage, uint targetMask)
             {
                 _transform = transform;
                 _position = position;
@@ -1621,6 +1717,7 @@ namespace PlayerArmy
 
             public void Dispose()
             {
+                ReturnUnitAttackSource(this);
             }
 
             public void Setup(int damage)

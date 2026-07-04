@@ -387,7 +387,7 @@ namespace GamePlay.ComponentSystems
             {
                 var ps = particles[i];
                 if (ps == null) continue;
-                ps.Clear();
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
                 ps.Play(true);
             }
         }

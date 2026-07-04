@@ -23,3 +23,5 @@ MonoBehaviour:
     Unknown: {fileID: 21300000, guid: 3d30793fd441fc44ab6d3385b419cf87, type: 3}
   - Normal: {fileID: 21300000, guid: 413c881d3ad749e45be276fbfafaa971, type: 3}
     Unknown: {fileID: 21300000, guid: 0d95414e422660d4a9f16329291f0ef4, type: 3}
+  - Normal: {fileID: 21300000, guid: 80f153e66caed7f4b8a98526c213320b, type: 3}
+    Unknown: {fileID: 21300000, guid: 9e8831d2ce772f44e9847df17b4375ff, type: 3}

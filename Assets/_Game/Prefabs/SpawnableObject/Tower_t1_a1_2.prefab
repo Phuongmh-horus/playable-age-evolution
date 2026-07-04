@@ -141,7 +141,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 09f8e7d6c5b4a39281706f5e4d3c2b1a, type: 2}
+  - {fileID: 2100000, guid: 12ce34a0771d6d34ab08f697b4c0c3f5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -185,8 +185,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 1
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19d9882c40ff19648aedb2ceb058956f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 09f8e7d6c5b4a39281706f5e4d3c2b1a, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b2847ffbb9445634a87dda16e7b50559, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 12ce34a0771d6d34ab08f697b4c0c3f5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -450,7 +450,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   healthComponent: {fileID: 8145146069618088512}
-  healthTextPrefab: {fileID: 6512158636180351403, guid: efb62b88426edc84bb45da017ef8622a, type: 3}
+  healthTextPrefab: {fileID: 6512158636180351403, guid: 5efc501b0b4aa06408c9b9b97d9f516a, type: 3}
   autoResolveHealthComponent: 1
   defaultTextPrefabResourcePath: Prefabs/HitDamage
   flyUpDistance: 2
@@ -458,9 +458,9 @@ MonoBehaviour:
   fallDownDistance: 2.5
   fallDuration: 0.25
   horizontalRandomRange: 0
-  heightOffset: 3
-  zOffset: 0
-  prewarmPoolCount: 12
+  heightOffset: 2
+  zOffset: -3
+  prewarmPoolCount: 10
 --- !u!114 &-7239696538845763034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -501,6 +501,7 @@ MonoBehaviour:
     ParentToTarget: 1
     SfxClip: {fileID: 0}
     LoopSfx: 0
+    SfxVolume: 1
     WaitForAction: 0.5
   audioSource: {fileID: 0}
   warnIfNoAudioRouteInEditor: 0

@@ -73,7 +73,7 @@ namespace WeaponCraft
 
             if (bonusCollectText != null)
             {
-                bonusCollectText.text = string.Format(bonusCollectFormat, Data != null ? Data.Value : 1);
+                bonusCollectText.text = string.Format(bonusCollectFormat, Data != null ? Data.Value : 0);
             }
 
             if (effectComponent == null)
@@ -203,7 +203,7 @@ namespace WeaponCraft
 
         private int GetBaseGoldValue()
         {
-            return Mathf.Max(1, Data != null ? Data.Value : 1);
+            return Mathf.Max(0, Data != null ? Data.Value : 0);
         }
 
         private void UpdateCollectVisual()

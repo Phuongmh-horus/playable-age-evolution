@@ -86,16 +86,48 @@
             "dotnetVersion": ""
         },
         "assets": {
-            "export": [
-                "resources",
-                "streamingAssets"
-            ],
+            "export": [],
             "excludes": [
+                "Assets/Kho/Feature/mesh/pillar_block.fbx",
+                "Assets/Kho/Feature/mesh/pillar_block_new.fbx",
+                "Assets/Kho/Feature/mesh/pluspeople.fbx",
+                "Assets/Kho/Feature/mesh/pluspeople_lock.fbx",
+                "Assets/Kho/Feature/mesh/pluspeople_lock1.fbx",
                 "Assets/Kho/Feature/mesh/sawblade.fbx",
-                "Assets/TextMesh Pro/Sprites/",
+                "Assets/Kho/Main_charater/mesh/clo_t1_a3_lv11.fbx",
+                "Assets/Kho/Main_charater/mesh/clo_t1_a4_lv9.fbx",
+                "Assets/Kho/Main_charater/mesh/clo_t2_a2_lv9.fbx",
+                "Assets/Kho/Main_charater/mesh/clo_t3_a3_lv9.fbx",
+                "Assets/Kho/Main_charater/mesh/clo_t3_a4_lv11.fbx",
+                "Assets/Kho/Main_charater/mesh/clo_t3_a5_lv11.fbx",
+                "Assets/Kho/Main_charater/mesh/clo_t4_a1_lv9.fbx",
+                "Assets/Kho/Main_charater/mesh/clo_t4_a5_lv9.fbx",
+                "Assets/TextMesh Pro/Fonts/",
+                "Assets/TextMesh Pro/Resources/Fonts & Materials/",
+                "Assets/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset",
                 "Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt",
                 "Assets/TextMesh Pro/Sprites/EmojiOne.json",
                 "Assets/TextMesh Pro/Sprites/EmojiOne.png",
+                "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/_exclude/",
+                "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/_exclude/CasualRunner_anim_idle.fbx",
+                "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/_exclude/runner_anim_victory.fbx",
+                "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/_exclude/runner_anim_walk.fbx",
+                "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/_exclude/runner_anim_walk_atk.fbx",
+                "Assets/_FrameWork/Resources/Prefabs/Item_CapacityIncreaseFactory_t1_a1.prefab",
+                "Assets/_FrameWork/Resources_Remote/Animations/Singles/Pillar_BlockUnlock.anim",
+                "Assets/_FrameWork/Resources_Remote/Booster/",
+                "Assets/_FrameWork/Sprites/GameUnit/Gem.png",
+                "Assets/_Game/Arts/Age/Era16.png",
+                "Assets/_Game/Arts/Age/Era8.png",
+                "Assets/_Game/Arts/Vfx/Prefab/",
+                "Assets/_Game/Arts/Vfx/Prefab/AGE_VFX_Collect_Card_TakeCard.prefab",
+                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer1.prefab",
+                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer2.prefab",
+                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer3.prefab",
+                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer4.prefab",
+                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer5.prefab",
+                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer6.prefab",
+                "Assets/_FrameWork/Sprites/MainMenu/ArmoryIcon.png",
                 "Assets/Timelines/t1_a1/",
                 "Assets/Timelines/t1_a1/Feature/",
                 "Assets/Timelines/t1_a1/Feature/M_clo_t1_a1_lv1.mat",
@@ -249,22 +281,9 @@
                 "Assets/Timelines/t2_a4/t2_a4/",
                 "Assets/Timelines/t2_a4/t2_a4/firerate_t2_a4.fbx",
                 "Assets/Timelines/t2_a4/t2_a4/plusgate_t2_a4.fbx",
-                "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/_exclude/",
-                "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/_exclude/CasualRunner_anim_idle.fbx",
-                "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/_exclude/runner_anim_victory.fbx",
-                "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/_exclude/runner_anim_walk.fbx",
-                "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/_exclude/runner_anim_walk_atk.fbx",
                 "Assets/_FrameWork/Resources_Remote/Animations/LunaInclude/",
                 "Assets/_FrameWork/Resources_Remote/Animations/LunaInclude/anim_scale_Gun.fbx",
                 "Assets/_FrameWork/Resources_Remote/Animations/anim_scale_Gun.prefab",
-                "Assets/_FrameWork/Resources_Remote/Booster/",
-                "Assets/_Game/Arts/Vfx/Prefab/",
-                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer1.prefab",
-                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer2.prefab",
-                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer3.prefab",
-                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer4.prefab",
-                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer5.prefab",
-                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer6.prefab",
                 "Assets/Kho/Main_charater/texture/T_clo_t1_a1_lv3_new.png",
                 "Assets/Timelines/t2_a1/Gate/M_Gate_t2_a1.mat",
                 "Assets/Timelines/t2_a1/Feature/",
@@ -351,6 +370,84 @@
                 "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/runner_anim_victory.anim",
                 "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/runner_anim_walk.anim",
                 "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/runner_anim_walk_atk.anim",
+                "Assets/_FrameWork/Resources/Prefabs/",
+                "Assets/_FrameWork/Resources/Prefabs/RoadSegment/",
+                "Assets/_FrameWork/Resources/Prefabs/RoadSegment/FinishRace.prefab",
+                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/",
+                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Bacground/",
+                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Bacground/card_blue.png",
+                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Bacground/card_gray.png",
+                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Bacground/card_green.png",
+                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Bacground/card_orange.png",
+                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Bacground/card_purple.png",
+                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Icon/",
+                "Assets/_FrameWork/Resources/Prefabs/PlayerArmy.prefab",
+                "Assets/_FrameWork/Resources/Scripts/",
+                "Assets/_FrameWork/Resources/Scripts/PlayerArmy/",
+                "Assets/_FrameWork/Resources/Scripts/PlayerArmy/ArmyUnit.cs",
+                "Assets/_FrameWork/Resources/Scripts/PlayerArmy/AttackProjectile.cs",
+                "Assets/_FrameWork/Resources/Scripts/PlayerArmy/PlayerArmyEffectSystem.cs",
+                "Assets/_FrameWork/Resources/Scripts/PlayerArmy/PlayerArmySystem.cs",
+                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/",
+                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Data/",
+                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Data/GoldModifierGateData.cs",
+                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Data/WeaponCraftGateData.cs",
+                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Data/WeaponModifierGateData.cs",
+                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Gates/",
+                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Gates/GoldModifierGate.cs",
+                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Gates/WeaponCraftGate.cs",
+                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Gates/WeaponModifierGate.cs",
+                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Runtime/",
+                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Runtime/WeaponCraftConfigSO.cs",
+                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Runtime/WeaponCraftOperation.cs",
+                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Runtime/WeaponCraftSystem.cs",
+                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Runtime/WeaponCraftVisualSystem.cs",
+                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Runtime/WeaponItem.cs",
+                "Assets/_FrameWork/Resources/UILayers/",
+                "Assets/_FrameWork/Resources/UILayers/CapacityBar.prefab",
+                "Assets/_FrameWork/Resources/UILayers/CardBar.prefab",
+                "Assets/_FrameWork/Resources/UILayers/CardSystem.prefab",
+                "Assets/_FrameWork/Resources/UILayers/CashIcon.prefab",
+                "Assets/_FrameWork/Resources/UILayers/CoinIcon.prefab",
+                "Assets/_FrameWork/Resources/UILayers/DiamonIcon.prefab",
+                "Assets/_FrameWork/Scenes/",
+                "Assets/_Game/Animations/",
+                "Assets/_Game/Animations/CharacterAnimtor_Enemy.controller",
+                "Assets/_Game/Arts/Vfx/Prefab/VFX_Optimizing/AGE_VFX_Active_collide.prefab",
+                "Assets/_Game/Arts/Vfx/Prefab/VFX_Optimizing/AGE_VFX_Explosion_shot.prefab",
+                "Assets/_Game/Arts/Vfx/Prefab/FlyEffect.prefab",
+                "Assets/_Game/Prefabs/RoadSegment/Road_Era_1.prefab",
+                "Assets/_Game/Prefabs/SpawnableObject/Items/GoldGate/GoldGate_t1_a1.prefab",
+                "Assets/_Game/Prefabs/SpawnableObject/Items/WeaponGate/WeaponGate_t1_a1.prefab",
+                "Assets/_Game/Prefabs/SpawnableObject/TowerZone_t1_a1.prefab",
+                "Assets/_Game/Prefabs/SpawnableObject/Tower_t1_a1_2.prefab",
+                "Assets/_Game/Prefabs/SpawnableObject/Tower_t1_a1_3.prefab",
+                "Assets/_Game/Prefabs/SpawnableObject/Tower_t1_a1_4.prefab",
+                "Assets/_Game/Prefabs/SpawnableObject/Tower_t1_a1_5.prefab",
+                "Assets/_Game/Resources/Variables/GamePlay/",
+                "Assets/_Game/Resources/Variables/GamePlay/GamePlayVariable.asset",
+                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer1.prefab",
+                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer2.prefab",
+                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer3.prefab",
+                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer4.prefab",
+                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer5.prefab",
+                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer6.prefab",
+                "Assets/_Game/Resources_moved/CapacityIncreasePillar/ITEM_CapacityIncreasePillar.prefab",
+                "Assets/_Game/Resources_moved/CapacityBrick.prefab",
+                "Assets/_Game/Resources_moved/CashDropItem.prefab",
+                "Assets/_Game/Resources_moved/DiamonDropItem.prefab",
+                "Assets/_Game/Scripts/GamePlay/Effects/DebrisBlock.cs",
+                "Assets/_Game/Scripts/Manager/GamePlayVariable.cs",
+                "Assets/_Game/Shaders/",
+                "Assets/_Game/Shaders/Dissolve/",
+                "Assets/_Game/Shaders/Dissolve/MeshDissolve/",
+                "Assets/_Game/Shaders/Dissolve/MeshDissolve/Mat_MeshDissolve.mat",
+                "Assets/_Game/Shaders/Dissolve/Texture/",
+                "Assets/_Game/Shaders/Dissolve/Texture/Substance_graph_T_cell.png",
+                "Assets/_Game/Shaders/FlagWaving.mat",
+                "Assets/_Game/Shaders/FlagWaving.shader",
+                "Assets/_Game/Shaders/SpriteHorizontalFill.shader",
+                "Assets/_Game/Shaders/SpriteHorizontalFill_Left.mat",
                 "Assets/_FrameWork/Resources/Configs/",
                 "Assets/_FrameWork/Resources/Configs/CharacterList_Era 2_T1.asset",
                 "Assets/_FrameWork/Resources/Configs/Content_T2E1_8.asset",
@@ -400,7 +497,6 @@
                 "Assets/_FrameWork/Resources/Models/Weapon/T_clo_t1_a1_lv4.tga",
                 "Assets/_FrameWork/Resources/Models/Weapon/T_clo_t1_a1_lv5.tga",
                 "Assets/_FrameWork/Resources/Models/Weapon/vk_t1_a1.fbx",
-                "Assets/_FrameWork/Resources/Prefabs/",
                 "Assets/_FrameWork/Resources/Prefabs/Characters/CHARACTER_lv1.prefab",
                 "Assets/_FrameWork/Resources/Prefabs/Characters/CHARACTER_lv2.prefab",
                 "Assets/_FrameWork/Resources/Prefabs/Characters/CHARACTER_lv3.prefab",
@@ -434,17 +530,7 @@
                 "Assets/_FrameWork/Resources/Prefabs/Enemy/Enemy_t2_a1_v1.prefab",
                 "Assets/_FrameWork/Resources/Prefabs/Enemy/Enemy_t2_a1_v2.prefab",
                 "Assets/_FrameWork/Resources/Prefabs/Enemy/Enemy_t2_a1_v3.prefab",
-                "Assets/_FrameWork/Resources/Prefabs/RoadSegment/",
-                "Assets/_FrameWork/Resources/Prefabs/RoadSegment/FinishRace.prefab",
                 "Assets/_FrameWork/Resources/Prefabs/RoadSegment/HitDamage.prefab",
-                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/",
-                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Bacground/",
-                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Bacground/card_blue.png",
-                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Bacground/card_gray.png",
-                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Bacground/card_green.png",
-                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Bacground/card_orange.png",
-                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Bacground/card_purple.png",
-                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Icon/",
                 "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Icon/Icon_vk_t1_a1_lv1.png",
                 "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Icon/Icon_vk_t1_a1_lv2.png",
                 "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Icon/Icon_vk_t1_a1_lv3.png",
@@ -456,70 +542,7 @@
                 "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Card_t1_i4.prefab",
                 "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Card_t1_i5.prefab",
                 "Assets/_FrameWork/Resources/Prefabs/Item_CapacityIncreaseFactory_t1_a1.prefab",
-                "Assets/_FrameWork/Resources/Prefabs/PlayerArmy.prefab",
-                "Assets/_FrameWork/Resources/Scripts/",
-                "Assets/_FrameWork/Resources/Scripts/PlayerArmy/",
-                "Assets/_FrameWork/Resources/Scripts/PlayerArmy/ArmyUnit.cs",
-                "Assets/_FrameWork/Resources/Scripts/PlayerArmy/AttackProjectile.cs",
-                "Assets/_FrameWork/Resources/Scripts/PlayerArmy/PlayerArmyEffectSystem.cs",
-                "Assets/_FrameWork/Resources/Scripts/PlayerArmy/PlayerArmySystem.cs",
-                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/",
-                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Data/",
-                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Data/GoldModifierGateData.cs",
-                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Data/WeaponCraftGateData.cs",
-                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Data/WeaponModifierGateData.cs",
-                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Gates/",
-                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Gates/GoldModifierGate.cs",
-                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Gates/WeaponCraftGate.cs",
-                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Gates/WeaponModifierGate.cs",
-                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Runtime/",
-                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Runtime/WeaponCraftConfigSO.cs",
-                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Runtime/WeaponCraftOperation.cs",
-                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Runtime/WeaponCraftSystem.cs",
-                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Runtime/WeaponCraftVisualSystem.cs",
-                "Assets/_FrameWork/Resources/Scripts/WeaponCraft/Runtime/WeaponItem.cs",
-                "Assets/_FrameWork/Resources/UILayers/",
-                "Assets/_FrameWork/Resources/UILayers/CapacityBar.prefab",
-                "Assets/_FrameWork/Resources/UILayers/CardBar.prefab",
-                "Assets/_FrameWork/Resources/UILayers/CardSystem.prefab",
-                "Assets/_FrameWork/Resources/UILayers/CashIcon.prefab",
-                "Assets/_FrameWork/Resources/UILayers/CoinIcon.prefab",
-                "Assets/_FrameWork/Resources/UILayers/DiamonIcon.prefab",
-                "Assets/_FrameWork/Scenes/",
-                "Assets/_Game/Animations/",
-                "Assets/_Game/Animations/CharacterAnimtor_Enemy.controller",
-                "Assets/_Game/Arts/Vfx/Prefab/FlyEffect.prefab",
-                "Assets/_Game/Prefabs/RoadSegment/Road_Era_1.prefab",
                 "Assets/_Game/Prefabs/SpawnableObject/Items/CapacityIncreaseGates/Item_CapacityIncreaseGate_t2_a1.prefab",
-                "Assets/_Game/Prefabs/SpawnableObject/Items/GoldGate/GoldGate_t1_a1.prefab",
-                "Assets/_Game/Prefabs/SpawnableObject/Items/WeaponGate/WeaponGate_t1_a1.prefab",
-                "Assets/_Game/Prefabs/SpawnableObject/TowerZone_t1_a1.prefab",
-                "Assets/_Game/Prefabs/SpawnableObject/Tower_t1_a1_2.prefab",
-                "Assets/_Game/Prefabs/SpawnableObject/Tower_t1_a1_3.prefab",
-                "Assets/_Game/Prefabs/SpawnableObject/Tower_t1_a1_4.prefab",
-                "Assets/_Game/Prefabs/SpawnableObject/Tower_t1_a1_5.prefab",
-                "Assets/_Game/Resources/Variables/GamePlay/",
-                "Assets/_Game/Resources/Variables/GamePlay/GamePlayVariable.asset",
-                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer1.prefab",
-                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer2.prefab",
-                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer3.prefab",
-                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer4.prefab",
-                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer5.prefab",
-                "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer6.prefab",
-                "Assets/_Game/Resources_moved/CapacityIncreasePillar/ITEM_CapacityIncreasePillar.prefab",
-                "Assets/_Game/Resources_moved/CapacityBrick.prefab",
-                "Assets/_Game/Resources_moved/CashDropItem.prefab",
-                "Assets/_Game/Resources_moved/DiamonDropItem.prefab",
-                "Assets/_Game/Scripts/GamePlay/Effects/DebrisBlock.cs",
-                "Assets/_Game/Scripts/Manager/GamePlayVariable.cs",
-                "Assets/_Game/Shaders/",
-                "Assets/_Game/Shaders/Dissolve/MeshDissolve/Mat_MeshDissolve.mat",
-                "Assets/_Game/Shaders/Dissolve/Texture/",
-                "Assets/_Game/Shaders/Dissolve/Texture/Substance_graph_T_cell.png",
-                "Assets/_Game/Shaders/FlagWaving.mat",
-                "Assets/_Game/Shaders/FlagWaving.shader",
-                "Assets/_Game/Shaders/SpriteHorizontalFill.shader",
-                "Assets/_Game/Shaders/SpriteHorizontalFill_Left.mat",
                 "Assets/_FrameWork/Resources/Models/v1/",
                 "Assets/_FrameWork/Resources/Models/v1/clo_t1_a1_lv1.fbx",
                 "Assets/_FrameWork/Resources/Models/v1/clo_t1_a2_lv1.fbx",
@@ -707,8 +730,6 @@
                 "Assets/_Game/Scripts/GamePlay/Effects/DebrisBlock.cs",
                 "Assets/_Game/Scripts/Manager/GamePlayVariable.cs",
                 "Assets/_Game/Shaders/",
-                "Assets/_Game/Shaders/Dissolve/",
-                "Assets/_Game/Shaders/Dissolve/MeshDissolve/",
                 "Assets/_Game/Shaders/Dissolve/MeshDissolve/Mat_MeshDissolve.mat",
                 "Assets/_Game/Shaders/Dissolve/Texture/",
                 "Assets/_Game/Shaders/Dissolve/Texture/Substance_graph_T_cell.png",
@@ -6707,7 +6728,7 @@
             },
             {
                 "name": "UnityEngine.RectTransform.Edge",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.RemoteNotificationType",
@@ -8330,10 +8351,6 @@
                 "excluded": true
             },
             {
-                "name": "UnityEngine.UI.LayoutUtility",
-                "excluded": true
-            },
-            {
                 "name": "UnityEngine.UI.Misc",
                 "excluded": true
             },
@@ -8354,10 +8371,6 @@
                 "excluded": true
             },
             {
-                "name": "UnityEngine.UI.LayoutElement",
-                "excluded": true
-            },
-            {
                 "name": "UnityEngine.UI.ToggleGroup",
                 "excluded": true
             },
@@ -8367,10 +8380,6 @@
             },
             {
                 "name": "UnityEngine.EventSystems.PhysicsRaycaster",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.UI.ContentSizeFitter",
                 "excluded": true
             },
             {
@@ -8431,7 +8440,7 @@
             },
             {
                 "name": "UnityEngine.UI.ContentSizeFitter.FitMode",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.UI.CoroutineTween.FloatTween.FloatTweenCallback",
@@ -8455,7 +8464,7 @@
             },
             {
                 "name": "UnityEngine.UI.ILayoutIgnorer",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.UI.Image.FillMethod",
@@ -8667,10 +8676,6 @@
             },
             {
                 "name": "TMPro.TMP_FontUtilities",
-                "excluded": true
-            },
-            {
-                "name": "TMPro.TMP_GlyphAdjustmentRecord",
                 "excluded": true
             },
             {
@@ -9254,10 +9259,6 @@
                 "excluded": true
             },
             {
-                "name": "PlayerArmy.PlayerArmySystem.UnitAttackSource",
-                "excluded": true
-            },
-            {
                 "name": "GamePlay.Items.StatModifierBoard",
                 "excluded": true
             },
@@ -9374,10 +9375,6 @@
                 "excluded": true
             },
             {
-                "name": "CardSystem.Data.SamuraiSkillConfigSO",
-                "excluded": true
-            },
-            {
                 "name": "DiamondPieceConfig",
                 "excluded": true
             },
@@ -9392,6 +9389,10 @@
             {
                 "name": "CashSpike",
                 "excluded": false
+            },
+            {
+                "name": "CardSystem.Data.BuffStatType",
+                "excluded": true
             }
         ],
         "unusedMethods": [
@@ -13413,7 +13414,7 @@
                     },
                     {
                         "name": "$ctor2",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "$ctor1",
@@ -17177,11 +17178,11 @@
                     },
                     {
                         "name": "vertical#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "horizontal#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
@@ -22665,7 +22666,7 @@
                     },
                     {
                         "name": "Stop$2",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Emit",
@@ -22767,11 +22768,11 @@
                     },
                     {
                         "name": "SetSizeWithCurrentAnchors",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetParentSize",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetWorldCorners",
@@ -22779,7 +22780,7 @@
                     },
                     {
                         "name": "SetInsetAndSizeFromParentEdge",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ForceUpdateRectTransforms",
@@ -24733,7 +24734,7 @@
                     },
                     {
                         "name": "ForceUpdateCanvases",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "pixelRect#get",
@@ -25065,7 +25066,7 @@
                     },
                     {
                         "name": "RegisterCanvasElementForLayoutRebuild",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -26193,7 +26194,7 @@
                     },
                     {
                         "name": "OnTransformParentChanged",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "PixelAdjustPoint",
@@ -26227,15 +26228,15 @@
                     },
                     {
                         "name": "Allocate",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "MarkLayoutRootForRebuild",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "LayoutComplete",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GraphicUpdateComplete",
@@ -26247,23 +26248,23 @@
                     },
                     {
                         "name": "Rebuild",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "PerformCalculateLayoutInputHorizontal",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "PerformCalculateLayoutInputVertical",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "PerformSetLayoutHorizontal",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "PerformSetLayoutVertical",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -26515,7 +26516,7 @@
                     },
                     {
                         "name": "OnTransformParentChanged",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ParentMaskStateChanged",
@@ -29171,7 +29172,7 @@
                     },
                     {
                         "name": "init",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
@@ -31789,7 +31790,7 @@
                 "instanceMethods": [
                     {
                         "name": "init",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -33890,6 +33891,14 @@
                     {
                         "name": "RemoveAtSwapBack",
                         "excluded": true
+                    },
+                    {
+                        "name": "GetActorRef",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ReturnActorRef",
+                        "excluded": true
                     }
                 ]
             },
@@ -34136,11 +34145,15 @@
                         "excluded": false
                     },
                     {
-                        "name": "CoDisableAfter",
+                        "name": "OnDisable",
                         "excluded": false
                     },
                     {
-                        "name": "OnDisable",
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TickActiveInstances",
                         "excluded": false
                     }
                 ]
@@ -35699,7 +35712,15 @@
                     },
                     {
                         "name": "EnsureExplosionVfxPlayback",
-                        "excluded": true
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetExplosionShotAttacker",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ReturnExplosionShotAttacker",
+                        "excluded": false
                     }
                 ]
             },
@@ -36237,6 +36258,10 @@
                     },
                     {
                         "name": "MarkPrimaryBuffAppliedIfNeeded",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplySwordSkillBuff",
                         "excluded": false
                     }
                 ]
@@ -37183,7 +37208,7 @@
                     },
                     {
                         "name": "SafePoolGet",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ResolveCanvasTransform",
@@ -37191,7 +37216,7 @@
                     },
                     {
                         "name": "IsUiVfxPrefab",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "PlayParticles",
@@ -37210,16 +37235,12 @@
                         "excluded": false
                     },
                     {
-                        "name": "TryConsumeVfxPlayback",
-                        "excluded": false
-                    },
-                    {
                         "name": "PlayVfx",
                         "excluded": false
                     },
                     {
                         "name": "ResolveVfxParent",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "StopActiveLoopingSfx",
@@ -37777,7 +37798,7 @@
                     },
                     {
                         "name": "IsActive#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Transform#get",
@@ -37881,7 +37902,7 @@
                     },
                     {
                         "name": "ApplyDamageModifier",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ApplyExplosionShotModifier",
@@ -37893,10 +37914,22 @@
                     },
                     {
                         "name": "ResolveFinishTowerContact",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "CountActiveUnits",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoDelayLaunchSwordSkill",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ReturnUnitAttackSource",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetUnitAttackSource",
                         "excluded": true
                     }
                 ]
@@ -38001,6 +38034,10 @@
                     },
                     {
                         "name": "RegisterActiveDrop",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoClaimWithDelay",
                         "excluded": false
                     }
                 ]
@@ -38296,10 +38333,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "Awake$1",
-                        "excluded": false
-                    },
-                    {
                         "name": "Initialize",
                         "excluded": false
                     },
@@ -38352,14 +38385,6 @@
                         "excluded": true
                     },
                     {
-                        "name": "IsPrimaryBuffAlreadyApplied",
-                        "excluded": false
-                    },
-                    {
-                        "name": "IsPrimaryBuffType",
-                        "excluded": false
-                    },
-                    {
                         "name": "IsExplosionShotElement",
                         "excluded": false
                     },
@@ -38369,14 +38394,6 @@
                     },
                     {
                         "name": "GetNextEligibleElement",
-                        "excluded": true
-                    },
-                    {
-                        "name": "AddEligibleByBuffPriority",
-                        "excluded": false
-                    },
-                    {
-                        "name": "PickRandomFromPrioritizedEligible",
                         "excluded": false
                     },
                     {
@@ -38389,6 +38406,10 @@
                     },
                     {
                         "name": "ShouldDeferExplosionShotElement",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryActivateElement",
                         "excluded": false
                     }
                 ]
@@ -39641,7 +39662,7 @@
                     },
                     {
                         "name": "padding#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "padding#set",
@@ -39661,11 +39682,11 @@
                     },
                     {
                         "name": "minHeight#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "preferredHeight#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "flexibleHeight#get",
@@ -39681,11 +39702,11 @@
                     },
                     {
                         "name": "rectTransform#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "isRootLayoutGroup#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "init",
@@ -39693,7 +39714,7 @@
                     },
                     {
                         "name": "OnEnable",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnDisable",
@@ -39701,11 +39722,11 @@
                     },
                     {
                         "name": "CalculateLayoutInputHorizontal",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetChildAlongAxis",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetChildAlongAxis$1",
@@ -39713,27 +39734,27 @@
                     },
                     {
                         "name": "SetLayoutInputForAxis",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetStartOffset",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetAlignmentOnAxis",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetTotalMinSize",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetTotalPreferredSize",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetTotalFlexibleSize",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetProperty",
@@ -39745,7 +39766,7 @@
                     },
                     {
                         "name": "OnRectTransformDimensionsChange",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnDidApplyAnimationProperties",
@@ -39753,11 +39774,11 @@
                     },
                     {
                         "name": "SetDirty",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "DelayedSetDirty",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -39767,7 +39788,7 @@
                 "instanceMethods": [
                     {
                         "name": "spacing#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "spacing#set",
@@ -39775,7 +39796,7 @@
                     },
                     {
                         "name": "childForceExpandWidth#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "childForceExpandWidth#set",
@@ -39783,7 +39804,7 @@
                     },
                     {
                         "name": "childForceExpandHeight#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "childForceExpandHeight#set",
@@ -39811,15 +39832,15 @@
                     },
                     {
                         "name": "CalcAlongAxis",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetChildrenAlongAxis",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetChildSizes",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -39833,19 +39854,19 @@
                     },
                     {
                         "name": "CalculateLayoutInputHorizontal",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "CalculateLayoutInputVertical",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetLayoutHorizontal",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetLayoutVertical",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -40015,6 +40036,26 @@
                     },
                     {
                         "name": "PlayCollectAnimation",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Clear",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayCustomCollectAnimation",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoPlayCustomAnimation",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EnsureSlotHierarchyActive",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoFlyTo",
                         "excluded": false
                     }
                 ]
@@ -41975,11 +42016,11 @@
                 "instanceMethods": [
                     {
                         "name": "Awake",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnPointerClick",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -42065,7 +42106,7 @@
                     },
                     {
                         "name": "HandleWheelCollision",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "HandleHealthChange",
@@ -42098,15 +42139,365 @@
                         "excluded": false
                     },
                     {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
                         "name": "Initialize",
                         "excluded": true
                     },
                     {
                         "name": "OnUpdate",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Dispose",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Setup",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnAttackSucceed",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Setup$1",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.UI.ContentSizeFitter",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "horizontalFit#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "horizontalFit#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "verticalFit#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "verticalFit#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "rectTransform#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnEnable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDisable",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnRectTransformDimensionsChange",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HandleSelfFittingAlongAxis",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetLayoutHorizontal",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetLayoutVertical",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetDirty",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "CardSystem.Data.BuffDefinition",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Validate",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnValidate",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "CardSystem.Data.SamuraiSkillConfigSO",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.UI.LayoutUtility",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "GetMinSize",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetPreferredSize",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetFlexibleSize",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetMinWidth",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetPreferredWidth",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetFlexibleWidth",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetMinHeight",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetPreferredHeight",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetFlexibleHeight",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetLayoutProperty",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetLayoutProperty$1",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.UI.LayoutElement",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "minWidth#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "minWidth#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "minHeight#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "minHeight#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "preferredWidth#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "preferredWidth#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "preferredHeight#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "preferredHeight#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "flexibleWidth#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "flexibleWidth#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "flexibleHeight#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "flexibleHeight#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "layoutPriority#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ignoreLayout#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ignoreLayout#set",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnEnable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDisable",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnDidApplyAnimationProperties",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnTransformParentChanged",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CalculateLayoutInputHorizontal",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CalculateLayoutInputVertical",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetDirty",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TMPro.TMP_GlyphAdjustmentRecord",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "glyphIndex#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "glyphIndex#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "glyphValueRecord#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "glyphValueRecord#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "PlayerArmy.PlayerArmySystem.UnitAttackSource",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Transform#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EntityType#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Size#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Damage#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "TargetMask#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Position#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetupSource",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Initialize",
                         "excluded": true
                     },
                     {
@@ -42171,10 +42562,10 @@
                         "name": "Assets/TextMesh Pro/Fonts/Baloo Bhaijaan Regular 400 SDF.asset"
                     },
                     {
-                        "maxWidth": 512,
-                        "maxHeight": 512,
-                        "format": "jpeg",
-                        "compression": "quantQuality",
+                        "maxWidth": 256,
+                        "maxHeight": 256,
+                        "format": "png32",
+                        "compression": "quantSize",
                         "quality": 65,
                         "script": "",
                         "ext": "",
@@ -42289,26 +42680,6 @@
                         "script": "",
                         "ext": "",
                         "name": "Assets/_FrameWork/Resources/Models/Weapon/T_clo_t1_a1_lv1.tga"
-                    },
-                    {
-                        "maxWidth": 512,
-                        "maxHeight": 512,
-                        "format": "jpeg",
-                        "compression": "quantSize",
-                        "quality": 65,
-                        "script": "",
-                        "ext": "",
-                        "name": "Assets/Kho/Main_charater/texture/T_clo_enemy_t2.png"
-                    },
-                    {
-                        "maxWidth": 512,
-                        "maxHeight": 512,
-                        "format": "jpeg",
-                        "compression": "quantSize",
-                        "quality": 65,
-                        "script": "",
-                        "ext": "",
-                        "name": "Assets/Kho/Main_charater/texture/T_clo_enemy.png"
                     },
                     {
                         "maxWidth": 512,
@@ -42534,7 +42905,7 @@
                         "maxWidth": 512,
                         "maxHeight": 512,
                         "format": "png32",
-                        "compression": "quantQuality",
+                        "compression": "quantSize",
                         "quality": 65,
                         "script": "",
                         "ext": "",
@@ -42704,7 +43075,7 @@
                         "maxWidth": 512,
                         "maxHeight": 512,
                         "format": "png32",
-                        "compression": "quantQuality",
+                        "compression": "quantSize",
                         "quality": 65,
                         "script": "",
                         "ext": "",
@@ -42734,7 +43105,7 @@
                         "maxWidth": 512,
                         "maxHeight": 512,
                         "format": "png32",
-                        "compression": "quantQuality",
+                        "compression": "quantSize",
                         "quality": 65,
                         "script": "",
                         "ext": "",
@@ -42744,7 +43115,7 @@
                         "maxWidth": 512,
                         "maxHeight": 512,
                         "format": "png32",
-                        "compression": "quantQuality",
+                        "compression": "quantSize",
                         "quality": 65,
                         "script": "",
                         "ext": "",
@@ -42783,12 +43154,12 @@
                     {
                         "maxWidth": 512,
                         "maxHeight": 512,
-                        "format": "png32",
-                        "compression": "quantQuality",
+                        "format": "jpeg",
+                        "compression": "quantSize",
                         "quality": 65,
                         "script": "",
                         "ext": "",
-                        "name": "Assets/_FrameWork/Sprites/SkillIcon/icon_3.png"
+                        "name": "Assets/_Game/Arts/Age/"
                     },
                     {
                         "maxWidth": 512,
@@ -42813,7 +43184,7 @@
                     {
                         "maxWidth": 512,
                         "maxHeight": 512,
-                        "format": "png32",
+                        "format": "jpeg",
                         "compression": "quantQuality",
                         "quality": 65,
                         "script": "",
@@ -42844,7 +43215,7 @@
                         "maxWidth": 512,
                         "maxHeight": 512,
                         "format": "png32",
-                        "compression": "quantQuality",
+                        "compression": "quantSize",
                         "quality": 65,
                         "script": "",
                         "ext": "",
@@ -42854,11 +43225,11 @@
                         "maxWidth": 512,
                         "maxHeight": 512,
                         "format": "png32",
-                        "compression": "quantQuality",
+                        "compression": "quantSize",
                         "quality": 65,
                         "script": "",
                         "ext": "",
-                        "name": "Assets/_FrameWork/Resources/Prefabs/Effect/booster_upgrate/fx_factory_uplevel/upgrate_arrow.png"
+                        "name": "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Icon/"
                     },
                     {
                         "maxWidth": 512,
@@ -43033,7 +43404,7 @@
                     {
                         "maxWidth": 512,
                         "maxHeight": 512,
-                        "format": "png32",
+                        "format": "png8",
                         "compression": "quantSize",
                         "quality": 65,
                         "script": "",
@@ -43249,6 +43620,626 @@
                         "script": "",
                         "ext": "",
                         "name": "Assets/Kho/Main_charater/texture/T_clo_t4_a5_lv9_w.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Assets/texture/T_Gate_t1_a4.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a3_lv1.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a3_lv3.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a3_lv3_w.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a3_lv5.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a3_lv9_w.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a3_lv11.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a3_lv11_w.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a4_lv1.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a4_lv1_w.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a4_lv3.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a4_lv5.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a4_lv9.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a4_lv9_w.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a4_lv11.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t2_a1_lv7_w.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t2_a2_lv1_w.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t2_a2_lv5.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t2_a2_lv7.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t2_a2_lv9.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t2_a2_lv9_w.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t2_a2_lv11_w.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t2_a3_lv1.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t2_a3_lv3_w.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t3_a3_lv1.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t3_a5_lv1.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t3_a5_lv3_w.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t3_a5_lv5_w.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t3_a5_lv7_w.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t3_a5_lv9_w.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t3_a5_lv11.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t4_a1_lv1.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t4_a1_lv3.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t4_a1_lv5_w.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t4_a1_lv7_w.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t4_a1_lv9.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Assets/texture/"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Assets/texture/T_Gate_t1_a3.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Feature/texture/T_finish_diamond.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Feature/texture/T_Guillotine.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/clo_t5_a2_lv11_Material_BaseColor.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Map/t1_a2/T_t1_a2.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_Game/Plugins/JMO Assets/Cartoon FX Remaster/CFXR Assets/Graphics/"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantQuality",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_Game/Resources/Tutorial/Arrow_Stroke3.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Hero/texture/T_Hero_samurai.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png8",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Scenes/MTD_VFX/RPG_VFX/Resources_moved/Textures/Noise69.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantQuality",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/TA/Textures/SkillIcon/Samurai/throw.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantQuality",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/TA/Textures/SkillIcon/Samurai/slash.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Scenes/MTD_VFX/RPG_VFX/Resources_moved/Textures/cfxr sword trail mask lines.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Scenes/MTD_VFX/RPG_VFX/Resources_moved/Textures/noise 1.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Scenes/MTD_VFX/cfxr electric spark.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/OmniShade/Samples/MatCap Textures/Blue Glass.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Scenes/MTD_VFX/Hun0FX/Textures/Tx_Impact_radial_01.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Assets/texture/T_road.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Scenes/MTD_VFX/Age_evolution/Texture_materials/cfxr spikes impact.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Assets/texture/T_blackhole.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "none",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "none",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "none",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Font/MUSEOSANSROUNDED-1000 SDF.asset"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_FrameWork/Sprites/Sprite Atlas.spriteatlas"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Assets/texture/T_road_patern.png"
                     }
                 ]
             },
@@ -43342,6 +44333,26 @@
                         "script": "",
                         "ext": "",
                         "name": "Assets/_Game/Sounds/SFX_DropCard.mp3"
+                    },
+                    {
+                        "channels": 1,
+                        "startTime": "00:00.000",
+                        "endTime": "00:26.000",
+                        "lengthInSeconds": 26.0,
+                        "bitrate": 64,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_Game/Sounds/SFX_Coin_Skill.ogg"
+                    },
+                    {
+                        "channels": 1,
+                        "startTime": "00:00.000",
+                        "endTime": "00:26.000",
+                        "lengthInSeconds": 26.0,
+                        "bitrate": 64,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_Game/Sounds/SFX_TowerDestroy.ogg"
                     }
                 ]
             },
@@ -43394,8 +44405,8 @@
                     },
                     {
                         "halfPrecision": true,
-                        "useSimplification": false,
-                        "simplificationPercentage": 30,
+                        "useSimplification": true,
+                        "simplificationPercentage": 35,
                         "linkCloseVertices": true,
                         "name": "Assets/Kho/Feature/mesh/pillar.fbx"
                     },
@@ -43405,6 +44416,34 @@
                         "simplificationPercentage": 30,
                         "linkCloseVertices": true,
                         "name": "Assets/Kho/Main_charater/mesh/clo_enemy_t2_v1.fbx"
+                    },
+                    {
+                        "halfPrecision": true,
+                        "useSimplification": false,
+                        "simplificationPercentage": 30,
+                        "linkCloseVertices": true,
+                        "name": "Assets/Kho/Assets/mesh/Gate_t2_a2.fbx"
+                    },
+                    {
+                        "halfPrecision": true,
+                        "useSimplification": false,
+                        "simplificationPercentage": 40,
+                        "linkCloseVertices": true,
+                        "name": "Assets/Kho/Feature/mesh/End_t2_a3.fbx"
+                    },
+                    {
+                        "halfPrecision": true,
+                        "useSimplification": true,
+                        "simplificationPercentage": 60,
+                        "linkCloseVertices": true,
+                        "name": "Assets/Kho/Feature/mesh/finish_money.fbx"
+                    },
+                    {
+                        "halfPrecision": true,
+                        "useSimplification": true,
+                        "simplificationPercentage": 80,
+                        "linkCloseVertices": true,
+                        "name": "Assets/Kho/Assets/mesh/blackhole.fbx"
                     }
                 ]
             },

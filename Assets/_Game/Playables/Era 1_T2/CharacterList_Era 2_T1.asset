@@ -47,7 +47,7 @@ MonoBehaviour:
       Material: {fileID: 2100000, guid: 7ceb8240f7ab81548acb3c3e04e9b990, type: 2}
       Sprite: {fileID: 21300000, guid: dc641ecfd3dc78e4fa767d612c2753b1, type: 3}
     WeaponPrefab: {fileID: 6706172149129167379, guid: ac620bd7ef9461640aab55d7aafce25c, type: 3}
-    UnitDamage: 45
+    UnitDamage: 46
     WeaponDamage: 12
     FireRange: 28
   - characterLevel: 5

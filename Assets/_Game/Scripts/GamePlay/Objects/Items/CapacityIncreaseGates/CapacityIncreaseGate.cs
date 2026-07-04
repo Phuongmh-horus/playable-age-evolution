@@ -66,16 +66,8 @@ namespace GamePlay.Items
                 _entityType = GamePlay.Entities.EntityType.CapacityGate;
             }
         }
-#endif
 
-        private void Awake()
-        {
-            if (_entityType == GamePlay.Entities.EntityType.None)
-            {
-                _entityType = GamePlay.Entities.EntityType.CapacityGate;
-                Debug.LogWarning($"[CapacityIncreaseGate] {gameObject.name} had EntityType.None! Auto-set to CapacityGate.");
-            }
-        }
+#endif
 
         public override void Initialize()
         {
@@ -338,8 +330,28 @@ namespace GamePlay.Items
 
                     GameplayManager.Instance.ChangeStatModifierData(result.Element.StatData);
                     GameplayManager.Instance.RunUpgradeEffect(result.Element.transform);
-                    WeaponCardSystem.Instance?.PlayCollectAnimation(
-                        result.Element.ElementData, result.Element.LevelCard, result.Element.transform);
+
+                    if (result.Element.ElementData != null && result.Element.ElementData.BuffDef != null)
+                    {
+                        GameplayManager.Instance.ApplySwordSkillBuff(result.Element.ElementData.BuffDef);
+                        GamePlay.CardSystem.WeaponCardSystem.Instance?.PlayCustomCollectAnimation(
+                            result.Element.ElementData.BuffDef.VisualPrefab,
+                            result.Element.ElementData,
+                            result.Element.LevelCard,
+                            result.Element.transform,
+                            i,
+                            upgradeResolutions.Count);
+                    }
+                    else
+                    {
+                        GamePlay.CardSystem.WeaponCardSystem.Instance?.PlayCollectAnimation(
+                            result.Element.ElementData,
+                            result.Element.LevelCard,
+                            result.Element.transform,
+                            i,
+                            upgradeResolutions.Count);
+                    }
+
                     Pack.Effector?.PlayEffect(
                         buffAppliedEffectType,
                         result.Element.transform.position,
@@ -380,10 +392,10 @@ namespace GamePlay.Items
             int nextUpgradeCost = 0;
             float goldDrainFxTimer = 0f;
 
-            if (!TryActivateElement(activeElement, out nextUpgradeCost))
+            if (!TryActivateElement(activeElement, _exhaustedElementsBuffer, currentUpgradeSpent, out nextUpgradeCost))
             {
                 activeElement = GetNextEligibleElement(GameplayManager.Instance.GetCurrency(CurrencyType.Gold), _exhaustedElementsBuffer, null);
-                if (!TryActivateElement(activeElement, out nextUpgradeCost))
+                if (!TryActivateElement(activeElement, _exhaustedElementsBuffer, currentUpgradeSpent, out nextUpgradeCost))
                 {
                     onResolved?.Invoke(null);
                     yield break;
@@ -444,7 +456,7 @@ namespace GamePlay.Items
                         _exhaustedElementsBuffer.Add(activeElement);
                         activeElement.SetNormalVisual();
                         activeElement = GetNextEligibleElement(0, _exhaustedElementsBuffer, activeElement);
-                        if (!TryActivateElement(activeElement, out nextUpgradeCost))
+                        if (!TryActivateElement(activeElement, _exhaustedElementsBuffer, currentUpgradeSpent, out nextUpgradeCost))
                         {
                             currentUpgradeSpent = 0;
                             break;
@@ -485,34 +497,35 @@ namespace GamePlay.Items
             }
             onResolved?.Invoke(_upgradeResolutionBuffer);
 
-            bool TryActivateElement(IncreaseElement element, out int upgradeCost)
+        }
+
+        private bool TryActivateElement(IncreaseElement element, HashSet<IncreaseElement> exhaustedElementsBuffer, int currentUpgradeSpent, out int upgradeCost)
+        {
+            upgradeCost = int.MaxValue;
+            if (element == null)
             {
-                upgradeCost = int.MaxValue;
-                if (element == null)
-                {
-                    return false;
-                }
-
-                element.SetActiveVisual();
-                upgradeCost = element.GetNextUpgradeCost();
-                if (upgradeCost == int.MaxValue)
-                {
-                    element.SetNormalVisual();
-                    _exhaustedElementsBuffer.Add(element);
-                    return false;
-                }
-
-                element.InitProgress(upgradeCost);
-                element.UpdateProgress(currentUpgradeSpent);
-                return true;
+                return false;
             }
+
+            element.SetActiveVisual();
+            upgradeCost = element.GetNextUpgradeCost();
+            if (upgradeCost == int.MaxValue)
+            {
+                element.SetNormalVisual();
+                exhaustedElementsBuffer.Add(element);
+                return false;
+            }
+
+            element.InitProgress(upgradeCost);
+            element.UpdateProgress(currentUpgradeSpent);
+            return true;
         }
         private IEnumerator Phase3()
         {
             if (rootAnimTrans == null) yield break;
 
             Quaternion from = rootAnimTrans.localRotation;
-            Quaternion to = from * Quaternion.Euler(90f, 0f, 0f);
+            Quaternion to = from * Quaternion.Euler(91f, 0f, 0f);
             float elapsed = 0f;
 
             while (elapsed < phase3Duration)
@@ -528,121 +541,44 @@ namespace GamePlay.Items
 
         private IncreaseElement GetRandomEligibleElement(int gold)
         {
-            _eligibleElementsBuffer.Clear();
-            _alreadyAppliedBuffElementsBuffer.Clear();
-            _deferredExplosionElementsBuffer.Clear();
+            if (increaseElements == null || increaseElements.Count == 0) return null;
 
-            if (increaseElements == null || increaseElements.Count == 0)
-            {
-                return null;
-            }
-
-
-            for (int i = 0; i < increaseElements.Count; i++)
-            {
-                var element = increaseElements[i];
-                if (element == null || !element.IsEligible(gold))
-                {
-                    continue;
-                }
-                if (IsBlockedExplosionElement(element))
-                {
-                    continue;
-                }
-                if (ShouldDeferExplosionShotElement(element))
-                {
-                    _deferredExplosionElementsBuffer.Add(element);
-                    continue;
-                }
-
-                AddEligibleByBuffPriority(element);
-            }
-
-            return PickRandomFromPrioritizedEligible();
-        }
-
-        private IncreaseElement GetNextEligibleElement(int gold, HashSet<IncreaseElement> exhaustedElements, IncreaseElement currentElement)
-        {
-            _eligibleElementsBuffer.Clear();
-            _alreadyAppliedBuffElementsBuffer.Clear();
-            _deferredExplosionElementsBuffer.Clear();
-            if (increaseElements == null || increaseElements.Count == 0)
-            {
-                return null;
-            }
-
-            StatType currentType = currentElement != null && currentElement.ElementData != null
-                ? currentElement.ElementData.Type
-                : StatType.None;
-
+            // Sequential priority based on Inspector order
             for (int i = 0; i < increaseElements.Count; i++)
             {
                 var element = increaseElements[i];
                 if (element == null) continue;
+                if (element.GetNextUpgradeCost() == int.MaxValue) continue;
+                if (!element.IsEligible(gold)) continue;
 
-                if (exhaustedElements != null && exhaustedElements.Contains(element))
-                {
-                    continue;
-                }
+                if (IsBlockedExplosionElement(element)) continue;
+                if (ShouldDeferExplosionShotElement(element)) continue;
 
-                if (currentType != StatType.None && element.ElementData != null && element.ElementData.Type == currentType)
-                {
-                    continue;
-                }
-                if (IsBlockedExplosionElement(element))
-                {
-                    continue;
-                }
-
-                // [FIX] Don't gate on current gold here — this is called mid-drain when gold is near 0.
-                // Only check that the element hasn't hit its max level (cost == MaxValue means maxed).
-                if (element.GetNextUpgradeCost() == int.MaxValue)
-                {
-                    continue;
-                }
-                if (ShouldDeferExplosionShotElement(element))
-                {
-                    _deferredExplosionElementsBuffer.Add(element);
-                    continue;
-                }
-
-                AddEligibleByBuffPriority(element);
+                return element;
             }
 
-            return PickRandomFromPrioritizedEligible();
+            return null;
         }
 
-        private void AddEligibleByBuffPriority(IncreaseElement element)
+        private IncreaseElement GetNextEligibleElement(int gold, HashSet<IncreaseElement> exhaustedElements, IncreaseElement currentElement)
         {
-            if (element == null)
+            if (increaseElements == null || increaseElements.Count == 0) return null;
+
+            // Sequential priority based on Inspector order
+            for (int i = 0; i < increaseElements.Count; i++)
             {
-                return;
+                var element = increaseElements[i];
+                if (element == null) continue;
+                if (exhaustedElements != null && exhaustedElements.Contains(element)) continue;
+                if (element.GetNextUpgradeCost() == int.MaxValue) continue;
+
+                if (IsBlockedExplosionElement(element)) continue;
+                if (ShouldDeferExplosionShotElement(element)) continue;
+
+                return element;
             }
 
-            if (IsPrimaryBuffAlreadyApplied(element))
-            {
-                _alreadyAppliedBuffElementsBuffer.Add(element);
-                return;
-            }
-
-            _eligibleElementsBuffer.Add(element);
-        }
-
-        private IncreaseElement PickRandomFromPrioritizedEligible()
-        {
-            List<IncreaseElement> source = _eligibleElementsBuffer.Count > 0
-                ? _eligibleElementsBuffer
-                : _alreadyAppliedBuffElementsBuffer.Count > 0
-                    ? _alreadyAppliedBuffElementsBuffer
-                    : _deferredExplosionElementsBuffer;
-
-            if (source.Count == 0)
-            {
-                return null;
-            }
-
-            int randomIndex = UnityEngine.Random.Range(0, source.Count);
-            return source[randomIndex];
+            return null;
         }
 
         private IncreaseElement GetEligibleExplosionShotElement(int gold)
@@ -664,30 +600,6 @@ namespace GamePlay.Items
             }
 
             return null;
-        }
-
-        private static bool IsPrimaryBuffAlreadyApplied(IncreaseElement element)
-        {
-            if (element == null || element.ElementData == null)
-            {
-                return false;
-            }
-
-            StatType type = element.ElementData.Type;
-            if (!IsPrimaryBuffType(type))
-            {
-                return false;
-            }
-
-            var gameplayManager = GameplayManager.Instance;
-            return gameplayManager != null && gameplayManager.HasAppliedPrimaryBuffThisRun(type);
-        }
-
-        private static bool IsPrimaryBuffType(StatType statType)
-        {
-            return statType == StatType.Character ||
-                   statType == StatType.Damage ||
-                   statType == StatType.ExplosionShot;
         }
 
         private bool IsBlockedExplosionElement(IncreaseElement element)

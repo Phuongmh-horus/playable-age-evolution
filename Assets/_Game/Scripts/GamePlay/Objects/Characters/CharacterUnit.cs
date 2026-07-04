@@ -65,6 +65,7 @@ namespace GamePlay.Characters
         private int _hitCount;
 
         private bool _isCombatActive = false;
+        public int AttackCounter = 0;
 
         [Header("Death VFX")]
         [SerializeField] private GameObject dieVfxPrefab;

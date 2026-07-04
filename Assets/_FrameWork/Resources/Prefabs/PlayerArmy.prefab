@@ -78,7 +78,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyRoot: {fileID: 4003252130411642508}
-  fallbackForwardSpeed: 8
+  fallbackForwardSpeed: 7
   fallbackSpeedChangeRate: 1
   inputSensitivity: 0.015
   strafeFollowMultiplier: 2

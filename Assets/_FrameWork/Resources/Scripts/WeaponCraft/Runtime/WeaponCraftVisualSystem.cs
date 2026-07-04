@@ -36,6 +36,16 @@ namespace WeaponCraft
         private RectTransform itemRoot;
         private readonly List<VisualEntry> entries = new List<VisualEntry>();
 
+        private readonly List<WeaponCraftOperation> _pendingAddsBuffer = new List<WeaponCraftOperation>();
+        private readonly List<WeaponCraftOperation> _orderedOperationsBuffer = new List<WeaponCraftOperation>();
+        private readonly List<PendingAddEntry> _pendingAddEntriesBuffer = new List<PendingAddEntry>();
+        private readonly List<VisualEntry> _movingEntriesBuffer = new List<VisualEntry>();
+        private readonly List<Vector3> _startPositionsBuffer = new List<Vector3>();
+        private readonly List<Vector3> _targetPositionsBuffer = new List<Vector3>();
+        private readonly List<PendingAddEntry> _orderedAddsBuffer = new List<PendingAddEntry>();
+        private readonly List<VisualEntry> _existingEntriesBuffer = new List<VisualEntry>();
+        private readonly List<VisualEntry> _foundEntriesBuffer = new List<VisualEntry>();
+
         public void Bind(WeaponCraftConfigSO config)
         {
             this.config = config;
@@ -61,7 +71,7 @@ namespace WeaponCraft
 
             EnsureRoot();
 
-            var pendingAdds = new List<WeaponCraftOperation>();
+            _pendingAddsBuffer.Clear();
             for (int i = 0; i < operations.Count; i++)
             {
                 var operation = operations[i];
@@ -72,14 +82,14 @@ namespace WeaponCraft
 
                 if ((int)operation.Type == (int)WeaponCraftOperationType.AddItem)
                 {
-                    pendingAdds.Add(operation);
+                    _pendingAddsBuffer.Add(operation);
                     continue;
                 }
 
-                if (pendingAdds.Count > 0)
+                if (_pendingAddsBuffer.Count > 0)
                 {
-                    yield return StartCoroutine(PlayAddGroup(pendingAdds));
-                    pendingAdds.Clear();
+                    yield return StartCoroutine(PlayAddGroup(_pendingAddsBuffer));
+                    _pendingAddsBuffer.Clear();
                 }
 
                 if ((int)operation.Type == (int)WeaponCraftOperationType.Merge)
@@ -88,9 +98,10 @@ namespace WeaponCraft
                 }
             }
 
-            if (pendingAdds.Count > 0)
+            if (_pendingAddsBuffer.Count > 0)
             {
-                yield return StartCoroutine(PlayAddGroup(pendingAdds));
+                yield return StartCoroutine(PlayAddGroup(_pendingAddsBuffer));
+                _pendingAddsBuffer.Clear();
             }
         }
 
@@ -101,7 +112,7 @@ namespace WeaponCraft
                 yield break;
             }
 
-            var orderedOperations = new List<WeaponCraftOperation>(operations.Count);
+            _orderedOperationsBuffer.Clear();
             for (int i = 0; i < operations.Count; i++)
             {
                 var operation = operations[i];
@@ -110,24 +121,24 @@ namespace WeaponCraft
                     continue;
                 }
 
-                orderedOperations.Add(operation);
+                _orderedOperationsBuffer.Add(operation);
             }
 
-            if (orderedOperations.Count == 0)
+            if (_orderedOperationsBuffer.Count == 0)
             {
                 yield break;
             }
 
-            orderedOperations.Sort((left, right) => left.TargetIndex.CompareTo(right.TargetIndex));
+            _orderedOperationsBuffer.Sort((left, right) => left.TargetIndex.CompareTo(right.TargetIndex));
 
-            var pendingAdds = new List<PendingAddEntry>(orderedOperations.Count);
-            var movingEntries = new List<VisualEntry>(orderedOperations.Count);
-            var startPositions = new Vector3[orderedOperations.Count];
-            var targetPositions = new Vector3[orderedOperations.Count];
+            _pendingAddEntriesBuffer.Clear();
+            _movingEntriesBuffer.Clear();
+            _startPositionsBuffer.Clear();
+            _targetPositionsBuffer.Clear();
 
-            for (int i = 0; i < orderedOperations.Count; i++)
+            for (int i = 0; i < _orderedOperationsBuffer.Count; i++)
             {
-                var operation = orderedOperations[i];
+                var operation = _orderedOperationsBuffer[i];
                 var targetIndex = Mathf.Max(0, operation.TargetIndex);
                 var startLocalPosition = ConvertWorldToRootLocalPosition(operation.FlyFromPosition);
                 var entry = CreateEntry(operation.Item, startLocalPosition);
@@ -139,15 +150,15 @@ namespace WeaponCraft
                     SetEntryPosition(entry, startLocalPosition);
                 }
 
-                movingEntries.Add(entry);
-                pendingAdds.Add(new PendingAddEntry { Entry = entry, TargetIndex = targetIndex });
-                startPositions[i] = slot != null ? GetEntryPosition(entry) : startLocalPosition;
-                targetPositions[i] = Vector3.zero;
+                _movingEntriesBuffer.Add(entry);
+                _pendingAddEntriesBuffer.Add(new PendingAddEntry { Entry = entry, TargetIndex = targetIndex });
+                _startPositionsBuffer.Add(slot != null ? GetEntryPosition(entry) : startLocalPosition);
+                _targetPositionsBuffer.Add(Vector3.zero);
             }
 
-            yield return StartCoroutine(AnimateEntries(movingEntries, startPositions, targetPositions, GetAddDuration()));
+            yield return StartCoroutine(AnimateEntries(_movingEntriesBuffer, _startPositionsBuffer, _targetPositionsBuffer, GetAddDuration()));
 
-            CommitAddEntries(pendingAdds);
+            CommitAddEntries(_pendingAddEntriesBuffer);
             yield return StartCoroutine(ReflowAllEntries(GetReflowDuration()));
         }
 
@@ -158,7 +169,7 @@ namespace WeaponCraft
                 return;
             }
 
-            var orderedAdds = new List<PendingAddEntry>(pendingAdds.Count);
+            _orderedAddsBuffer.Clear();
             for (int i = 0; i < pendingAdds.Count; i++)
             {
                 var pendingAdd = pendingAdds[i];
@@ -167,52 +178,53 @@ namespace WeaponCraft
                     continue;
                 }
 
-                orderedAdds.Add(pendingAdd);
+                _orderedAddsBuffer.Add(pendingAdd);
             }
 
-            if (orderedAdds.Count == 0)
+            if (_orderedAddsBuffer.Count == 0)
             {
                 return;
             }
 
-            orderedAdds.Sort((left, right) => left.TargetIndex.CompareTo(right.TargetIndex));
+            _orderedAddsBuffer.Sort((left, right) => left.TargetIndex.CompareTo(right.TargetIndex));
 
-            var existingEntries = new List<VisualEntry>(entries);
+            _existingEntriesBuffer.Clear();
+            _existingEntriesBuffer.AddRange(entries);
             entries.Clear();
 
             int existingIndex = 0;
             int addIndex = 0;
-            int totalCount = existingEntries.Count + orderedAdds.Count;
+            int totalCount = _existingEntriesBuffer.Count + _orderedAddsBuffer.Count;
 
             for (int position = 0; position < totalCount; position++)
             {
-                if (addIndex < orderedAdds.Count && orderedAdds[addIndex].TargetIndex == position)
+                if (addIndex < _orderedAddsBuffer.Count && _orderedAddsBuffer[addIndex].TargetIndex == position)
                 {
-                    while (addIndex < orderedAdds.Count && orderedAdds[addIndex].TargetIndex == position)
+                    while (addIndex < _orderedAddsBuffer.Count && _orderedAddsBuffer[addIndex].TargetIndex == position)
                     {
-                        entries.Add(orderedAdds[addIndex].Entry);
+                        entries.Add(_orderedAddsBuffer[addIndex].Entry);
                         addIndex++;
                     }
 
                     continue;
                 }
 
-                if (existingIndex < existingEntries.Count)
+                if (existingIndex < _existingEntriesBuffer.Count)
                 {
-                    entries.Add(existingEntries[existingIndex]);
+                    entries.Add(_existingEntriesBuffer[existingIndex]);
                     existingIndex++;
                 }
             }
 
-            while (addIndex < orderedAdds.Count)
+            while (addIndex < _orderedAddsBuffer.Count)
             {
-                entries.Add(orderedAdds[addIndex].Entry);
+                entries.Add(_orderedAddsBuffer[addIndex].Entry);
                 addIndex++;
             }
 
-            while (existingIndex < existingEntries.Count)
+            while (existingIndex < _existingEntriesBuffer.Count)
             {
-                entries.Add(existingEntries[existingIndex]);
+                entries.Add(_existingEntriesBuffer[existingIndex]);
                 existingIndex++;
             }
         }
@@ -302,8 +314,8 @@ namespace WeaponCraft
                 yield break;
             }
 
-            var startPositions = new Vector3[entries.Count];
-            var targetPositions = new Vector3[entries.Count];
+            _startPositionsBuffer.Clear();
+            _targetPositionsBuffer.Clear();
             for (int i = 0; i < entries.Count; i++)
             {
                 if (entries[i] == null)
@@ -311,11 +323,11 @@ namespace WeaponCraft
                     continue;
                 }
                 PrepareEntryForMove(entries[i]);
-                startPositions[i] = GetEntryPosition(entries[i]);
-                targetPositions[i] = GetSlotLocalPosition(i);
+                _startPositionsBuffer.Add(GetEntryPosition(entries[i]));
+                _targetPositionsBuffer.Add(GetSlotLocalPosition(i));
             }
 
-            yield return StartCoroutine(AnimateEntries(entries, startPositions, targetPositions, duration));
+            yield return StartCoroutine(AnimateEntries(entries, _startPositionsBuffer, _targetPositionsBuffer, duration));
 
             for (int i = 0; i < entries.Count; i++)
             {
@@ -329,25 +341,25 @@ namespace WeaponCraft
 
         private IEnumerator AnimateEntries(List<VisualEntry> movingEntries, Vector3 targetPosition, float duration)
         {
-            var startPositions = new Vector3[movingEntries.Count];
-            var targetPositions = new Vector3[movingEntries.Count];
+            _startPositionsBuffer.Clear();
+            _targetPositionsBuffer.Clear();
             for (int i = 0; i < movingEntries.Count; i++)
             {
-                startPositions[i] = GetEntryPosition(movingEntries[i]);
-                targetPositions[i] = targetPosition;
+                _startPositionsBuffer.Add(GetEntryPosition(movingEntries[i]));
+                _targetPositionsBuffer.Add(targetPosition);
             }
 
-            yield return AnimateEntries(movingEntries, startPositions, targetPositions, duration);
+            yield return AnimateEntries(movingEntries, _startPositionsBuffer, _targetPositionsBuffer, duration);
         }
 
-        private IEnumerator AnimateEntries(List<VisualEntry> movingEntries, Vector3[] startPositions, Vector3[] targetPositions, float duration)
+        private IEnumerator AnimateEntries(List<VisualEntry> movingEntries, List<Vector3> startPositions, List<Vector3> targetPositions, float duration)
         {
             if (movingEntries == null || movingEntries.Count == 0)
             {
                 yield break;
             }
 
-            int safeCount = Mathf.Min(movingEntries.Count, Mathf.Min(startPositions.Length, targetPositions.Length));
+            int safeCount = Mathf.Min(movingEntries.Count, Mathf.Min(startPositions.Count, targetPositions.Count));
             duration = Mathf.Max(0.0001f, duration);
             float elapsed = 0f;
             while (elapsed < duration)
@@ -370,10 +382,10 @@ namespace WeaponCraft
 
         private List<VisualEntry> FindEntries(List<WeaponItem> sourceItems)
         {
-            var found = new List<VisualEntry>();
+            _foundEntriesBuffer.Clear();
             if (sourceItems == null || sourceItems.Count == 0)
             {
-                return found;
+                return _foundEntriesBuffer;
             }
 
             for (int i = 0; i < sourceItems.Count; i++)
@@ -388,13 +400,13 @@ namespace WeaponCraft
                 {
                     if (ReferenceEquals(entries[j].Item, sourceItem))
                     {
-                        found.Add(entries[j]);
+                        _foundEntriesBuffer.Add(entries[j]);
                         break;
                     }
                 }
             }
 
-            return found;
+            return _foundEntriesBuffer;
         }
 
         private void RemoveEntry(VisualEntry entry)

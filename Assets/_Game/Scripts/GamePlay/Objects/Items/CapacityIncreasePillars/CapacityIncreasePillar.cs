@@ -77,7 +77,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     private bool _ignoreBrickCallbacks;
     private float _nextVisualSpawnTime;
     private bool _warnedMissingChain;
-    private float _lastHitFxTime = -1f;
+    private int _lastHitFxFrame = -1;
     private readonly StatModifierCapacityData _capacityGainData = new StatModifierCapacityData();
     private readonly List<Stack<BrickLayer>> _replacementLayerPools = new List<Stack<BrickLayer>>(8);
 
@@ -98,7 +98,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     {
         _nextReplacementIndex = 0;
         EnsureReplacementLayerPools();
-        _lastHitFxTime = -1f;
+        _lastHitFxFrame = -1;
 
         SetupChainFromData();
 
@@ -122,13 +122,13 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     private void OnEnable()
     {
         _ignoreBrickCallbacks = false;
-        _lastHitFxTime = -1f;
+        _lastHitFxFrame = -1;
     }
 
     public override void Initialize()
     {
         _entityType = GamePlay.Entities.EntityType.ResourceTower;
-        _lastHitFxTime = -1f;
+        _lastHitFxFrame = -1;
 
         var hitComp = hitComponent;
         if (hitComp != null)
@@ -272,12 +272,12 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
             return;
         }
 
-        if (Time.time - _lastHitFxTime < 0.1f)
+        if (_lastHitFxFrame == Time.frameCount)
         {
             return;
         }
 
-        _lastHitFxTime = Time.time;
+        _lastHitFxFrame = Time.frameCount;
         Pack.Effector?.PlayEffect(nonWheelHitEffectType, transform.position + transform.up * 2.7f + transform.forward * -2.5f, Quaternion.identity, transform);
     }
 
@@ -328,7 +328,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
             // Performance mode: reduce only visual bricks, keep total capacity reward equivalent.
             if (reduceBricksPerDamage)
             {
-                visualBrickCount = Mathf.Max(1, Mathf.CeilToInt(logicalBrickCount * 0.2f));
+                visualBrickCount = Mathf.Max(1, Mathf.CeilToInt(logicalBrickCount * 0.8f));
             }
 
             if (maxVisualBricksPerHit > 0)
@@ -355,6 +355,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         }
 
         int logicalCapacity = logicalBrickCount * capacityUnit;
+
         float spawnInterval = forceVisualBricksMatchDamage ? 0f : Mathf.Max(0f, minVisualSpawnInterval);
         if (spawnInterval > 0f && Time.time < _nextVisualSpawnTime)
         {
@@ -362,7 +363,6 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
             QueueDeliveredEvent(logicalCapacity);
             return;
         }
-
         _nextVisualSpawnTime = Time.time + spawnInterval;
 
         int remainingCapacity = logicalCapacity;

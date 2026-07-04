@@ -1,12 +1,38 @@
 using System.Collections;
 using UnityEngine;
+using System.Collections.Generic;
 
 namespace GamePlay.Effects
 {
     public class TimedAutoDisable : MonoBehaviour
     {
-        private Coroutine _disableRoutine;
         private ParticleSystem[] _particleSystems;
+        private float _disableTime;
+        private bool _isActive;
+
+        private static readonly List<TimedAutoDisable> _activeInstances = new List<TimedAutoDisable>(128);
+
+        public static void TickActiveInstances(float dt)
+        {
+            float now = Time.time;
+            for (int i = _activeInstances.Count - 1; i >= 0; i--)
+            {
+                var instance = _activeInstances[i];
+                if (instance != null && instance._isActive)
+                {
+                    if (now >= instance._disableTime)
+                    {
+                        instance._isActive = false;
+                        instance.gameObject.SetActive(false);
+                        _activeInstances.RemoveAt(i);
+                    }
+                }
+                else
+                {
+                    _activeInstances.RemoveAt(i);
+                }
+            }
+        }
 
         private void Awake()
         {
@@ -15,37 +41,32 @@ namespace GamePlay.Effects
 
         public void Play(float lifeTime)
         {
-            if (_disableRoutine != null)
-                StopCoroutine(_disableRoutine);
-
             if (_particleSystems == null || _particleSystems.Length == 0)
                 _particleSystems = GetComponentsInChildren<ParticleSystem>(true);
+
+            gameObject.SetActive(false);
+            gameObject.SetActive(true);
 
             for (int i = 0; i < _particleSystems.Length; i++)
             {
                 var ps = _particleSystems[i];
                 if (ps == null) continue;
-                ps.Clear();
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
                 ps.Play(true);
             }
 
-            _disableRoutine = StartCoroutine(CoDisableAfter(Mathf.Max(0.05f, lifeTime)));
-        }
+            _disableTime = Time.time + Mathf.Max(0.05f, lifeTime);
 
-        private IEnumerator CoDisableAfter(float delay)
-        {
-            yield return new WaitForSeconds(delay);
-            _disableRoutine = null;
-            gameObject.SetActive(false);
+            if (!_isActive)
+            {
+                _isActive = true;
+                _activeInstances.Add(this);
+            }
         }
 
         private void OnDisable()
         {
-            if (_disableRoutine != null)
-            {
-                StopCoroutine(_disableRoutine);
-                _disableRoutine = null;
-            }
+            _isActive = false;
         }
     }
 }
