@@ -18,7 +18,7 @@ MonoBehaviour:
   StatType: 0
   Enabled: 1
   Priority: 100
-  ValuePercent: 200
+  ValuePercent: 300
   SecondaryPercent: 0
   DotPercent: 0
   ChancePercent: 100

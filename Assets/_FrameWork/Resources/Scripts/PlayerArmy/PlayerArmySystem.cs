@@ -107,7 +107,7 @@ namespace PlayerArmy
         private readonly HashSet<int> _finishTowerHitIdsThisFrame = new HashSet<int>();
         private int _finishTowerLastHitFrame = -1;
 
-        public int GlobalAttackCounter = 0;
+        private readonly Dictionary<string, int> _samuraiAttackCounters = new Dictionary<string, int>();
         private float _lastSwordSkillIncrementTime = -1f;
 
         public IReadOnlyList<CharacterUnit> Units => characterUnits;
@@ -507,7 +507,12 @@ namespace PlayerArmy
             int damage,
             float delay)
         {
-            yield return new WaitForSeconds(delay);
+            float elapsed = 0f;
+            while (elapsed < delay)
+            {
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
 
             // Double check if system and unit are still valid
             if (this == null || !IsActive || unit == null || weaponPrefab == null || samuraiConfig == null) yield break;
@@ -1270,15 +1275,21 @@ namespace PlayerArmy
                     if (Time.time - _lastSwordSkillIncrementTime >= _baseAttackInterval * 0.5f)
                     {
                         _lastSwordSkillIncrementTime = Time.time;
-                        GlobalAttackCounter++;
-                        if (GlobalAttackCounter >= 3) // Ngưỡng Threshold chung
+                        for (int i = 0; i < GameplayManager.Instance.ActiveSamuraiBuffs.Count; i++)
                         {
-                            GlobalAttackCounter = 0;
-                            for (int i = 0; i < GameplayManager.Instance.ActiveSamuraiBuffs.Count; i++)
+                            var samuraiBuff = GameplayManager.Instance.ActiveSamuraiBuffs[i];
+                            if (samuraiBuff != null && samuraiBuff.SamuraiConfig != null && samuraiBuff.AssociatedWeapon != null)
                             {
-                                var samuraiBuff = GameplayManager.Instance.ActiveSamuraiBuffs[i];
-                                if (samuraiBuff != null && samuraiBuff.SamuraiConfig != null && samuraiBuff.AssociatedWeapon != null)
+                                string buffId = string.IsNullOrEmpty(samuraiBuff.BuffId) ? samuraiBuff.name : samuraiBuff.BuffId;
+                                if (!_samuraiAttackCounters.TryGetValue(buffId, out int count))
                                 {
+                                    count = 0;
+                                }
+                                count++;
+
+                                if (count >= samuraiBuff.SamuraiConfig.ShotThreshold)
+                                {
+                                    count = 0;
                                     // Phóng từng skill với delay nhỉnh hơn nhau để không bị trùng (0.15s, 0.3s...)
                                     StartCoroutine(CoDelayLaunchSwordSkill(
                                         samuraiBuff.AssociatedWeapon,
@@ -1291,6 +1302,7 @@ namespace PlayerArmy
                                         damage * 2,
                                         0.15f + (i * 0.15f)));
                                 }
+                                _samuraiAttackCounters[buffId] = count;
                             }
                         }
                     }

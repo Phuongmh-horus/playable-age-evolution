@@ -88,13 +88,13 @@ namespace GamePlay.CardSystem
 
             EnsureSlotHierarchyActive(targetSlot);
 
-            float spacing = 150f;
+            float spacing = 120f;
             float totalWidth = (total - 1) * spacing;
             float startX = -totalWidth * 0.5f;
             float offsetX = startX + index * spacing;
 
             Vector3 startScreenPos = GetScreenPos(sourceWorldTransform);
-            Vector3 centerScreenPos = new Vector3(Screen.width * 0.5f + offsetX, Screen.height * 0.5f + 150f, 0f);
+            Vector3 centerScreenPos = new Vector3(Screen.width * 0.5f + offsetX, Screen.height * 0.5f + 100f, 0f);
             Vector3 destScreenPos = targetSlot != null
                 ? (Vector3)targetSlot.position
                 : centerScreenPos;
@@ -135,13 +135,13 @@ namespace GamePlay.CardSystem
 
             EnsureSlotHierarchyActive(targetSlot);
 
-            float spacing = 150f;
+            float spacing = 120f;
             float totalWidth = (total - 1) * spacing;
             float startX = -totalWidth * 0.5f;
             float offsetX = startX + index * spacing;
 
             Vector3 startScreenPos = GetScreenPos(sourceWorldTransform);
-            Vector3 centerScreenPos = new Vector3(Screen.width * 0.5f + offsetX, Screen.height * 0.5f + 150f, 0f);
+            Vector3 centerScreenPos = new Vector3(Screen.width * 0.5f + offsetX, Screen.height * 0.5f + 100f, 0f);
             Vector3 destScreenPos = targetSlot != null
                 ? (Vector3)targetSlot.position
                 : centerScreenPos;

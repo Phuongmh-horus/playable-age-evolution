@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1e2d3c4b5a6978801e2d3c4b5a69788, type: 3}
   m_Name: samurai_swordthrow_config
   m_EditorClassIdentifier: 
-  ShotThreshold: 3
-  ProjectileSpeed: 50
+  ShotThreshold: 2
+  ProjectileSpeed: 60
   SlashWidth: 2

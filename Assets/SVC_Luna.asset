@@ -1520,7 +1520,7 @@ MonoBehaviour:
     subShaderIndex: 0
     upToDate: 1
     keywords: []
-  version: 2384
+  version: 2436
   _shaderParsedShaders:
   - ParsedSubShaders:
     - Index: 0

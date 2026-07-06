@@ -255,7 +255,12 @@ namespace WeaponCraft
             float delay = GetMergeSpawnDelay();
             if (delay > 0f)
             {
-                yield return new WaitForSeconds(delay);
+                float elapsed = 0f;
+                while (elapsed < delay)
+                {
+                    elapsed += Time.deltaTime;
+                    yield return null;
+                }
             }
 
             for (int i = 0; i < sourceEntries.Count; i++)

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: samurai_mythicslash_config
   m_EditorClassIdentifier: 
   ShotThreshold: 3
-  ProjectileSpeed: 50
-  SlashWidth: 40
+  ProjectileSpeed: 60
+  SlashWidth: 50

@@ -54,10 +54,6 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     [SerializeField] private HitComponent hitComponent;
     [SerializeField] private EffectType nonWheelHitEffectType = EffectType.Hit;
 
-    [Header("Chain")]
-    [SerializeField] private bool isChainedPillar = false;
-    [SerializeField] private LockChain chain;
-
     // state
     private int _scaleStage;
     private float _scaleTimer;
@@ -76,7 +72,6 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     private int _inFlightCapacityGain;
     private bool _ignoreBrickCallbacks;
     private float _nextVisualSpawnTime;
-    private bool _warnedMissingChain;
     private int _lastHitFxFrame = -1;
     private readonly StatModifierCapacityData _capacityGainData = new StatModifierCapacityData();
     private readonly List<Stack<BrickLayer>> _replacementLayerPools = new List<Stack<BrickLayer>>(8);
@@ -90,7 +85,6 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
             _entityType = GamePlay.Entities.EntityType.ResourceTower;
         }
 
-        ResolveChain();
         EnsureHitTextEffect(true);
     }
 
@@ -99,8 +93,6 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         _nextReplacementIndex = 0;
         EnsureReplacementLayerPools();
         _lastHitFxFrame = -1;
-
-        SetupChainFromData();
 
         _currentLayerCount = 0;
         _currentBrickIndex = (brickLayer != null && brickLayer.bricks != null && brickLayer.bricks.Count > 0)
@@ -149,8 +141,6 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
             Pack.Hitable.Initialize();
         if ((ActiveFlags & CapabilityFlags.Heal) != 0) Pack.Healable.Initialize();
         if (_tutElement) _tutElement.Initialize();
-
-        SetupChainFromData();
 
         // Strip existing Unity Physics if any
         if (TryGetComponent<Rigidbody>(out var rb)) Destroy(rb);
@@ -220,11 +210,6 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     protected override void HandleNonWheelCollision(IAttacker source)
     {
         int shownDamage = source != null ? Mathf.Max(1, source.Damage) : 1;
-        if (isChainedPillar && chain)
-        {
-            HandleChainHit(shownDamage);
-            return;
-        }
 
         PlayNonWheelHitEffect();
         Pack.Healable?.TakeDamage(source);
@@ -239,30 +224,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
 
     protected override void HandleWheelCollision()
     {
-        if (isChainedPillar && chain)
-        {
-            HandleChainHit(1);
-            return;
-        }
-
         base.HandleWheelCollision();
-    }
-
-    private void HandleChainHit(int shownDamage)
-    {
-        if (chain == null) return;
-
-        chain.ApplyDamage();
-        hitTextFlyEffect?.OnHit(Mathf.Max(1, shownDamage));
-        PlayNonWheelHitEffect();
-        if (Data != null)
-            Data.Armor = Mathf.Max(0, chain.RemainingHealth);
-
-        if (chain.RemainingHealth < 1)
-        {
-            chain.PlayBreakAnimation();
-            isChainedPillar = false;
-        }
     }
 
     private void PlayNonWheelHitEffect()
@@ -279,34 +241,6 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
 
         _lastHitFxFrame = Time.frameCount;
         Pack.Effector?.PlayEffect(nonWheelHitEffectType, transform.position + transform.up * 2.7f + transform.forward * -2.5f, Quaternion.identity, transform);
-    }
-
-    private void SetupChainFromData()
-    {
-        int armor = Data != null ? Data.Armor : 0;
-        isChainedPillar = armor > 0;
-        ResolveChain();
-
-        if (chain != null)
-        {
-            chain.AutoBind();
-            chain.Initialize(armor);
-            if (!isChainedPillar)
-                chain.gameObject.SetActive(false);
-        }
-    }
-
-    private void ResolveChain()
-    {
-        if (chain != null) return;
-        if (_warnedMissingChain) return;
-        if (!isChainedPillar) return;
-
-        _warnedMissingChain = true;
-#if UNITY_EDITOR
-        if (!Application.isPlaying)
-            Debug.LogWarning($"[Pillar] Missing LockChain on {name}. Assign in Inspector.");
-#endif
     }
 
     private void TriggerBrickFall(Vector3 attackerWorldPos, int damage)

@@ -243,6 +243,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         CurrencyDropItem.TickActiveDrops(dt);
         DebrisBlock.TickActiveBlocks(dt);
         GamePlay.Effects.TimedAutoDisable.TickActiveInstances(dt);
+        GamePlay.Roads.TextureScroller.TickActiveScrollers(dt);
         
         if (!IsGameStarted) return;
 
