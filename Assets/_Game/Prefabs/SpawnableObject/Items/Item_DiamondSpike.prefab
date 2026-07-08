@@ -111,7 +111,7 @@ MonoBehaviour:
     Type: 0
     Value: 0
     Armor: 0
-    GemGainPerPierce: 3
+    GemGainPerPierce: 2
   healthComponent: {fileID: 7199493790759161465}
   dropCurrencyEffect: {fileID: 8579595045294046121}
   pieceVisuals:
@@ -119,8 +119,8 @@ MonoBehaviour:
   - {fileID: 7800858286304638306}
   - {fileID: 7388000433632374497}
   - {fileID: 280691121553755069}
-  - {fileID: 0}
-  currencyPerPiece: 3
+  - {fileID: 8776487499166342146}
+  currencyPerPiece: 2
   scaleDownDuration: 0.15
 --- !u!114 &549135698182384725
 MonoBehaviour:
@@ -201,7 +201,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5291765111413347149, guid: ab145eacd4766f44093bd3b8580e0f58, type: 3}
   minCurrencyItems: 1
   maxCurrencyItems: 2
-  CurrencyValue: {x: 3, y: 3}
+  CurrencyValue: {x: 2, y: 2}
   explosionForce: 8
   upwardForce: 5
   spawnRadius: 2
@@ -506,5 +506,10 @@ Transform:
 --- !u!4 &7800858286304638306 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5141179404186787720, guid: 28b8323ae9dda114b9807a26d878b263, type: 3}
+  m_PrefabInstance: {fileID: 3106098538812156650}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8776487499166342146 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3254047768973052184, guid: 28b8323ae9dda114b9807a26d878b263, type: 3}
   m_PrefabInstance: {fileID: 3106098538812156650}
   m_PrefabAsset: {fileID: 0}

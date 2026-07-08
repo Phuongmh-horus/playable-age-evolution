@@ -32,9 +32,8 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     [SerializeField] private BrickLayer brickLayer;
     [SerializeField] private BrickFallSettings _brickFallSettings;
 
-    [Header("Replacement Layers (pooled)")]
-    [SerializeField] private List<BrickLayer> replacementLayerPrefabs = new List<BrickLayer>();
-    [SerializeField] private float layerReturnDelay = 1.5f;
+    [Header("Pre-placed Layers")]
+    [SerializeField] private List<BrickLayer> preplacedLayers = new List<BrickLayer>();
     [SerializeField] private List<Material> brickMats = new List<Material>();
     [SerializeField] private MeshRenderer insideLayerRenderer;
 
@@ -74,11 +73,16 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     private float _nextVisualSpawnTime;
     private int _lastHitFxFrame = -1;
     private readonly StatModifierCapacityData _capacityGainData = new StatModifierCapacityData();
-    private readonly List<Stack<BrickLayer>> _replacementLayerPools = new List<Stack<BrickLayer>>(8);
 
     private void Awake()
     {
         EnsureDespawnScaleEffect();
+
+        if (bricksRoot != null)
+        {
+            preplacedLayers.Clear();
+            preplacedLayers.AddRange(bricksRoot.GetComponentsInChildren<BrickLayer>(true));
+        }
 
         if (_entityType == GamePlay.Entities.EntityType.None || _entityType == GamePlay.Entities.EntityType.Item)
         {
@@ -91,7 +95,6 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     private void Start()
     {
         _nextReplacementIndex = 0;
-        EnsureReplacementLayerPools();
         _lastHitFxFrame = -1;
 
         _currentLayerCount = 0;
@@ -181,26 +184,28 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     private void PrepareInitialBrickLayer()
     {
         _nextReplacementIndex = 0;
-        EnsureReplacementLayerPools();
 
-        if (brickLayer != null)
+        for (int i = 0; i < preplacedLayers.Count; i++)
         {
-            brickLayer.ResetLayer(forceResetFlying: true);
-            ReturnLayerToPool(brickLayer, 0);
-            brickLayer = null;
+            var layer = preplacedLayers[i];
+            if (layer == null) continue;
+
+            layer.ResetLayer(forceResetFlying: true);
+            if (i == 0)
+            {
+                layer.isActivated = true;
+                layer.isCached = false;
+                layer.gameObject.SetActive(true);
+            }
+            else
+            {
+                layer.isActivated = false;
+                layer.isCached = true;
+                layer.gameObject.SetActive(false);
+            }
         }
 
-        if (replacementLayerPrefabs != null && replacementLayerPrefabs.Count > 0
-        && replacementLayerPrefabs[0] != null)
-        {
-            brickLayer = GetLayerFromPool(0);
-            brickLayer.transform.localPosition = Vector3.zero;
-            brickLayer.transform.localRotation = Quaternion.identity;
-            brickLayer.transform.localScale = Vector3.one;
-            brickLayer.isActivated = true;
-            brickLayer.isCached = false;
-        }
-
+        brickLayer = preplacedLayers.Count > 0 ? preplacedLayers[0] : null;
         _currentLayerCount = 0;
         _currentBrickIndex = (brickLayer != null && brickLayer.bricks != null && brickLayer.bricks.Count > 0)
             ? brickLayer.bricks.Count - 1
@@ -503,88 +508,35 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         {
             finishedLayer.isActivated = true;
             finishedLayer.isCached = true;
-            ReturnLayerToPool(finishedLayer, layerIndex);
+            // Kept active so flying bricks don't disappear abruptly
         }
 
-        if (replacementLayerPrefabs == null || replacementLayerPrefabs.Count == 0) return;
+        if (preplacedLayers == null || preplacedLayers.Count == 0) return;
 
         _nextReplacementIndex++;
-        if (_nextReplacementIndex >= replacementLayerPrefabs.Count)
-            _nextReplacementIndex = replacementLayerPrefabs.Count - 1;
+        if (_nextReplacementIndex >= preplacedLayers.Count)
+        {
+            _nextReplacementIndex = 0; // Loop back to reuse existing layers
+        }
 
-        var newLayer = GetLayerFromPool(_nextReplacementIndex);
-        newLayer.transform.localPosition = Vector3.zero;
-        newLayer.transform.localRotation = Quaternion.identity;
-        newLayer.transform.localScale = bricksRoot.localScale;
-        newLayer.isActivated = true;
-
-        brickLayer = newLayer;
+        var newLayer = preplacedLayers[_nextReplacementIndex];
+        if (newLayer != null)
+        {
+            newLayer.ResetLayer(forceResetFlying: false);
+            newLayer.gameObject.SetActive(true);
+            newLayer.isActivated = true;
+            newLayer.isCached = false;
+            brickLayer = newLayer;
+        }
 
         if (insideLayerRenderer != null && brickMats != null && brickMats.Count > 0)
         {
             int matIndex = Mathf.Clamp(_nextReplacementIndex, 0, brickMats.Count - 1);
-            // Avoid per-renderer material instancing that causes RAM growth over time.
             insideLayerRenderer.sharedMaterial = brickMats[matIndex];
         }
 
         _currentLayerCount++;
-        _currentBrickIndex = newLayer.bricks != null ? newLayer.bricks.Count - 1 : 0;
-    }
-
-    private void EnsureReplacementLayerPools()
-    {
-        int targetCount = replacementLayerPrefabs != null ? replacementLayerPrefabs.Count : 0;
-        while (_replacementLayerPools.Count < targetCount)
-        {
-            _replacementLayerPools.Add(new Stack<BrickLayer>(2));
-        }
-    }
-
-    private BrickLayer GetLayerFromPool(int prefabIndex)
-    {
-        EnsureReplacementLayerPools();
-        if (replacementLayerPrefabs == null || prefabIndex < 0 || prefabIndex >= replacementLayerPrefabs.Count)
-            return null;
-
-        var stack = _replacementLayerPools[prefabIndex];
-        BrickLayer layer = null;
-        while (stack.Count > 0 && layer == null)
-        {
-            layer = stack.Pop();
-        }
-
-        if (layer == null)
-        {
-            var prefab = replacementLayerPrefabs[prefabIndex];
-            if (prefab == null) return null;
-            layer = Instantiate(prefab, bricksRoot);
-        }
-        else
-        {
-            layer.transform.SetParent(bricksRoot, false);
-            layer.gameObject.SetActive(true);
-        }
-
-        layer.ResetLayer();
-        layer.isCached = false;
-        layer.isActivated = true;
-        return layer;
-    }
-
-    private void ReturnLayerToPool(BrickLayer layer, int poolIndexHint)
-    {
-        if (layer == null)
-            return;
-
-        layer.ResetLayer(forceResetFlying: false);
-        layer.isActivated = false;
-        layer.isCached = true;
-        layer.gameObject.SetActive(false);
-        layer.transform.SetParent(bricksRoot, false);
-
-        EnsureReplacementLayerPools();
-        int safeIndex = Mathf.Clamp(poolIndexHint, 0, Mathf.Max(0, _replacementLayerPools.Count - 1));
-        _replacementLayerPools[safeIndex].Push(layer);
+        _currentBrickIndex = (brickLayer != null && brickLayer.bricks != null) ? brickLayer.bricks.Count - 1 : 0;
     }
 
     private void EnsureHitTextEffect(bool allowAddRuntime)

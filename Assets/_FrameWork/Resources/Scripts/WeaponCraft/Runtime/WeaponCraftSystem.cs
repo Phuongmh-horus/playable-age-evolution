@@ -33,6 +33,13 @@ namespace WeaponCraft
         private Coroutine processRoutine;
         private int _equippedTopTier = -1;
 
+        // --- GC Optimization Buffers ---
+        private readonly List<WeaponCraftOperation> _operationsBuffer = new List<WeaponCraftOperation>(16);
+        private readonly HashSet<WeaponItem> _incomingLookupBuffer = new HashSet<WeaponItem>();
+        private readonly Dictionary<int, int> _countsBuffer = new Dictionary<int, int>();
+        private readonly List<WeaponItem> _sourcesBuffer = new List<WeaponItem>(8);
+        private readonly ItemComparer _itemComparer = new ItemComparer();
+
         public event Action<WeaponItem> ItemAdded;
 
         public List<WeaponItem> Items => items;
@@ -158,9 +165,15 @@ namespace WeaponCraft
         }
 #endif
 
+        private Camera _mainCamera;
+
         private Vector3 GetScreenCenterWorldPosition()
         {
-            var cam = Camera.main;
+            if (_mainCamera == null)
+            {
+                _mainCamera = Camera.main;
+            }
+            var cam = _mainCamera;
             if (cam == null)
             {
                 return transform.position;
@@ -329,13 +342,18 @@ namespace WeaponCraft
 
         private List<WeaponCraftOperation> BuildBatch(IncomingBatch incoming)
         {
-            var operations = new List<WeaponCraftOperation>(8);
+            _operationsBuffer.Clear();
             if (incoming == null || incoming.Items == null || incoming.Items.Count == 0)
             {
-                return operations;
+                return _operationsBuffer;
             }
 
-            var incomingLookup = new HashSet<WeaponItem>(incoming.Items);
+            _incomingLookupBuffer.Clear();
+            for (int i = 0; i < incoming.Items.Count; i++)
+            {
+                _incomingLookupBuffer.Add(incoming.Items[i]);
+            }
+
             for (int i = 0; i < incoming.Items.Count; i++)
             {
                 var runtimeItem = incoming.Items[i];
@@ -348,12 +366,12 @@ namespace WeaponCraft
             for (int i = 0; i < items.Count; i++)
             {
                 var runtimeItem = items[i];
-                if (!incomingLookup.Contains(runtimeItem))
+                if (!_incomingLookupBuffer.Contains(runtimeItem))
                 {
                     continue;
                 }
 
-                operations.Add(WeaponCraftOperation.CreateAdd(runtimeItem, incoming.FlyFromPosition, i));
+                _operationsBuffer.Add(WeaponCraftOperation.CreateAdd(runtimeItem, incoming.FlyFromPosition, i));
             }
 
             while (true)
@@ -388,10 +406,11 @@ namespace WeaponCraft
                 EnsureSequence(resultItem);
                 items.Add(resultItem);
                 SortItems();
-                operations.Add(WeaponCraftOperation.CreateMerge(resultItem, sources, items.IndexOf(resultItem)));
+                _operationsBuffer.Add(WeaponCraftOperation.CreateMerge(resultItem, sources, items.IndexOf(resultItem)));
             }
 
-            return operations;
+            // Return a copy because the visual system coroutine processes it over multiple frames
+            return new List<WeaponCraftOperation>(_operationsBuffer);
         }
 
         private int FindLowestCraftableTier()
@@ -401,22 +420,22 @@ namespace WeaponCraft
                 return -1;
             }
 
-            var counts = new Dictionary<int, int>();
+            _countsBuffer.Clear();
             for (int i = 0; i < items.Count; i++)
             {
                 var currentTier = items[i].Tier;
-                if (counts.TryGetValue(currentTier, out int count))
+                if (_countsBuffer.TryGetValue(currentTier, out int count))
                 {
-                    counts[currentTier] = count + 1;
+                    _countsBuffer[currentTier] = count + 1;
                 }
                 else
                 {
-                    counts[currentTier] = 1;
+                    _countsBuffer[currentTier] = 1;
                 }
             }
 
             int lowestTier = int.MaxValue;
-            foreach (var pair in counts)
+            foreach (var pair in _countsBuffer)
             {
                 if (pair.Key >= GetMaxTier())
                 {
@@ -484,22 +503,22 @@ namespace WeaponCraft
 
         private List<WeaponItem> CollectSources(int tier, int count)
         {
-            var sources = new List<WeaponItem>(count);
-            for (int i = items.Count - 1; i >= 0 && sources.Count < count; i--)
+            _sourcesBuffer.Clear();
+            for (int i = items.Count - 1; i >= 0 && _sourcesBuffer.Count < count; i--)
             {
                 if (items[i].Tier == tier)
                 {
-                    sources.Add(items[i]);
+                    _sourcesBuffer.Add(items[i]);
                 }
             }
 
-            sources.Reverse();
-            return sources;
+            _sourcesBuffer.Reverse();
+            return new List<WeaponItem>(_sourcesBuffer);
         }
 
         private void SortItems()
         {
-            items.Sort(CompareItems);
+            items.Sort(_itemComparer);
         }
 
         private int CompareItems(WeaponItem left, WeaponItem right)
@@ -516,6 +535,26 @@ namespace WeaponCraft
             }
 
             return GetSequence(left).CompareTo(GetSequence(right));
+        }
+
+        private struct ItemComparer : IComparer<WeaponItem>
+        {
+            public int Compare(WeaponItem x, WeaponItem y)
+            {
+                if (ReferenceEquals(x, y)) return 0;
+                if (x == null) return 1;
+                if (y == null) return -1;
+                
+                int tierCompare = y.Tier.CompareTo(x.Tier);
+                if (tierCompare != 0) return tierCompare;
+                
+                var system = Instance;
+                if (system != null)
+                {
+                    return system.GetSequence(x).CompareTo(system.GetSequence(y));
+                }
+                return 0;
+            }
         }
 
         private int GetSequence(WeaponItem item)

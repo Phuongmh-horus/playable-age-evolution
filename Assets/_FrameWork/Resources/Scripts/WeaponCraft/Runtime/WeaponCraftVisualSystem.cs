@@ -45,11 +45,48 @@ namespace WeaponCraft
         private readonly List<PendingAddEntry> _orderedAddsBuffer = new List<PendingAddEntry>();
         private readonly List<VisualEntry> _existingEntriesBuffer = new List<VisualEntry>();
         private readonly List<VisualEntry> _foundEntriesBuffer = new List<VisualEntry>();
+        private Camera _mainCamera;
+
+        private struct OperationTargetIndexComparer : IComparer<WeaponCraftOperation>
+        {
+            public int Compare(WeaponCraftOperation x, WeaponCraftOperation y)
+            {
+                if (x == null) return 1;
+                if (y == null) return -1;
+                return x.TargetIndex.CompareTo(y.TargetIndex);
+            }
+        }
+
+        private struct PendingAddTargetIndexComparer : IComparer<PendingAddEntry>
+        {
+            public int Compare(PendingAddEntry x, PendingAddEntry y)
+            {
+                if (x == null) return 1;
+                if (y == null) return -1;
+                return x.TargetIndex.CompareTo(y.TargetIndex);
+            }
+        }
+
+        private readonly OperationTargetIndexComparer _operationComparer = new OperationTargetIndexComparer();
+        private readonly PendingAddTargetIndexComparer _pendingAddComparer = new PendingAddTargetIndexComparer();
 
         public void Bind(WeaponCraftConfigSO config)
         {
             this.config = config;
             EnsureRoot();
+
+            if (PoolManager.Instance != null && config != null && config.TierVisuals != null)
+            {
+                for (int i = 0; i < Mathf.Min(3, config.TierVisuals.Count); i++)
+                {
+                    var prefab = ResolvePrefab(config.TierVisuals[i].Tier);
+                    if (prefab != null)
+                    {
+                        int count = i == 0 ? 64 : (i == 1 ? 32 : 16);
+                        PoolManager.Instance.Prewarm(prefab.gameObject, count);
+                    }
+                }
+            }
         }
 
         private void Awake()
@@ -129,7 +166,7 @@ namespace WeaponCraft
                 yield break;
             }
 
-            _orderedOperationsBuffer.Sort((left, right) => left.TargetIndex.CompareTo(right.TargetIndex));
+            _orderedOperationsBuffer.Sort(_operationComparer);
 
             _pendingAddEntriesBuffer.Clear();
             _movingEntriesBuffer.Clear();
@@ -186,7 +223,7 @@ namespace WeaponCraft
                 return;
             }
 
-            _orderedAddsBuffer.Sort((left, right) => left.TargetIndex.CompareTo(right.TargetIndex));
+            _orderedAddsBuffer.Sort(_pendingAddComparer);
 
             _existingEntriesBuffer.Clear();
             _existingEntriesBuffer.AddRange(entries);
@@ -280,7 +317,16 @@ namespace WeaponCraft
         {
             EnsureRoot();
             var prefab = ResolvePrefab(item.Tier);
-            GameObject instance = prefab != null ? Instantiate(prefab, itemRoot, false) : CreateFallbackInstance(item.Tier);
+            GameObject instance;
+            if (prefab != null)
+            {
+                instance = PoolManager.Instance.Get(prefab.gameObject);
+                instance.transform.SetParent(itemRoot, false);
+            }
+            else
+            {
+                instance = CreateFallbackInstance(item.Tier);
+            }
             instance.name = $"WeaponItem_T{item.Tier}";
 
             if (instance.TryGetComponent(out RectTransform rect))
@@ -424,7 +470,14 @@ namespace WeaponCraft
             entries.Remove(entry);
             if (entry.Instance != null)
             {
-                Destroy(entry.Instance);
+                if (entry.Instance.GetComponent<ReturnToMyPool>() != null)
+                {
+                    entry.Instance.SetActive(false);
+                }
+                else
+                {
+                    Destroy(entry.Instance);
+                }
             }
         }
 
@@ -447,23 +500,25 @@ namespace WeaponCraft
                 return worldPosition;
             }
 
+            if (_mainCamera == null)
+            {
+                _mainCamera = Camera.main;
+            }
+            Camera sourceCamera = _mainCamera;
+
             Canvas canvas = itemRoot.GetComponentInParent<Canvas>();
             if (canvas != null)
             {
-                Camera sourceCamera = Camera.main;
-                if (sourceCamera != null)
+                Vector3 screenPoint = sourceCamera.WorldToScreenPoint(worldPosition);
+                Camera eventCamera = null;
+                if (canvas.renderMode != RenderMode.ScreenSpaceOverlay)
                 {
-                    Vector3 screenPoint = sourceCamera.WorldToScreenPoint(worldPosition);
-                    Camera eventCamera = null;
-                    if (canvas.renderMode != RenderMode.ScreenSpaceOverlay)
-                    {
-                        eventCamera = canvas.worldCamera != null ? canvas.worldCamera : sourceCamera;
-                    }
+                    eventCamera = canvas.worldCamera != null ? canvas.worldCamera : sourceCamera;
+                }
 
-                    if (RectTransformUtility.ScreenPointToLocalPointInRectangle(itemRoot, screenPoint, eventCamera, out Vector2 localPoint))
-                    {
-                        return new Vector3(localPoint.x, localPoint.y, 0f);
-                    }
+                if (RectTransformUtility.ScreenPointToLocalPointInRectangle(itemRoot, screenPoint, eventCamera, out Vector2 localPoint))
+                {
+                    return new Vector3(localPoint.x, localPoint.y, 0f);
                 }
             }
 
@@ -656,7 +711,14 @@ namespace WeaponCraft
                 var entry = entries[i];
                 if (entry != null && entry.Instance != null)
                 {
-                    Destroy(entry.Instance);
+                    if (entry.Instance.GetComponent<ReturnToMyPool>() != null)
+                    {
+                        entry.Instance.SetActive(false);
+                    }
+                    else
+                    {
+                        Destroy(entry.Instance);
+                    }
                 }
             }
 

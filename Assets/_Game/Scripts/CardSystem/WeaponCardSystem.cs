@@ -38,11 +38,29 @@ namespace GamePlay.CardSystem
         /// <summary>Danh sách các card đã thu thập (chỉ lưu config để truy vấn).</summary>
         private readonly List<CardInfoData> _collectedCards = new List<CardInfoData>();
 
-        public IReadOnlyList<CardInfoData> CollectedCards => _collectedCards;
-
         public void Clear()
         {
             _collectedCards.Clear();
+            if (cardSlots != null)
+            {
+                for (int s = 0; s < cardSlots.Count; s++)
+                {
+                    var slot = cardSlots[s];
+                    if (slot == null) continue;
+                    for (int i = slot.childCount - 1; i >= 0; i--)
+                    {
+                        var child = slot.GetChild(i);
+                        if (child.GetComponent<ReturnToMyPool>() != null)
+                        {
+                            child.gameObject.SetActive(false);
+                        }
+                        else
+                        {
+                            Destroy(child.gameObject);
+                        }
+                    }
+                }
+            }
         }
 
         private void Awake()
@@ -146,9 +164,11 @@ namespace GamePlay.CardSystem
                 ? (Vector3)targetSlot.position
                 : centerScreenPos;
 
-            var visual = Instantiate(customPrefab, targetCanvas.transform);
+            var visual = PoolManager.Instance.Get(customPrefab.gameObject);
+            visual.transform.SetParent(targetCanvas.transform, false);
 
-            var layout = visual.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
+            var layout = visual.GetComponent<UnityEngine.UI.LayoutElement>();
+            if (layout == null) layout = visual.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
             layout.ignoreLayout = true;
 
             var rect = visual.GetComponent<RectTransform>();
@@ -162,6 +182,8 @@ namespace GamePlay.CardSystem
 
             StartCoroutine(CoPlayCustomAnimation(rect, startScreenPos, centerScreenPos, destScreenPos, targetSize, targetSlot, scaleAtCenter));
         }
+
+        private readonly WaitForSeconds _halfSecondWait = new WaitForSeconds(0.5f);
 
         private System.Collections.IEnumerator CoPlayCustomAnimation(RectTransform rect, Vector3 start, Vector3 center, Vector3 dest, Vector2 targetSize, RectTransform targetSlot, float scaleAtCenter)
         {
@@ -177,17 +199,22 @@ namespace GamePlay.CardSystem
             while (elapsed < halfReveal)
             {
                 elapsed += Time.deltaTime;
-                rect.localScale = Vector3.one * Mathf.Lerp(1f, 1.3f, elapsed / halfReveal) * scaleAtCenter;
+                float t = elapsed / halfReveal;
+                rect.localScale = Vector3.Lerp(Vector3.one * scaleAtCenter, Vector3.one * (scaleAtCenter * 1.15f), t);
                 yield return null;
             }
+
             elapsed = 0f;
             while (elapsed < halfReveal)
             {
                 elapsed += Time.deltaTime;
-                rect.localScale = Vector3.one * Mathf.Lerp(1.3f, 1f, elapsed / halfReveal) * scaleAtCenter;
+                float t = elapsed / halfReveal;
+                rect.localScale = Vector3.Lerp(Vector3.one * (scaleAtCenter * 1.15f), Vector3.one * scaleAtCenter, t);
                 yield return null;
             }
-            yield return new WaitForSeconds(0.5f);
+
+            // Small delay before flying to destination
+            yield return _halfSecondWait;
             rect.localScale = Vector3.one * scaleAtCenter;
 
             // Phase C: Fly to dest
@@ -276,7 +303,7 @@ namespace GamePlay.CardSystem
             rect.localScale = Vector3.one * targetScale;
         }
 
-        private static Vector3 GetScreenPos(Transform worldTransform)
+        private Vector3 GetScreenPos(Transform worldTransform)
         {
             if (worldTransform == null)
                 return new Vector3(Screen.width * 0.5f, Screen.height * 0.5f, 0f);

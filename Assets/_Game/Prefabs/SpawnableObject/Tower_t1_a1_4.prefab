@@ -433,7 +433,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5291765111413347149, guid: ab145eacd4766f44093bd3b8580e0f58, type: 3}
   minCurrencyItems: 1
   maxCurrencyItems: 1
-  CurrencyValue: {x: 5, y: 5}
+  CurrencyValue: {x: 2, y: 2}
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1

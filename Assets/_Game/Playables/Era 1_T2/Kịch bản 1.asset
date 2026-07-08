@@ -25,8 +25,8 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 2151603510769025371, guid: bcac58a34dc112a4bb3d58c344cac776, type: 3}
-    PositionOnMap: 75
-    PositionOffset: {x: 3.5, y: 0, z: 0}
+    PositionOnMap: 70
+    PositionOffset: {x: -3.3, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides: []
@@ -87,7 +87,7 @@ MonoBehaviour:
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides: []
     overrideMaxHp: 1
-    maxHp: 1000
+    maxHp: 2000
   - Prefab: {fileID: 1776284816366546494, guid: 896b01924f6b7b94fb948759b943424a, type: 3}
     PositionOnMap: 310
     PositionOffset: {x: -3.3, y: 0, z: 0}
@@ -95,7 +95,7 @@ MonoBehaviour:
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides: []
     overrideMaxHp: 1
-    maxHp: 1000
+    maxHp: 2000
   references:
     version: 2
     RefIds: []

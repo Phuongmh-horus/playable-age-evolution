@@ -2,7 +2,7 @@
     "version": "7.0.0",
     "projectId": "63ccf8777b0e90446b06eab6c8eae0c6",
     "applicationID": 39501,
-    "creativeName": "AE_t4_a5_thang",
+    "creativeName": "AE_t2_a3_thang",
     "pgServer": "EU",
     "window": {
         "‐⁏": true
@@ -9163,10 +9163,6 @@
                 "excluded": true
             },
             {
-                "name": "GamePlay.Roads.TextureScroller",
-                "excluded": true
-            },
-            {
                 "name": "GamePlayTutElement",
                 "excluded": true
             },
@@ -17364,7 +17360,7 @@
                     },
                     {
                         "name": "customReflection#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "customReflection#set",
@@ -31234,7 +31230,7 @@
                     },
                     {
                         "name": "ForceMeshUpdate",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetTextInfo",
@@ -34887,6 +34883,10 @@
                     {
                         "name": "Get$1",
                         "excluded": true
+                    },
+                    {
+                        "name": "Prewarm",
+                        "excluded": false
                     }
                 ]
             },
@@ -35720,6 +35720,10 @@
                     },
                     {
                         "name": "ReturnExplosionShotAttacker",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
                         "excluded": false
                     }
                 ]
@@ -37931,6 +37935,18 @@
                     {
                         "name": "GetUnitAttackSource",
                         "excluded": true
+                    },
+                    {
+                        "name": "UpdatePendingProjectileAttacks",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ExecuteThrownProjectileAttack",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoPrewarmArmyPrefabs",
+                        "excluded": false
                     }
                 ]
             },
@@ -40501,18 +40517,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "HandleChainHit",
-                        "excluded": true
-                    },
-                    {
-                        "name": "SetupChainFromData",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResolveChain",
-                        "excluded": false
-                    },
-                    {
                         "name": "TriggerBrickFall",
                         "excluded": false
                     },
@@ -40571,18 +40575,6 @@
                     {
                         "name": "FlushDeliveredEvent",
                         "excluded": false
-                    },
-                    {
-                        "name": "EnsureReplacementLayerPools",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetLayerFromPool",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ReturnLayerToPool",
-                        "excluded": true
                     },
                     {
                         "name": "EnsureDespawnScaleEffect",
@@ -42513,6 +42505,190 @@
                         "excluded": true
                     }
                 ]
+            },
+            {
+                "className": "GamePlay.Roads.TextureScroller",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TickActiveScrollers",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetScrollVector",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnEnable",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnDisable",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetupMaterial",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetScrollSpeed",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetDirection",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetScrolling",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ResetOffset",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SyncWithWorldSpeed",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ScrollTexture",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CleanupMaterial",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "PlayerArmy.PlayerArmySystem.PendingProjectileAttack",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "WeaponCraft.WeaponCraftSystem.ItemComparer",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "compare",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "WeaponCraft.WeaponCraftVisualSystem.OperationTargetIndexComparer",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "compare",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "WeaponCraft.WeaponCraftVisualSystem.PendingAddTargetIndexComparer",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "compare",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "GamePlay.ComponentSystems.SimpleDistanceLOD",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CheckDistance",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetRenderersEnabled",
+                        "excluded": false
+                    }
+                ]
             }
         ],
         "stubberDataList": [],
@@ -42564,7 +42740,7 @@
                     {
                         "maxWidth": 256,
                         "maxHeight": 256,
-                        "format": "png32",
+                        "format": "jpeg",
                         "compression": "quantSize",
                         "quality": 65,
                         "script": "",
@@ -44225,7 +44401,7 @@
                         "maxWidth": 512,
                         "maxHeight": 512,
                         "format": "png32",
-                        "compression": "quantSize",
+                        "compression": "quantQuality",
                         "quality": 65,
                         "script": "",
                         "ext": "",
@@ -44240,6 +44416,26 @@
                         "script": "",
                         "ext": "",
                         "name": "Assets/Kho/Assets/texture/T_road_patern.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantQuality",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_FrameWork/Sprites/MainMenu/CapacityBarCoin.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Assets/texture/T_Gate_t2_a2.tga"
                     }
                 ]
             },
@@ -44347,8 +44543,8 @@
                     {
                         "channels": 1,
                         "startTime": "00:00.000",
-                        "endTime": "00:26.000",
-                        "lengthInSeconds": 26.0,
+                        "endTime": "00:30.000",
+                        "lengthInSeconds": 30.0,
                         "bitrate": 64,
                         "script": "",
                         "ext": "",
@@ -44440,10 +44636,10 @@
                     },
                     {
                         "halfPrecision": true,
-                        "useSimplification": true,
-                        "simplificationPercentage": 80,
+                        "useSimplification": false,
+                        "simplificationPercentage": 30,
                         "linkCloseVertices": true,
-                        "name": "Assets/Kho/Assets/mesh/blackhole.fbx"
+                        "name": "Assets/Kho/Main_charater/mesh/clo_t2_a3_lv9.fbx"
                     }
                 ]
             },

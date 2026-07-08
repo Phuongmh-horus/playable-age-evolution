@@ -137,7 +137,6 @@ namespace GamePlay.Items
             {
                 Data.ElementDataList = BuildDefaultElementDataList();
             }
-
         }
 
         private static List<IncreaseElementData> BuildDefaultElementDataList()
@@ -292,17 +291,13 @@ namespace GamePlay.Items
             }
 
             // Phase 2: follow player Z + drain gold (logic first, do not update upgrade UI yet)
-            List<UpgradeResolution> upgradeResolutions = null;
-            yield return StartCoroutine(Phase2(selected, distanceOffset, delegate (List<UpgradeResolution> results)
-            {
-                upgradeResolutions = results;
-            }));
+            yield return StartCoroutine(Phase2(selected, distanceOffset));
 
-            if (upgradeResolutions != null)
+            if (_upgradeResolutionBuffer.Count > 0)
             {
-                for (int i = 0; i < upgradeResolutions.Count; i++)
+                for (int i = 0; i < _upgradeResolutionBuffer.Count; i++)
                 {
-                    var result = upgradeResolutions[i];
+                    var result = _upgradeResolutionBuffer[i];
                     if (result.Element == null || result.UpgradeLevels <= 0)
                     {
                         continue;
@@ -334,13 +329,13 @@ namespace GamePlay.Items
                     if (result.Element.ElementData != null && result.Element.ElementData.BuffDef != null)
                     {
                         GameplayManager.Instance.ApplySwordSkillBuff(result.Element.ElementData.BuffDef);
-                        GamePlay.CardSystem.WeaponCardSystem.Instance?.PlayCustomCollectAnimation(
+                        WeaponCardSystem.Instance?.PlayCustomCollectAnimation(
                             result.Element.ElementData.BuffDef.VisualPrefab,
                             result.Element.ElementData,
                             result.Element.LevelCard,
                             result.Element.transform,
                             i,
-                            upgradeResolutions.Count);
+                            _upgradeResolutionBuffer.Count);
                     }
                     else
                     {
@@ -349,7 +344,7 @@ namespace GamePlay.Items
                             result.Element.LevelCard,
                             result.Element.transform,
                             i,
-                            upgradeResolutions.Count);
+                            _upgradeResolutionBuffer.Count);
                     }
 
                     Pack.Effector?.PlayEffect(
@@ -373,12 +368,11 @@ namespace GamePlay.Items
             }
         }
 
-        private IEnumerator Phase2(IncreaseElement selectedElement, float distanceOffset, Action<List<UpgradeResolution>> onResolved)
+        private IEnumerator Phase2(IncreaseElement selectedElement, float distanceOffset)
         {
             int totalGold = GameplayManager.Instance.GetCurrency(CurrencyType.Gold);
             if (totalGold <= 0)
             {
-                onResolved?.Invoke(null);
                 yield break;
             }
 
@@ -397,7 +391,6 @@ namespace GamePlay.Items
                 activeElement = GetNextEligibleElement(GameplayManager.Instance.GetCurrency(CurrencyType.Gold), _exhaustedElementsBuffer, null);
                 if (!TryActivateElement(activeElement, _exhaustedElementsBuffer, currentUpgradeSpent, out nextUpgradeCost))
                 {
-                    onResolved?.Invoke(null);
                     yield break;
                 }
             }
@@ -484,7 +477,6 @@ namespace GamePlay.Items
 
             if (_upgradeByElementBuffer.Count == 0)
             {
-                onResolved?.Invoke(null);
                 yield break;
             }
 
@@ -495,8 +487,6 @@ namespace GamePlay.Items
                     _upgradeResolutionBuffer.Add(new UpgradeResolution(pair.Key, pair.Value));
                 }
             }
-            onResolved?.Invoke(_upgradeResolutionBuffer);
-
         }
 
         private bool TryActivateElement(IncreaseElement element, HashSet<IncreaseElement> exhaustedElementsBuffer, int currentUpgradeSpent, out int upgradeCost)

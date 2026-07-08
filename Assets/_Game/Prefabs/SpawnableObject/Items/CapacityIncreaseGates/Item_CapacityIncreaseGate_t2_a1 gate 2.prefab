@@ -2692,14 +2692,14 @@ MonoBehaviour:
       ValueUpgrade: 5
       StartLevel: 0
       Cost: 10
-      UpgradeRequire: 5
+      UpgradeRequire: 8
       BuffDef: {fileID: 0}
     - Type: 4
       Value: 1
       ValueUpgrade: 1
       StartLevel: 0
       Cost: 10
-      UpgradeRequire: 5
+      UpgradeRequire: 8
       BuffDef: {fileID: 0}
     UpgradeSteps: 0
   slots: []
@@ -2754,7 +2754,7 @@ MonoBehaviour:
     ParentToTarget: 1
     SfxClip: {fileID: 8300000, guid: 95f56e33280291f44a6e2b62ea8c3b9a, type: 3}
     LoopSfx: 1
-    SfxVolume: 1
+    SfxVolume: 0.7
     WaitForAction: 0.25
   - Type: 18
     VfxPrefab: {fileID: 0}

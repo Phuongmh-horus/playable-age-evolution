@@ -252,7 +252,7 @@ namespace GamePlay.ComponentSystems
 
         private void ExecuteEffect(EffectType effectType, EffectEntry entry, Vector3 position, Quaternion rotation, Transform parent)
         {
-            PlayVfx(entry, position, rotation, parent);
+            PlayVfx(effectType, entry, position, rotation, parent);
 
             if (entry.SfxClip == null) return;
 
@@ -292,7 +292,7 @@ namespace GamePlay.ComponentSystems
             audioSource.PlayOneShot(entry.SfxClip, sfxVolume);
         }
 
-        private void PlayVfx(EffectEntry entry, Vector3 position, Quaternion rotation, Transform parent)
+        private void PlayVfx(EffectType effectType, EffectEntry entry, Vector3 position, Quaternion rotation, Transform parent)
         {
             if (entry == null || entry.VfxPrefab == null)
             {
@@ -302,7 +302,7 @@ namespace GamePlay.ComponentSystems
             try
             {
                 bool isUiVfx = IsUiVfxPrefab(entry.VfxPrefab);
-                Transform targetParent = ResolveVfxParent(entry, parent, isUiVfx);
+                Transform targetParent = ResolveVfxParent(effectType, entry, parent, isUiVfx);
                 GameObject vfx = SafePoolGet(entry.VfxPrefab);
                 if (vfx == null)
                 {
@@ -336,10 +336,19 @@ namespace GamePlay.ComponentSystems
             }
         }
 
-        private Transform ResolveVfxParent(EffectEntry entry, Transform parent, bool isUiVfx)
+        private Transform ResolveVfxParent(EffectType effectType, EffectEntry entry, Transform parent, bool isUiVfx)
         {
             if (entry.ParentToTarget)
             {
+                // [FIX] Force Hit, Break, and Die VFX to world space so they don't disappear if target dies.
+                if (effectType == EffectType.Hit || effectType == EffectType.Break || effectType == EffectType.Die)
+                {
+                    if (!isUiVfx)
+                    {
+                        return null; // Force world space
+                    }
+                }
+                
                 return parent != null ? parent : CacheTransform;
             }
 

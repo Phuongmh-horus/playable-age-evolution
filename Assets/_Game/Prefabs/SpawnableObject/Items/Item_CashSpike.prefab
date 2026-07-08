@@ -442,7 +442,7 @@ MonoBehaviour:
     Type: 0
     Value: 0
     Armor: 0
-    GemGainPerPierce: 20
+    GemGainPerPierce: 10
   healthComponent: {fileID: 7199493790759161465}
   dropCurrencyEffect: {fileID: 4324322324450395437}
   pieceVisuals:
@@ -454,7 +454,7 @@ MonoBehaviour:
   - {fileID: 2554579148795326107}
   - {fileID: 2367440205374703216}
   - {fileID: 2897312484934711071}
-  currencyPerPiece: 20
+  currencyPerPiece: 10
   scaleDownDuration: 0.15
 --- !u!114 &549135698182384725
 MonoBehaviour:
@@ -535,7 +535,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5291765111413347149, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   minCurrencyItems: 1
   maxCurrencyItems: 2
-  CurrencyValue: {x: 20, y: 20}
+  CurrencyValue: {x: 10, y: 10}
   explosionForce: 8
   upwardForce: 5
   spawnRadius: 2

@@ -92,6 +92,13 @@ namespace PlayerArmy
         private readonly HashSet<int> _previousEnemyContactIds = new HashSet<int>();
         private readonly Queue<CharacterUnit> _activeSpawnedUnits = new Queue<CharacterUnit>();
         private readonly Dictionary<int, float> _nextAttackTimes = new Dictionary<int, float>();
+
+        private struct PendingProjectileAttack
+        {
+            public CharacterUnit Unit;
+            public float TriggerTime;
+        }
+        private readonly List<PendingProjectileAttack> _pendingProjectileAttacks = new List<PendingProjectileAttack>(32);
         private readonly List<CharacterUnit> _unitSnapshotBuffer = new List<CharacterUnit>(64);
         private GameObject _weaponOverridePrefab;
         private int _baseAttackDamage = 1;
@@ -153,6 +160,58 @@ namespace PlayerArmy
             Initialize();
             currentState = PlayerArmyState.Active;
             SubscribeWeaponChange();
+        }
+
+        public System.Collections.IEnumerator CoPrewarmArmyPrefabs(List<CardSpawnRequestData> requests)
+        {
+            if (requests == null || requests.Count == 0) yield break;
+
+            var list = ResolveCharacterList();
+            if (list == null) yield break;
+
+            var pool = PoolManager.Instance;
+            if (pool == null) yield break;
+
+            int totalAmount = 0;
+            int maxLevel = 1;
+            foreach (var req in requests)
+            {
+                totalAmount += req.Amount;
+                if (req.Level > maxLevel) maxLevel = req.Level;
+            }
+
+            int resolvedLevel = ResolveSpawnLevel(maxLevel);
+            var entry = list.GetCharacterByLevel(resolvedLevel);
+            
+            if (entry != null && entry.CharacterPrefab != null)
+            {
+                // Spread prewarming across frames to optimize load time (1-1.5s)
+                int batchSize = Mathf.Max(1, totalAmount / 15);
+                for (int i = 0; i < totalAmount; i++)
+                {
+                    pool.Prewarm(entry.CharacterPrefab.gameObject, 1);
+                    if ((i + 1) % batchSize == 0) yield return null;
+                }
+
+                if (entry.WeaponPrefab != null)
+                {
+                    for (int i = 0; i < totalAmount; i++)
+                    {
+                        pool.Prewarm(entry.WeaponPrefab, 1);
+                        if ((i + 1) % batchSize == 0) yield return null;
+                    }
+
+                    var weaponUnit = entry.WeaponPrefab.GetComponent<WeaponUnit>();
+                    if (weaponUnit != null && weaponProjectilePrefab != null)
+                    {
+                        for (int i = 0; i < totalAmount; i++)
+                        {
+                            pool.Prewarm(weaponProjectilePrefab.gameObject, 1);
+                            if ((i + 1) % batchSize == 0) yield return null;
+                        }
+                    }
+                }
+            }
         }
 
         private void OnDestroy()
@@ -309,6 +368,8 @@ namespace PlayerArmy
             {
                 UpdateCharacterAttacks();
             }
+
+            UpdatePendingProjectileAttacks();
         }
 
         public void AddUnit(CharacterUnit unit, bool parentToRoot = true)
@@ -1228,91 +1289,115 @@ namespace PlayerArmy
             }
 
             unit.ShowWeapon();
-            unit.PlayAnimation(AnimationType.Attack, 0.4f, () =>
+            unit.PlayAnimation(AnimationType.Attack, 0.4f, null);
+            
+            _pendingProjectileAttacks.Add(new PendingProjectileAttack
             {
-                if (!GameplayManager.IsGameStarted || unit == null || !unit.IsActive)
-                {
-                    return;
-                }
-
-                Vector3 forward = unit.transform.forward;
-                Transform projectilePoint = unit.ProjectilePoint;
-                Vector3 startPoint = projectilePoint != null
-                    ? projectilePoint.position
-                    : unit.transform.position + forward * Mathf.Max(0f, attackOriginOffset);
-                Quaternion rotation = unit.transform.rotation;
-                float distance = Mathf.Max(0.1f, projectileDistance);
-                float duration = Mathf.Max(0.55f, projectileDuration);
-                int damage = ResolveEffectiveAttackDamage();
-                var projectile = weaponProjectilePrefab.Spawn(startPoint, rotation, null);
-                if (projectile == null)
-                {
-                    TryPerformDirectAttack(unit);
-                    return;
-                }
-
-                projectile.transform.localScale = unit.SelfScale * Mathf.Max(0f, unitscalevalue);
-                projectile.SetFly();
-
-                if (!projectile.Launch(
-                        startPoint,
-                        forward,
-                        distance,
-                        duration,
-                        0f,
-                        projectileRotationSpeed * Mathf.Deg2Rad,
-                        damage,
-                        EnemyProjectileSystem.ProjectileSpinAxis.Y,
-                        EnemyProjectileSystem.ProjectileMotionMode.Straight))
-                {
-                    projectile.Despawn();
-                    TryPerformDirectAttack(unit);
-                }
-
-                // Samurai Sword Skill Logic
-                if (GameplayManager.Instance != null && GameplayManager.Instance.ActiveSamuraiBuffs.Count > 0)
-                {
-                    if (Time.time - _lastSwordSkillIncrementTime >= _baseAttackInterval * 0.5f)
-                    {
-                        _lastSwordSkillIncrementTime = Time.time;
-                        for (int i = 0; i < GameplayManager.Instance.ActiveSamuraiBuffs.Count; i++)
-                        {
-                            var samuraiBuff = GameplayManager.Instance.ActiveSamuraiBuffs[i];
-                            if (samuraiBuff != null && samuraiBuff.SamuraiConfig != null && samuraiBuff.AssociatedWeapon != null)
-                            {
-                                string buffId = string.IsNullOrEmpty(samuraiBuff.BuffId) ? samuraiBuff.name : samuraiBuff.BuffId;
-                                if (!_samuraiAttackCounters.TryGetValue(buffId, out int count))
-                                {
-                                    count = 0;
-                                }
-                                count++;
-
-                                if (count >= samuraiBuff.SamuraiConfig.ShotThreshold)
-                                {
-                                    count = 0;
-                                    // Phóng từng skill với delay nhỉnh hơn nhau để không bị trùng (0.15s, 0.3s...)
-                                    StartCoroutine(CoDelayLaunchSwordSkill(
-                                        samuraiBuff.AssociatedWeapon,
-                                        samuraiBuff.SamuraiConfig,
-                                        unit,
-                                        startPoint,
-                                        forward,
-                                        rotation,
-                                        distance,
-                                        damage * 2,
-                                        0.15f + (i * 0.15f)));
-                                }
-                                _samuraiAttackCounters[buffId] = count;
-                            }
-                        }
-                    }
-                }
-
-                unit.PlayAttackEffect();
-                unit.HideWeapon();
+                Unit = unit,
+                TriggerTime = Time.time + 0.4f
             });
 
             return true;
+        }
+
+        private void UpdatePendingProjectileAttacks()
+        {
+            if (_pendingProjectileAttacks.Count == 0) return;
+            
+            float now = Time.time;
+            for (int i = _pendingProjectileAttacks.Count - 1; i >= 0; i--)
+            {
+                var attack = _pendingProjectileAttacks[i];
+                if (now >= attack.TriggerTime)
+                {
+                    _pendingProjectileAttacks.RemoveAt(i);
+                    ExecuteThrownProjectileAttack(attack.Unit);
+                }
+            }
+        }
+
+        private void ExecuteThrownProjectileAttack(CharacterUnit unit)
+        {
+            if (!GameplayManager.IsGameStarted || unit == null || !unit.IsActive)
+            {
+                return;
+            }
+
+            Vector3 forward = unit.transform.forward;
+            Transform projectilePoint = unit.ProjectilePoint;
+            Vector3 startPoint = projectilePoint != null
+                ? projectilePoint.position
+                : unit.transform.position + forward * Mathf.Max(0f, attackOriginOffset);
+            Quaternion rotation = unit.transform.rotation;
+            float distance = Mathf.Max(0.1f, projectileDistance);
+            float duration = Mathf.Max(0.55f, projectileDuration);
+            int damage = ResolveEffectiveAttackDamage();
+            var projectile = weaponProjectilePrefab.Spawn(startPoint, rotation, null);
+            if (projectile == null)
+            {
+                TryPerformDirectAttack(unit);
+                return;
+            }
+
+            projectile.transform.localScale = unit.SelfScale * Mathf.Max(0f, unitscalevalue);
+            projectile.SetFly();
+
+            if (!projectile.Launch(
+                    startPoint,
+                    forward,
+                    distance,
+                    duration,
+                    0f,
+                    projectileRotationSpeed * Mathf.Deg2Rad,
+                    damage,
+                    EnemyProjectileSystem.ProjectileSpinAxis.Y,
+                    EnemyProjectileSystem.ProjectileMotionMode.Straight))
+            {
+                projectile.Despawn();
+                TryPerformDirectAttack(unit);
+            }
+
+            // Samurai Sword Skill Logic
+            if (GameplayManager.Instance != null && GameplayManager.Instance.ActiveSamuraiBuffs.Count > 0)
+            {
+                if (Time.time - _lastSwordSkillIncrementTime >= _baseAttackInterval * 0.5f)
+                {
+                    _lastSwordSkillIncrementTime = Time.time;
+                    for (int i = 0; i < GameplayManager.Instance.ActiveSamuraiBuffs.Count; i++)
+                    {
+                        var samuraiBuff = GameplayManager.Instance.ActiveSamuraiBuffs[i];
+                        if (samuraiBuff != null && samuraiBuff.SamuraiConfig != null && samuraiBuff.AssociatedWeapon != null)
+                        {
+                            string buffId = string.IsNullOrEmpty(samuraiBuff.BuffId) ? samuraiBuff.name : samuraiBuff.BuffId;
+                            if (!_samuraiAttackCounters.TryGetValue(buffId, out int count))
+                            {
+                                count = 0;
+                            }
+                            count++;
+
+                            if (count >= samuraiBuff.SamuraiConfig.ShotThreshold)
+                            {
+                                count = 0;
+                                // Phóng từng skill với delay nhỉnh hơn nhau để không bị trùng (0.15s, 0.3s...)
+                                StartCoroutine(CoDelayLaunchSwordSkill(
+                                    samuraiBuff.AssociatedWeapon,
+                                    samuraiBuff.SamuraiConfig,
+                                    unit,
+                                    startPoint,
+                                    forward,
+                                    rotation,
+                                    distance,
+                                    damage * 2,
+                                    0.15f + (i * 0.15f)));
+                            }
+                            _samuraiAttackCounters[buffId] = count;
+                        }
+                    }
+                }
+            }
+
+            unit.PlayAttackEffect();
+            unit.HideWeapon();
         }
 
         private struct ForwardTargetInfo

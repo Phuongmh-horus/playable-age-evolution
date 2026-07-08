@@ -191,6 +191,15 @@ namespace GamePlay.CombatSystems
             TryResolvePlayerReference();
         }
 
+        private void Start()
+        {
+            var prefab = ResolveExplosionShotVfxPrefab();
+            if (prefab != null && PoolManager.Instance != null)
+            {
+                PoolManager.Instance.Prewarm(prefab, 8);
+            }
+        }
+
         private void RegisterPlayerInternal(IHitable player)
         {
             _playerHitable = player;
@@ -508,7 +517,7 @@ namespace GamePlay.CombatSystems
             }
         }
 
-        private static Vector3 EvaluateProjectilePosition(ProjectileEntry projectile, float t)
+        private static Vector3 EvaluateProjectilePosition(in ProjectileEntry projectile, float t)
         {
             return projectile.MotionMode == ProjectileMotionMode.Straight
                 ? projectile.P0 + projectile.Direction * projectile.Distance * t

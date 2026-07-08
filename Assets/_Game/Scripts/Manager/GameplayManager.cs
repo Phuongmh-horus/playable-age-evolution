@@ -244,7 +244,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         DebrisBlock.TickActiveBlocks(dt);
         GamePlay.Effects.TimedAutoDisable.TickActiveInstances(dt);
         GamePlay.Roads.TextureScroller.TickActiveScrollers(dt);
-        
+
         if (!IsGameStarted) return;
 
         OscillationSystem.Instance?.ManualUpdate();
@@ -495,6 +495,20 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
         CameraManager.Instance.SetPlayerTransform(ActiveArmy.BodyTransform);
         ActiveArmy.Initialize();
+
+        var seedCards = (initialCards != null && initialCards.Count > 0)
+            ? initialCards
+            : BuildInitialWheelCardsFromRuntimeState();
+
+        // 1. Prewarm pool first to avoid stutter
+        yield return StartCoroutine(ActiveArmy.CoPrewarmArmyPrefabs(seedCards));
+
+        // 2. Pre-spawn army so animators initialize before game starts
+        ActiveArmy.AddCards(seedCards, CardSpawnEffectType.DropWithoutAction);
+
+        // 3. Give 1 frame for animators to boot to prevent T-pose
+        yield return null;
+
         ActiveArmy.SetIdle();
     }
 
@@ -565,11 +579,8 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             {
                 ActiveArmy.SetIdle();
 
-                var seedCards = (initialCards != null && initialCards.Count > 0)
-                    ? initialCards
-                    : BuildInitialWheelCardsFromRuntimeState();
-                ActiveArmy.AddCards(seedCards, CardSpawnEffectType.DropWithoutAction);
-
+                // Cards are already added in CoSpawnPlayerArmy. 
+                // We just activate them.
                 if (_startGameRoutine != null)
                 {
                     StopCoroutine(_startGameRoutine);

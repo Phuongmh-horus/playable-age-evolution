@@ -128,6 +128,27 @@ public class PoolManager : MonoBehaviour
     }
     #endregion
 
+    public void Prewarm(GameObject obj, int count)
+    {
+        if (obj == null || count <= 0) return;
+        
+        if (dicPools.ContainsKey(obj) == false)
+        {
+            dicPools.Add(obj, new MyPool(obj, maxInactivePerPrefab, transform));
+        }
+        
+        var pool = dicPools[obj];
+        List<GameObject> temp = new List<GameObject>(count);
+        for (int i = 0; i < count; i++)
+        {
+            temp.Add(pool.Get());
+        }
+        for (int i = 0; i < count; i++)
+        {
+            if (temp[i] != null) temp[i].SetActive(false);
+        }
+    }
+
     public GameObject Get(GameObject obj)
     {
         if (dicPools.ContainsKey(obj) == false)
