@@ -52,6 +52,7 @@ namespace GamePlay.CardSystem
                         var child = slot.GetChild(i);
                         if (child.GetComponent<ReturnToMyPool>() != null)
                         {
+                            child.SetParent(PoolManager.Instance != null ? PoolManager.Instance.transform : transform, false);
                             child.gameObject.SetActive(false);
                         }
                         else
@@ -71,6 +72,22 @@ namespace GamePlay.CardSystem
                 return;
             }
             Instance = this;
+        }
+
+        public System.Collections.IEnumerator CoPrewarmCards()
+        {
+            if (cardVisualPrefab == null || PoolManager.Instance == null) yield break;
+
+            // Prewarm 5 cards spread over 30 frames
+            int amountToPrewarm = 5;
+            int framesToSpread = 30;
+            int batchSize = Mathf.Max(1, amountToPrewarm / framesToSpread);
+
+            for (int i = 0; i < amountToPrewarm; i++)
+            {
+                PoolManager.Instance.Prewarm(cardVisualPrefab.gameObject, 1);
+                if ((i + 1) % batchSize == 0) yield return null;
+            }
         }
 
         /// <summary>
@@ -104,20 +121,31 @@ namespace GamePlay.CardSystem
                 ? cardSlots[slotIndex]
                 : null;
 
-            EnsureSlotHierarchyActive(targetSlot);
-
-            float spacing = 120f;
+            float spacing = 130f;
             float totalWidth = (total - 1) * spacing;
             float startX = -totalWidth * 0.5f;
             float offsetX = startX + index * spacing;
 
             Vector3 startScreenPos = GetScreenPos(sourceWorldTransform);
-            Vector3 centerScreenPos = new Vector3(Screen.width * 0.5f + offsetX, Screen.height * 0.5f + 100f, 0f);
+            Vector3 centerScreenPos = new Vector3(Screen.width * 0.5f + offsetX, Screen.height * 0.5f + 120f, 0f);
             Vector3 destScreenPos = targetSlot != null
                 ? (Vector3)targetSlot.position
                 : centerScreenPos;
 
-            var visual = Instantiate(cardVisualPrefab, targetCanvas.transform);
+            var visualGo = PoolManager.Instance != null ? PoolManager.Instance.Get(cardVisualPrefab.gameObject) : Instantiate(cardVisualPrefab.gameObject);
+            var visual = visualGo.GetComponent<CardInfoVisual>();
+            visual.transform.SetParent(targetCanvas.transform, false);
+
+            var rect = visual.GetComponent<RectTransform>();
+            var prefabRect = cardVisualPrefab.GetComponent<RectTransform>();
+            if (prefabRect != null && rect != null)
+            {
+                rect.anchorMin = prefabRect.anchorMin;
+                rect.anchorMax = prefabRect.anchorMax;
+                rect.pivot = prefabRect.pivot;
+                rect.sizeDelta = prefabRect.sizeDelta;
+            }
+
             float scaleAtCenter = total > 1 ? 0.85f : 1f;
 
             visual.Play(
@@ -151,15 +179,13 @@ namespace GamePlay.CardSystem
                 ? cardSlots[Mathf.Min(slotIndex, cardSlots.Count - 1)]
                 : null;
 
-            EnsureSlotHierarchyActive(targetSlot);
-
-            float spacing = 120f;
+            float spacing = 150f;
             float totalWidth = (total - 1) * spacing;
             float startX = -totalWidth * 0.5f;
             float offsetX = startX + index * spacing;
 
             Vector3 startScreenPos = GetScreenPos(sourceWorldTransform);
-            Vector3 centerScreenPos = new Vector3(Screen.width * 0.5f + offsetX, Screen.height * 0.5f + 100f, 0f);
+            Vector3 centerScreenPos = new Vector3(Screen.width * 0.5f + offsetX, Screen.height * 0.5f + 120f, 0f);
             Vector3 destScreenPos = targetSlot != null
                 ? (Vector3)targetSlot.position
                 : centerScreenPos;
@@ -167,14 +193,19 @@ namespace GamePlay.CardSystem
             var visual = PoolManager.Instance.Get(customPrefab.gameObject);
             visual.transform.SetParent(targetCanvas.transform, false);
 
-            var layout = visual.GetComponent<UnityEngine.UI.LayoutElement>();
-            if (layout == null) layout = visual.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
-            layout.ignoreLayout = true;
-
             var rect = visual.GetComponent<RectTransform>();
             if (rect == null)
             {
                 rect = visual.AddComponent<RectTransform>();
+            }
+
+            var prefabRect = customPrefab.GetComponent<RectTransform>();
+            if (prefabRect != null && rect != null)
+            {
+                rect.anchorMin = prefabRect.anchorMin;
+                rect.anchorMax = prefabRect.anchorMax;
+                rect.pivot = prefabRect.pivot;
+                rect.sizeDelta = prefabRect.sizeDelta;
             }
 
             Vector2 targetSize = targetSlot != null ? targetSlot.rect.size : Vector2.zero;
@@ -182,8 +213,6 @@ namespace GamePlay.CardSystem
 
             StartCoroutine(CoPlayCustomAnimation(rect, startScreenPos, centerScreenPos, destScreenPos, targetSize, targetSlot, scaleAtCenter));
         }
-
-        private readonly WaitForSeconds _halfSecondWait = new WaitForSeconds(0.5f);
 
         private System.Collections.IEnumerator CoPlayCustomAnimation(RectTransform rect, Vector3 start, Vector3 center, Vector3 dest, Vector2 targetSize, RectTransform targetSlot, float scaleAtCenter)
         {
@@ -214,71 +243,63 @@ namespace GamePlay.CardSystem
             }
 
             // Small delay before flying to destination
-            yield return _halfSecondWait;
+            elapsed = 0f;
+            while (elapsed < 0.5f)
+            {
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
             rect.localScale = Vector3.one * scaleAtCenter;
 
             // Phase C: Fly to dest
-            if (targetSize != Vector2.zero)
+            if (targetSlot != null)
             {
-                float targetScale = targetSize.x / Mathf.Max(rect.sizeDelta.x, 0.01f);
+                rect.SetParent(targetSlot, true);
+                Vector3 startLocalPos = rect.localPosition;
+
+                float targetScale = 1f;
+                if (targetSize != Vector2.zero)
+                {
+                    targetScale = targetSize.x / Mathf.Max(rect.sizeDelta.x, 0.01f);
+                }
+
                 elapsed = 0f;
                 while (elapsed < flyToDestDuration)
                 {
                     elapsed += Time.deltaTime;
                     float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / flyToDestDuration));
-                    Vector3 currentDest = targetSlot != null ? targetSlot.position : dest;
-                    rect.position = Vector3.Lerp(center, currentDest, t);
+                    rect.localPosition = Vector3.Lerp(startLocalPos, Vector3.zero, t);
                     rect.localScale = Vector3.one * Mathf.Lerp(scaleAtCenter, targetScale, t);
                     yield return null;
                 }
+
+                rect.localPosition = Vector3.zero;
                 rect.localScale = Vector3.one * targetScale;
             }
             else
             {
-                yield return StartCoroutine(CoFlyTo(rect, center, dest, flyToDestDuration, 1f, scaleAtCenter, targetSlot));
-            }
-
-            rect.position = targetSlot != null ? targetSlot.position : dest;
-            if (targetSlot != null)
-            {
-                rect.SetParent(targetSlot, false);
-                rect.anchoredPosition = Vector2.zero;
-            }
-        }
-
-        private void EnsureSlotHierarchyActive(RectTransform slot)
-        {
-            if (slot == null) return;
-
-            Transform canvasTransform = targetCanvas != null ? targetCanvas.transform : null;
-            Transform current = slot;
-
-            while (current != null && current != canvasTransform)
-            {
-                if (!current.gameObject.activeSelf)
-                    current.gameObject.SetActive(true);
-
-                current = current.parent;
-            }
-
-            if (cardSlots != null)
-            {
-                for (int i = 0; i < cardSlots.Count; i++)
+                float targetScale = 1f;
+                if (targetSize != Vector2.zero)
                 {
-                    var s = cardSlots[i];
-                    if (s != null)
-                    {
-                        bool shouldBeActive = i < _collectedCards.Count;
-                        if (s.gameObject.activeSelf != shouldBeActive)
-                        {
-                            s.gameObject.SetActive(shouldBeActive);
-                        }
-                    }
+                    targetScale = targetSize.x / Mathf.Max(rect.sizeDelta.x, 0.01f);
                 }
-            }
 
-            Canvas.ForceUpdateCanvases();
+                elapsed = 0f;
+                while (elapsed < flyToDestDuration)
+                {
+                    elapsed += Time.deltaTime;
+                    float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / flyToDestDuration));
+                    rect.position = Vector3.Lerp(center, dest, t);
+                    rect.localScale = Vector3.one * Mathf.Lerp(scaleAtCenter, targetScale, t);
+                    yield return null;
+                }
+
+                rect.position = dest;
+                rect.localScale = Vector3.one * targetScale;
+            }
         }
+
+
 
         private System.Collections.IEnumerator CoFlyTo(RectTransform rect, Vector3 from, Vector3 to, float duration, float targetScale = 1f, float startScale = 1f, RectTransform targetSlot = null)
         {

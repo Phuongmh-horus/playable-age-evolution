@@ -24,7 +24,7 @@ public class SoundManager : MonoSingleton<SoundManager>
 
     [SerializeField] public SoundDataSO soundDataSO;
     [SerializeField] public List<AudioClip> backgroundMusics;
-    [SerializeField] private AudioClipName[] prewarmSfxClips = { AudioClipName.SFX_CharacterAttack, AudioClipName.SFX_DropCard };
+    [SerializeField] private AudioClipName[] prewarmSfxClips = { AudioClipName.SFX_CharacterAttack };
 
     private readonly Dictionary<AudioClipName, CachedSfxData> _sfxCache = new Dictionary<AudioClipName, CachedSfxData>(32);
     private bool _soundDataCacheWarmed;
@@ -70,50 +70,46 @@ public class SoundManager : MonoSingleton<SoundManager>
         }
     }
 
-    private bool _isLoopRandomBGM;
-    private float _nextBgmCheckTime;
-    private const float BgmPollInterval = 0.2f;
-
-    private void Update()
-    {
-        if (!_isLoopRandomBGM) return;
-        if (backgroundMusics == null || backgroundMusics.Count <= 0)
-        {
-            return;
-        }
-        if (Time.unscaledTime < _nextBgmCheckTime) return;
-        _nextBgmCheckTime = Time.unscaledTime + BgmPollInterval;
-
-        if (_isLoopRandomBGM && !bgMusicSource.isPlaying)
-        {
-            AudioClip clip = RandomBGM();
-            bgMusicSource.clip = clip;
-            bgMusicSource.Play();
-        }
-    }
-
     public void StopBackGroundMusic()
     {
-        _isLoopRandomBGM = false;
-        bgMusicSource.Stop();
+        if (bgMusicSource != null)
+        {
+            bgMusicSource.Stop();
+            bgMusicSource.clip = null;
+        }
     }
 
     public void PlayBackGroundMusic()
     {
-        _isLoopRandomBGM = true;
-    }
-
-    private List<AudioClip> _backgroundMusicTemp = new List<AudioClip>();
-
-    private AudioClip RandomBGM()
-    {
-        if (_backgroundMusicTemp.Count == 0)
+        if (bgMusicSource == null)
         {
-            _backgroundMusicTemp.AddRange(backgroundMusics);
+            EnsureAudioSources();
         }
-        var result = _backgroundMusicTemp[Random.Range(0, _backgroundMusicTemp.Count)];
-        _backgroundMusicTemp.Remove(result);
-        return result;
+
+        if (bgMusicSource == null)
+        {
+            return;
+        }
+
+        if (backgroundMusics == null || backgroundMusics.Count <= 0)
+        {
+            EnsureBgmList();
+        }
+
+        if (backgroundMusics == null || backgroundMusics.Count <= 0)
+        {
+            return;
+        }
+
+        AudioClip clip = backgroundMusics[0];
+        if (clip == null)
+        {
+            return;
+        }
+
+        bgMusicSource.loop = true;
+        bgMusicSource.clip = clip;
+        bgMusicSource.Play();
     }
 
     private void EnsureBgmList()

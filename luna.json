@@ -2367,10 +2367,6 @@
                 "excluded": false
             },
             {
-                "name": "WeaponCraft.WeaponCraftVisualSystem.PendingAddEntry",
-                "excluded": false
-            },
-            {
                 "name": "GamePlay.ComponentSystems.IHitable",
                 "excluded": false
             },
@@ -2528,14 +2524,6 @@
             },
             {
                 "name": "System.Collections.ObjectModel.ReadOnlyDictionaryHelpers",
-                "excluded": true
-            },
-            {
-                "name": "System.StringComparer",
-                "excluded": true
-            },
-            {
-                "name": "System.OrdinalComparer",
                 "excluded": true
             },
             {
@@ -4247,10 +4235,6 @@
                 "excluded": true
             },
             {
-                "name": "UnityEngine.U2D.SpriteAtlas",
-                "excluded": true
-            },
-            {
                 "name": "UnityEngine.WaitForSecondsRealtime",
                 "excluded": true
             },
@@ -5704,7 +5688,7 @@
             },
             {
                 "name": "UnityEngine.AnimatorCullingMode",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.AnimatorRecorderMode",
@@ -18356,7 +18340,7 @@
                     },
                     {
                         "name": "fixedDeltaTime#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "maximumParticleDeltaTime#get",
@@ -19094,7 +19078,7 @@
                     },
                     {
                         "name": "HandleEndOfFrame",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -22720,7 +22704,7 @@
                     },
                     {
                         "name": "anchorMax#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "anchorMax#set",
@@ -22728,7 +22712,7 @@
                     },
                     {
                         "name": "anchorMin#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "anchorMin#set",
@@ -22752,7 +22736,7 @@
                     },
                     {
                         "name": "pivot#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "sizeDelta#get",
@@ -22760,7 +22744,7 @@
                     },
                     {
                         "name": "sizeDelta#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetSizeWithCurrentAnchors",
@@ -23790,7 +23774,7 @@
                     },
                     {
                         "name": "cullingMode#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "feetPivotActive#get",
@@ -24002,7 +23986,7 @@
                     },
                     {
                         "name": "Update",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnDisable",
@@ -35128,20 +35112,10 @@
                     },
                     {
                         "name": "ctor",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "WeaponCraft.WeaponCraftSystem.IncomingBatch",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
                         "excluded": false
                     },
                     {
-                        "name": "ctor",
+                        "name": "Release",
                         "excluded": false
                     }
                 ]
@@ -35303,6 +35277,10 @@
                     {
                         "name": "ClearEntries",
                         "excluded": true
+                    },
+                    {
+                        "name": "CoPrewarmWeapons",
+                        "excluded": false
                     }
                 ]
             },
@@ -35316,6 +35294,18 @@
                     },
                     {
                         "name": "Transform#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Release",
                         "excluded": true
                     }
                 ]
@@ -36217,10 +36207,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "ForceLodIfAvailable",
-                        "excluded": false
-                    },
-                    {
                         "name": "ExplosionShotRadius#get",
                         "excluded": false
                     },
@@ -36291,15 +36277,7 @@
                         "excluded": false
                     },
                     {
-                        "name": "Update",
-                        "excluded": false
-                    },
-                    {
                         "name": "PlayBackGroundMusic",
-                        "excluded": false
-                    },
-                    {
-                        "name": "RandomBGM",
                         "excluded": false
                     },
                     {
@@ -36516,10 +36494,6 @@
                     },
                     {
                         "name": "ReceiveItem",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EnqueueIncomingBatch",
                         "excluded": false
                     },
                     {
@@ -36787,10 +36761,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "WarmupStateHashCache",
-                        "excluded": false
-                    },
-                    {
                         "name": "GetOrCreateStateHash",
                         "excluded": false
                     },
@@ -36812,6 +36782,22 @@
                     },
                     {
                         "name": "PlayStateIfNeeded",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResolveAndCacheState",
+                        "excluded": false
+                    },
+                    {
+                        "name": "WarmupRemainingStatesAsync",
+                        "excluded": false
+                    },
+                    {
+                        "name": "WarmupPriorityStatesFully",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EvaluateStateOnce",
                         "excluded": false
                     }
                 ]
@@ -37786,7 +37772,7 @@
                     },
                     {
                         "name": "Units#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "EffectSystem#get",
@@ -40023,10 +40009,6 @@
                     {
                         "name": "FlyTo",
                         "excluded": false
-                    },
-                    {
-                        "name": "FlyToWithResize",
-                        "excluded": false
                     }
                 ]
             },
@@ -40037,10 +40019,6 @@
                     {
                         "name": "GetScreenPos",
                         "excluded": false
-                    },
-                    {
-                        "name": "CollectedCards#get",
-                        "excluded": true
                     },
                     {
                         "name": "init",
@@ -40067,11 +40045,11 @@
                         "excluded": false
                     },
                     {
-                        "name": "EnsureSlotHierarchyActive",
+                        "name": "CoFlyTo",
                         "excluded": false
                     },
                     {
-                        "name": "CoFlyTo",
+                        "name": "CoPrewarmCards",
                         "excluded": false
                     }
                 ]
@@ -40243,6 +40221,10 @@
                     {
                         "name": "FindChildByNameContains",
                         "excluded": true
+                    },
+                    {
+                        "name": "ApplyVisualState",
+                        "excluded": false
                     }
                 ]
             },
@@ -42665,7 +42647,7 @@
                 ]
             },
             {
-                "className": "GamePlay.ComponentSystems.SimpleDistanceLOD",
+                "className": "GamePlay.ComponentSystems.PlayableLODManager",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
@@ -42677,16 +42659,146 @@
                         "excluded": false
                     },
                     {
-                        "name": "Update",
+                        "name": "ApplyLODSettings",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "System.StringComparer",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Ordinal#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OrdinalIgnoreCase#get",
                         "excluded": false
                     },
                     {
-                        "name": "CheckDistance",
+                        "name": "init",
                         "excluded": false
                     },
                     {
-                        "name": "SetRenderersEnabled",
+                        "name": "Compare",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetHashCode",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "System.OrdinalComparer",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ctor",
                         "excluded": false
+                    },
+                    {
+                        "name": "compare",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getHashCode2",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "WeaponCraft.WeaponCraftVisualSystem.PendingAddEntry",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Release",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.U2D.SpriteAtlas",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "spriteCount#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CanBindTo",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetSprite",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetSprites",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetSprites$1",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "WeaponCraft.WeaponCraftSystem.IncomingItem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
                     }
                 ]
             }
@@ -44436,6 +44548,16 @@
                         "script": "",
                         "ext": "",
                         "name": "Assets/Kho/Assets/texture/T_Gate_t2_a2.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantQuality",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_FrameWork/Resources/Prefabs/WeaponItem/weapon_spriteatlas.spriteatlas"
                     }
                 ]
             },
@@ -44453,8 +44575,8 @@
                     {
                         "channels": 1,
                         "startTime": "00:00.000",
-                        "endTime": "00:26.000",
-                        "lengthInSeconds": 26.0,
+                        "endTime": "00:13.063",
+                        "lengthInSeconds": 13.062999725341797,
                         "bitrate": 64,
                         "script": "",
                         "ext": "",
@@ -44640,6 +44762,13 @@
                         "simplificationPercentage": 30,
                         "linkCloseVertices": true,
                         "name": "Assets/Kho/Main_charater/mesh/clo_t2_a3_lv9.fbx"
+                    },
+                    {
+                        "halfPrecision": true,
+                        "useSimplification": true,
+                        "simplificationPercentage": 30,
+                        "linkCloseVertices": true,
+                        "name": "Assets/Kho/Assets/mesh/road_finish.fbx"
                     }
                 ]
             },

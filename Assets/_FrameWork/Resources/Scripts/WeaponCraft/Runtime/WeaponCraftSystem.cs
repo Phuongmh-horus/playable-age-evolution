@@ -8,14 +8,14 @@ namespace WeaponCraft
 {
     public sealed class WeaponCraftSystem : MonoSingleton<WeaponCraftSystem>
     {
-        private sealed class IncomingBatch
+        private struct IncomingItem
         {
-            public readonly List<WeaponItem> Items;
+            public readonly WeaponItem Item;
             public readonly Vector3 FlyFromPosition;
 
-            public IncomingBatch(List<WeaponItem> items, Vector3 flyFromPosition)
+            public IncomingItem(WeaponItem item, Vector3 flyFromPosition)
             {
-                Items = items;
+                Item = item;
                 FlyFromPosition = flyFromPosition;
             }
         }
@@ -27,7 +27,7 @@ namespace WeaponCraft
         [SerializeField] private AudioClipName fallbackMergeSfx = AudioClipName.SFX_Merge_Weapon;
 
         private readonly List<WeaponItem> items = new List<WeaponItem>();
-        private readonly Queue<IncomingBatch> incomingItems = new Queue<IncomingBatch>();
+        private readonly Queue<IncomingItem> incomingItems = new Queue<IncomingItem>();
         private readonly Dictionary<WeaponItem, int> sequenceByItem = new Dictionary<WeaponItem, int>();
         private int nextSequence = 1;
         private Coroutine processRoutine;
@@ -36,6 +36,7 @@ namespace WeaponCraft
         // --- GC Optimization Buffers ---
         private readonly List<WeaponCraftOperation> _operationsBuffer = new List<WeaponCraftOperation>(16);
         private readonly HashSet<WeaponItem> _incomingLookupBuffer = new HashSet<WeaponItem>();
+        private readonly List<IncomingItem> _incomingItemsBuffer = new List<IncomingItem>(16);
         private readonly Dictionary<int, int> _countsBuffer = new Dictionary<int, int>();
         private readonly List<WeaponItem> _sourcesBuffer = new List<WeaponItem>(8);
         private readonly ItemComparer _itemComparer = new ItemComparer();
@@ -88,7 +89,8 @@ namespace WeaponCraft
 
             var runtimeItem = item.Clone();
             EnsureSequence(runtimeItem);
-            EnqueueIncomingBatch(new List<WeaponItem>(1) { runtimeItem }, flyFromPosition);
+            incomingItems.Enqueue(new IncomingItem(runtimeItem, flyFromPosition));
+            TryStartProcessing();
             ItemAdded?.Invoke(runtimeItem);
             return runtimeItem;
         }
@@ -100,37 +102,36 @@ namespace WeaponCraft
 
         public WeaponItem ReceiveItem(int tier, Vector3 flyFromPosition)
         {
-            var spawnedItems = ReceiveItem(tier, flyFromPosition, 1);
-            return spawnedItems.Count > 0 ? spawnedItems[0] : null;
+            int safeTier = Mathf.Clamp(tier, 1, GetMaxTier());
+            var runtimeItem = new WeaponItem(safeTier);
+            EnsureSequence(runtimeItem);
+            incomingItems.Enqueue(new IncomingItem(runtimeItem, flyFromPosition));
+            TryStartProcessing();
+            ItemAdded?.Invoke(runtimeItem);
+            return runtimeItem;
         }
 
-        public List<WeaponItem> ReceiveItem(int tier, Vector3 flyFromPosition, int count)
+        public IEnumerator CoPrewarm()
+        {
+            if (visualSystem != null)
+            {
+                yield return StartCoroutine(visualSystem.CoPrewarmWeapons());
+            }
+        }
+
+        public void ReceiveItem(int tier, Vector3 flyFromPosition, int count)
         {
             count = Mathf.Max(1, count);
             int safeTier = Mathf.Clamp(tier, 1, GetMaxTier());
 
-            var runtimeItems = new List<WeaponItem>(count);
             for (int i = 0; i < count; i++)
             {
                 var runtimeItem = new WeaponItem(safeTier);
                 EnsureSequence(runtimeItem);
-                runtimeItems.Add(runtimeItem);
+                incomingItems.Enqueue(new IncomingItem(runtimeItem, flyFromPosition));
                 ItemAdded?.Invoke(runtimeItem);
             }
 
-            EnqueueIncomingBatch(runtimeItems, flyFromPosition);
-            return runtimeItems;
-        }
-
-        private void EnqueueIncomingBatch(List<WeaponItem> runtimeItems, Vector3 flyFromPosition)
-        {
-            if (runtimeItems == null || runtimeItems.Count == 0)
-            {
-                Debug.LogWarning("[WeaponCraftSystem] EnqueueIncomingBatch skipped: runtimeItems is null or empty.");
-                return;
-            }
-
-            incomingItems.Enqueue(new IncomingBatch(runtimeItems, flyFromPosition));
             TryStartProcessing();
         }
 
@@ -147,8 +148,7 @@ namespace WeaponCraft
                 return firstItem;
             }
 
-            var starterItem = ReceiveItem(1, transform.position, 1);
-            return starterItem.Count > 0 ? starterItem[0] : null;
+            return ReceiveItem(1, transform.position);
         }
 
 #if UNITY_EDITOR
@@ -226,25 +226,24 @@ namespace WeaponCraft
 
         private IEnumerator ProcessQueue()
         {
-            // try
-            // {
             while (incomingItems.Count > 0)
             {
-                var incoming = incomingItems.Dequeue();
-                var batch = BuildBatch(incoming);
+                var batch = BuildBatch();
 
                 if (visualSystem != null && batch.Count > 0)
                 {
                     yield return visualSystem.PlayBatch(batch);
                 }
+                
+                // Return operations to pool
+                for (int i = 0; i < batch.Count; i++)
+                {
+                    batch[i].Release();
+                }
 
                 NotifyMainWeaponChanged();
             }
-            // }
-            // finally
-            // {
             processRoutine = null;
-            // }
         }
 
         /// <summary>
@@ -340,23 +339,26 @@ namespace WeaponCraft
             }
         }
 
-        private List<WeaponCraftOperation> BuildBatch(IncomingBatch incoming)
+        private List<WeaponCraftOperation> BuildBatch()
         {
             _operationsBuffer.Clear();
-            if (incoming == null || incoming.Items == null || incoming.Items.Count == 0)
-            {
-                return _operationsBuffer;
-            }
-
             _incomingLookupBuffer.Clear();
-            for (int i = 0; i < incoming.Items.Count; i++)
+
+            int count = incomingItems.Count;
+            if (count == 0) return _operationsBuffer;
+
+            // Extract all currently queued items
+            _incomingItemsBuffer.Clear();
+            while (incomingItems.Count > 0)
             {
-                _incomingLookupBuffer.Add(incoming.Items[i]);
+                _incomingItemsBuffer.Add(incomingItems.Dequeue());
             }
 
-            for (int i = 0; i < incoming.Items.Count; i++)
+            for (int i = 0; i < _incomingItemsBuffer.Count; i++)
             {
-                var runtimeItem = incoming.Items[i];
+                var incoming = _incomingItemsBuffer[i];
+                var runtimeItem = incoming.Item;
+                _incomingLookupBuffer.Add(runtimeItem);
                 items.Add(runtimeItem);
                 EnsureSequence(runtimeItem);
             }
@@ -371,7 +373,18 @@ namespace WeaponCraft
                     continue;
                 }
 
-                _operationsBuffer.Add(WeaponCraftOperation.CreateAdd(runtimeItem, incoming.FlyFromPosition, i));
+                // Find which IncomingItem it corresponds to, to get FlyFromPosition
+                Vector3 flyPos = Vector3.zero;
+                for (int j = 0; j < _incomingItemsBuffer.Count; j++)
+                {
+                    if (_incomingItemsBuffer[j].Item == runtimeItem)
+                    {
+                        flyPos = _incomingItemsBuffer[j].FlyFromPosition;
+                        break;
+                    }
+                }
+
+                _operationsBuffer.Add(WeaponCraftOperation.CreateAdd(runtimeItem, flyPos, i));
             }
 
             while (true)

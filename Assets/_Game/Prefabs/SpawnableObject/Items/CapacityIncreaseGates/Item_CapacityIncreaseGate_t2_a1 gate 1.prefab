@@ -2621,6 +2621,8 @@ GameObject:
   - component: {fileID: 4524268157165728757}
   - component: {fileID: 8138363187892157136}
   - component: {fileID: 2018191943066992144}
+  - component: {fileID: 5672487561333232160}
+  - component: {fileID: -4590340077861537139}
   m_Layer: 0
   m_Name: Item_CapacityIncreaseGate_t2_a1 gate 1
   m_TagString: Untagged
@@ -2685,21 +2687,21 @@ MonoBehaviour:
       ValueUpgrade: 20
       StartLevel: 0
       Cost: 10
-      UpgradeRequire: 10
+      UpgradeRequire: 12
       BuffDef: {fileID: 11400000, guid: c23a613ec331caa4ba8199a2b2905a88, type: 2}
     - Type: 8
       Value: 50
       ValueUpgrade: 10
       StartLevel: 0
       Cost: 10
-      UpgradeRequire: 10
+      UpgradeRequire: 8
       BuffDef: {fileID: 0}
     - Type: 4
       Value: 1
       ValueUpgrade: 1
       StartLevel: 0
       Cost: 10
-      UpgradeRequire: 5
+      UpgradeRequire: 8
       BuffDef: {fileID: 0}
     UpgradeSteps: 0
   slots: []
@@ -2710,7 +2712,7 @@ MonoBehaviour:
   - {fileID: 6177337895132972719}
   - {fileID: 3266378038250233432}
   - {fileID: 1672813137585863256}
-  goldDrainDuration: 3.5
+  goldDrainDuration: 2.5
   goldDrainEffectInterval: 0.12
   phase3Duration: 0.75
   goldDrainTimeScale: 0.8
@@ -2765,6 +2767,53 @@ MonoBehaviour:
     WaitForAction: 0.25
   audioSource: {fileID: 0}
   warnIfNoAudioRouteInEditor: 0
+--- !u!205 &5672487561333232160
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5534066927484507522}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.6
+    fadeTransitionWidth: 0
+    renderers: []
+  - screenRelativeHeight: 0.3
+    fadeTransitionWidth: 0
+    renderers: []
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!114 &-4590340077861537139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5534066927484507522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b34632467904349bea8edf958a700d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zNearThreshold: 150
+  zMidThreshold: 300
+  nearLOD0: 0.6
+  midLOD0: 0.5
+  farLOD0: 0.3
+  nearLOD1: 0.3
+  midLOD1: 0.2
+  farLOD1: 0.1
+  nearLOD2: 0.06
+  midLOD2: 0.03
+  farLOD2: 0.01
 --- !u!1 &5752904557130572907
 GameObject:
   m_ObjectHideFlags: 0

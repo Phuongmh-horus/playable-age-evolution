@@ -33,7 +33,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 3153615525941649065, guid: fb2213d0d7344574c8c32142f2e3f24f, type: 3}
-    PositionOnMap: 110
+    PositionOnMap: 105
     PositionOffset: {x: 3.3, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -41,7 +41,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 9201111111111111111, guid: 57dd6fff5df9941469f418d309a0cff4, type: 3}
-    PositionOnMap: 150
+    PositionOnMap: 140
     PositionOffset: {x: -3.3, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -49,7 +49,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 4524268157165728757, guid: b0838959935472d45baa5feba5178c93, type: 3}
-    PositionOnMap: 160
+    PositionOnMap: 150
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -57,7 +57,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 3153615525941649065, guid: fb2213d0d7344574c8c32142f2e3f24f, type: 3}
-    PositionOnMap: 210
+    PositionOnMap: 200
     PositionOffset: {x: -3.3, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -65,7 +65,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 9201111111111111111, guid: 57dd6fff5df9941469f418d309a0cff4, type: 3}
-    PositionOnMap: 250
+    PositionOnMap: 240
     PositionOffset: {x: 3.3, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -73,7 +73,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 4524268157165728757, guid: f89e3f2b84d91b54a86da47ade9f8d3e, type: 3}
-    PositionOnMap: 260
+    PositionOnMap: 250
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}

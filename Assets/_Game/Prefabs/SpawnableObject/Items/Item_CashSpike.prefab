@@ -348,6 +348,8 @@ GameObject:
   - component: {fileID: 3865059263644596875}
   - component: {fileID: 3688488815799758795}
   - component: {fileID: 4324322324450395437}
+  - component: {fileID: 1237822895210831182}
+  - component: {fileID: -85642231780797683}
   m_Layer: 0
   m_Name: Item_CashSpike
   m_TagString: CashSpike
@@ -540,6 +542,53 @@ MonoBehaviour:
   upwardForce: 5
   spawnRadius: 2
   flyUp: 1
+--- !u!205 &1237822895210831182
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4103942654576728609}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.6
+    fadeTransitionWidth: 0
+    renderers: []
+  - screenRelativeHeight: 0.3
+    fadeTransitionWidth: 0
+    renderers: []
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!114 &-85642231780797683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4103942654576728609}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b34632467904349bea8edf958a700d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zNearThreshold: 150
+  zMidThreshold: 300
+  nearLOD0: 0.6
+  midLOD0: 0.5
+  farLOD0: 0.3
+  nearLOD1: 0.3
+  midLOD1: 0.2
+  farLOD1: 0.1
+  nearLOD2: 0.06
+  midLOD2: 0.03
+  farLOD2: 0.01
 --- !u!1 &4785171978311517132
 GameObject:
   m_ObjectHideFlags: 0

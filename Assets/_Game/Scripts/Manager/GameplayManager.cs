@@ -35,8 +35,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     [SerializeField] private bool autoGenerateMapInEditor = true;
     [SerializeField] private bool autoGenerateContentInEditor = false;
     [SerializeField] private bool regenerateOnEraChangeOnly = true;
-    [SerializeField] private bool usePrebakedMapInPlayMode = true;
-    [SerializeField] private bool usePrebakedContentInPlayMode = true;
+
     private EraDataSO _lastEraEditor;
     private ContentDataSO _lastContentEditor;
     private ContentDataSO _lastTowerZoneContentEditor;
@@ -95,9 +94,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         typeof(SkinnedMeshRenderer).GetProperty("skinnedMotionVectors", BindingFlags.Instance | BindingFlags.Public);
     private static readonly PropertyInfo SkinnedUpdateWhenOffscreenProperty =
         typeof(SkinnedMeshRenderer).GetProperty("updateWhenOffscreen", BindingFlags.Instance | BindingFlags.Public);
-    private static readonly System.Type LodGroupType = System.Type.GetType("UnityEngine.LODGroup, UnityEngine");
-    private static readonly MethodInfo LodForceLodMethod = LodGroupType?.GetMethod("ForceLOD", BindingFlags.Instance | BindingFlags.Public);
-    private static readonly object[] ForceLodLevel1Args = { 1 };
+
     private Dictionary<CurrencyType, int> _currencyValues = new Dictionary<CurrencyType, int>();
     public WeaponCraft.WeaponItem MainWeapon => _mainWeapon;
     public UnityAction<WeaponCraft.WeaponItem> OnWeaponChange;
@@ -204,6 +201,13 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             {
                 contentGenerator.GenerateContentData(playableContent, playableTowerZoneContent);
             }
+
+            // Auto-apply LOD settings for generated objects in the scene
+            var lodManagers = FindObjectsOfType<GamePlay.ComponentSystems.PlayableLODManager>(true);
+            foreach (var lodManager in lodManagers)
+            {
+                lodManager.ApplyLODSettings();
+            }
         }
         finally
         {
@@ -217,6 +221,9 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     private void Start()
     {
+        Application.targetFrameRate = 30;
+        QualitySettings.vSyncCount = 0; // Disable VSync to ensure target framerate is respected
+        Time.fixedDeltaTime = 1f / 30f; // Optimize physics step to match target framerate
         DataManager.InitData();
         // Auto boot playable
         StartCoroutine(CoBootPlayable());
@@ -227,9 +234,64 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         ClearRuntimeTickCaches();
         DataManager.ResetToDefault();
         GamePlay.CardSystem.WeaponCardSystem.Instance?.Clear();
+
+        // 1. Instantly set camera to Waiting
+        if (CameraManager.Instance != null)
+        {
+            CameraManager.Instance.SetCameraStateByName(CameraFollow.CameraStateName.Waiting, CameraFollow.TransitionMode.Instant);
+        }
+
+        // 2. Hide all UI layer initially
+        if (LunaUIManager.Instance != null)
+        {
+            LunaUIManager.Instance.SetUIVisibility(false);
+            LunaUIManager.Instance.ShowTutorial(false);
+        }
+
+        float bootStartTime = Time.unscaledTime;
+
+        // 3. Do the heavy loading while the camera is in Waiting state
         yield return StartCoroutine(CoLoadPlayableLevel());
         yield return StartCoroutine(CoInitializeGeneratedContent());
-        StartGame();
+
+        // Wait for Animator to evaluate its first frame
+        yield return new WaitForEndOfFrame();
+
+        // 4. Ensure we wait AT LEAST 0.2s before starting the camera transition
+        float elapsedBeforeTransition = Time.unscaledTime - bootStartTime;
+        if (elapsedBeforeTransition < 0.2f)
+        {
+            yield return new WaitForSecondsRealtime(0.2f - elapsedBeforeTransition);
+        }
+
+        // 5. Start Camera transition to FollowPlayer (this transition takes 1.5s normally)
+        if (CameraManager.Instance != null)
+        {
+            CameraManager.Instance.SetCameraStateByName(CameraFollow.CameraStateName.FollowPlayer, CameraFollow.TransitionMode.Smooth);
+        }
+
+        float transitionStartTime = Time.unscaledTime;
+
+        // 6. Ensure the 1.5s transition finishes entirely before showing UI
+        float elapsedTransition = Time.unscaledTime - transitionStartTime;
+        if (elapsedTransition < 1.5f)
+        {
+            yield return new WaitForSecondsRealtime(1.5f - elapsedTransition);
+        }
+
+        // 7. Show UI tutorial and unblock input
+        if (LunaUIManager.Instance != null)
+        {
+            LunaUIManager.Instance.SetUIVisibility(true);
+            LunaUIManager.Instance.ShowTutorial(true);
+        }
+
+        if (UIFullScreenBlocker.Instance != null)
+        {
+            UIFullScreenBlocker.Instance.Unlock(-1);
+        }
+
+        // StartGame() is no longer called here. It will be called from LunaUIManager when the user taps.
     }
 
     private void Update()
@@ -305,7 +367,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         yield return StartCoroutine(CoLoadPlayableLevel());
         yield return StartCoroutine(CoInitializeGeneratedContent());
 
-        CameraManager.Instance.SetCameraStateByName(CameraFollow.CameraStateName.Waiting, CameraFollow.TransitionMode.Instant);
+        CameraManager.Instance.SetCameraStateByName(CameraFollow.CameraStateName.Waiting, CameraFollow.TransitionMode.Smooth);
 
         StartGame();
     }
@@ -319,47 +381,39 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     private IEnumerator CoLoadPlayableLevel()
     {
+        if (UIFullScreenBlocker.Instance != null)
+        {
+            UIFullScreenBlocker.Instance.Lock();
+        }
+
         if (playableEra == null || playableContent == null)
         {
-            Debug.LogError($"[GameplayManager] playableEra({playableEra == null})/playableContent({playableContent == null}) is null. Drag vào Inspector.");
+            Debug.LogError($"[GameplayManager] playableEra({playableEra == null})/playableContent({playableContent == null}) is null. Drag vAo Inspector.");
+            if (UIFullScreenBlocker.Instance != null) UIFullScreenBlocker.Instance.Unlock();
             yield break;
         }
+
+        // ==========================================
+        // PHASE 1: Priority Gameplay Elements
+        // ==========================================
 
         bool hasPrebakedMap = mapGenerator != null &&
                               mapGenerator.GetActiveSegments().Count > 0;
 
-        // Luna/Playable: Ưu tiên sử dụng pre-baked map từ scene
+        // Luna/Playable: _u tiAn s- dng pre-baked map t scene
         bool shouldRegenerateMap = !hasPrebakedMap ||
                                    (mapGenerator != null &&
                                     mapGenerator.CurrentMapData != null &&
                                     mapGenerator.CurrentMapData != playableEra.MapData);
 
-        if (shouldRegenerateMap)
+        if (shouldRegenerateMap && mapGenerator != null)
         {
             mapGenerator.GenerateMap(playableEra.MapData);
         }
 
-        if (IsArmyMode)
-            yield return StartCoroutine(CoSpawnPlayerArmy(playableEra));
-        else
-            yield return StartCoroutine(CoSpawnTurnTable(playableEra));
-
-        if (ActiveArmy != null)
-            OptimizeRenderHierarchy(ActiveArmy.transform);
-        if (Turnable != null)
-            OptimizeRenderHierarchy(Turnable.transform);
-
-        if (EnemyManager.Instance != null) EnemyManager.Instance.UnregisterAllEnemies(); // Safe check?
-        else Debug.LogWarning("[GameplayManager] EnemyManager.Instance is NULL!");
-
-        EnemyProjectileSystem.UnregisterPlayer();
-
-        yield return null;
-
         if (contentGenerator != null)
         {
-            // Luna/Playable: Ưu tiên sử dụng pre-baked content từ scene
-            // Chỉ generate từ ScriptableObject nếu không có pre-baked content
+            // Luna/Playable: _u tiAn s- dng pre-baked content t scene
             if (contentGenerator.HasPrebakedContent())
             {
                 contentGenerator.UsePrebakedContent(initializeItems: false);
@@ -374,9 +428,45 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
                 ));
             }
         }
+
+        if (IsArmyMode)
+            yield return StartCoroutine(CoSpawnPlayerArmy(playableEra));
         else
+            yield return StartCoroutine(CoSpawnTurnTable(playableEra));
+
+        if (ActiveArmy != null)
+            OptimizeRenderHierarchy(ActiveArmy.transform);
+        if (Turnable != null)
+            OptimizeRenderHierarchy(Turnable.transform);
+
+        if (EnemyManager.Instance != null) EnemyManager.Instance.UnregisterAllEnemies();
+        else Debug.LogWarning("[GameplayManager] EnemyManager.Instance is NULL!");
+
+        EnemyProjectileSystem.UnregisterPlayer();
+
+        yield return StartCoroutine(CoPrewarmExtraVfx(isPhase1: true));
+
+        // ==========================================
+        // PHASE 2: Secondary Elements
+        // ==========================================
+
+        if (GamePlay.CardSystem.WeaponCardSystem.Instance != null)
         {
-            Debug.LogError("[GameplayManager] contentGenerator is NULL!");
+            yield return StartCoroutine(GamePlay.CardSystem.WeaponCardSystem.Instance.CoPrewarmCards());
+        }
+
+        if (WeaponCraft.WeaponCraftSystem.Instance != null)
+        {
+            yield return StartCoroutine(WeaponCraft.WeaponCraftSystem.Instance.CoPrewarm());
+        }
+
+        yield return StartCoroutine(CoPrewarmExtraVfx(isPhase1: false));
+
+        yield return null;
+
+        if (UIFullScreenBlocker.Instance != null)
+        {
+            UIFullScreenBlocker.Instance.Unlock();
         }
 
 
@@ -397,6 +487,8 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             finishView.SetTargetTransform(contentGenerator.GateNewEraTrans);
         }
 
+        yield return null;
+
         // Setup milestone flag (playable)
         if (_currentMilestone != null)
         {
@@ -410,6 +502,42 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             if (_currentMilestone != null)
             {
                 _currentMilestone.gameObject.SetActive(false);
+            }
+        }
+    }
+
+    private IEnumerator CoPrewarmExtraVfx(bool isPhase1)
+    {
+        if (PoolManager.Instance == null) yield break;
+
+        string[] vfxPaths;
+
+        if (isPhase1)
+        {
+            vfxPaths = new string[]
+            {
+                "VFX_Optimizing/AGE_VFX_Active_collide",
+                "Prefabs/HitDamage"
+            };
+        }
+        else
+        {
+            vfxPaths = new string[]
+            {
+                "VFX_Optimizing/AGE_VFX_Explosion_shot"
+            };
+        }
+
+        foreach (var path in vfxPaths)
+        {
+            var prefab = Resources.Load<GameObject>(path);
+            if (prefab != null)
+            {
+                for (int i = 0; i < 5; i++)
+                {
+                    PoolManager.Instance.Prewarm(prefab, 1);
+                    yield return null;
+                }
             }
         }
     }
@@ -1200,8 +1328,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
                 TrySetSkinnedProperties(skinned);
             }
         }
-
-        ForceLodIfAvailable(root);
     }
 
     private static void TrySetSkinnedProperties(SkinnedMeshRenderer skinned)
@@ -1216,32 +1342,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
                 SkinnedMotionVectorsProperty.SetValue(skinned, false, null);
             if (SkinnedUpdateWhenOffscreenProperty != null && SkinnedUpdateWhenOffscreenProperty.CanWrite)
                 SkinnedUpdateWhenOffscreenProperty.SetValue(skinned, false, null);
-        }
-        catch
-        {
-            // Ignore: optimization only.
-        }
-    }
-
-    private static void ForceLodIfAvailable(Transform root)
-    {
-        if (root == null) return;
-
-        try
-        {
-            if (LodGroupType == null) return;
-
-            var components = root.GetComponentsInChildren(LodGroupType, true);
-            if (components == null || components.Length == 0) return;
-
-            if (LodForceLodMethod == null) return;
-
-            for (int i = 0; i < components.Length; i++)
-            {
-                var component = components[i];
-                if (component == null) continue;
-                LodForceLodMethod.Invoke(component, ForceLodLevel1Args);
-            }
         }
         catch
         {

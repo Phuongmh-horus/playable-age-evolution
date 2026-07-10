@@ -86,15 +86,50 @@ namespace GamePlay.CardSystem
             yield return StartCoroutine(RevealCard(data, dur2, scaleAtCenter));
 
             // Phase C: bay ve vi tri dich, dong thoi lerp size ve targetSlot
-            if (targetSize != Vector2.zero)
-                yield return StartCoroutine(FlyToWithResize(centerScreen, destScreen, dur3, _rectTransform.sizeDelta, targetSize, scaleAtCenter, targetSlot));
-            else
-                yield return StartCoroutine(FlyTo(centerScreen, destScreen, dur3, 1f, scaleAtCenter, targetSlot));
-
             if (targetSlot != null)
             {
-                _rectTransform.SetParent(targetSlot, false);
-                _rectTransform.anchoredPosition = Vector2.zero;
+                _rectTransform.SetParent(targetSlot, true);
+                Vector3 startLocalPos = _rectTransform.localPosition;
+                
+                float targetScale = 1f;
+                if (targetSize != Vector2.zero)
+                {
+                    targetScale = targetSize.x / Mathf.Max(_rectTransform.sizeDelta.x, 0.01f);
+                }
+
+                float elapsed = 0f;
+                while (elapsed < dur3)
+                {
+                    elapsed += Time.deltaTime;
+                    float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / dur3));
+                    _rectTransform.localPosition = Vector3.Lerp(startLocalPos, Vector3.zero, t);
+                    _rectTransform.localScale = Vector3.one * Mathf.Lerp(scaleAtCenter, targetScale, t);
+                    yield return null;
+                }
+                
+                _rectTransform.localPosition = Vector3.zero;
+                _rectTransform.localScale = Vector3.one * targetScale;
+            }
+            else
+            {
+                float targetScale = 1f;
+                if (targetSize != Vector2.zero)
+                {
+                    targetScale = targetSize.x / Mathf.Max(_rectTransform.sizeDelta.x, 0.01f);
+                }
+
+                float elapsed = 0f;
+                while (elapsed < dur3)
+                {
+                    elapsed += Time.deltaTime;
+                    float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / dur3));
+                    _rectTransform.position = Vector3.Lerp(centerScreen, destScreen, t);
+                    _rectTransform.localScale = Vector3.one * Mathf.Lerp(scaleAtCenter, targetScale, t);
+                    yield return null;
+                }
+                
+                _rectTransform.position = destScreen;
+                _rectTransform.localScale = Vector3.one * targetScale;
             }
 
             onComplete?.Invoke();
@@ -159,7 +194,12 @@ namespace GamePlay.CardSystem
                 yield return null;
             }
 
-            yield return new WaitForSeconds(0.5f);
+            elapsed = 0f;
+            while (elapsed < 0.5f)
+            {
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
 
             _rectTransform.localScale = Vector3.one * scaleAtCenter;
         }
@@ -177,24 +217,6 @@ namespace GamePlay.CardSystem
                 yield return null;
             }
             _rectTransform.position = targetSlot != null ? targetSlot.position : end;
-            _rectTransform.localScale = Vector3.one * targetScale;
-        }
-
-        private IEnumerator FlyToWithResize(Vector3 startPos, Vector3 endPos, float duration, Vector2 startSize, Vector2 endSize, float startScale = 1f, RectTransform targetSlot = null)
-        {
-            float targetScale = endSize.x / Mathf.Max(startSize.x, 0.01f);
-
-            float elapsed = 0f;
-            while (elapsed < duration)
-            {
-                elapsed += Time.deltaTime;
-                float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration));
-                Vector3 currentEnd = targetSlot != null ? targetSlot.position : endPos;
-                _rectTransform.position = Vector3.Lerp(startPos, currentEnd, t);
-                _rectTransform.localScale = Vector3.one * Mathf.Lerp(startScale, targetScale, t);
-                yield return null;
-            }
-            _rectTransform.position = targetSlot != null ? targetSlot.position : endPos;
             _rectTransform.localScale = Vector3.one * targetScale;
         }
     }

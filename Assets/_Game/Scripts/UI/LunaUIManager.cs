@@ -93,10 +93,6 @@ public class LunaUIManager : MonoBehaviour
     private void Start()
     {
         EnsureEventSystem();
-        if (tutorialLayer != null)
-        {
-            ShowTutorial(true);
-        }
 
         if (endcardRoot != null)
         {
@@ -119,6 +115,23 @@ public class LunaUIManager : MonoBehaviour
         }
     }
 
+    public void SetUIVisibility(bool visible)
+    {
+        var canvas = GetComponent<Canvas>();
+        if (canvas == null)
+            canvas = GetComponentInParent<Canvas>();
+            
+        if (canvas != null)
+        {
+            canvas.enabled = visible;
+        }
+        else
+        {
+            // Fallback
+            gameObject.SetActive(visible);
+        }
+    }
+
     private void Update()
     {
         if (tutorialLayer != null && tutorialLayer.activeSelf)
@@ -136,7 +149,7 @@ public class LunaUIManager : MonoBehaviour
         }
     }
 
-    private void ShowTutorial(bool show)
+    public void ShowTutorial(bool show)
     {
         if (tutorialLayer != null) tutorialLayer.SetActive(show);
         if (show) _tutorialPauseApplied = false;
@@ -159,8 +172,7 @@ public class LunaUIManager : MonoBehaviour
 
         if (GameplayManager.Instance != null)
         {
-            GameplayManager.IsGameStarted = true;
-            GameplayManager.Instance.ContinueGame();
+            GameplayManager.Instance.StartGame();
         }
 
         GameEventBus.OnGameStart?.Invoke();

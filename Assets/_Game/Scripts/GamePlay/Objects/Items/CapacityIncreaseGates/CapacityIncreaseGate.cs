@@ -23,7 +23,7 @@ namespace GamePlay.Items
         [Header("Gold Gate Settings")]
         [SerializeField] private Transform rootAnimTrans;
         [SerializeField] private List<IncreaseElement> increaseElements;
-        [SerializeField] private float goldDrainDuration = 3.5f;
+        [SerializeField] private float goldDrainDuration = 2.0f;
         [SerializeField] private float goldDrainEffectInterval = 0.12f;
         [SerializeField] private float phase3Duration = 0.75f;
         [SerializeField, Range(0.1f, 1f)] private float goldDrainTimeScale = 0.75f;
@@ -31,13 +31,9 @@ namespace GamePlay.Items
         [Header("Buff Applied Effect")]
         [SerializeField] private EffectType buffAppliedEffectType = EffectType.Upgrade;
 
-
         private readonly Dictionary<int, List<CharacterUnit>> _beltUnits = new Dictionary<int, List<CharacterUnit>>();
         private int _beltUnitCount;
         private bool _hasCollided = false; // [FIX] Prevent Double Collision
-        private readonly List<IncreaseElement> _eligibleElementsBuffer = new List<IncreaseElement>(8);
-        private readonly List<IncreaseElement> _alreadyAppliedBuffElementsBuffer = new List<IncreaseElement>(8);
-        private readonly List<IncreaseElement> _deferredExplosionElementsBuffer = new List<IncreaseElement>(4);
         private readonly Dictionary<IncreaseElement, int> _upgradeByElementBuffer = new Dictionary<IncreaseElement, int>(8);
         private readonly HashSet<IncreaseElement> _exhaustedElementsBuffer = new HashSet<IncreaseElement>();
         private readonly List<UpgradeResolution> _upgradeResolutionBuffer = new List<UpgradeResolution>(8);
@@ -377,7 +373,7 @@ namespace GamePlay.Items
             }
 
             Transform playerTrans = GameplayManager.Instance.PlayerTransform;
-            int spendPerFrame = Mathf.Max(1, Mathf.CeilToInt(totalGold / (goldDrainDuration * 60f)));
+            int spendPerFrame = Mathf.Max(1, Mathf.CeilToInt(totalGold / (goldDrainDuration * 30f)));
             _upgradeByElementBuffer.Clear();
             _exhaustedElementsBuffer.Clear();
             _upgradeResolutionBuffer.Clear();

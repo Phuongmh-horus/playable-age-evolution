@@ -100,6 +100,8 @@ GameObject:
   - component: {fileID: 4263060515600946823}
   - component: {fileID: -7239696538845763034}
   - component: {fileID: 4692578061521761579}
+  - component: {fileID: 7859921456388913607}
+  - component: {fileID: -3709249963112609840}
   m_Layer: 0
   m_Name: Tower_t1_a1_3
   m_TagString: Untagged
@@ -341,6 +343,53 @@ MonoBehaviour:
     WaitForAction: 0.5
   audioSource: {fileID: 0}
   warnIfNoAudioRouteInEditor: 0
+--- !u!205 &7859921456388913607
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7725728750486215032}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.6
+    fadeTransitionWidth: 0
+    renderers: []
+  - screenRelativeHeight: 0.3
+    fadeTransitionWidth: 0
+    renderers: []
+  - screenRelativeHeight: 0.1
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!114 &-3709249963112609840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7725728750486215032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b34632467904349bea8edf958a700d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zNearThreshold: 150
+  zMidThreshold: 300
+  nearLOD0: 0.6
+  midLOD0: 0.5
+  farLOD0: 0.3
+  nearLOD1: 0.3
+  midLOD1: 0.2
+  farLOD1: 0.1
+  nearLOD2: 0.06
+  midLOD2: 0.03
+  farLOD2: 0.01
 --- !u!1 &8658184793415247711
 GameObject:
   m_ObjectHideFlags: 0

@@ -167,48 +167,60 @@ namespace PlayerArmy
             if (requests == null || requests.Count == 0) yield break;
 
             var list = ResolveCharacterList();
-            if (list == null) yield break;
+            if (list == null || list.Characters == null) yield break;
 
             var pool = PoolManager.Instance;
             if (pool == null) yield break;
 
             int totalAmount = 0;
-            int maxLevel = 1;
             foreach (var req in requests)
             {
                 totalAmount += req.Amount;
-                if (req.Level > maxLevel) maxLevel = req.Level;
             }
 
-            int resolvedLevel = ResolveSpawnLevel(maxLevel);
-            var entry = list.GetCharacterByLevel(resolvedLevel);
-            
-            if (entry != null && entry.CharacterPrefab != null)
+            // Gather all prefabs to prewarm from all tiers
+            List<GameObject> prefabsToPrewarm = new List<GameObject>();
+
+            foreach (var entry in list.Characters)
             {
-                // Spread prewarming across frames to optimize load time (1-1.5s)
-                int batchSize = Mathf.Max(1, totalAmount / 15);
-                for (int i = 0; i < totalAmount; i++)
+                if (entry != null && entry.CharacterPrefab != null)
                 {
-                    pool.Prewarm(entry.CharacterPrefab.gameObject, 1);
-                    if ((i + 1) % batchSize == 0) yield return null;
-                }
+                    prefabsToPrewarm.Add(entry.CharacterPrefab.gameObject);
 
-                if (entry.WeaponPrefab != null)
-                {
-                    for (int i = 0; i < totalAmount; i++)
+                    if (entry.WeaponPrefab != null)
                     {
-                        pool.Prewarm(entry.WeaponPrefab, 1);
-                        if ((i + 1) % batchSize == 0) yield return null;
+                        prefabsToPrewarm.Add(entry.WeaponPrefab);
                     }
+                }
+            }
 
-                    var weaponUnit = entry.WeaponPrefab.GetComponent<WeaponUnit>();
-                    if (weaponUnit != null && weaponProjectilePrefab != null)
+            if (weaponProjectilePrefab != null)
+            {
+                prefabsToPrewarm.Add(weaponProjectilePrefab.gameObject);
+            }
+
+            if (prefabsToPrewarm.Count == 0) yield break;
+
+            // Prewarm a reasonable number per prefab to avoid massive lag
+            // We'll prewarm 2 of each character/weapon, and totalAmount for the starting tier projectile
+            int framesToSpread = 30;
+            int totalPrewarmCount = prefabsToPrewarm.Count * 2;
+            int itemsPerFrame = Mathf.Max(1, totalPrewarmCount / framesToSpread);
+
+            int currentFrameItems = 0;
+            foreach (var prefab in prefabsToPrewarm)
+            {
+                // If it's the projectile, prewarm more
+                int count = (weaponProjectilePrefab != null && prefab == weaponProjectilePrefab.gameObject) ? totalAmount : 2;
+                for (int i = 0; i < count; i++)
+                {
+                    pool.Prewarm(prefab, 1);
+                    currentFrameItems++;
+
+                    if (currentFrameItems >= itemsPerFrame)
                     {
-                        for (int i = 0; i < totalAmount; i++)
-                        {
-                            pool.Prewarm(weaponProjectilePrefab.gameObject, 1);
-                            if ((i + 1) % batchSize == 0) yield return null;
-                        }
+                        currentFrameItems = 0;
+                        yield return null;
                     }
                 }
             }
@@ -1107,7 +1119,7 @@ namespace PlayerArmy
             Transform root = GetBodyRoot();
             Vector3 localPos = root.localPosition;
             float baseSmoothness = 0.15f;
-            float effectiveSmoothness = Mathf.Clamp01(baseSmoothness * Mathf.Max(1f, strafeFollowMultiplier));
+            float effectiveSmoothness = Mathf.Clamp01(baseSmoothness * Mathf.Max(1f, strafeFollowMultiplier) * (dt * 60f));
             float newX = Mathf.Lerp(localPos.x, tempTargetX, effectiveSmoothness);
             root.localPosition = new Vector3(newX, localPos.y, localPos.z);
             _targetX = tempTargetX;
@@ -1290,7 +1302,7 @@ namespace PlayerArmy
 
             unit.ShowWeapon();
             unit.PlayAnimation(AnimationType.Attack, 0.4f, null);
-            
+
             _pendingProjectileAttacks.Add(new PendingProjectileAttack
             {
                 Unit = unit,
@@ -1303,7 +1315,7 @@ namespace PlayerArmy
         private void UpdatePendingProjectileAttacks()
         {
             if (_pendingProjectileAttacks.Count == 0) return;
-            
+
             float now = Time.time;
             for (int i = _pendingProjectileAttacks.Count - 1; i >= 0; i--)
             {

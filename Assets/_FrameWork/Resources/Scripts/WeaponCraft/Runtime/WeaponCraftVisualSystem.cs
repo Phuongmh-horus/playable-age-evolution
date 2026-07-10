@@ -17,12 +17,41 @@ namespace WeaponCraft
 
             public Transform Transform => CachedTransform;
             public RectTransform RectTransform => CachedRectTransform;
+            
+            private static readonly Stack<VisualEntry> _pool = new Stack<VisualEntry>(64);
+            
+            public static VisualEntry Get()
+            {
+                return _pool.Count > 0 ? _pool.Pop() : new VisualEntry();
+            }
+            
+            public void Release()
+            {
+                Item = null;
+                Instance = null;
+                CachedTransform = null;
+                CachedRectTransform = null;
+                _pool.Push(this);
+            }
         }
 
         private sealed class PendingAddEntry
         {
             public VisualEntry Entry;
             public int TargetIndex;
+            
+            private static readonly Stack<PendingAddEntry> _pool = new Stack<PendingAddEntry>(32);
+            
+            public static PendingAddEntry Get()
+            {
+                return _pool.Count > 0 ? _pool.Pop() : new PendingAddEntry();
+            }
+            
+            public void Release()
+            {
+                Entry = null;
+                _pool.Push(this);
+            }
         }
 
         [Header("Layout")]
@@ -74,16 +103,42 @@ namespace WeaponCraft
         {
             this.config = config;
             EnsureRoot();
+        }
 
-            if (PoolManager.Instance != null && config != null && config.TierVisuals != null)
+        public IEnumerator CoPrewarmWeapons(int maxTierToPrewarm = -1)
+        {
+            if (config == null || config.TierVisuals == null || PoolManager.Instance == null) yield break;
+
+            int maxTier = maxTierToPrewarm > 0 ? maxTierToPrewarm : config.MaxTier;
+            int countToPrewarm = Mathf.Min(maxTier, config.TierVisuals.Count);
+
+            int totalFrames = 60; // 2 seconds at 30 FPS
+            int totalItemsToPrewarm = 0;
+            
+            for (int i = 0; i < countToPrewarm; i++)
             {
-                for (int i = 0; i < Mathf.Min(3, config.TierVisuals.Count); i++)
+                totalItemsToPrewarm += i == 0 ? 64 : (i == 1 ? 32 : (i == 2 ? 16 : 8));
+            }
+
+            int itemsPerFrame = Mathf.Max(1, totalItemsToPrewarm / totalFrames);
+            int currentFrameItems = 0;
+
+            for (int i = 0; i < countToPrewarm; i++)
+            {
+                var prefab = ResolvePrefab(config.TierVisuals[i].Tier);
+                if (prefab != null)
                 {
-                    var prefab = ResolvePrefab(config.TierVisuals[i].Tier);
-                    if (prefab != null)
+                    int count = i == 0 ? 64 : (i == 1 ? 32 : (i == 2 ? 16 : 8));
+                    for (int j = 0; j < count; j++)
                     {
-                        int count = i == 0 ? 64 : (i == 1 ? 32 : 16);
-                        PoolManager.Instance.Prewarm(prefab.gameObject, count);
+                        PoolManager.Instance.Prewarm(prefab.gameObject, 1);
+                        currentFrameItems++;
+
+                        if (currentFrameItems >= itemsPerFrame)
+                        {
+                            currentFrameItems = 0;
+                            yield return null;
+                        }
                     }
                 }
             }
@@ -188,7 +243,10 @@ namespace WeaponCraft
                 }
 
                 _movingEntriesBuffer.Add(entry);
-                _pendingAddEntriesBuffer.Add(new PendingAddEntry { Entry = entry, TargetIndex = targetIndex });
+                var pendingEntry = PendingAddEntry.Get();
+                pendingEntry.Entry = entry;
+                pendingEntry.TargetIndex = targetIndex;
+                _pendingAddEntriesBuffer.Add(pendingEntry);
                 _startPositionsBuffer.Add(slot != null ? GetEntryPosition(entry) : startLocalPosition);
                 _targetPositionsBuffer.Add(Vector3.zero);
             }
@@ -264,6 +322,17 @@ namespace WeaponCraft
                 entries.Add(_existingEntriesBuffer[existingIndex]);
                 existingIndex++;
             }
+            
+            // Rebuild map and release pending entries
+            _entryMap.Clear();
+            for (int i = 0; i < entries.Count; i++)
+            {
+                _entryMap[entries[i].Item] = entries[i];
+            }
+            for (int i = 0; i < pendingAdds.Count; i++)
+            {
+                pendingAdds[i].Release();
+            }
         }
 
 
@@ -307,6 +376,7 @@ namespace WeaponCraft
 
             var resultEntry = CreateEntry(operation.Item, targetPosition);
             entries.Insert(resultIndex, resultEntry);
+            _entryMap[resultEntry.Item] = resultEntry;
             AttachEntryToSlot(resultEntry, resultIndex);
             MergeVisualCompleted?.Invoke(operation.Item);
 
@@ -342,13 +412,12 @@ namespace WeaponCraft
                 instance.transform.localScale = Vector3.one;
             }
 
-            return new VisualEntry
-            {
-                Item = item,
-                Instance = instance,
-                CachedTransform = instance.transform,
-                CachedRectTransform = instance.transform as RectTransform
-            };
+            var entry = VisualEntry.Get();
+            entry.Item = item;
+            entry.Instance = instance;
+            entry.CachedTransform = instance.transform;
+            entry.CachedRectTransform = instance.transform as RectTransform;
+            return entry;
         }
 
         private GameObject CreateFallbackInstance(int tier)
@@ -431,6 +500,8 @@ namespace WeaponCraft
             }
         }
 
+        private readonly Dictionary<WeaponItem, VisualEntry> _entryMap = new Dictionary<WeaponItem, VisualEntry>();
+
         private List<VisualEntry> FindEntries(List<WeaponItem> sourceItems)
         {
             _foundEntriesBuffer.Clear();
@@ -447,13 +518,9 @@ namespace WeaponCraft
                     continue;
                 }
 
-                for (int j = 0; j < entries.Count; j++)
+                if (_entryMap.TryGetValue(sourceItem, out var entry))
                 {
-                    if (ReferenceEquals(entries[j].Item, sourceItem))
-                    {
-                        _foundEntriesBuffer.Add(entries[j]);
-                        break;
-                    }
+                    _foundEntriesBuffer.Add(entry);
                 }
             }
 
@@ -468,6 +535,8 @@ namespace WeaponCraft
             }
 
             entries.Remove(entry);
+            _entryMap.Remove(entry.Item);
+            
             if (entry.Instance != null)
             {
                 if (entry.Instance.GetComponent<ReturnToMyPool>() != null)
@@ -709,7 +778,7 @@ namespace WeaponCraft
             for (int i = 0; i < entries.Count; i++)
             {
                 var entry = entries[i];
-                if (entry != null && entry.Instance != null)
+                if (entry.Instance != null)
                 {
                     if (entry.Instance.GetComponent<ReturnToMyPool>() != null)
                     {
@@ -720,9 +789,11 @@ namespace WeaponCraft
                         Destroy(entry.Instance);
                     }
                 }
+                entry.Release();
             }
 
             entries.Clear();
+            _entryMap.Clear();
         }
     }
 }

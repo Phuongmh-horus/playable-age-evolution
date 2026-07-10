@@ -97,6 +97,8 @@ GameObject:
   - component: {fileID: 1298791220465758178}
   - component: {fileID: 3104628499467934408}
   - component: {fileID: 2451205764910459898}
+  - component: {fileID: 1422343743279600955}
+  - component: {fileID: 4727437030732023823}
   m_Layer: 0
   m_Name: WeaponGate_t1_a1
   m_TagString: Gate
@@ -264,6 +266,53 @@ MonoBehaviour:
   heightOffset: 2
   zOffset: -3
   prewarmPoolCount: 10
+--- !u!205 &1422343743279600955
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 746548900845504443}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.6
+    fadeTransitionWidth: 0
+    renderers: []
+  - screenRelativeHeight: 0.3
+    fadeTransitionWidth: 0
+    renderers: []
+  - screenRelativeHeight: 0.06
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!114 &4727437030732023823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 746548900845504443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b34632467904349bea8edf958a700d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zNearThreshold: 150
+  zMidThreshold: 300
+  nearLOD0: 0.6
+  midLOD0: 0.5
+  farLOD0: 0.3
+  nearLOD1: 0.3
+  midLOD1: 0.2
+  farLOD1: 0.1
+  nearLOD2: 0.06
+  midLOD2: 0.03
+  farLOD2: 0.01
 --- !u!1 &1188966019918710847
 GameObject:
   m_ObjectHideFlags: 0

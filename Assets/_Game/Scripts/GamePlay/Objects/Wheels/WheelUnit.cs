@@ -621,7 +621,7 @@ namespace GamePlay.Crushers
 
                 Vector3 localPos = fullBody.localPosition;
                 float baseSmoothness = variable != null ? variable.MoveSmoothness : 0.15f;
-                float effectiveSmoothness = Mathf.Clamp01(baseSmoothness * Mathf.Max(1f, strafeFollowMultiplier));
+                float effectiveSmoothness = Mathf.Clamp01(baseSmoothness * Mathf.Max(1f, strafeFollowMultiplier) * (dt * 60f));
                 float newX = Mathf.Lerp(localPos.x, tempTargetX, effectiveSmoothness);
                 fullBody.localPosition = new Vector3(newX, localPos.y, localPos.z);
                 _targetX = tempTargetX;

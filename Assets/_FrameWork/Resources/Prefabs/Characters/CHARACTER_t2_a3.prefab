@@ -77,7 +77,6 @@ GameObject:
   - component: {fileID: 7133771577144448769}
   - component: {fileID: 7309658712502581834}
   - component: {fileID: 6269225836784746350}
-  - component: {fileID: 9167968446150892834}
   - component: {fileID: 9026976409138068484}
   m_Layer: 0
   m_Name: CHARACTER_t2_a3
@@ -128,6 +127,8 @@ MonoBehaviour:
     StateName: Victory
     CrossFadeTime: 0.08
   defaultCrossFadeTime: 0.08
+  initialAnimationType: 1
+  priorityAnimationTypes: 0204
 --- !u!114 &7133771577144448769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182,12 +183,12 @@ MonoBehaviour:
   - {fileID: 334311279555372917}
   - {fileID: 7133771577144448769}
   - {fileID: 7309658712502581834}
-  - {fileID: 9167968446150892834}
+  - {fileID: 0}
   - {fileID: 9026976409138068484}
   weaponHolder: {fileID: 3968738927765770549}
   projectilePoint: {fileID: 4885795292978896481}
   bodyscalable: {fileID: 1774609010017332696}
-  effectComponent: {fileID: 9167968446150892834}
+  effectComponent: {fileID: 0}
   attackSfx: 1
   maxAttackSfxPerFrame: 6
   playAttackVfxOnObstacleHit: 0
@@ -206,37 +207,6 @@ MonoBehaviour:
   maxDeathVfxPerFrame: 10
   playDeathVfxOnAttackDespawn: 0
   _mainRenderer: {fileID: 5395962173280231509}
---- !u!114 &9167968446150892834
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8945795331178423522}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d25183edf72403999233d1b63044158, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CacheTransform: {fileID: 4839683856078174234}
-  poolEntity: {fileID: 6269225836784746350}
-  effects:
-  - Type: 10
-    VfxPrefab: {fileID: 0}
-    ParentToTarget: 1
-    SfxClip: {fileID: 8300000, guid: 96160ef1befbf304db25da2d967b1090, type: 3}
-    LoopSfx: 0
-    SfxVolume: 1
-    WaitForAction: 0.5
-  - Type: 14
-    VfxPrefab: {fileID: 0}
-    ParentToTarget: 1
-    SfxClip: {fileID: 8300000, guid: c3a02e5cde756eb4ab318e18887eb28e, type: 3}
-    LoopSfx: 0
-    SfxVolume: 1
-    WaitForAction: 0.5
-  audioSource: {fileID: 0}
-  warnIfNoAudioRouteInEditor: 0
 --- !u!114 &9026976409138068484
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -384,6 +354,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 75f90da650170854abba8fd5d6c91d16, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 91c6d74c9635d7d4bb3b8fefb2f68b60, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 91c6d74c9635d7d4bb3b8fefb2f68b60, type: 3}
       propertyPath: m_WarningMessage
       value: 
