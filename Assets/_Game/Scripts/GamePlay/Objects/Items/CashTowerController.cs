@@ -79,6 +79,8 @@ namespace GamePlay.Items
         private Vector3 _originalScale;
         private Coroutine _scalePulseRoutine;
         private bool _registeredCollision;
+        private readonly List<Transform> _cachedMoneyChildren = new List<Transform>(32);
+        private readonly List<Transform> _cachedTowerVisuals = new List<Transform>(32);
         [SerializeField] private HitComponent _hitComponent;
         private readonly List<MeshRenderer> _cachedColorRenderers = new List<MeshRenderer>(16);
         private readonly List<int> _cachedColorPropertyIds = new List<int>(16);
@@ -144,6 +146,7 @@ namespace GamePlay.Items
                 hitTextFlyEffect.enabled = true;
 
             CacheMoneyItems();
+            CacheTowerVisuals();
             BuildColorRendererCache();
             if (isOverrideVisual && applyBaseColorOnInitialize)
                 ApplyColor(baseColor);
@@ -419,23 +422,35 @@ namespace GamePlay.Items
             {
                 moneyRoot = towerVisualRoot != null ? towerVisualRoot : transform;
             }
+            
+            _cachedMoneyChildren.Clear();
+            var root = moneyRoot != null ? moneyRoot : transform;
+            if (root == null) return;
+            
+            var currencies = root.GetComponentsInChildren<CurrencyDropItem>(true);
+            for (int i = 0; i < currencies.Length; i++)
+            {
+                var currency = currencies[i];
+                if (currency != null && currency.transform != root)
+                {
+                    _cachedMoneyChildren.Add(currency.transform);
+                }
+            }
         }
 
         private void DropMoneyItems()
         {
             var root = moneyRoot != null ? moneyRoot : transform;
             if (root == null) return;
-            var children = root.GetComponentsInChildren<Transform>(true);
             int droppedCount = 0;
 
-            for (int i = 0; i < children.Length; i++)
+            for (int i = 0; i < _cachedMoneyChildren.Count; i++)
             {
-                var t = children[i];
-                if (t == null || t == root) continue;
+                var t = _cachedMoneyChildren[i];
+                if (t == null) continue;
 
-                bool isMoneyName = t.name.StartsWith("finish_money", StringComparison.Ordinal);
                 var existingCurrency = t.GetComponent<CurrencyDropItem>();
-                if (!isMoneyName && existingCurrency == null) continue;
+                if (existingCurrency == null) continue;
 
                 t.SetParent(null, true);
                 t.gameObject.SetActive(true);
@@ -455,13 +470,9 @@ namespace GamePlay.Items
                     col.enabled = false;
                 }
 
-                var currency = existingCurrency != null ? existingCurrency : t.gameObject.AddComponent<CurrencyDropItem>();
-
-                if (currency == null)
-                    continue;
-
+                var currency = existingCurrency;
                 currency.Initialize();
-                currency.SetAutoClaimOnGround(false);
+                currency.SetAutoClaimOnGround(true);
                 currency.SetClaimType(CurrencyType.Cash);
                 currency.SetGroundY(moneyGroundY);
 
@@ -489,23 +500,36 @@ namespace GamePlay.Items
             }
         }
 
-        private void BreakTowerVisuals()
+        private void CacheTowerVisuals()
         {
+            _cachedTowerVisuals.Clear();
             if (towerVisualRoot == null)
                 towerVisualRoot = transform.Find("Tower") ?? transform;
 
-            if (towerVisualRoot == null)
-                return;
-
-            var children = towerVisualRoot.GetComponentsInChildren<Transform>(true);
-            for (int i = 0; i < children.Length; i++)
+            if (towerVisualRoot != null)
             {
-                var t = children[i];
-                if (t == null || string.IsNullOrEmpty(t.name)) continue;
-                if (t.name.StartsWith("finish_money", StringComparison.Ordinal)) continue;
+                var children = towerVisualRoot.GetComponentsInChildren<Transform>(true);
+                for (int i = 0; i < children.Length; i++)
+                {
+                    var t = children[i];
+                    if (t == null || string.IsNullOrEmpty(t.name)) continue;
+                    if (t.name.StartsWith("finish_money", StringComparison.Ordinal)) continue;
 
-                if (t.name.StartsWith("finish_tower", StringComparison.Ordinal) ||
-                    t.name.StartsWith("tower_m", StringComparison.Ordinal))
+                    if (t.name.StartsWith("finish_tower", StringComparison.Ordinal) ||
+                        t.name.StartsWith("tower_m", StringComparison.Ordinal))
+                    {
+                        _cachedTowerVisuals.Add(t);
+                    }
+                }
+            }
+        }
+
+        private void BreakTowerVisuals()
+        {
+            for (int i = 0; i < _cachedTowerVisuals.Count; i++)
+            {
+                var t = _cachedTowerVisuals[i];
+                if (t != null)
                 {
                     t.gameObject.SetActive(false);
                 }

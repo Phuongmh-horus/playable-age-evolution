@@ -105,6 +105,35 @@ namespace WeaponCraft
             EnsureRoot();
         }
 
+                public void AddInstant(WeaponItem item, int targetIndex)
+        {
+            if (item == null) return;
+            EnsureRoot();
+            
+            Vector3 targetPos = GetSlotLocalPosition(targetIndex);
+            var entry = CreateEntry(item, targetPos);
+            
+            // Insert at the correct visual index
+            if (targetIndex >= 0 && targetIndex <= entries.Count)
+            {
+                entries.Insert(targetIndex, entry);
+            }
+            else
+            {
+                entries.Add(entry);
+                targetIndex = entries.Count - 1;
+            }
+            
+            _entryMap[item] = entry;
+            AttachEntryToSlot(entry, targetIndex);
+            
+            // If the item has a visual instance, ensure it is active
+            if (entry.Instance != null && !entry.Instance.activeSelf)
+            {
+                entry.Instance.SetActive(true);
+            }
+        }
+
         public IEnumerator CoPrewarmWeapons(int maxTierToPrewarm = -1)
         {
             if (config == null || config.TierVisuals == null || PoolManager.Instance == null) yield break;
@@ -117,7 +146,7 @@ namespace WeaponCraft
             
             for (int i = 0; i < countToPrewarm; i++)
             {
-                totalItemsToPrewarm += i == 0 ? 64 : (i == 1 ? 32 : (i == 2 ? 16 : 8));
+                totalItemsToPrewarm += i == 0 ? 128 : (i == 1 ? 64 : (i == 2 ? 32 : 16));
             }
 
             int itemsPerFrame = Mathf.Max(1, totalItemsToPrewarm / totalFrames);
@@ -128,7 +157,7 @@ namespace WeaponCraft
                 var prefab = ResolvePrefab(config.TierVisuals[i].Tier);
                 if (prefab != null)
                 {
-                    int count = i == 0 ? 64 : (i == 1 ? 32 : (i == 2 ? 16 : 8));
+                    int count = i == 0 ? 128 : (i == 1 ? 64 : (i == 2 ? 32 : 16));
                     for (int j = 0; j < count; j++)
                     {
                         PoolManager.Instance.Prewarm(prefab.gameObject, 1);
@@ -158,8 +187,7 @@ namespace WeaponCraft
         {
             if (operations == null || operations.Count == 0)
             {
-                yield break;
-            }
+                }
 
             EnsureRoot();
 
@@ -201,8 +229,7 @@ namespace WeaponCraft
         {
             if (operations == null || operations.Count == 0)
             {
-                yield break;
-            }
+                }
 
             _orderedOperationsBuffer.Clear();
             for (int i = 0; i < operations.Count; i++)
@@ -218,8 +245,7 @@ namespace WeaponCraft
 
             if (_orderedOperationsBuffer.Count == 0)
             {
-                yield break;
-            }
+                }
 
             _orderedOperationsBuffer.Sort(_operationComparer);
 
@@ -340,14 +366,12 @@ namespace WeaponCraft
         {
             if (operation.Item == null)
             {
-                yield break;
-            }
+                }
 
             var sourceEntries = FindEntries(operation.SourceItems);
             if (sourceEntries.Count == 0)
             {
-                yield break;
-            }
+                }
 
             int resultIndex = Mathf.Clamp(operation.TargetIndex, 0, Mathf.Max(0, entries.Count - sourceEntries.Count));
             Vector3 targetPosition = GetSlotLocalPosition(resultIndex);
@@ -431,8 +455,7 @@ namespace WeaponCraft
         {
             if (entries == null || entries.Count == 0)
             {
-                yield break;
-            }
+                }
 
             _startPositionsBuffer.Clear();
             _targetPositionsBuffer.Clear();
@@ -476,8 +499,7 @@ namespace WeaponCraft
         {
             if (movingEntries == null || movingEntries.Count == 0)
             {
-                yield break;
-            }
+                }
 
             int safeCount = Mathf.Min(movingEntries.Count, Mathf.Min(startPositions.Count, targetPositions.Count));
             duration = Mathf.Max(0.0001f, duration);
@@ -607,17 +629,12 @@ namespace WeaponCraft
 
         private void PrepareEntryForMove(VisualEntry entry)
         {
-            if (entry == null)
-            {
-                return;
-            }
-
+            if (entry == null) return;
             if (entry.RectTransform != null)
             {
                 entry.RectTransform.SetParent(itemRoot, true);
                 return;
             }
-
             if (entry.Transform != null)
             {
                 entry.Transform.SetParent(itemRoot, true);
@@ -626,16 +643,10 @@ namespace WeaponCraft
 
         private void AttachEntryToSlot(VisualEntry entry, int slotIndex)
         {
-            if (entry == null)
-            {
-                return;
-            }
-
+            if (entry == null) return;
+            
             var slot = GetSlotTransform(slotIndex);
-            if (slot == null)
-            {
-                return;
-            }
+            if (slot == null) return;
 
             var rect = entry.RectTransform;
             if (rect != null)
@@ -646,7 +657,6 @@ namespace WeaponCraft
                 rect.localScale = Vector3.one;
                 return;
             }
-
             if (entry.Transform != null)
             {
                 entry.Transform.SetParent(slot, false);
@@ -797,3 +807,6 @@ namespace WeaponCraft
         }
     }
 }
+
+
+

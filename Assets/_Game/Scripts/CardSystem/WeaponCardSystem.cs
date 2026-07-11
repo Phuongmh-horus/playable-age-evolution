@@ -78,15 +78,17 @@ namespace GamePlay.CardSystem
         {
             if (cardVisualPrefab == null || PoolManager.Instance == null) yield break;
 
-            // Prewarm 5 cards spread over 30 frames
-            int amountToPrewarm = 5;
-            int framesToSpread = 30;
-            int batchSize = Mathf.Max(1, amountToPrewarm / framesToSpread);
+            int slotCapacity = cardSlots != null && cardSlots.Count > 0 ? cardSlots.Count : 8;
+            int amountToPrewarm = Mathf.Clamp(slotCapacity * 3, 24, 48);
+            const int itemsPerFrame = 8;
 
             for (int i = 0; i < amountToPrewarm; i++)
             {
                 PoolManager.Instance.Prewarm(cardVisualPrefab.gameObject, 1);
-                if ((i + 1) % batchSize == 0) yield return null;
+                if ((i + 1) % itemsPerFrame == 0)
+                {
+                    yield return null;
+                }
             }
         }
 
@@ -121,7 +123,7 @@ namespace GamePlay.CardSystem
                 ? cardSlots[slotIndex]
                 : null;
 
-            float spacing = 130f;
+            float spacing = 120f;
             float totalWidth = (total - 1) * spacing;
             float startX = -totalWidth * 0.5f;
             float offsetX = startX + index * spacing;
@@ -179,7 +181,7 @@ namespace GamePlay.CardSystem
                 ? cardSlots[Mathf.Min(slotIndex, cardSlots.Count - 1)]
                 : null;
 
-            float spacing = 150f;
+            float spacing = 120f;
             float totalWidth = (total - 1) * spacing;
             float startX = -totalWidth * 0.5f;
             float offsetX = startX + index * spacing;
@@ -196,7 +198,10 @@ namespace GamePlay.CardSystem
             var rect = visual.GetComponent<RectTransform>();
             if (rect == null)
             {
-                rect = visual.AddComponent<RectTransform>();
+                // BuffDef.VisualPrefab MUST have RectTransform pre-attached in Editor
+                Debug.LogWarning($"[WeaponCardSystem] Custom prefab '{customPrefab.name}' missing RectTransform. Add it in Editor to avoid runtime GC.");
+                visual.SetActive(false);
+                return;
             }
 
             var prefabRect = customPrefab.GetComponent<RectTransform>();

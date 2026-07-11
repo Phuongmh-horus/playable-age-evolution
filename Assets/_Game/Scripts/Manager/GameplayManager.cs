@@ -202,11 +202,15 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
                 contentGenerator.GenerateContentData(playableContent, playableTowerZoneContent);
             }
 
-            // Auto-apply LOD settings for generated objects in the scene
-            var lodManagers = FindObjectsOfType<GamePlay.ComponentSystems.PlayableLODManager>(true);
+            // Auto-apply LOD settings for generated objects in the scene and remove the manager script
+            var lodManagers = FindObjectsOfType<PlayableLODManager>(true);
             foreach (var lodManager in lodManagers)
             {
-                lodManager.ApplyLODSettings();
+                if (lodManager != null)
+                {
+                    lodManager.ApplyLODSettings();
+                    DestroyImmediate(lodManager);
+                }
             }
         }
         finally
@@ -221,9 +225,9 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     private void Start()
     {
-        Application.targetFrameRate = 30;
+        Application.targetFrameRate = 60;
         QualitySettings.vSyncCount = 0; // Disable VSync to ensure target framerate is respected
-        Time.fixedDeltaTime = 1f / 30f; // Optimize physics step to match target framerate
+        Time.fixedDeltaTime = 1f / 60f; // Optimize physics step to match target framerate
         DataManager.InitData();
         // Auto boot playable
         StartCoroutine(CoBootPlayable());
@@ -241,28 +245,22 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             CameraManager.Instance.SetCameraStateByName(CameraFollow.CameraStateName.Waiting, CameraFollow.TransitionMode.Instant);
         }
 
-        // 2. Hide all UI layer initially
+        // 2. Hide only the tutorial layer initially (other UI remains visible)
         if (LunaUIManager.Instance != null)
         {
-            LunaUIManager.Instance.SetUIVisibility(false);
             LunaUIManager.Instance.ShowTutorial(false);
         }
 
-        float bootStartTime = Time.unscaledTime;
+        // Wait one frame to ensure Camera Waiting state is applied properly
+        yield return null;
 
-        // 3. Do the heavy loading while the camera is in Waiting state
-        yield return StartCoroutine(CoLoadPlayableLevel());
-        yield return StartCoroutine(CoInitializeGeneratedContent());
+        // 3. Start heavy loading concurrently (don't yield yet - launch both coroutines)
+        // This allows asset prewarming to begin while camera is in Waiting state
+        Coroutine loadLevelCoroutine = StartCoroutine(CoLoadPlayableLevel());
+        Coroutine initContentCoroutine = StartCoroutine(CoInitializeGeneratedContent());
 
-        // Wait for Animator to evaluate its first frame
-        yield return new WaitForEndOfFrame();
-
-        // 4. Ensure we wait AT LEAST 0.2s before starting the camera transition
-        float elapsedBeforeTransition = Time.unscaledTime - bootStartTime;
-        if (elapsedBeforeTransition < 0.2f)
-        {
-            yield return new WaitForSecondsRealtime(0.2f - elapsedBeforeTransition);
-        }
+        // 4. Wait 0.3s in Waiting state while assets load in background (optimize startup time)
+        yield return new WaitForSecondsRealtime(0.3f);
 
         // 5. Start Camera transition to FollowPlayer (this transition takes 1.5s normally)
         if (CameraManager.Instance != null)
@@ -270,19 +268,14 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             CameraManager.Instance.SetCameraStateByName(CameraFollow.CameraStateName.FollowPlayer, CameraFollow.TransitionMode.Smooth);
         }
 
-        float transitionStartTime = Time.unscaledTime;
-
-        // 6. Ensure the 1.5s transition finishes entirely before showing UI
-        float elapsedTransition = Time.unscaledTime - transitionStartTime;
-        if (elapsedTransition < 1.5f)
-        {
-            yield return new WaitForSecondsRealtime(1.5f - elapsedTransition);
-        }
+        // 6. Wait for all loading to complete
+        yield return loadLevelCoroutine;
+        yield return initContentCoroutine;
+        EnsureWeaponCraftStarterItem();
 
         // 7. Show UI tutorial and unblock input
         if (LunaUIManager.Instance != null)
         {
-            LunaUIManager.Instance.SetUIVisibility(true);
             LunaUIManager.Instance.ShowTutorial(true);
         }
 
@@ -400,7 +393,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         bool hasPrebakedMap = mapGenerator != null &&
                               mapGenerator.GetActiveSegments().Count > 0;
 
-        // Luna/Playable: _u tiAn s- dng pre-baked map t scene
+        // Luna/Playable: ưu tiên su dung pre-baked map t scene
         bool shouldRegenerateMap = !hasPrebakedMap ||
                                    (mapGenerator != null &&
                                     mapGenerator.CurrentMapData != null &&
@@ -413,7 +406,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
         if (contentGenerator != null)
         {
-            // Luna/Playable: _u tiAn s- dng pre-baked content t scene
+            // Luna/Playable: ưu tiên su dung pre-baked content t scene
             if (contentGenerator.HasPrebakedContent())
             {
                 contentGenerator.UsePrebakedContent(initializeItems: false);
@@ -697,7 +690,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         ResetCurrency(CurrencyType.Cash);
         GameEventBus.UpdateCapacityBar?.Invoke();
 
-        EnsureWeaponCraftStarterItem();
+        //EnsureWeaponCraftStarterItem();
 
         IsGameStarted = false;
 
@@ -1272,7 +1265,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
         if (craftSystem.Items == null || craftSystem.Items.Count == 0)
         {
-            craftSystem.ReceiveItem(1, transform.position);
+            craftSystem.EnsureStarterItem();
         }
     }
 
@@ -1352,3 +1345,4 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     #endregion
 }
+

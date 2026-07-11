@@ -148,7 +148,19 @@ namespace WeaponCraft
                 return firstItem;
             }
 
-            return ReceiveItem(1, transform.position);
+            var runtimeItem = new WeaponItem(1);
+            EnsureSequence(runtimeItem);
+            items.Add(runtimeItem);
+            SortItems();
+
+            if (visualSystem != null)
+            {
+                visualSystem.AddInstant(runtimeItem, items.IndexOf(runtimeItem));
+            }
+
+            ItemAdded?.Invoke(runtimeItem);
+            NotifyMainWeaponChanged();
+            return runtimeItem;
         }
 
 #if UNITY_EDITOR
@@ -630,3 +642,4 @@ namespace WeaponCraft
         }
     }
 }
+
