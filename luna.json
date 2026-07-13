@@ -2535,10 +2535,6 @@
                 "excluded": true
             },
             {
-                "name": "System.Collections.Generic.KeyNotFoundException",
-                "excluded": true
-            },
-            {
                 "name": "System.CharEnumerator",
                 "excluded": true
             },
@@ -4232,10 +4228,6 @@
             },
             {
                 "name": "UnityEngine.TooltipAttribute",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.WaitForSecondsRealtime",
                 "excluded": true
             },
             {
@@ -9187,10 +9179,6 @@
                 "excluded": true
             },
             {
-                "name": "CapacityFactoryOverride",
-                "excluded": true
-            },
-            {
                 "name": "CapacityPillarOverride",
                 "excluded": true
             },
@@ -9260,10 +9248,6 @@
             },
             {
                 "name": "GamePlay.Crushers.WheelState",
-                "excluded": true
-            },
-            {
-                "name": "GamePlay.Items.CapacityIncreaseFactory.FormationConfig",
                 "excluded": true
             },
             {
@@ -20974,7 +20958,7 @@
                     },
                     {
                         "name": "SetAsLastSibling",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetSiblingIndex",
@@ -26102,7 +26086,7 @@
                     },
                     {
                         "name": "color#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
@@ -33164,7 +33148,7 @@
                     },
                     {
                         "name": "ApplyTargetTransform",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetTransitionMode",
@@ -34763,6 +34747,22 @@
                     {
                         "name": "ShowCtaOnlyEndgame",
                         "excluded": true
+                    },
+                    {
+                        "name": "SetUIVisibility",
+                        "excluded": false
+                    },
+                    {
+                        "name": "MainCanvasGroup#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AnimateUIIntro",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoAnimateUIIntro",
+                        "excluded": false
                     }
                 ]
             },
@@ -34930,6 +34930,10 @@
                     },
                     {
                         "name": "ClearAllPools",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Prewarm",
                         "excluded": true
                     }
                 ]
@@ -35255,10 +35259,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "ConvertWorldToRootLocalPosition",
-                        "excluded": false
-                    },
-                    {
                         "name": "SetEntryParent",
                         "excluded": false
                     },
@@ -35280,6 +35280,14 @@
                     },
                     {
                         "name": "CoPrewarmWeapons",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddInstant",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ConvertWorldToLocalPosition",
                         "excluded": false
                     }
                 ]
@@ -36023,15 +36031,7 @@
                         "excluded": false
                     },
                     {
-                        "name": "CoBootPlayable",
-                        "excluded": false
-                    },
-                    {
                         "name": "Update",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CoLoadPlayableLevel",
                         "excluded": false
                     },
                     {
@@ -36127,14 +36127,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "ReloadLevel",
-                        "excluded": true
-                    },
-                    {
-                        "name": "CoReload",
-                        "excluded": true
-                    },
-                    {
                         "name": "CoSpawnTurnTable",
                         "excluded": true
                     },
@@ -36165,10 +36157,6 @@
                     {
                         "name": "AddCardsToPlayer",
                         "excluded": false
-                    },
-                    {
-                        "name": "AddCardsToPlayer$1",
-                        "excluded": true
                     },
                     {
                         "name": "AddCapacityCoinToPool",
@@ -36253,6 +36241,18 @@
                     {
                         "name": "ApplySwordSkillBuff",
                         "excluded": false
+                    },
+                    {
+                        "name": "CoPrewarmExtraVfx",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoBootAndIntroSequence",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoInitializeAndPrewarm",
+                        "excluded": false
                     }
                 ]
             },
@@ -36277,18 +36277,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "PlayBackGroundMusic",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EnsureBgmList",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnSoundChange",
-                        "excluded": false
-                    },
-                    {
                         "name": "OnSoundFxChange",
                         "excluded": false
                     },
@@ -36298,10 +36286,6 @@
                     },
                     {
                         "name": "PlayOneShot",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EnsureAudioSources",
                         "excluded": false
                     },
                     {
@@ -36321,10 +36305,6 @@
                         "excluded": true
                     },
                     {
-                        "name": "StopBackGroundMusic",
-                        "excluded": true
-                    },
-                    {
                         "name": "StopOneShot",
                         "excluded": true
                     },
@@ -36335,6 +36315,14 @@
                     {
                         "name": "TryPlayOneShot",
                         "excluded": true
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EnableBGM",
+                        "excluded": false
                     }
                 ]
             },
@@ -36356,11 +36344,11 @@
                     },
                     {
                         "name": "OnUpdate",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnExit",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetTargetPosition",
@@ -36578,11 +36566,11 @@
                     },
                     {
                         "name": "GetFirstItemOrDefault",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "EnsureStarterItem",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetScreenCenterWorldPosition",
@@ -36602,6 +36590,10 @@
                     },
                     {
                         "name": "ResolveUpgradeEffectComponent",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoPrewarm",
                         "excluded": false
                     }
                 ]
@@ -37911,10 +37903,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "CoDelayLaunchSwordSkill",
-                        "excluded": false
-                    },
-                    {
                         "name": "ReturnUnitAttackSource",
                         "excluded": true
                     },
@@ -37932,6 +37920,14 @@
                     },
                     {
                         "name": "CoPrewarmArmyPrefabs",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LaunchSwordSkill",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetIntroRun",
                         "excluded": false
                     }
                 ]
@@ -38036,10 +38032,6 @@
                     },
                     {
                         "name": "RegisterActiveDrop",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CoClaimWithDelay",
                         "excluded": false
                     }
                 ]
@@ -38229,15 +38221,19 @@
                         "excluded": false
                     },
                     {
-                        "name": "CoScalePulse",
-                        "excluded": false
-                    },
-                    {
                         "name": "DespawnInterval",
                         "excluded": false
                     },
                     {
                         "name": "PlayNonWheelHitEffect",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CacheTowerVisuals",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
                         "excluded": false
                     }
                 ]
@@ -38269,40 +38265,6 @@
                     {
                         "name": "FallbackEndGame",
                         "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "GamePlay.Items.CapacityIncreaseFactoryData",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetUpgradeDict",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetMaxLevel",
-                        "excluded": true
-                    },
-                    {
-                        "name": "BuildUpgradeDictFromCharacters",
-                        "excluded": true
-                    },
-                    {
-                        "name": "AdjustValue",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetUpgradeProgress",
-                        "excluded": true
-                    },
-                    {
-                        "name": "ResetValue",
-                        "excluded": true
                     }
                 ]
             },
@@ -38340,10 +38302,6 @@
                     },
                     {
                         "name": "ApplyDepthToTexts",
-                        "excluded": false
-                    },
-                    {
-                        "name": "FixTextDepthDelayed",
                         "excluded": false
                     },
                     {
@@ -38412,6 +38370,10 @@
                     },
                     {
                         "name": "TryActivateElement",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FixTextDepthImmediate",
                         "excluded": false
                     }
                 ]
@@ -40565,216 +40527,6 @@
                 ]
             },
             {
-                "className": "GamePlay.Items.CapacityIncreaseFactory",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetParticleLifetime",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetOrAddLevelUpTimedAutoDisable",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Awake$1",
-                        "excluded": true
-                    },
-                    {
-                        "name": "OnEnable",
-                        "excluded": true
-                    },
-                    {
-                        "name": "OnDisable",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Initialize",
-                        "excluded": true
-                    },
-                    {
-                        "name": "FixVisualDistortion",
-                        "excluded": true
-                    },
-                    {
-                        "name": "ApplyHealthSettings",
-                        "excluded": true
-                    },
-                    {
-                        "name": "DisableOscillationIfSide",
-                        "excluded": true
-                    },
-                    {
-                        "name": "CheckAndDisableOscillation",
-                        "excluded": true
-                    },
-                    {
-                        "name": "CoDisableOscillationDelayed",
-                        "excluded": true
-                    },
-                    {
-                        "name": "HandleWheelCollision",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Update",
-                        "excluded": true
-                    },
-                    {
-                        "name": "EnsureUnitsSpawned",
-                        "excluded": true
-                    },
-                    {
-                        "name": "HandleNonWheelCollision",
-                        "excluded": true
-                    },
-                    {
-                        "name": "TryGrantCapacityCoinReward",
-                        "excluded": true
-                    },
-                    {
-                        "name": "EnsureHitTextEffect",
-                        "excluded": true
-                    },
-                    {
-                        "name": "PlayScalePulse",
-                        "excluded": true
-                    },
-                    {
-                        "name": "CoScalePulse",
-                        "excluded": true
-                    },
-                    {
-                        "name": "AdjustStatModifierValue",
-                        "excluded": true
-                    },
-                    {
-                        "name": "UpdateArmor",
-                        "excluded": true
-                    },
-                    {
-                        "name": "PlayLevelUpSfx",
-                        "excluded": true
-                    },
-                    {
-                        "name": "UpdateFormationAndUnits",
-                        "excluded": true
-                    },
-                    {
-                        "name": "CreateBeltUnit",
-                        "excluded": true
-                    },
-                    {
-                        "name": "RefreshUnitLevels",
-                        "excluded": true
-                    },
-                    {
-                        "name": "RequestFormationRefresh",
-                        "excluded": true
-                    },
-                    {
-                        "name": "ForceFormationRefresh",
-                        "excluded": true
-                    },
-                    {
-                        "name": "ProcessPendingFormationRefresh",
-                        "excluded": true
-                    },
-                    {
-                        "name": "PlayLevelUpVfx",
-                        "excluded": true
-                    },
-                    {
-                        "name": "TryPlayLevelUpVfx",
-                        "excluded": true
-                    },
-                    {
-                        "name": "CoDisableVfx",
-                        "excluded": true
-                    },
-                    {
-                        "name": "UpdateText",
-                        "excluded": true
-                    },
-                    {
-                        "name": "UpdateImage",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GameEventBus_UpgradeCapacity",
-                        "excluded": true
-                    },
-                    {
-                        "name": "IsWithinPreviewRange",
-                        "excluded": true
-                    },
-                    {
-                        "name": "InitializeCharacterData",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetCharacterData",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetMaxConfiguredCapacity",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetResolvedTargetCount",
-                        "excluded": true
-                    },
-                    {
-                        "name": "HandleInteract",
-                        "excluded": true
-                    },
-                    {
-                        "name": "RunWaveSequence",
-                        "excluded": true
-                    },
-                    {
-                        "name": "FlashArrow",
-                        "excluded": true
-                    },
-                    {
-                        "name": "CreateArrowTween",
-                        "excluded": true
-                    },
-                    {
-                        "name": "SetArrowBrightness",
-                        "excluded": true
-                    },
-                    {
-                        "name": "KillAllArrowTweens",
-                        "excluded": true
-                    },
-                    {
-                        "name": "OnDestroy",
-                        "excluded": true
-                    },
-                    {
-                        "name": "TestStart",
-                        "excluded": true
-                    },
-                    {
-                        "name": "ShowArmor",
-                        "excluded": true
-                    },
-                    {
-                        "name": "HideArmor",
-                        "excluded": true
-                    },
-                    {
-                        "name": "DissolveArmor",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
                 "className": "UnityEngine.BoxCollider",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -42798,6 +42550,90 @@
                     },
                     {
                         "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UIFullScreenBlocker",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "inherits",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Lock",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Unlock",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoUnlockAfterDelay",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetBlocked",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.WaitForSecondsRealtime",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "keepWaiting#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Reset",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "PlayerArmy.PlayerArmySystem.DelayedSwordSkill",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "System.Collections.Generic.KeyNotFoundException",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor2",
                         "excluded": true
                     }
                 ]
