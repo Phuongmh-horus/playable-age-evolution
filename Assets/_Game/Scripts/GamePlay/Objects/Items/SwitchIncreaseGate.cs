@@ -36,9 +36,9 @@ namespace GamePlay.Items
 
         protected void Awake()
         {
-            if (_entityType == GamePlay.Entities.EntityType.None)
+            if (_entityType == Entities.EntityType.None)
             {
-                _entityType = GamePlay.Entities.EntityType.PowerGate;
+                _entityType = Entities.EntityType.PowerGate;
             }
 
             if (rewardText == null)
@@ -65,7 +65,7 @@ namespace GamePlay.Items
         {
             base.OnValidate();
 
-            _entityType = GamePlay.Entities.EntityType.PowerGate;
+            _entityType = Entities.EntityType.PowerGate;
             if (Data == null) Data = new SwitchIncreaseGateData();
 
             if (rewardText == null)
@@ -144,7 +144,7 @@ namespace GamePlay.Items
             }
 
             var previousEffector = Pack.Effector;
-            if (source.EntityType == GamePlay.Entities.EntityType.Wheel)
+            if (source.EntityType == Entities.EntityType.Wheel)
             {
                 _pendingWheelHitWorldPosition = source.Position;
                 SetActiveHitEffect(ResolveRewardIndex(source.Position));
@@ -229,12 +229,12 @@ namespace GamePlay.Items
 
         protected override void HandleNonWheelCollision(IAttacker source)
         {
-                // if (_isCollapsed)
-                // {
-                //     return;
-                // }
+            // if (_isCollapsed)
+            // {
+            //     return;
+            // }
 
-                // StartCollapse();
+            // StartCollapse();
         }
 
         private bool CanApplyReward(SwitchIncreaseGateRewardConfig rewardConfig)

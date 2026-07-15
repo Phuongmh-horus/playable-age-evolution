@@ -1,59 +1,93 @@
-using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
-[RequireComponent(typeof(Canvas))]
+
 public class UIFullScreenBlocker : MonoSingleton<UIFullScreenBlocker>
 {
-    [SerializeField] protected Canvas canvas;
 
-    private void Reset()
+    [SerializeField] private Image blockerImage;
+    [SerializeField] private CanvasGroup canvasGroup;
+
+    [Header("Options")]
+    [Tooltip("Tự động đưa blocker lên sibling cuối cùng (trên cùng) mỗi khi Lock().")]
+    [SerializeField] private bool forceTopOnLock = true;
+
+    // Lock dạng stack: cho phép nhiều nơi cùng gọi Lock()/Unlock() lồng nhau
+    // mà không vô tình mở khoá sớm khi chỉ 1 trong số đó đã xong việc.
+    private int _lockCount;
+    private Coroutine _unlockDelayRoutine;
+
+    protected override void Awake()
     {
-        if (!canvas) canvas = GetComponent<Canvas>();
+        base.Awake();
+
+        _lockCount = 1;
+        SetBlocked(true);
     }
 
-    private void OnEnable()
+    public void Lock()
     {
-        if (canvas) 
+        Debug.Log("1");
+        _lockCount = Mathf.Max(0, _lockCount) + 1;
+
+        if (_unlockDelayRoutine != null)
         {
-            EnsureBlockerComponents();
-            Lock(99); // Lock by default when the scene starts
+            StopCoroutine(_unlockDelayRoutine);
+            _unlockDelayRoutine = null;
         }
+
+        if (forceTopOnLock && transform.parent != null)
+            transform.SetAsLastSibling();
+
+        SetBlocked(true);
     }
 
-    private void EnsureBlockerComponents()
+    public void Unlock(float delaySeconds = -1f, bool forceUnlockAll = false)
     {
-        canvas.sortingOrder = 32767;
+        Debug.Log("0");
+        _lockCount = forceUnlockAll ? 0 : Mathf.Max(0, _lockCount - 1);
 
-        var raycaster = GetComponent<UnityEngine.UI.GraphicRaycaster>();
-        if (raycaster == null)
+        if (_lockCount > 0)
+            return; // Vẫn còn nơi khác đang giữ Lock(), chưa mở.
+
+        if (_unlockDelayRoutine != null)
         {
-            raycaster = gameObject.AddComponent<UnityEngine.UI.GraphicRaycaster>();
+            StopCoroutine(_unlockDelayRoutine);
+            _unlockDelayRoutine = null;
         }
 
-        var image = GetComponent<UnityEngine.UI.Image>();
-        if (image == null)
+        if (delaySeconds < 0f)
         {
-            image = gameObject.AddComponent<UnityEngine.UI.Image>();
-            image.color = Color.clear;
-            image.raycastTarget = true;
+            SetBlocked(false);
+            return;
         }
+
+        _unlockDelayRoutine = StartCoroutine(CoUnlockAfterDelay(delaySeconds));
     }
 
-    HashSet<int> _lockKey = new();
-    // Last key is 9
-    public void Lock(int key = 0)
+    private IEnumerator CoUnlockAfterDelay(float delaySeconds)
     {
-        _lockKey.Add(key);
-        Debug.Log($"Lock {key}");
-        canvas.overrideSorting = true;
-        canvas.enabled = true;
+        if (delaySeconds > 0f)
+            yield return new WaitForSecondsRealtime(delaySeconds);
+        else
+            yield return null; // 0 giây -> chờ đúng 1 frame
+
+        SetBlocked(false);
+        _unlockDelayRoutine = null;
     }
-    public void Unlock(int key = 0)
+
+    private void SetBlocked(bool blocked)
     {
-        if (key == -1) _lockKey.Clear();
-        _lockKey.Remove(key);
-        Debug.Log($"Unlock {key}");
-        if (_lockKey.Count > 0) return;
-        canvas.enabled = false;
+        if (canvasGroup != null)
+        {
+            canvasGroup.blocksRaycasts = blocked;
+            canvasGroup.interactable = blocked;
+        }
+
+        if (blockerImage != null)
+        {
+            blockerImage.raycastTarget = blocked;
+        }
     }
 }

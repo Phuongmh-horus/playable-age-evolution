@@ -36,15 +36,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     [SerializeField] private bool autoGenerateContentInEditor = false;
     [SerializeField] private bool regenerateOnEraChangeOnly = true;
 
-    private EraDataSO _lastEraEditor;
-    private ContentDataSO _lastContentEditor;
-    private ContentDataSO _lastTowerZoneContentEditor;
-    private bool _isGeneratingEditor;
-    private bool _generateQueued;
 #endif
-
-    [Header("Playable Config")]
-    [SerializeField] private bool activeTurnable = true;
     [SerializeField] private bool disableEndGameCameraSwitch = true;
     [SerializeField] private bool useCtaOnlyEndgameMode = false;
     [SerializeField] private List<CardSpawnRequestData> initialCards; // Configurable via Inspectornerator;
@@ -79,6 +71,9 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     [SerializeField] private bool waitForTapBeforeGameplay = true;
     [SerializeField] private bool autoStartIfTutorialMissing = true;
 
+    [Header("VFX Prefabs (Assign in Inspector)")]
+    [SerializeField] private List<GameObject> extraVfxPrefabs = new List<GameObject>();
+
     [Header("Milestone (Playable)")]
     [SerializeField] private bool showMilestoneOnWin = true;
     [SerializeField] private float milestoneEndcardDelay = 1.0f;
@@ -106,7 +101,20 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         return val;
     }
 
-    public void AddCurrency(CurrencyType type, int amount, Vector3 worldPosition)
+
+    private void Update()
+    {
+        float dt = Time.deltaTime;
+        HitTextFlyEffect.TickActiveControllers(dt);
+        BrickFallMotion.TickActiveMotions(dt);
+        DebrisBlock.TickActiveBlocks(dt);
+        CurrencyDropItem.TickActiveDrops(dt);
+        DeathScaleEffect.TickActiveEffects(dt);
+        TimedAutoDisable.TickActiveInstances(dt);
+        //TextureScroller.TickActiveScrollers(dt);
+    }
+
+    public void AddCurrency(CurrencyType type, int amount, Vector3 worldPosition = default)
     {
         if (amount <= 0) return;
 
@@ -159,151 +167,173 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     bool IGameplayFlow.IsGameStarted => IsGameStarted;
 
-#if UNITY_EDITOR
-    private void OnValidate()
-    {
-        if (Application.isPlaying) return;
-        if (_isGeneratingEditor) return;
-        if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) return;
-
-        bool eraChanged = playableEra != _lastEraEditor;
-        bool contentChanged = playableContent != _lastContentEditor;
-        bool towerContentChanged = playableTowerZoneContent != _lastTowerZoneContentEditor;
-
-        if (regenerateOnEraChangeOnly && !eraChanged && !contentChanged && !towerContentChanged) return;
-
-        // Defer generation to avoid DestroyImmediate during OnValidate.
-        if (!_generateQueued)
-        {
-            _generateQueued = true;
-            UnityEditor.EditorApplication.delayCall += GenerateInEditor;
-        }
-    }
-#endif
-
-#if UNITY_EDITOR
-    private void GenerateInEditor()
-    {
-        _generateQueued = false;
-        if (Application.isPlaying) return;
-        if (_isGeneratingEditor) return;
-
-        try
-        {
-            _isGeneratingEditor = true;
-
-            if (autoGenerateMapInEditor && playableEra != null && playableEra.MapData != null && mapGenerator != null)
-            {
-                mapGenerator.GenerateMap(playableEra.MapData);
-            }
-
-            if (autoGenerateContentInEditor && playableContent != null && contentGenerator != null)
-            {
-                contentGenerator.GenerateContentData(playableContent, playableTowerZoneContent);
-            }
-
-            // Auto-apply LOD settings for generated objects in the scene and remove the manager script
-            var lodManagers = FindObjectsOfType<PlayableLODManager>(true);
-            foreach (var lodManager in lodManagers)
-            {
-                if (lodManager != null)
-                {
-                    lodManager.ApplyLODSettings();
-                    DestroyImmediate(lodManager);
-                }
-            }
-        }
-        finally
-        {
-            _isGeneratingEditor = false;
-            _lastEraEditor = playableEra;
-            _lastContentEditor = playableContent;
-            _lastTowerZoneContentEditor = playableTowerZoneContent;
-        }
-    }
-#endif
-
     private void Start()
     {
+        UIFullScreenBlocker.Instance.Lock();
         Application.targetFrameRate = 60;
         QualitySettings.vSyncCount = 0; // Disable VSync to ensure target framerate is respected
         Time.fixedDeltaTime = 1f / 60f; // Optimize physics step to match target framerate
         DataManager.InitData();
         // Auto boot playable
-        StartCoroutine(CoBootPlayable());
+        StartCoroutine(CoBootAndIntroSequence());
     }
 
-    private IEnumerator CoBootPlayable()
+    private IEnumerator CoBootAndIntroSequence()
     {
         ClearRuntimeTickCaches();
         DataManager.ResetToDefault();
-        GamePlay.CardSystem.WeaponCardSystem.Instance?.Clear();
+        GamePlay.CardSystem.BuffCardSystem.Instance?.Clear();
 
-        // 1. Instantly set camera to Waiting
+        // 1. Instantly set camera to FollowPlayer and Hide UI
         if (CameraManager.Instance != null)
         {
-            CameraManager.Instance.SetCameraStateByName(CameraFollow.CameraStateName.Waiting, CameraFollow.TransitionMode.Instant);
+            CameraManager.Instance.SetCameraStateByName(CameraFollow.CameraStateName.FollowPlayer, CameraFollow.TransitionMode.Instant);
         }
 
-        // 2. Hide only the tutorial layer initially (other UI remains visible)
         if (LunaUIManager.Instance != null)
         {
-            LunaUIManager.Instance.ShowTutorial(false);
+            LunaUIManager.Instance.SetUIVisibility(false); // Hide everything initially
         }
 
-        // Wait one frame to ensure Camera Waiting state is applied properly
         yield return null;
 
-        // 3. Start heavy loading concurrently (don't yield yet - launch both coroutines)
-        // This allows asset prewarming to begin while camera is in Waiting state
-        Coroutine loadLevelCoroutine = StartCoroutine(CoLoadPlayableLevel());
-        Coroutine initContentCoroutine = StartCoroutine(CoInitializeGeneratedContent());
+        // 2. Generate Map and Content Synchronously
+        bool hasPrebakedMap = mapGenerator != null && mapGenerator.GetActiveSegments().Count > 0;
+        bool shouldRegenerateMap = !hasPrebakedMap || (mapGenerator != null && mapGenerator.CurrentMapData != null && playableEra != null && mapGenerator.CurrentMapData != playableEra.MapData);
 
-        // 4. Wait 0.3s in Waiting state while assets load in background (optimize startup time)
-        yield return new WaitForSecondsRealtime(0.3f);
-
-        // 5. Start Camera transition to FollowPlayer (this transition takes 1.5s normally)
-        if (CameraManager.Instance != null)
+        if (shouldRegenerateMap && mapGenerator != null && playableEra != null)
         {
-            CameraManager.Instance.SetCameraStateByName(CameraFollow.CameraStateName.FollowPlayer, CameraFollow.TransitionMode.Smooth);
+            mapGenerator.GenerateMap(playableEra.MapData);
         }
 
-        // 6. Wait for all loading to complete
-        yield return loadLevelCoroutine;
-        yield return initContentCoroutine;
+        if (contentGenerator != null)
+        {
+            if (contentGenerator.HasPrebakedContent())
+                contentGenerator.UsePrebakedContent(initializeItems: false);
+            else
+                yield return StartCoroutine(contentGenerator.GenerateContentDataAsync(playableContent, playableTowerZoneContent, initializeItems: false, customBatchSize: Mathf.Max(1, spawnItemsPerFrame)));
+        }
+
+        // 3. Spawn Army or Turnable
+        var playerSpawnRect = mapGenerator != null ? mapGenerator.GetSpawnPlayerTransform() : null;
+        Vector3 targetPos = playerSpawnRect != null ? playerSpawnRect.position + Vector3.forward * TurnableSpawnOffset : Vector3.zero;
+        Vector3 startPos = playerSpawnRect != null ? playerSpawnRect.position + Vector3.forward * 1f : Vector3.zero;
+
+        List<GamePlay.Crushers.CardSpawnRequestData> seedCards = null;
+
+        if (IsArmyMode)
+        {
+            if (ActiveArmy != null) Destroy(ActiveArmy.gameObject);
+            ActiveArmy = Instantiate(playerArmyPrefab, transform);
+            ActiveArmy.transform.position = startPos;
+            ActiveArmy.transform.rotation = playerSpawnRect != null ? playerSpawnRect.rotation : Quaternion.identity;
+
+            if (mapGenerator != null) mapGenerator.BindWheelTransform(ActiveArmy.BodyTransform);
+            CameraManager.Instance.SetPlayerTransform(ActiveArmy.BodyTransform);
+            ActiveArmy.Initialize();
+
+            seedCards = (initialCards != null && initialCards.Count > 0) ? initialCards : BuildInitialWheelCardsFromRuntimeState();
+
+            // Add cards instantly
+            ActiveArmy.AddCards(seedCards, CardSpawnEffectType.DropWithoutAction);
+            //   OptimizeRenderHierarchy(ActiveArmy.transform);
+        }
+
+        if (EnemyManager.Instance != null) EnemyManager.Instance.UnregisterAllEnemies();
+        EnemyProjectileSystem.UnregisterPlayer();
+
+        // 4. Initialize Content Synchronously over a few frames
+        if (contentGenerator != null && contentGenerator.generatedObjects != null)
+        {
+            int batchSize = Mathf.Max(1, initItemsPerFrame);
+            for (int i = 0; i < contentGenerator.generatedObjects.Count; i++)
+            {
+                var item = contentGenerator.generatedObjects[i];
+                if (item != null)
+                {
+                    item.Initialize();
+
+                }
+                if ((i + 1) % batchSize == 0) yield return null;
+            }
+        }
+
+        // 5. Prewarm Extra VFX
+        foreach (var prefab in extraVfxPrefabs)
+        {
+            if (prefab != null)
+            {
+                PoolSystem.Prewarm(prefab.transform, 5);
+                yield return null;
+            }
+        }
+
+        if (IsArmyMode && ActiveArmy != null && seedCards != null)
+        {
+            ActiveArmy.PrewarmArmyPrefabs(seedCards);
+        }
+
+        if (GamePlay.CardSystem.BuffCardSystem.Instance != null)
+        {
+            GamePlay.CardSystem.BuffCardSystem.Instance.PrewarmCards();
+        }
+
+        if (WeaponCraft.WeaponCraftSystem.Instance != null)
+        {
+            WeaponCraft.WeaponCraftSystem.Instance.Prewarm();
+        }
+
+        ActiveArmy.SetIntroRun(); // Set run animation
+
+        float speed = 12f; // Adjust movement speed
+        while (Vector3.Distance(ActiveArmy.transform.position, targetPos) > 0.05f)
+        {
+            ActiveArmy.transform.position = Vector3.MoveTowards(ActiveArmy.transform.position, targetPos, speed * Time.deltaTime);
+            yield return null;
+        }
+        ActiveArmy.transform.position = targetPos;
+        ActiveArmy.SetIdle();
+
+        // 7. Setup Camera and Milestone
+        var trackPreview = CameraManager.Instance.GetCameraFollow().GetStateByName(CameraFollow.CameraStateName.TrackPreview) as TrackPreviewCameraState;
+        if (trackPreview && mapGenerator != null && mapGenerator.activeSegments != null && mapGenerator.activeSegments.Count > 0)
+        {
+            trackPreview.startPoint = mapGenerator.activeSegments[0].EntryPoint;
+            trackPreview.endPoint = mapGenerator.activeSegments[mapGenerator.activeSegments.Count - 1].ExitPoint;
+        }
+
+        var finishView = CameraManager.Instance.GetCameraFollow().GetStateByName(CameraFollow.CameraStateName.Finish) as StaticCameraState;
+        if (finishView && contentGenerator != null && contentGenerator.GateNewEraTrans)
+        {
+            finishView.SetTargetTransform(contentGenerator.GateNewEraTrans);
+        }
+
+        if (_currentMilestone != null)
+        {
+            _currentMilestone.Despawn();
+            _currentMilestone = null;
+        }
+        if (playableEra != null && playableEra.Milestone != null && contentGenerator != null)
+        {
+            _currentMilestone = contentGenerator.SpawnMilestoneItem(playableEra.Milestone);
+            if (_currentMilestone != null) _currentMilestone.gameObject.SetActive(false);
+        }
+
         EnsureWeaponCraftStarterItem();
 
-        // 7. Show UI tutorial and unblock input
+        // 8. Start UI Animation and unlock input
         if (LunaUIManager.Instance != null)
         {
-            LunaUIManager.Instance.ShowTutorial(true);
+            LunaUIManager.Instance.AnimateUIIntro(() =>
+            {
+                LunaUIManager.Instance.ShowTutorial(true);
+                if (UIFullScreenBlocker.Instance != null) UIFullScreenBlocker.Instance.Unlock(-1, forceUnlockAll: true);
+            });
         }
-
-        if (UIFullScreenBlocker.Instance != null)
+        else
         {
-            UIFullScreenBlocker.Instance.Unlock(-1);
+            if (UIFullScreenBlocker.Instance != null) UIFullScreenBlocker.Instance.Unlock(-1, forceUnlockAll: true);
         }
-
-        // StartGame() is no longer called here. It will be called from LunaUIManager when the user taps.
-    }
-
-    private void Update()
-    {
-        float dt = Time.deltaTime;
-
-        // Playable/Luna: be defensive (systems may be missing in some stripped builds)
-        HitTextFlyEffect.TickActiveControllers(dt);
-        DeathScaleEffect.TickActiveEffects(dt);
-        BrickFallMotion.TickActiveMotions(dt);
-        CurrencyDropItem.TickActiveDrops(dt);
-        DebrisBlock.TickActiveBlocks(dt);
-        GamePlay.Effects.TimedAutoDisable.TickActiveInstances(dt);
-        GamePlay.Roads.TextureScroller.TickActiveScrollers(dt);
-
-        if (!IsGameStarted) return;
-
-        OscillationSystem.Instance?.ManualUpdate();
-        CombatSystem.Instance?.ManualUpdate();
     }
 
     public void RunUpgradeEffect()
@@ -344,27 +374,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     // Stub removed to allow generic ChangeStatModifierData to handle EvolutionPoint logic.
 
-    #region Load Playable Level
-
-    public void ReloadLevel()
-    {
-        StartCoroutine(CoReload());
-    }
-
-    private IEnumerator CoReload()
-    {
-        IsGameStarted = false;
-        ClearRuntimeTickCaches();
-        DataManager.ResetToDefault();
-
-        yield return StartCoroutine(CoLoadPlayableLevel());
-        yield return StartCoroutine(CoInitializeGeneratedContent());
-
-        CameraManager.Instance.SetCameraStateByName(CameraFollow.CameraStateName.Waiting, CameraFollow.TransitionMode.Smooth);
-
-        StartGame();
-    }
-
     private static void ClearRuntimeTickCaches()
     {
         CurrencyDropItem.ClearActiveDrops();
@@ -372,272 +381,10 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         DebrisBlock.ClearActiveBlocks();
     }
 
-    private IEnumerator CoLoadPlayableLevel()
-    {
-        if (UIFullScreenBlocker.Instance != null)
-        {
-            UIFullScreenBlocker.Instance.Lock();
-        }
-
-        if (playableEra == null || playableContent == null)
-        {
-            Debug.LogError($"[GameplayManager] playableEra({playableEra == null})/playableContent({playableContent == null}) is null. Drag vAo Inspector.");
-            if (UIFullScreenBlocker.Instance != null) UIFullScreenBlocker.Instance.Unlock();
-            yield break;
-        }
-
-        // ==========================================
-        // PHASE 1: Priority Gameplay Elements
-        // ==========================================
-
-        bool hasPrebakedMap = mapGenerator != null &&
-                              mapGenerator.GetActiveSegments().Count > 0;
-
-        // Luna/Playable: ưu tiên su dung pre-baked map t scene
-        bool shouldRegenerateMap = !hasPrebakedMap ||
-                                   (mapGenerator != null &&
-                                    mapGenerator.CurrentMapData != null &&
-                                    mapGenerator.CurrentMapData != playableEra.MapData);
-
-        if (shouldRegenerateMap && mapGenerator != null)
-        {
-            mapGenerator.GenerateMap(playableEra.MapData);
-        }
-
-        if (contentGenerator != null)
-        {
-            // Luna/Playable: ưu tiên su dung pre-baked content t scene
-            if (contentGenerator.HasPrebakedContent())
-            {
-                contentGenerator.UsePrebakedContent(initializeItems: false);
-            }
-            else
-            {
-                yield return StartCoroutine(contentGenerator.GenerateContentDataAsync(
-                    playableContent,
-                    playableTowerZoneContent,
-                    initializeItems: false,
-                    customBatchSize: Mathf.Max(1, spawnItemsPerFrame)
-                ));
-            }
-        }
-
-        if (IsArmyMode)
-            yield return StartCoroutine(CoSpawnPlayerArmy(playableEra));
-        else
-            yield return StartCoroutine(CoSpawnTurnTable(playableEra));
-
-        if (ActiveArmy != null)
-            OptimizeRenderHierarchy(ActiveArmy.transform);
-        if (Turnable != null)
-            OptimizeRenderHierarchy(Turnable.transform);
-
-        if (EnemyManager.Instance != null) EnemyManager.Instance.UnregisterAllEnemies();
-        else Debug.LogWarning("[GameplayManager] EnemyManager.Instance is NULL!");
-
-        EnemyProjectileSystem.UnregisterPlayer();
-
-        yield return StartCoroutine(CoPrewarmExtraVfx(isPhase1: true));
-
-        // ==========================================
-        // PHASE 2: Secondary Elements
-        // ==========================================
-
-        if (GamePlay.CardSystem.WeaponCardSystem.Instance != null)
-        {
-            yield return StartCoroutine(GamePlay.CardSystem.WeaponCardSystem.Instance.CoPrewarmCards());
-        }
-
-        if (WeaponCraft.WeaponCraftSystem.Instance != null)
-        {
-            yield return StartCoroutine(WeaponCraft.WeaponCraftSystem.Instance.CoPrewarm());
-        }
-
-        yield return StartCoroutine(CoPrewarmExtraVfx(isPhase1: false));
-
-        yield return null;
-
-        if (UIFullScreenBlocker.Instance != null)
-        {
-            UIFullScreenBlocker.Instance.Unlock();
-        }
-
-
-        // Setup camera preview points
-        var trackPreview = CameraManager.Instance.GetCameraFollow()
-            .GetStateByName(CameraFollow.CameraStateName.TrackPreview) as TrackPreviewCameraState;
-        if (trackPreview && mapGenerator.activeSegments != null && mapGenerator.activeSegments.Count > 0)
-        {
-            trackPreview.startPoint = mapGenerator.activeSegments[0].EntryPoint;
-            trackPreview.endPoint = mapGenerator.activeSegments[mapGenerator.activeSegments.Count - 1].ExitPoint;
-        }
-
-        // Setup finish view target
-        var finishView = CameraManager.Instance.GetCameraFollow()
-            .GetStateByName(CameraFollow.CameraStateName.Finish) as StaticCameraState;
-        if (finishView && contentGenerator.GateNewEraTrans)
-        {
-            finishView.SetTargetTransform(contentGenerator.GateNewEraTrans);
-        }
-
-        yield return null;
-
-        // Setup milestone flag (playable)
-        if (_currentMilestone != null)
-        {
-            _currentMilestone.Despawn();
-            _currentMilestone = null;
-        }
-
-        if (playableEra.Milestone != null && contentGenerator != null)
-        {
-            _currentMilestone = contentGenerator.SpawnMilestoneItem(playableEra.Milestone);
-            if (_currentMilestone != null)
-            {
-                _currentMilestone.gameObject.SetActive(false);
-            }
-        }
-    }
-
-    private IEnumerator CoPrewarmExtraVfx(bool isPhase1)
-    {
-        if (PoolManager.Instance == null) yield break;
-
-        string[] vfxPaths;
-
-        if (isPhase1)
-        {
-            vfxPaths = new string[]
-            {
-                "VFX_Optimizing/AGE_VFX_Active_collide",
-                "Prefabs/HitDamage"
-            };
-        }
-        else
-        {
-            vfxPaths = new string[]
-            {
-                "VFX_Optimizing/AGE_VFX_Explosion_shot"
-            };
-        }
-
-        foreach (var path in vfxPaths)
-        {
-            var prefab = Resources.Load<GameObject>(path);
-            if (prefab != null)
-            {
-                for (int i = 0; i < 5; i++)
-                {
-                    PoolManager.Instance.Prewarm(prefab, 1);
-                    yield return null;
-                }
-            }
-        }
-    }
-
-    private IEnumerator CoInitializeGeneratedContent()
-    {
-        if (contentGenerator == null) yield break;
-
-        var items = contentGenerator.generatedObjects;
-        if (items == null || items.Count == 0)
-        {
-            yield break;
-        }
-
-        int batchSize = Mathf.Max(1, initItemsPerFrame);
-        for (int i = 0; i < items.Count; i++)
-        {
-            var item = items[i];
-            if (item != null)
-            {
-                item.Initialize();
-                OptimizeRenderHierarchy(item.transform);
-            }
-
-            if ((i + 1) % batchSize == 0)
-                yield return null;
-        }
-
-    }
-
-    private IEnumerator CoSpawnTurnTable(EraDataSO eraData)
-    {
-        var playerSpawnRect = mapGenerator.GetSpawnPlayerTransform();
-        if (playerSpawnRect == null) yield break;
-
-        var turntable = eraData.Turntable;
-        if (turntable == null || turntable.TurntablePrefab == null) yield break;
-
-        if (Turnable)
-        {
-            Destroy(Turnable.gameObject);
-            Turnable = null;
-            yield return null;
-        }
-
-        Turnable = Instantiate(turntable.TurntablePrefab, transform);
-        Turnable.Transform.position = playerSpawnRect.position + Vector3.forward * TurnableSpawnOffset;
-        Turnable.Transform.rotation = playerSpawnRect.rotation;
-
-        if (mapGenerator != null)
-        {
-            var wheelTransform = Turnable.fullBody != null ? Turnable.fullBody : Turnable.Transform;
-            mapGenerator.BindWheelTransform(wheelTransform);
-        }
-
-        Turnable.SetIdle();
-        EnemyProjectileSystem.RegisterPlayer(Turnable);
-
-        if (followHorizontal) CameraManager.Instance.SetPlayerTransform(Turnable.fullBody);
-        else CameraManager.Instance.SetPlayerTransform(Turnable.Transform);
-    }
-
-    private IEnumerator CoSpawnPlayerArmy(EraDataSO eraData)
-    {
-        var playerSpawnRect = mapGenerator.GetSpawnPlayerTransform();
-        if (playerSpawnRect == null) yield break;
-
-        if (ActiveArmy != null)
-        {
-            Destroy(ActiveArmy.gameObject);
-            ActiveArmy = null;
-            yield return null;
-        }
-
-        ActiveArmy = Instantiate(playerArmyPrefab, transform);
-        ActiveArmy.transform.position = playerSpawnRect.position + Vector3.forward * TurnableSpawnOffset;
-        ActiveArmy.transform.rotation = playerSpawnRect.rotation;
-
-        if (mapGenerator != null)
-        {
-            mapGenerator.BindWheelTransform(ActiveArmy.BodyTransform);
-        }
-
-        CameraManager.Instance.SetPlayerTransform(ActiveArmy.BodyTransform);
-        ActiveArmy.Initialize();
-
-        var seedCards = (initialCards != null && initialCards.Count > 0)
-            ? initialCards
-            : BuildInitialWheelCardsFromRuntimeState();
-
-        // 1. Prewarm pool first to avoid stutter
-        yield return StartCoroutine(ActiveArmy.CoPrewarmArmyPrefabs(seedCards));
-
-        // 2. Pre-spawn army so animators initialize before game starts
-        ActiveArmy.AddCards(seedCards, CardSpawnEffectType.DropWithoutAction);
-
-        // 3. Give 1 frame for animators to boot to prevent T-pose
-        yield return null;
-
-        ActiveArmy.SetIdle();
-    }
-
-    #endregion
 
     #region Start/End Game (Playable)
 
-    public void StartGame(bool activeTurnable = true)
+    public void StartGame(bool activeTurnable = false)
     {
         _hasOfferedExplosionShotThisRun = false;
         _isExplosionShotUnlocked = false;
@@ -681,7 +428,10 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         CollisionSystem.RegisterBatch(_collisionHitablesBuffer, _collisionTransformsBuffer);
 
         // Setup conveyor gates
-        ConveyorManager.Instance.SetGatePositions(contentGenerator.generatedObjects);
+        if (ConveyorManager.Instance != null && contentGenerator != null)
+        {
+            ConveyorManager.Instance.SetGatePositions(contentGenerator.generatedObjects);
+        }
 
         // Reset wheel/character variables
         gamePlayVariable?.ResetCharacterVariable();
@@ -694,74 +444,53 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
         IsGameStarted = false;
 
-        if (activeTurnable)
+        if (IsArmyMode && ActiveArmy != null)
         {
-            if (IsArmyMode && ActiveArmy != null)
-            {
-                ActiveArmy.SetIdle();
+            ActiveArmy.SetIdle();
 
-                // Cards are already added in CoSpawnPlayerArmy. 
-                // We just activate them.
-                if (_startGameRoutine != null)
-                {
-                    StopCoroutine(_startGameRoutine);
-                    _startGameRoutine = null;
-                }
-                _startGameRoutine = StartCoroutine(CoActivateAfterInitialCards(0f));
-            }
-            else if (Turnable != null)
+            // Cards are already added in CoSpawnPlayerArmy. 
+            // We just activate them.
+            if (_startGameRoutine != null)
             {
-                Turnable.SetIdle();
-
-                // Seed initial cards: prefer runtime wheel state unless Inspector explicitly overrides.
-                var seedCards = (initialCards != null && initialCards.Count > 0)
-                    ? initialCards
-                    : BuildInitialWheelCardsFromRuntimeState();
-                // Spawn initial cards without slow-motion / per-card delay.
-                Turnable.AddCards(seedCards, CardSpawnEffectType.DropWithoutAction);
-
-                float spawnDelay = GetInitialCardSpawnDelay(seedCards, includeDropAnimation: false);
-                if (_startGameRoutine != null)
-                {
-                    StopCoroutine(_startGameRoutine);
-                    _startGameRoutine = null;
-                }
-                _startGameRoutine = StartCoroutine(CoActivateAfterInitialCards(spawnDelay));
+                StopCoroutine(_startGameRoutine);
+                _startGameRoutine = null;
             }
-            else
-            {
-                Debug.LogError("[GameplayManager] Turnable is NULL! Cannot activate wheel.");
-                IsGameStarted = true;
-            }
+            _startGameRoutine = StartCoroutine(CoActivateAfterInitialCards(0f));
         }
         else
         {
             IsGameStarted = true;
         }
     }
-
-    private float GetInitialCardSpawnDelay(List<CardSpawnRequestData> requests, bool includeDropAnimation = true)
+    private void SpawnPlayerArmy(EraDataSO eraData)
     {
-        if (!includeDropAnimation) return 0f;
-        if (requests == null || requests.Count == 0) return 0f;
+        var playerSpawnRect = mapGenerator != null ? mapGenerator.GetSpawnPlayerTransform() : null;
+        if (playerSpawnRect == null) return;
 
-        int totalCards = 0;
-        for (int i = 0; i < requests.Count; i++)
+        if (ActiveArmy != null)
         {
-            totalCards += Mathf.Max(0, requests[i].Amount);
+            Destroy(ActiveArmy.gameObject);
+            ActiveArmy = null;
         }
 
-        if (totalCards <= 0) return 0f;
+        ActiveArmy = Instantiate(playerArmyPrefab, transform);
+        ActiveArmy.transform.position = playerSpawnRect.position + Vector3.forward * TurnableSpawnOffset;
+        ActiveArmy.transform.rotation = playerSpawnRect.rotation;
 
-        float delayPerCard = 0.05f;
-        float dropDuration = 0.3f;
-        if (gamePlayVariable != null && gamePlayVariable.WheelVariable != null)
+        if (mapGenerator != null)
         {
-            delayPerCard = gamePlayVariable.WheelVariable.DelayPerCard;
-            dropDuration = gamePlayVariable.WheelVariable.DropDuration;
+            mapGenerator.BindWheelTransform(ActiveArmy.BodyTransform);
         }
 
-        return Mathf.Max(0f, (totalCards - 1) * delayPerCard + dropDuration);
+        CameraManager.Instance.SetPlayerTransform(ActiveArmy.BodyTransform);
+        ActiveArmy.Initialize();
+
+        var seedCards = (initialCards != null && initialCards.Count > 0)
+            ? initialCards
+            : BuildInitialWheelCardsFromRuntimeState();
+
+        ActiveArmy.AddCards(seedCards, CardSpawnEffectType.DropWithoutAction);
+        OptimizeRenderHierarchy(ActiveArmy.transform);
     }
 
     private List<CardSpawnRequestData> BuildInitialWheelCardsFromRuntimeState()
@@ -856,7 +585,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
             // Spawn a fresh player at the start position for this mode.
             if (playableEra != null)
-                StartCoroutine(IsArmyMode ? CoSpawnPlayerArmy(playableEra) : CoSpawnTurnTable(playableEra));
+                SpawnPlayerArmy(playableEra);
 
             return;
         }
@@ -949,7 +678,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
         // Spawn a fresh player at the start position for this mode.
         if (playableEra != null)
-            StartCoroutine(IsArmyMode ? CoSpawnPlayerArmy(playableEra) : CoSpawnTurnTable(playableEra));
+            SpawnPlayerArmy(playableEra);
 
         _endGameRoutine = null;
     }
@@ -1071,15 +800,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
                             Debug.LogWarning("[GameplayManager] Character upgrade gate resolved with no valid upgrade step.");
                         }
                     }
-                    else if (statModifierData is CapacityIncreaseFactoryData factoryData)
-                    {
-                        int gain = Mathf.Max(1, factoryData.Value);
-                        AddCapacityCoinToPool(gain);
 
-                        _singleRequestBuffer.Clear();
-                        _singleRequestBuffer.Add(new CardSpawnRequestData { Amount = factoryData.Value, Level = factoryData.Level });
-                        AddCardsToPlayer(_singleRequestBuffer, CardSpawnEffectType.Drop);
-                    }
                     else
                     {
                         Debug.LogWarning($"[GameplayManager] Unknown StatModifierData type for Character: {statModifierData.GetType().Name}");
@@ -1206,28 +927,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             Turnable?.AddCards(cards, effect);
     }
 
-    private void AddCardsToPlayer(List<IncreaseElementData> elementDataList, CardSpawnEffectType effect)
-    {
-        if (elementDataList == null || elementDataList.Count == 0) return;
-
-        bool isArmyMode = IsArmyMode;
-        _cardRequestsBuffer.Clear();
-        if (_cardRequestsBuffer.Capacity < elementDataList.Count)
-            _cardRequestsBuffer.Capacity = elementDataList.Count;
-
-        for (int i = 0; i < elementDataList.Count; i++)
-        {
-            var data = elementDataList[i];
-            _cardRequestsBuffer.Add(new CardSpawnRequestData
-            {
-                Amount = data.Value,
-                Level = isArmyMode ? -1 : 1,
-                CardType = CardType.Character
-            });
-        }
-        AddCardsToPlayer(_cardRequestsBuffer, effect);
-    }
-
     private void AddCharacterCardsFromGate(CapacityIncreaseGateData gateData, CardSpawnEffectType effect)
     {
         if (gateData == null || gateData.ElementDataList == null || gateData.ElementDataList.Count == 0)
@@ -1301,26 +1000,26 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     private static void OptimizeRenderHierarchy(Transform root)
     {
-        if (root == null) return;
+        // if (root == null) return;
 
-        var renderers = root.GetComponentsInChildren<Renderer>(true);
-        for (int i = 0; i < renderers.Length; i++)
-        {
-            var renderer = renderers[i];
-            if (renderer == null) continue;
+        // var renderers = root.GetComponentsInChildren<Renderer>(true);
+        // for (int i = 0; i < renderers.Length; i++)
+        // {
+        //     var renderer = renderers[i];
+        //     if (renderer == null) continue;
 
-            renderer.shadowCastingMode = ShadowCastingMode.Off;
-            renderer.receiveShadows = false;
-            renderer.motionVectorGenerationMode = MotionVectorGenerationMode.ForceNoMotion;
-            renderer.lightProbeUsage = LightProbeUsage.Off;
-            renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
+        //     renderer.shadowCastingMode = ShadowCastingMode.Off;
+        //     renderer.receiveShadows = false;
+        //     renderer.motionVectorGenerationMode = MotionVectorGenerationMode.ForceNoMotion;
+        //     renderer.lightProbeUsage = LightProbeUsage.Off;
+        //     renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
 
-            if (renderer is SkinnedMeshRenderer skinned)
-            {
-                // Luna compatibility: some runtimes strip SkinnedMeshRenderer members.
-                TrySetSkinnedProperties(skinned);
-            }
-        }
+        //     if (renderer is SkinnedMeshRenderer skinned)
+        //     {
+        //         // Luna compatibility: some runtimes strip SkinnedMeshRenderer members.
+        //         TrySetSkinnedProperties(skinned);
+        //     }
+        // }
     }
 
     private static void TrySetSkinnedProperties(SkinnedMeshRenderer skinned)

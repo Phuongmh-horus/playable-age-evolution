@@ -81,6 +81,7 @@ public class LunaUIManager : MonoBehaviour
 
         if (tutorialTMPText == null && tutorialLayer != null)
         {
+            tutorialLayer.SetActive(false);
             tutorialTMPText = tutorialLayer.GetComponentInChildren<TMP_Text>(true);
         }
     }
@@ -115,21 +116,66 @@ public class LunaUIManager : MonoBehaviour
         }
     }
 
+    private CanvasGroup _mainCanvasGroup;
+    private Coroutine _introAnimRoutine;
+
+    private CanvasGroup MainCanvasGroup
+    {
+        get
+        {
+            if (_mainCanvasGroup == null)
+            {
+                _mainCanvasGroup = GetComponent<CanvasGroup>();
+                if (_mainCanvasGroup == null)
+                    _mainCanvasGroup = gameObject.AddComponent<CanvasGroup>();
+            }
+            return _mainCanvasGroup;
+        }
+    }
+
     public void SetUIVisibility(bool visible)
     {
-        var canvas = GetComponent<Canvas>();
-        if (canvas == null)
-            canvas = GetComponentInParent<Canvas>();
-            
-        if (canvas != null)
+        if (visible)
         {
-            canvas.enabled = visible;
+            MainCanvasGroup.alpha = 1f;
+            transform.localScale = Vector3.one;
         }
         else
         {
-            // Fallback
-            gameObject.SetActive(visible);
+            MainCanvasGroup.alpha = 0f;
+            transform.localScale = new Vector3(1.15f, 1.15f, 1.15f); // Scale down from 1.15
         }
+    }
+
+    public void AnimateUIIntro(System.Action onComplete)
+    {
+        if (_introAnimRoutine != null) StopCoroutine(_introAnimRoutine);
+        _introAnimRoutine = StartCoroutine(CoAnimateUIIntro(onComplete));
+    }
+
+    private IEnumerator CoAnimateUIIntro(System.Action onComplete)
+    {
+        float duration = 0.5f;
+        float elapsed = 0f;
+        Vector3 startScale = new Vector3(1.15f, 1.15f, 1.15f);
+        Vector3 endScale = Vector3.one;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            // Ease out cubic
+            float easeT = 1f - Mathf.Pow(1f - t, 3f);
+            
+            MainCanvasGroup.alpha = easeT;
+            transform.localScale = Vector3.Lerp(startScale, endScale, easeT);
+            
+            yield return null;
+        }
+
+        MainCanvasGroup.alpha = 1f;
+        transform.localScale = endScale;
+        onComplete?.Invoke();
     }
 
     private void Update()

@@ -199,7 +199,7 @@ MonoBehaviour:
   minVisualSpawnInterval: 0.05
   forceVisualBricksMatchDamage: 0
   batchCapacityGainPerFrame: 1
-  brickLayer: {fileID: 0}
+  brickLayer: {fileID: 2086380461922321041}
   _brickFallSettings: {fileID: 11400000, guid: ae5815c2f7e34d94ab4c52c5b5ed9abf, type: 2}
   preplacedLayers: []
   brickMats: []
@@ -454,3 +454,14 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7478121279219440544, guid: 85b8164383045f44d91cc98e4f093fab, type: 3}
   m_PrefabInstance: {fileID: 8568383178929438765}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2086380461922321041 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7646352281339134652, guid: 85b8164383045f44d91cc98e4f093fab, type: 3}
+  m_PrefabInstance: {fileID: 8568383178929438765}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a65da79cf5f45ea8da92cbaf5fe88d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

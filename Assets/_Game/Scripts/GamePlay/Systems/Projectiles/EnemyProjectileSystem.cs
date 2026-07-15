@@ -5,6 +5,7 @@ using GamePlay.CollisionSystems; // [FIX] Added missing namespace
 using GamePlay.Effects;
 using PlayerArmy;
 using UnityEngine;
+using Pools;
 
 namespace GamePlay.CombatSystems
 {
@@ -95,8 +96,6 @@ namespace GamePlay.CombatSystems
                 duration, arcHeight, rotationSpeed, attacker, mover, spinAxis, motionMode);
         }
 
-        private const float DESPAWN_DELAY = 0.25f;
-
         private IHitable _playerHitable;
         private readonly List<IHitable> _extraTargets = new List<IHitable>(32);
         private readonly HashSet<IHitable> _extraTargetSet = new HashSet<IHitable>();
@@ -162,7 +161,7 @@ namespace GamePlay.CombatSystems
             public void OnUpdate(float dt) { }
             public void Dispose()
             {
-                EnemyProjectileSystem.Instance?.ReturnExplosionShotAttacker(this);
+                Instance?.ReturnExplosionShotAttacker(this);
             }
             public void Setup(int damage) { Damage = Mathf.Max(1, damage); }
             public void OnAttackSucceed(IHitable target) { OnAttackComplete?.Invoke(target); }
@@ -194,9 +193,9 @@ namespace GamePlay.CombatSystems
         private void Start()
         {
             var prefab = ResolveExplosionShotVfxPrefab();
-            if (prefab != null && PoolManager.Instance != null)
+            if (prefab != null)
             {
-                PoolManager.Instance.Prewarm(prefab, 8);
+                PoolSystem.Prewarm(prefab.transform, 5);
             }
         }
 
@@ -800,11 +799,8 @@ namespace GamePlay.CombatSystems
             var prefab = ResolveExplosionShotVfxPrefab();
             if (prefab == null) return;
 
-            GameObject vfx = PoolManager.Instance != null ? PoolManager.Instance.Get(prefab) : null;
-            if (vfx == null)
-            {
-                vfx = Instantiate(prefab);
-            }
+            GameObject vfx = prefab.Spawn();
+            if (vfx == null) { Debug.LogWarning("[EnemyProjectileSystem] Pool exhausted or missing for: " + prefab.name); return; }
 
             vfx.transform.SetPositionAndRotation(worldPosition + transform.up * 2f, Quaternion.identity);
             vfx.SetActive(true);
@@ -847,3 +843,5 @@ namespace GamePlay.CombatSystems
         // ExplosionShot / splash AOE feature removed for this playable branch.
     }
 }
+
+

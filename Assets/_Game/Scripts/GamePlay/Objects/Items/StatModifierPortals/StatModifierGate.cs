@@ -75,19 +75,19 @@ namespace GamePlay.Items
             _progressMpb = new MaterialPropertyBlock();
 
             // Ensure EntityType is PowerGate at runtime (for collision masks)
-            if (_entityType == GamePlay.Entities.EntityType.None)
+            if (_entityType == Entities.EntityType.None)
             {
-                _entityType = GamePlay.Entities.EntityType.PowerGate;
+                _entityType = Entities.EntityType.PowerGate;
             }
         }
 
-        #if UNITY_EDITOR
+#if UNITY_EDITOR
         protected override void OnValidate()
         {
             base.OnValidate();
 
             // Auto-set EntityType for safety (FireRate/FireRange gates use PowerGate)
-            _entityType = GamePlay.Entities.EntityType.PowerGate;
+            _entityType = Entities.EntityType.PowerGate;
 
             if (gateRenderer == null)
                 Debug.LogWarning($"[StatModifierGate] Missing gateRenderer on {name}. Assign in Inspector.");
@@ -95,7 +95,7 @@ namespace GamePlay.Items
             if (hpBar == null)
                 Debug.LogWarning($"[StatModifierGate] Missing hpBar on {name}. Assign in Inspector.");
         }
-        #endif
+#endif
 
         private void SetupArmorParts()
         {
@@ -112,7 +112,7 @@ namespace GamePlay.Items
 
             _originalScale = transform.localScale;
             _baseRotation = transform.localRotation;
-            
+
             // Ensure HitComponent is the registered IHitable for accurate collisions.
             var hitComp = hitComponent;
             if (hitComp != null)
@@ -206,7 +206,7 @@ namespace GamePlay.Items
         private IEnumerator CoDisableOscillationDelayed()
         {
             if (!onlyCenterOscillates) yield break;
-            
+
             // Luna doesn't support WaitForEndOfFrame; wait one frame instead.
             yield return null;
 

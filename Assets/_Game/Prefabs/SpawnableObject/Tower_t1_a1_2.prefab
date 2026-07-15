@@ -328,8 +328,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98bbf41b8da63c34f9c6c0ce300ae426, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _transform: {fileID: 0}
+  _transform: {fileID: 6326261627148179680}
   _entityType: 18
+  ActiveFlags: 0
   damage: 0
   targetMask:
     serializedVersion: 2
@@ -338,30 +339,18 @@ MonoBehaviour:
   shapeType: 1
   colliderOffsets: {x: 0, y: 0, z: 0}
   colliderSize: {x: 4.5, y: 4, z: 4.5}
-  _components:
-  - {fileID: 4852332088695781464}
-  - {fileID: 8145146069618088512}
-  - {fileID: 4692578061521761579}
-  ActiveFlags: 0
   LeftOffset: 0
   RightOffset: 0
   deathScaleEffect: {fileID: 0}
   _tutElement: {fileID: 0}
   autoAddHitTextFlyEffectAtRuntime: 1
+  _hitComponent: {fileID: 4852332088695781464}
   healthComponent: {fileID: 8145146069618088512}
   currentHpText: {fileID: 3145998568603782289}
   maxHpText: {fileID: 0}
   blockDebrisController: {fileID: 7229887573008007063}
   hitTextFlyEffect: {fileID: 4263060515600946823}
-  isOverrideVisual: 1
-  applyBaseColorOnInitialize: 0
-  baseMesh: {fileID: 0}
-  baseColor: {r: 1, g: 1, b: 1, a: 1}
   towerVisualRoot: {fileID: 0}
-  colorPropertyNames:
-  - _BaseColor
-  - _Color
-  - _TintColor
   destroySfx: 17
   hitByWheelSfx: 12
   nonWheelHitEffectType: 16
@@ -399,8 +388,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  flowProvider: {fileID: 4852332088695781464}
-  _hitComponent: {fileID: 4852332088695781464}
 --- !u!114 &8145146069618088512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -437,6 +424,7 @@ MonoBehaviour:
   lifetime: 2
   blockScaleRange: {x: 0.66, y: 0.88}
   BaseColor: {r: 0.23529412, g: 0.8, b: 0.15686275, a: 1}
+  prewarmPoolCount: 30
 --- !u!114 &4263060515600946823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -660,6 +648,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _transform: {fileID: 0}
   _entityType: 0
+  ActiveFlags: 0
   damage: 0
   targetMask:
     serializedVersion: 2
@@ -668,8 +657,6 @@ MonoBehaviour:
   shapeType: 1
   colliderOffsets: {x: 0, y: 0, z: 0}
   colliderSize: {x: 1, y: 1, z: 1}
-  _components: []
-  ActiveFlags: 0
   LeftOffset: 0
   RightOffset: 0
   deathScaleEffect: {fileID: 0}

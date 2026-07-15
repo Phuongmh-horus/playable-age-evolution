@@ -18,6 +18,7 @@ namespace PlayerArmy
     public enum PlayerArmyState : byte
     {
         Idle,
+        IntroRun,
         Active,
         KnockBack
     }
@@ -54,7 +55,7 @@ namespace PlayerArmy
         [SerializeField, Min(1f)] private float strafeFollowMultiplier = 2f;
         [SerializeField] private float xLimit = 4f;
         [SerializeField] private float collisionCheckRangeX = 7f;
-        [SerializeField] private float collisionCheckRangeZ = 22f;
+        [SerializeField] private float collisionCheckRangeZ = 25f;
         [SerializeField] private Vector2 collisionSize = new Vector2(3f, 3f);
 
         [Header("Spawn")]
@@ -147,8 +148,13 @@ namespace PlayerArmy
             ResetRuntimeSpawnState();
         }
 
+        private bool _isInitialized = false;
+
         public void Initialize()
         {
+            if (_isInitialized) return;
+            _isInitialized = true;
+
             ResolveDependencies();
             CacheDefaultState();
             ClearSceneUnits();
@@ -157,20 +163,24 @@ namespace PlayerArmy
 
         private void Start()
         {
-            Initialize();
-            currentState = PlayerArmyState.Active;
-            SubscribeWeaponChange();
+            if (!_isInitialized)
+            {
+                Initialize();
+                currentState = PlayerArmyState.Active;
+                SubscribeWeaponChange();
+            }
+            else
+            {
+                SubscribeWeaponChange();
+            }
         }
 
-        public System.Collections.IEnumerator CoPrewarmArmyPrefabs(List<CardSpawnRequestData> requests)
+        public void PrewarmArmyPrefabs(List<CardSpawnRequestData> requests)
         {
-            if (requests == null || requests.Count == 0) yield break;
+            if (requests == null || requests.Count == 0) return;
 
             var list = ResolveCharacterList();
-            if (list == null || list.Characters == null) yield break;
-
-            var pool = PoolManager.Instance;
-            if (pool == null) yield break;
+            if (list == null || list.Characters == null) return;
 
             int totalAmount = 0;
             foreach (var req in requests)
@@ -178,7 +188,6 @@ namespace PlayerArmy
                 totalAmount += req.Amount;
             }
 
-            // Gather all prefabs to prewarm from all tiers
             List<GameObject> prefabsToPrewarm = new List<GameObject>();
 
             foreach (var entry in list.Characters)
@@ -199,28 +208,24 @@ namespace PlayerArmy
                 prefabsToPrewarm.Add(weaponProjectilePrefab.gameObject);
             }
 
-            if (prefabsToPrewarm.Count == 0) yield break;
+            if (prefabsToPrewarm.Count == 0) return;
 
-            // Prewarm a reasonable number per prefab to avoid massive lag
-            // We'll prewarm 2 of each character/weapon, and totalAmount for the starting tier projectile
-            int framesToSpread = 30;
-            int totalPrewarmCount = prefabsToPrewarm.Count * 2;
-            int itemsPerFrame = Mathf.Max(1, totalPrewarmCount / framesToSpread);
-
-            int currentFrameItems = 0;
             foreach (var prefab in prefabsToPrewarm)
             {
-                // If it's the projectile, prewarm more
-                int count = (weaponProjectilePrefab != null && prefab == weaponProjectilePrefab.gameObject) ? totalAmount : 2;
-                for (int i = 0; i < count; i++)
+                int count = (weaponProjectilePrefab != null && prefab == weaponProjectilePrefab.gameObject) ? totalAmount : maxActiveSpawnedUnits;
+                var poolable = prefab.GetComponent<IPoolable>();
+                if (poolable != null && poolable is Component comp)
                 {
-                    pool.Prewarm(prefab, 1);
-                    currentFrameItems++;
-
-                    if (currentFrameItems >= itemsPerFrame)
+                    for (int i = 0; i < count; i++)
                     {
-                        currentFrameItems = 0;
-                        yield return null;
+                        PoolSystem.Prewarm(comp, 1);
+                    }
+                }
+                else
+                {
+                    for (int i = 0; i < count; i++)
+                    {
+                        PoolSystem.Prewarm(prefab.transform, 1);
                     }
                 }
             }
@@ -358,6 +363,21 @@ namespace PlayerArmy
 
         private void Update()
         {
+            for (int i = _pendingSwordSkills.Count - 1; i >= 0; i--)
+            {
+                var skill = _pendingSwordSkills[i];
+                skill.RemainingDelay -= Time.deltaTime;
+                if (skill.RemainingDelay <= 0f)
+                {
+                    LaunchSwordSkill(skill.WeaponPrefab, skill.SamuraiConfig, skill.Unit, skill.StartPoint, skill.Forward, skill.Rotation, skill.Distance, skill.Damage);
+                    _pendingSwordSkills.RemoveAt(i);
+                }
+                else
+                {
+                    _pendingSwordSkills[i] = skill;
+                }
+            }
+
             if (currentState == PlayerArmyState.Idle)
             {
                 return;
@@ -569,7 +589,22 @@ namespace PlayerArmy
             return lowestLevel != int.MaxValue ? lowestLevel : desiredLevel;
         }
 
-        private System.Collections.IEnumerator CoDelayLaunchSwordSkill(
+        private class DelayedSwordSkill
+        {
+            public WeaponUnit WeaponPrefab;
+            public CardSystem.Data.SamuraiSkillConfigSO SamuraiConfig;
+            public CharacterUnit Unit;
+            public Vector3 StartPoint;
+            public Vector3 Forward;
+            public Quaternion Rotation;
+            public float Distance;
+            public int Damage;
+            public float RemainingDelay;
+        }
+
+        private readonly List<DelayedSwordSkill> _pendingSwordSkills = new List<DelayedSwordSkill>(8);
+
+        private void LaunchSwordSkill(
             WeaponUnit weaponPrefab,
             CardSystem.Data.SamuraiSkillConfigSO samuraiConfig,
             CharacterUnit unit,
@@ -577,18 +612,9 @@ namespace PlayerArmy
             Vector3 forward,
             Quaternion rotation,
             float distance,
-            int damage,
-            float delay)
+            int damage)
         {
-            float elapsed = 0f;
-            while (elapsed < delay)
-            {
-                elapsed += Time.deltaTime;
-                yield return null;
-            }
-
-            // Double check if system and unit are still valid
-            if (this == null || !IsActive || unit == null || weaponPrefab == null || samuraiConfig == null) yield break;
+            if (this == null || !IsActive || unit == null || weaponPrefab == null || samuraiConfig == null) return;
 
             float duration = Mathf.Max(0.55f, projectileDuration);
             var swordProjectile = weaponPrefab.Spawn(startPoint, rotation, null);
@@ -740,11 +766,40 @@ namespace PlayerArmy
         public void SetIdle()
         {
             currentState = PlayerArmyState.Idle;
+            foreach (var unit in characterUnits)
+            {
+                if (unit != null && unit.IsActive)
+                {
+                    unit.PlayAnimation(AnimationType.Idle, 0f, null);
+                }
+            }
         }
 
         public void SetActive()
         {
             currentState = PlayerArmyState.Active;
+            if (characterUnits != null)
+            {
+                for (int i = 0; i < characterUnits.Count; i++)
+                {
+                    if (characterUnits[i] != null)
+                    {
+                        characterUnits[i].ShowWeapon();
+                    }
+                }
+            }
+        }
+
+        public void SetIntroRun()
+        {
+            currentState = PlayerArmyState.IntroRun;
+            foreach (var unit in characterUnits)
+            {
+                if (unit != null)
+                {
+                    unit.PlayAnimation(AnimationType.Move, 0f, null);
+                }
+            }
         }
 
         public void AddCards(List<CardSpawnRequestData> requests, CardSpawnEffectType effectType)
@@ -1391,16 +1446,18 @@ namespace PlayerArmy
                             {
                                 count = 0;
                                 // Phóng từng skill với delay nhỉnh hơn nhau để không bị trùng (0.15s, 0.3s...)
-                                StartCoroutine(CoDelayLaunchSwordSkill(
-                                    samuraiBuff.AssociatedWeapon,
-                                    samuraiBuff.SamuraiConfig,
-                                    unit,
-                                    startPoint,
-                                    forward,
-                                    rotation,
-                                    distance,
-                                    damage * 2,
-                                    0.15f + (i * 0.15f)));
+                                _pendingSwordSkills.Add(new DelayedSwordSkill
+                                {
+                                    WeaponPrefab = samuraiBuff.AssociatedWeapon,
+                                    SamuraiConfig = samuraiBuff.SamuraiConfig,
+                                    Unit = unit,
+                                    StartPoint = startPoint,
+                                    Forward = forward,
+                                    Rotation = rotation,
+                                    Distance = distance,
+                                    Damage = damage * 2,
+                                    RemainingDelay = 0.15f + (i * 0.15f)
+                                });
                             }
                             _samuraiAttackCounters[buffId] = count;
                         }
@@ -1527,7 +1584,7 @@ namespace PlayerArmy
             }
 
             unit.Initialize(level, true);
-            unit.Setup(level, true);
+            unit.Setup(level, GameplayManager.IsGameStarted);
 
             var list = ResolveCharacterList();
             if (list != null)
@@ -1541,7 +1598,7 @@ namespace PlayerArmy
             }
             else
             {
-                unit.ShowWeapon();
+                if (GameplayManager.IsGameStarted) unit.ShowWeapon(); else unit.HideWeapon();
             }
             unit.PlayAnimation(playMoveAnimation ? AnimationType.Move : AnimationType.Idle, 0f, null);
 

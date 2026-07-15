@@ -538,8 +538,8 @@ MonoBehaviour:
   minCurrencyItems: 1
   maxCurrencyItems: 2
   CurrencyValue: {x: 10, y: 10}
-  explosionForce: 6
-  upwardForce: 3
+  explosionForce: 7
+  upwardForce: 4
   spawnRadius: 2
   flyUp: 1
 --- !u!205 &1237822895210831182

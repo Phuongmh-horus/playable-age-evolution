@@ -9,11 +9,13 @@ using GamePlay.ComponentSystems;
 using GamePlay.Effects;
 using System.Collections.Generic;
 using UnityEngine;
+using Pools;
 
 namespace GamePlay.Enemies
 {
     public class EnemyUnit : ItemUnit
     {
+        private static readonly System.Collections.Generic.List<UnityEngine.MonoBehaviour> s_enemyBuffer = new System.Collections.Generic.List<UnityEngine.MonoBehaviour>(64);
         public WeaponUnit WeaponPrefab;
         public Transform HandTransform;
 
@@ -116,17 +118,17 @@ namespace GamePlay.Enemies
             if (hpBarRenderer != null)
             {
                 hpBarRenderer.gameObject.SetActive(true);
-                hpBarRenderer.enabled = true; 
-                hpBarRenderer.sortingOrder = 50; 
+                hpBarRenderer.enabled = true;
+                hpBarRenderer.sortingOrder = 50;
 
                 // Cache Scale FIRST
                 _originalBarScale = hpBarRenderer.transform.localScale;
-                
+
                 // Initialize Visuals
                 if (_healthComponent != null)
                     UpdateImage(_healthComponent.CurrentHealth, _healthComponent.MaxHealth);
                 else
-                    UpdateImage(defaultMaxHealth, defaultMaxHealth); 
+                    UpdateImage(defaultMaxHealth, defaultMaxHealth);
             }
         }
 
@@ -195,9 +197,9 @@ namespace GamePlay.Enemies
 
             // [FIX] Simple Transform Scaling with Pivot Correction
             float healthPercent = maxHealth > 0 ? (float)currentHealth / maxHealth : 0f;
-            
+
             // Capture original state
-            if (_originalBarScale == Vector3.zero) 
+            if (_originalBarScale == Vector3.zero)
             {
                 _originalBarScale = hpBarRenderer.transform.localScale;
                 _originalLocalPos = hpBarRenderer.transform.localPosition;
@@ -205,7 +207,7 @@ namespace GamePlay.Enemies
 
             Vector3 targetScale = _originalBarScale;
             targetScale.x *= healthPercent;
-            
+
             hpBarRenderer.transform.localScale = targetScale;
 
             // [FIX] Compensate for Center Pivot (Sprite shrinks from both sides)
@@ -216,7 +218,7 @@ namespace GamePlay.Enemies
                 float spriteWidth = hpBarRenderer.sprite.bounds.size.x;
                 float scaleDiff = targetScale.x - _originalBarScale.x; // Negative when shrinking
                 float shift = scaleDiff * spriteWidth * 0.5f;
-                
+
                 // [FIX] Inverted direction per user request ("Đảo lại đi")
                 // Current: Move Right (shift is negative, so -shift is positive).
                 hpBarRenderer.transform.localPosition = _originalLocalPos - new Vector3(shift, 0, 0);
@@ -227,7 +229,16 @@ namespace GamePlay.Enemies
         {
             if (Pack.Healable != null) return;
 
-            _healthComponent = GetComponentInChildren<HealthComponent>(true);
+            GetComponentsInChildren(true, s_enemyBuffer);
+            for (int i = 0; i < s_enemyBuffer.Count; i++)
+            {
+                if (s_enemyBuffer[i] is HealthComponent hc)
+                {
+                    _healthComponent = hc;
+                    break;
+                }
+            }
+            s_enemyBuffer.Clear();
             if (_healthComponent == null)
             {
                 _healthComponent = gameObject.AddComponent<HealthComponent>();
@@ -253,10 +264,10 @@ namespace GamePlay.Enemies
         private void EnsureAnimatorComponent()
         {
             if (Pack.Animator != null) return;
-            var monos = GetComponentsInChildren<MonoBehaviour>(true);
-            for (int i = 0; i < monos.Length; i++)
+            GetComponentsInChildren(true, s_enemyBuffer);
+            for (int i = 0; i < s_enemyBuffer.Count; i++)
             {
-                if (monos[i] is IAnimator animator)
+                if (s_enemyBuffer[i] is IAnimator animator)
                 {
                     Pack.Animator = animator;
                     ActiveFlags |= CapabilityFlags.Animator;
@@ -264,17 +275,18 @@ namespace GamePlay.Enemies
                     break;
                 }
             }
+            s_enemyBuffer.Clear();
         }
 
         private void PlayDeathVfx()
         {
             if (dieVfxPrefab == null)
-                 return;
+                return;
             if (!CanSpawnDeathVfxThisFrame())
                 return;
 
             Vector3 spawnPos = transform.position + dieVfxOffset;
-            GameObject vfx = PoolManager.Instance != null ? PoolManager.Instance.Get(dieVfxPrefab) : Instantiate(dieVfxPrefab);
+            GameObject vfx = dieVfxPrefab.Spawn();
             if (vfx == null) return;
 
             vfx.transform.position = spawnPos;
@@ -326,3 +338,4 @@ namespace GamePlay.Enemies
         }
     }
 }
+

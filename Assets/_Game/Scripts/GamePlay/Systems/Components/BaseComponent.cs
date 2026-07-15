@@ -21,7 +21,7 @@ namespace GamePlay.ComponentSystems
         /// </summary>
         public Quaternion CacheRotation => CacheTransform != null ? CacheTransform.rotation : transform.rotation;
 
-        [SerializeField, HideInInspector] protected PoolEntity poolEntity;
+        [SerializeField] protected PoolEntity poolEntity;
 
         /// <summary>
         /// EntityType lấy từ PoolEntity gắn kèm. Trả về None nếu không tìm thấy.

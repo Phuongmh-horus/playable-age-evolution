@@ -58,7 +58,7 @@ namespace WeaponCraft
         protected void Awake()
         {
             _progressMpb = new MaterialPropertyBlock();
-            EnsureDespawnScaleEffect();
+
 
             if (_entityType == GamePlay.Entities.EntityType.None)
             {
@@ -535,32 +535,10 @@ namespace WeaponCraft
             }
         }
 
-        private void EnsureDespawnScaleEffect()
-        {
-            if (!ensureDespawnScaleEffect) return;
-
-            if (deathScaleEffect == null)
-            {
-                deathScaleEffect = GetComponent<DeathScaleEffect>();
-            }
-
-            if (deathScaleEffect == null)
-            {
-                deathScaleEffect = gameObject.AddComponent<DeathScaleEffect>();
-            }
-
-            if (deathScaleEffect.Transform == null)
-            {
-                deathScaleEffect.Transform = transform;
-            }
-
-            deathScaleEffect.Configure(despawnScaleMultiplier, despawnExpandDuration, despawnShrinkDuration);
-        }
-
         protected override void DespawnInterval()
         {
             StopScalePulse();
-            EnsureDespawnScaleEffect();
+
             base.DespawnInterval();
         }
     }

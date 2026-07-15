@@ -31,6 +31,8 @@ public class CurrencyDropItem : ItemUnit
     [SerializeField] private float groundY = 0f;
 
     private bool _isSimulating;
+    private bool _isWaitingToClaim;
+    private float _claimTimer;
     private bool _registeredForTick;
     private Vector3 _simVelocity;
     private Vector3 _simPosition;
@@ -160,6 +162,7 @@ public class CurrencyDropItem : ItemUnit
         if (flyUp)
         {
             _isSimulating = true;
+            _isWaitingToClaim = false;
             _simVelocity = _initialVelocity;
             _simPosition = transform.position;
             RegisterActiveDrop();
@@ -181,8 +184,19 @@ public class CurrencyDropItem : ItemUnit
         groundY = value;
     }
 
-    private bool StepSimulation(float dt)
+        private bool StepSimulation(float dt)
     {
+        if (_isWaitingToClaim)
+        {
+            _claimTimer -= dt;
+            if (_claimTimer <= 0f)
+            {
+                ClaimReward();
+                return false; // Stop ticking after claim
+            }
+            return true;
+        }
+
         _simVelocity.y -= _gravity * dt;
         _simPosition += _simVelocity * dt;
 
@@ -191,20 +205,23 @@ public class CurrencyDropItem : ItemUnit
             _simPosition.y = groundY;
             transform.position = _simPosition;
             transform.rotation = Quaternion.Euler(Vector3.zero);
-            _isSimulating = false;
-
+            
             if (autoClaimOnGround)
             {
                 if (claimDelayOnGround > 0f)
                 {
-                    StartCoroutine(CoClaimWithDelay(claimDelayOnGround));
+                    _isWaitingToClaim = true;
+                    _claimTimer = claimDelayOnGround;
+                    return true;
                 }
                 else
                 {
                     ClaimReward();
+                    return false;
                 }
             }
 
+            _isSimulating = false;
             return false;
         }
 
@@ -212,11 +229,7 @@ public class CurrencyDropItem : ItemUnit
         return true;
     }
 
-    private System.Collections.IEnumerator CoClaimWithDelay(float delay)
-    {
-        yield return new WaitForSeconds(delay);
-        ClaimReward();
-    }
+    
 
     private void StopSimulation()
     {
@@ -226,6 +239,7 @@ public class CurrencyDropItem : ItemUnit
     private void OnDisable()
     {
         StopSimulation();
+        _registeredForTick = false;
     }
 
     private void OnDestroy()
@@ -263,3 +277,4 @@ public enum CurrencyType
     Gem = 5,
     Diamond = 7
 }
+

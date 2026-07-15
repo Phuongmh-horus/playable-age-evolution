@@ -30,6 +30,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     [SerializeField] private bool forceVisualBricksMatchDamage = true;
     [SerializeField] private bool batchCapacityGainPerFrame = true;
     [SerializeField] private BrickLayer brickLayer;
+    public BrickLayer BrickLayerPrefab => brickLayer;
     [SerializeField] private BrickFallSettings _brickFallSettings;
 
     [Header("Pre-placed Layers")]
@@ -76,7 +77,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
 
     private void Awake()
     {
-        EnsureDespawnScaleEffect();
+
 
         if (bricksRoot != null)
         {
@@ -143,7 +144,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         if ((ActiveFlags & CapabilityFlags.Hit) != 0 && Pack.Hitable != (object)this)
             Pack.Hitable.Initialize();
         if ((ActiveFlags & CapabilityFlags.Heal) != 0) Pack.Healable.Initialize();
-        if (_tutElement) _tutElement.Initialize();
+        // if (_tutElement) _tutElement.Initialize();
 
         // Strip existing Unity Physics if any
         if (TryGetComponent<Rigidbody>(out var rb)) Destroy(rb);
@@ -551,28 +552,28 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     {
         if (!ensureDespawnScaleEffect) return;
 
-        if (deathScaleEffect == null)
-        {
-            deathScaleEffect = GetComponent<DeathScaleEffect>();
-        }
+        // if (deathScaleEffect == null)
+        // {
+        //     deathScaleEffect = GetComponent<DeathScaleEffect>();
+        // }
 
-        if (deathScaleEffect == null)
-        {
-            deathScaleEffect = gameObject.AddComponent<DeathScaleEffect>();
-        }
+        // if (deathScaleEffect == null)
+        // {
+        //     deathScaleEffect = gameObject.AddComponent<DeathScaleEffect>();
+        // }
 
-        if (deathScaleEffect.Transform == null)
-        {
-            deathScaleEffect.Transform = transform;
-        }
+        // if (deathScaleEffect.Transform == null)
+        // {
+        //     deathScaleEffect.Transform = transform;
+        // }
 
-        deathScaleEffect.Configure(despawnScaleMultiplier, despawnExpandDuration, despawnShrinkDuration);
+        // deathScaleEffect.Configure(despawnScaleMultiplier, despawnExpandDuration, despawnShrinkDuration);
     }
 
     protected override void DespawnInterval()
     {
         StopScalePulse();
-        EnsureDespawnScaleEffect();
+
         base.DespawnInterval();
     }
 

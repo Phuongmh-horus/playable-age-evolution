@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using GamePlay.Effects;
 using UnityEngine;
+using Pools;
 
 namespace GamePlay.ComponentSystems
 {
@@ -223,10 +224,10 @@ namespace GamePlay.ComponentSystems
         private static GameObject SafePoolGet(GameObject prefab)
         {
             if (prefab == null) return null;
-            if (PoolManager.Instance == null) return Instantiate(prefab);
+            
             try
             {
-                var obj = PoolManager.Instance.Get(prefab);
+                var obj = prefab.Spawn();
                 return obj != null ? obj : Instantiate(prefab);
             }
             catch
@@ -283,13 +284,7 @@ namespace GamePlay.ComponentSystems
             }
 
             float sfxVolume = Mathf.Clamp01(entry.SfxVolume);
-            if (audioSource == null)
-            {
-                SoundManager.Instance?.PlayOneShot(entry.SfxClip, sfxVolume);
-                return;
-            }
-
-            audioSource.PlayOneShot(entry.SfxClip, sfxVolume);
+            SoundManager.Instance?.PlayOneShot(entry.SfxClip, sfxVolume);
         }
 
         private void PlayVfx(EffectType effectType, EffectEntry entry, Vector3 position, Quaternion rotation, Transform parent)

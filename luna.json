@@ -749,9 +749,11 @@
             ]
         },
         "scenes": [
+            "Assets/_FrameWork/Scenes/S_GamePlay 1.unity"
+        ],
+        "disabledScenes": [
             "Assets/_FrameWork/Scenes/S_GamePlay.unity"
         ],
-        "disabledScenes": [],
         "startupScene": 0,
         "packages": {
             "default": {
@@ -782,7 +784,7 @@
         "forceBase64": true,
         "graphicsConstraint": 24,
         "genericCheck": true,
-        "disableAntiAliasing": true,
+        "disableAntiAliasing": false,
         "forceStableRandomSeed": false,
         "unusedModules": [
             {
@@ -9268,10 +9270,6 @@
             },
             {
                 "name": "SoundMixerGroup",
-                "excluded": true
-            },
-            {
-                "name": "WeaponCraft.WeaponCraftGate",
                 "excluded": true
             },
             {
@@ -34043,6 +34041,14 @@
                     {
                         "name": "GetRandomPositionInCylinder",
                         "excluded": false
+                    },
+                    {
+                        "name": "DebrisPrefab#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "WarmupRuntimeCaches",
+                        "excluded": true
                     }
                 ]
             },
@@ -34767,32 +34773,6 @@
                 ]
             },
             {
-                "className": "MyPool",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "CreateOrGetPoolRoot",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AddToPool",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
                 "className": "PlayerArmy.PlayerArmyEffectSystem",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -34837,44 +34817,6 @@
                 ]
             },
             {
-                "className": "PoolManager",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "Instance#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Get$2",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Get$3",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Get$1",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Prewarm",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
                 "className": "Pools.PoolExtensions",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -34888,7 +34830,7 @@
                     },
                     {
                         "name": "Despawn",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Despawn$1",
@@ -34897,64 +34839,22 @@
                     {
                         "name": "DespawnDelayed",
                         "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "PoolSystem",
-                "staticMethods": [],
-                "instanceMethods": [
+                    },
                     {
-                        "name": "init",
+                        "name": "Spawn$3",
                         "excluded": false
                     },
                     {
-                        "name": "Spawn$1",
+                        "name": "Spawn$2",
                         "excluded": false
                     },
                     {
-                        "name": "Spawn",
+                        "name": "Despawn$2",
                         "excluded": false
                     },
                     {
-                        "name": "SpawnInternal",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Despawn",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetOrCreateRoot",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ClearAllPools",
+                        "name": "Despawn$3",
                         "excluded": true
-                    },
-                    {
-                        "name": "Prewarm",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "PoolSystem.Pool",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "ReturnToMyPool",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "OnDisable",
-                        "excluded": false
                     }
                 ]
             },
@@ -35263,10 +35163,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "OnDisable",
-                        "excluded": true
-                    },
-                    {
                         "name": "CreateFallbackInstance",
                         "excluded": true
                     },
@@ -35279,16 +35175,20 @@
                         "excluded": true
                     },
                     {
-                        "name": "CoPrewarmWeapons",
-                        "excluded": false
-                    },
-                    {
                         "name": "AddInstant",
                         "excluded": false
                     },
                     {
                         "name": "ConvertWorldToLocalPosition",
                         "excluded": false
+                    },
+                    {
+                        "name": "PrewarmWeapons",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
                     }
                 ]
             },
@@ -35353,6 +35253,26 @@
                     {
                         "name": "Clone",
                         "excluded": true
+                    },
+                    {
+                        "name": "inherits",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Id#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equalsT",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": false
                     }
                 ]
             },
@@ -36035,14 +35955,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "CoInitializeGeneratedContent",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CoSpawnPlayerArmy",
-                        "excluded": false
-                    },
-                    {
                         "name": "StartGame",
                         "excluded": false
                     },
@@ -36125,14 +36037,6 @@
                     {
                         "name": "RunUpgradeEffect",
                         "excluded": false
-                    },
-                    {
-                        "name": "CoSpawnTurnTable",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetInitialCardSpawnDelay",
-                        "excluded": true
                     },
                     {
                         "name": "BuildInitialWheelCardsFromRuntimeState",
@@ -36243,16 +36147,12 @@
                         "excluded": false
                     },
                     {
-                        "name": "CoPrewarmExtraVfx",
-                        "excluded": false
-                    },
-                    {
                         "name": "CoBootAndIntroSequence",
                         "excluded": false
                     },
                     {
-                        "name": "CoInitializeAndPrewarm",
-                        "excluded": false
+                        "name": "SpawnPlayerArmy",
+                        "excluded": true
                     }
                 ]
             },
@@ -36593,7 +36493,7 @@
                         "excluded": false
                     },
                     {
-                        "name": "CoPrewarm",
+                        "name": "Prewarm",
                         "excluded": false
                     }
                 ]
@@ -37919,15 +37819,15 @@
                         "excluded": false
                     },
                     {
-                        "name": "CoPrewarmArmyPrefabs",
-                        "excluded": false
-                    },
-                    {
                         "name": "LaunchSwordSkill",
                         "excluded": false
                     },
                     {
                         "name": "SetIntroRun",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PrewarmArmyPrefabs",
                         "excluded": false
                     }
                 ]
@@ -38692,10 +38592,6 @@
                     },
                     {
                         "name": "PlayNonWheelHitEffect",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EnsureDespawnScaleEffect",
                         "excluded": false
                     },
                     {
@@ -39975,7 +39871,7 @@
                 ]
             },
             {
-                "className": "GamePlay.CardSystem.WeaponCardSystem",
+                "className": "GamePlay.CardSystem.BuffCardSystem",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
@@ -40011,7 +39907,7 @@
                         "excluded": false
                     },
                     {
-                        "name": "CoPrewarmCards",
+                        "name": "PrewarmCards",
                         "excluded": false
                     }
                 ]
@@ -40522,6 +40418,10 @@
                     },
                     {
                         "name": "EnsureDespawnScaleEffect",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BrickLayerPrefab#get",
                         "excluded": false
                     }
                 ]
@@ -42635,6 +42535,72 @@
                     {
                         "name": "$ctor2",
                         "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Pools.PoolSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ClearAllPools",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Prewarm",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Spawn$1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Spawn",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SpawnInternal",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Despawn",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetRoot",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetOrCreateRoot",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Pools.PoolSystem.Pool",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Pools.GenericPoolable",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "New",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Free",
+                        "excluded": false
                     }
                 ]
             }

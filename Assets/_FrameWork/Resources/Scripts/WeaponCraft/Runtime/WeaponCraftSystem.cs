@@ -58,6 +58,10 @@ namespace WeaponCraft
         private void OnEnable()
         {
             EnsureVisualSystem();
+            if (visualSystem != null)
+            {
+                visualSystem.SyncVisuals(items);
+            }
             TryStartProcessing();
         }
 
@@ -111,11 +115,11 @@ namespace WeaponCraft
             return runtimeItem;
         }
 
-        public IEnumerator CoPrewarm()
+        public void Prewarm()
         {
             if (visualSystem != null)
             {
-                yield return StartCoroutine(visualSystem.CoPrewarmWeapons());
+                visualSystem.PrewarmWeapons();
             }
         }
 
@@ -246,7 +250,7 @@ namespace WeaponCraft
                 {
                     yield return visualSystem.PlayBatch(batch);
                 }
-                
+
                 // Return operations to pool
                 for (int i = 0; i < batch.Count; i++)
                 {
@@ -417,8 +421,11 @@ namespace WeaponCraft
                 var resultTier = craftTier + 1;
                 if (resultTier > GetMaxTier())
                 {
+                    Debug.Log($"[WeaponCraftSystem] Reached max tier {GetMaxTier()}, breaking merge loop.");
                     break;
                 }
+
+                Debug.Log($"[WeaponCraftSystem] Merging {sources.Count} items to Tier {resultTier}");
 
                 for (int i = 0; i < sources.Count; i++)
                 {
@@ -569,10 +576,10 @@ namespace WeaponCraft
                 if (ReferenceEquals(x, y)) return 0;
                 if (x == null) return 1;
                 if (y == null) return -1;
-                
+
                 int tierCompare = y.Tier.CompareTo(x.Tier);
                 if (tierCompare != 0) return tierCompare;
-                
+
                 var system = Instance;
                 if (system != null)
                 {
@@ -642,4 +649,3 @@ namespace WeaponCraft
         }
     }
 }
-

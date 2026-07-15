@@ -18,12 +18,8 @@ namespace GamePlay.Characters
     {
         public static int CharacterCount = 0;
 
-        [Header("Components References (Playable)")]
-        [SerializeField] private List<MonoBehaviour> components = new List<MonoBehaviour>();
-
-        private CapabilityPack _pack;
-        private CapabilityFlags _activeFlags;
-
+        // [Header("Components References (Playable)")]
+        // [SerializeField] private List<MonoBehaviour> components = new List<MonoBehaviour>();
         [Header("Weapons")]
         [SerializeField] protected Transform weaponHolder;
         [SerializeField] private Transform projectilePoint;
@@ -53,6 +49,7 @@ namespace GamePlay.Characters
         [SerializeField] public int Level = -1;
 
         private GameObject _currentWeapon;
+        private WeaponUnit _currentWeaponUnit;
         private Renderer[] _currentWeaponRenderers;
         private CharacterListDataSO.CharacterEntry _characterData;
         private CharacterListDataSO _resolvedCharacterList;
@@ -82,20 +79,17 @@ namespace GamePlay.Characters
         private static int s_attackVfxCountInFrame = 0;
         private Coroutine _attackDespawnRoutine;
         private bool _isAttackDespawnScheduled;
-        private static readonly Dictionary<int, VFX_SyncParticleColor> s_vfxColorSyncCache = new Dictionary<int, VFX_SyncParticleColor>(256);
-        private static readonly Dictionary<int, ParticleSystem[]> s_vfxParticlesCache = new Dictionary<int, ParticleSystem[]>(256);
         private static readonly Dictionary<int, TimedAutoDisable> s_timedAutoDisableCache = new Dictionary<int, TimedAutoDisable>(256);
-        private static readonly Dictionary<int, Color> s_materialColorCache = new Dictionary<int, Color>(128);
 
         public Transform ProjectilePoint => EnsureProjectilePoint();
 
         private static GameObject SafePoolGet(GameObject prefab)
         {
             if (prefab == null) return null;
-            if (PoolManager.Instance == null) return Instantiate(prefab);
+
             try
             {
-                var obj = PoolManager.Instance.Get(prefab);
+                var obj = prefab.Spawn();
                 return obj != null ? obj : Instantiate(prefab);
             }
             catch
@@ -107,7 +101,7 @@ namespace GamePlay.Characters
         private static void SafePoolRelease(GameObject obj)
         {
             if (obj == null) return;
-            if (PoolManager.Instance != null)
+
             {
                 try { obj.SetActive(false); return; } catch { }
             }
@@ -118,152 +112,14 @@ namespace GamePlay.Characters
         {
             base.Awake();
 
-            BuildCapabilityPackOnce();
+            BuildCapabilityPack();
             Level = -1;
 
-            if (weaponHolder == null)
-                weaponHolder = FindChildByNameContains(transform, "Vu_khi");
-
             EnsureProjectilePoint();
             EnsureBodyScalable();
-
-            gameObject.layer = 0;
-
-            if (TryGetComponent<Rigidbody>(out var rb)) Destroy(rb);
-            if (TryGetComponent<Collider>(out var col)) Destroy(col);
-
-            if (_entityType == EntityType.None) _entityType = EntityType.Character;
-
-            CacheMainRendererIfNeeded();
         }
 
-#if UNITY_EDITOR
-        protected virtual void OnValidate()
-        {
-            if (weaponHolder == null)
-                weaponHolder = FindChildByNameContains(transform, "Vu_khi");
 
-            EnsureProjectilePoint();
-            EnsureBodyScalable();
-
-            CacheMainRendererIfNeeded();
-
-            if (components == null) components = new List<MonoBehaviour>();
-            if (components.Count == 0)
-            {
-                var monos = GetComponents<MonoBehaviour>();
-                for (int i = 0; i < monos.Length; i++)
-                {
-                    var mb = monos[i];
-                    if (mb == null) continue;
-                    if (mb == this) continue;
-                    if (mb is IComponent) components.Add(mb);
-                }
-            }
-        }
-#endif
-
-        private void BuildCapabilityPackOnce()
-        {
-            _pack = default;
-            _activeFlags = CapabilityFlags.None;
-
-            if (components == null) components = new List<MonoBehaviour>();
-
-            bool hasValidComponents = false;
-            for (int i = 0; i < components.Count; i++)
-            {
-                if (components[i] != null) { hasValidComponents = true; break; }
-            }
-
-            if (!hasValidComponents)
-            {
-                components.Clear();
-
-                var monos = GetComponentsInChildren<MonoBehaviour>(true);
-                for (int i = 0; i < monos.Length; i++)
-                {
-                    var mb = monos[i];
-                    if (mb == null || mb == this) continue;
-                    if (mb is IComponent) components.Add(mb);
-                }
-            }
-
-            for (int i = 0; i < components.Count; i++)
-            {
-                var mb = components[i];
-                if (mb == null) continue;
-
-                if (!(mb is IComponent val)) continue;
-
-                if (val is IMover mover) { _pack.Mover = mover; _activeFlags |= CapabilityFlags.Move; }
-                if (val is IAttacker attacker) { _pack.Attacker = attacker; _activeFlags |= CapabilityFlags.Attack; }
-                if (val is IJumper jumper) { _pack.Jumper = jumper; _activeFlags |= CapabilityFlags.Jump; }
-                if (val is IAnimator animator) { _pack.Animator = animator; _activeFlags |= CapabilityFlags.Animator; }
-                if (val is IHealable healable) { _pack.Healable = healable; _activeFlags |= CapabilityFlags.Heal; }
-            }
-
-            if (_pack.Attacker == null)
-            {
-                var attackers = GetComponentsInChildren<MonoBehaviour>(true);
-                for (int i = 0; i < attackers.Length; i++)
-                {
-                    if (attackers[i] is IAttacker attacker)
-                    {
-                        _pack.Attacker = attacker;
-                        _activeFlags |= CapabilityFlags.Attack;
-                        break;
-                    }
-                }
-            }
-
-            ValidateCapabilityPackState();
-        }
-
-        private void ValidateCapabilityPackState()
-        {
-            if (!IsCapabilityActive(_pack.Mover))
-            {
-                _pack.Mover = null;
-                _activeFlags &= ~CapabilityFlags.Move;
-            }
-
-            if (!IsCapabilityActive(_pack.Attacker))
-            {
-                _pack.Attacker = null;
-                _activeFlags &= ~CapabilityFlags.Attack;
-            }
-
-            if (!IsCapabilityActive(_pack.Jumper))
-            {
-                _pack.Jumper = null;
-                _activeFlags &= ~CapabilityFlags.Jump;
-            }
-
-            if (!IsCapabilityActive(_pack.Animator))
-            {
-                _pack.Animator = null;
-                _activeFlags &= ~CapabilityFlags.Animator;
-            }
-
-            if (!IsCapabilityActive(_pack.Healable))
-            {
-                _pack.Healable = null;
-                _activeFlags &= ~CapabilityFlags.Heal;
-            }
-        }
-
-        private static bool IsCapabilityActive(IComponent component)
-        {
-            if (component == null)
-                return false;
-
-            if (component is Behaviour behaviour)
-                return behaviour.isActiveAndEnabled;
-
-            var transform = component.Transform;
-            return transform != null && transform.gameObject.activeInHierarchy;
-        }
 
         public virtual void Initialize()
         {
@@ -282,11 +138,11 @@ namespace GamePlay.Characters
             Setup(level, includeWeapon: true);
             ShowWeapon();
 
-            if ((_activeFlags & CapabilityFlags.Move) != 0) _pack.Mover.Initialize();
-            if ((_activeFlags & CapabilityFlags.Attack) != 0) _pack.Attacker.Initialize();
-            if ((_activeFlags & CapabilityFlags.Jump) != 0) _pack.Jumper.Initialize();
-            if ((_activeFlags & CapabilityFlags.Animator) != 0) _pack.Animator.Initialize();
-            if ((_activeFlags & CapabilityFlags.Heal) != 0) _pack.Healable.Initialize();
+            if ((ActiveFlags & CapabilityFlags.Move) != 0) Pack.Mover.Initialize();
+            if ((ActiveFlags & CapabilityFlags.Attack) != 0) Pack.Attacker.Initialize();
+            if ((ActiveFlags & CapabilityFlags.Jump) != 0) Pack.Jumper.Initialize();
+            if ((ActiveFlags & CapabilityFlags.Animator) != 0) Pack.Animator.Initialize();
+            if ((ActiveFlags & CapabilityFlags.Heal) != 0) Pack.Healable.Initialize();
 
             RegisterEvents(true);
 
@@ -297,7 +153,7 @@ namespace GamePlay.Characters
             }
 
             RegisterProjectileTarget();
-            CombatSystem.Register(transform, _pack, _activeFlags);
+            CombatSystem.Register(transform, Pack, ActiveFlags);
         }
 
         public void InitializePreview(int level)
@@ -305,10 +161,10 @@ namespace GamePlay.Characters
             ResetTransientRuntimeState();
             Setup(level, includeWeapon: false);
 
-            if ((_activeFlags & CapabilityFlags.Animator) != 0)
+            if ((ActiveFlags & CapabilityFlags.Animator) != 0)
             {
-                _pack.Animator.Initialize();
-                _pack.Animator.PlayAnimation(AnimationType.Idle, 0f, null);
+                Pack.Animator.Initialize();
+                Pack.Animator.PlayAnimation(AnimationType.Idle, 0f, null);
             }
 
             HideWeapon();
@@ -342,8 +198,6 @@ namespace GamePlay.Characters
                 if (_characterData == null)
                     _characterData = GetCharacterData();
 
-                CacheMainRendererIfNeeded();
-
                 if (includeWeapon)
                 {
                     if (_currentWeapon == null)
@@ -359,7 +213,6 @@ namespace GamePlay.Characters
 
             Level = level;
             _characterData = GetCharacterData();
-            CacheMainRendererIfNeeded();
             SetupComponents();
             SetupModel(includeWeapon);
         }
@@ -367,8 +220,8 @@ namespace GamePlay.Characters
         private void SetupComponents()
         {
             if (_characterData == null) return;
-            if ((_activeFlags & CapabilityFlags.Attack) != 0)
-                _pack.Attacker.Setup(_characterData.UnitDamage);
+            if ((ActiveFlags & CapabilityFlags.Attack) != 0)
+                Pack.Attacker.Setup(_characterData.UnitDamage);
         }
 
         private void SetupModel(bool includeWeapon = true)
@@ -386,17 +239,17 @@ namespace GamePlay.Characters
         {
             if (register)
             {
-                if (_pack.Mover != null) _pack.Mover.OnMovementComplete += HandleMovementComplete;
-                if (_pack.Attacker != null) _pack.Attacker.OnAttackComplete += HandleAttackComplete;
-                if (_pack.Jumper != null) _pack.Jumper.OnJumperComplete += HandleJumperComplete;
-                if (_pack.Healable != null) _pack.Healable.OnHealthChange += HandleHealthChange;
+                if (Pack.Mover != null) Pack.Mover.OnMovementComplete += HandleMovementComplete;
+                if (Pack.Attacker != null) Pack.Attacker.OnAttackComplete += HandleAttackComplete;
+                if (Pack.Jumper != null) Pack.Jumper.OnJumperComplete += HandleJumperComplete;
+                if (Pack.Healable != null) Pack.Healable.OnHealthChange += HandleHealthChange;
             }
             else
             {
-                if (_pack.Mover != null) _pack.Mover.OnMovementComplete -= HandleMovementComplete;
-                if (_pack.Attacker != null) _pack.Attacker.OnAttackComplete -= HandleAttackComplete;
-                if (_pack.Jumper != null) _pack.Jumper.OnJumperComplete -= HandleJumperComplete;
-                if (_pack.Healable != null) _pack.Healable.OnHealthChange -= HandleHealthChange;
+                if (Pack.Mover != null) Pack.Mover.OnMovementComplete -= HandleMovementComplete;
+                if (Pack.Attacker != null) Pack.Attacker.OnAttackComplete -= HandleAttackComplete;
+                if (Pack.Jumper != null) Pack.Jumper.OnJumperComplete -= HandleJumperComplete;
+                if (Pack.Healable != null) Pack.Healable.OnHealthChange -= HandleHealthChange;
             }
         }
 
@@ -407,7 +260,7 @@ namespace GamePlay.Characters
 
         private void HandleAttackComplete(IHitable target)
         {
-            if (target != null && target.EntityType == GamePlay.Entities.EntityType.CapacityGate)
+            if (target != null && target.EntityType == EntityType.CapacityGate)
             {
                 DespawnInterval(true);
                 return;
@@ -428,14 +281,14 @@ namespace GamePlay.Characters
                     effectComponent.PlayEffect(EffectType.Attack);
 
                 float despawnDelay = ResolveAttackDespawnDelay(obstacleAttackDespawnDelay);
-                _pack.Animator?.PlayAnimation(AnimationType.Attack, 0f, null);
+                Pack.Animator?.PlayAnimation(AnimationType.Attack, 0f, null);
                 ScheduleAttackDespawn(despawnDelay, playDeathVfxOnAttackDespawn);
                 return;
             }
 
             if (effectComponent != null) effectComponent.PlayEffect(EffectType.Attack);
 
-            _pack.Animator?.PlayAnimation(AnimationType.Attack, 0f, null);
+            Pack.Animator?.PlayAnimation(AnimationType.Attack, 0f, null);
             ScheduleAttackDespawn(ResolveAttackDespawnDelay(enemyAttackDespawnDelay), dieVfxPrefab != null);
         }
 
@@ -457,7 +310,7 @@ namespace GamePlay.Characters
 
         public void PlayAnimation(AnimationType animationType, float waitForAction = 0.5f, Action onComplete = null)
         {
-            _pack.Animator?.PlayAnimation(animationType, waitForAction, onComplete);
+            Pack.Animator?.PlayAnimation(animationType, waitForAction, onComplete);
         }
 
         public void PlayAttackEffect()
@@ -494,10 +347,12 @@ namespace GamePlay.Characters
 
             _currentWeapon.transform.SetParent(weaponHolder, false);
             _currentWeaponRenderers = _currentWeapon.GetComponentsInChildren<Renderer>(true);
+            _currentWeapon.TryGetComponent(out _currentWeaponUnit);
+            if (_currentWeaponUnit == null) _currentWeaponUnit = _currentWeapon.GetComponentInChildren<WeaponUnit>(true);
 
-            if (_currentWeapon.TryGetComponent<WeaponUnit>(out var weaponUnit))
+            if (_currentWeaponUnit != null)
             {
-                weaponUnit.SetDefault();
+                _currentWeaponUnit.SetDefault();
             }
         }
 
@@ -518,10 +373,6 @@ namespace GamePlay.Characters
 
         public void SetWeaponPrefabOverride(GameObject prefab)
         {
-            if (!EnsureWeaponHolder())
-            {
-                return;
-            }
 
             for (int i = weaponHolder.childCount - 1; i >= 0; i--)
             {
@@ -555,17 +406,6 @@ namespace GamePlay.Characters
             {
                 weaponUnit.SetDefault();
             }
-        }
-
-        private bool EnsureWeaponHolder()
-        {
-            if (weaponHolder != null)
-            {
-                return true;
-            }
-
-            weaponHolder = FindChildByNameContains(transform, "Vu_khi");
-            return weaponHolder != null;
         }
 
         private Transform EnsureProjectilePoint()
@@ -645,11 +485,11 @@ namespace GamePlay.Characters
             }
             _isAttackDespawnScheduled = false;
 
-            if ((_activeFlags & CapabilityFlags.Move) != 0) _pack.Mover.Dispose();
-            if ((_activeFlags & CapabilityFlags.Attack) != 0) _pack.Attacker.Dispose();
-            if ((_activeFlags & CapabilityFlags.Jump) != 0) _pack.Jumper.Dispose();
-            if ((_activeFlags & CapabilityFlags.Animator) != 0) _pack.Animator.Dispose();
-            if ((_activeFlags & CapabilityFlags.Heal) != 0) _pack.Healable.Dispose();
+            if ((ActiveFlags & CapabilityFlags.Move) != 0) Pack.Mover.Dispose();
+            if ((ActiveFlags & CapabilityFlags.Attack) != 0) Pack.Attacker.Dispose();
+            if ((ActiveFlags & CapabilityFlags.Jump) != 0) Pack.Jumper.Dispose();
+            if ((ActiveFlags & CapabilityFlags.Animator) != 0) Pack.Animator.Dispose();
+            if ((ActiveFlags & CapabilityFlags.Heal) != 0) Pack.Healable.Dispose();
 
             RegisterEvents(false);
             UnregisterProjectileTarget();
@@ -744,7 +584,7 @@ namespace GamePlay.Characters
         private float ResolveAttackDespawnDelay(float configuredDelay)
         {
             float delay = Mathf.Max(0f, configuredDelay);
-            if (!(_pack.Animator is AnimationComponent animationComponent))
+            if (!(Pack.Animator is AnimationComponent animationComponent))
                 return delay;
 
             float attackClipLength = animationComponent.GetAnimationClipLength(AnimationType.Attack);
@@ -757,14 +597,13 @@ namespace GamePlay.Characters
         // -----------------------------------------------------------------------
         // [FIX] PlayDeathVfx — use SafePoolGet instead of PoolManager.Instance.Get
         // -----------------------------------------------------------------------
+
         private void PlayDeathVfx()
         {
             if (dieVfxPrefab == null)
                 return;
             if (!CanSpawnDeathVfxThisFrame())
                 return;
-
-            CacheMainRendererIfNeeded();
 
             var spawnPos = Transform.position + dieVfxOffset;
             var vfx = SafePoolGet(dieVfxPrefab);
@@ -774,60 +613,12 @@ namespace GamePlay.Characters
             vfx.transform.rotation = Quaternion.identity;
             vfx.SetActive(true);
 
-            if (_mainRenderer != null)
-            {
-                var sync = GetCachedColorSync(vfx);
-                if (sync != null)
-                {
-                    sync.SyncColorFrom(_mainRenderer);
-                }
-                else
-                {
-                    Color c = GetCachedRendererColor(_mainRenderer);
-
-                    var parts = GetCachedParticleSystems(vfx);
-                    if (parts != null)
-                    {
-                        for (int i = 0; i < parts.Length; i++)
-                        {
-                            var p = parts[i];
-                            if (p == null) continue;
-                            var main = p.main;
-                            main.startColor = c;
-                        }
-                    }
-                }
-            }
             var autoDisable = GetOrAddTimedAutoDisable(vfx);
             if (autoDisable == null) return;
             autoDisable.Play(Mathf.Max(0.05f, dieVfxLifetime));
         }
 
-        private static VFX_SyncParticleColor GetCachedColorSync(GameObject vfxObject)
-        {
-            if (vfxObject == null) return null;
 
-            int key = vfxObject.GetInstanceID();
-            if (s_vfxColorSyncCache.TryGetValue(key, out var cached) && cached != null)
-                return cached;
-
-            vfxObject.TryGetComponent(out cached);
-            s_vfxColorSyncCache[key] = cached;
-            return cached;
-        }
-
-        private static ParticleSystem[] GetCachedParticleSystems(GameObject vfxObject)
-        {
-            if (vfxObject == null) return null;
-
-            int key = vfxObject.GetInstanceID();
-            if (s_vfxParticlesCache.TryGetValue(key, out var cached) && cached != null)
-                return cached;
-
-            cached = vfxObject.GetComponentsInChildren<ParticleSystem>(true);
-            s_vfxParticlesCache[key] = cached;
-            return cached;
-        }
 
         private static TimedAutoDisable GetOrAddTimedAutoDisable(GameObject vfxObject)
         {
@@ -881,87 +672,6 @@ namespace GamePlay.Characters
             return null;
         }
 
-        private void CacheMainRendererIfNeeded()
-        {
-            if (_mainRenderer != null)
-                return;
-
-            var renderers = GetComponentsInChildren<Renderer>(true);
-            SkinnedMeshRenderer bestSkinned = null;
-            MeshRenderer bestMesh = null;
-
-            for (int i = 0; i < renderers.Length; i++)
-            {
-                var candidate = renderers[i];
-                if (candidate == null)
-                    continue;
-
-                if (candidate is ParticleSystemRenderer)
-                    continue;
-
-                var candidateTransform = candidate.transform;
-                if (weaponHolder != null && candidateTransform != null && candidateTransform.IsChildOf(weaponHolder))
-                    continue;
-
-                if (bestSkinned == null && candidate is SkinnedMeshRenderer skinned)
-                {
-                    bestSkinned = skinned;
-                    continue;
-                }
-
-                if (bestMesh == null && candidate is MeshRenderer mesh)
-                    bestMesh = mesh;
-            }
-
-            if (bestSkinned != null)
-            {
-                _mainRenderer = bestSkinned;
-                return;
-            }
-
-            if (bestMesh != null)
-            {
-                _mainRenderer = bestMesh;
-                return;
-            }
-
-            for (int i = 0; i < renderers.Length; i++)
-            {
-                var candidate = renderers[i];
-                if (candidate == null || candidate is ParticleSystemRenderer)
-                    continue;
-
-                var candidateTransform = candidate.transform;
-                if (weaponHolder != null && candidateTransform != null && candidateTransform.IsChildOf(weaponHolder))
-                    continue;
-
-                _mainRenderer = candidate;
-                return;
-            }
-        }
-
-        private static Color GetCachedRendererColor(Renderer renderer)
-        {
-            if (renderer == null)
-                return Color.white;
-
-            var material = renderer.sharedMaterial;
-            if (material == null)
-                return Color.white;
-
-            int key = material.GetInstanceID();
-            if (s_materialColorCache.TryGetValue(key, out var cached))
-                return cached;
-
-            Color resolved = Color.white;
-            if (material.HasProperty("_BaseColor"))
-                resolved = material.GetColor("_BaseColor");
-            else if (material.HasProperty("_Color"))
-                resolved = material.color;
-
-            s_materialColorCache[key] = resolved;
-            return resolved;
-        }
 
         private bool CanSpawnDeathVfxThisFrame()
         {
@@ -1013,11 +723,11 @@ namespace GamePlay.Characters
 
         private static bool IsNonEnemyTarget(GamePlay.Entities.EntityType entityType)
         {
-            if (entityType == GamePlay.Entities.EntityType.Enemy ||
-                entityType == GamePlay.Entities.EntityType.EnemyWeapon ||
-                entityType == GamePlay.Entities.EntityType.PlayerWeapon ||
-                entityType == GamePlay.Entities.EntityType.Character ||
-                entityType == GamePlay.Entities.EntityType.Wheel)
+            if (entityType == EntityType.Enemy ||
+                entityType == EntityType.EnemyWeapon ||
+                entityType == EntityType.PlayerWeapon ||
+                entityType == EntityType.Character ||
+                entityType == EntityType.Wheel)
             {
                 return false;
             }

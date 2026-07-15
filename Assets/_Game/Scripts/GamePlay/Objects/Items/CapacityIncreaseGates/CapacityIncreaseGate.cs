@@ -57,9 +57,9 @@ namespace GamePlay.Items
             Data.Type = StatType.Character;
 
             // [FIX] Auto-set EntityType for Gate
-            if (_entityType == GamePlay.Entities.EntityType.None)
+            if (_entityType == Entities.EntityType.None)
             {
-                _entityType = GamePlay.Entities.EntityType.CapacityGate;
+                _entityType = Entities.EntityType.CapacityGate;
             }
         }
 
@@ -162,16 +162,13 @@ namespace GamePlay.Items
 
         private void ApplyDepthToTexts()
         {
-            StartCoroutine(FixTextDepthDelayed());
+            FixTextDepthImmediate();
         }
 
-        private IEnumerator FixTextDepthDelayed()
+        private void FixTextDepthImmediate()
         {
-            // [FIX] Wait for TMP/Luna initialization to finish
-            yield return null;
-
             var texts = GetComponentsInChildren<TMPro.TMP_Text>(true);
-            if (texts == null || texts.Length == 0) yield break;
+            if (texts == null || texts.Length == 0) return;
 
             MaterialPropertyBlock mbp = new MaterialPropertyBlock();
 
@@ -180,22 +177,16 @@ namespace GamePlay.Items
                 if (t == null) continue;
 
                 t.isOverlay = false;
-
-                // Force update to ensure renderer is live
                 t.ForceMeshUpdate();
 
                 var renderer = t.GetComponent<Renderer>();
                 if (renderer != null)
                 {
-                    // 1. Force ZTest via Property Block
                     renderer.GetPropertyBlock(mbp);
                     mbp.SetInt("_ZTest", (int)UnityEngine.Rendering.CompareFunction.LessEqual);
                     renderer.SetPropertyBlock(mbp);
-
-                    // 2. Reset Sorting Order
                     renderer.sortingOrder = 0;
 
-                    // Avoid material instancing via renderer.material (memory growth on repeated init).
                     var shared = renderer.sharedMaterial;
                     if (shared != null && shared.renderQueue != 3000)
                     {
@@ -272,7 +263,7 @@ namespace GamePlay.Items
             if (selected == null)
             {
                 // Phase 3: tip RootAnimTrans 90° then apply config
-                yield return StartCoroutine(Phase3());
+                yield return Phase3();
                 EndOfPhase();
                 yield break;
             }
@@ -287,7 +278,7 @@ namespace GamePlay.Items
             }
 
             // Phase 2: follow player Z + drain gold (logic first, do not update upgrade UI yet)
-            yield return StartCoroutine(Phase2(selected, distanceOffset));
+            yield return Phase2(selected, distanceOffset);
 
             if (_upgradeResolutionBuffer.Count > 0)
             {
@@ -325,7 +316,7 @@ namespace GamePlay.Items
                     if (result.Element.ElementData != null && result.Element.ElementData.BuffDef != null)
                     {
                         GameplayManager.Instance.ApplySwordSkillBuff(result.Element.ElementData.BuffDef);
-                        WeaponCardSystem.Instance?.PlayCustomCollectAnimation(
+                        BuffCardSystem.Instance?.PlayCustomCollectAnimation(
                             result.Element.ElementData.BuffDef.VisualPrefab,
                             result.Element.ElementData,
                             result.Element.LevelCard,
@@ -335,7 +326,7 @@ namespace GamePlay.Items
                     }
                     else
                     {
-                        GamePlay.CardSystem.WeaponCardSystem.Instance?.PlayCollectAnimation(
+                        BuffCardSystem.Instance?.PlayCollectAnimation(
                             result.Element.ElementData,
                             result.Element.LevelCard,
                             result.Element.transform,
@@ -352,7 +343,7 @@ namespace GamePlay.Items
             }
 
             // Phase 3: tip RootAnimTrans 90° then apply config
-            yield return StartCoroutine(Phase3());
+            yield return Phase3();
             EndOfPhase();
 
             void EndOfPhase()
@@ -405,7 +396,7 @@ namespace GamePlay.Items
                 }
 
                 int goldBefore = GameplayManager.Instance.GetCurrency(CurrencyType.Gold);
-                GameplayManager.Instance.TrySpendCurrency(CurrencyType.Gold, spendPerFrame);
+                GameplayManager.Instance.TrySpendCurrency(CurrencyType.Gold, Mathf.Min(goldBefore, spendPerFrame));
                 int goldAfter = GameplayManager.Instance.GetCurrency(CurrencyType.Gold);
                 int spent = goldBefore - goldAfter;
 
@@ -671,3 +662,4 @@ namespace GamePlay.Items
         }
     }
 }
+
