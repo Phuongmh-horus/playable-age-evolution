@@ -6,6 +6,7 @@ using GamePlay.ComponentSystems;
 using GamePlay.Items;
 using UnityEngine;
 using UnityEngine.Serialization;
+using DG.Tweening;
 
 #if UNITY_EDITOR
 #endif
@@ -75,8 +76,9 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     private int _lastHitFxFrame = -1;
     private readonly StatModifierCapacityData _capacityGainData = new StatModifierCapacityData();
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
 
 
         if (bricksRoot != null)
@@ -365,60 +367,24 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
 
     private void PlayScalePulse()
     {
-        _scaleStage = 1;
-        _scaleTimer = 0f;
-        _baseScale = transform.localScale;
+        transform.DOKill();
+        transform.localScale = _originalScale;
+        Sequence seq = DOTween.Sequence();
+        seq.Append(transform.DOScale(_originalScale * scaleUp, scaleUpDuration).SetEase(Ease.OutQuad));
+        seq.Append(transform.DOScale(_originalScale, scaleDownDuration).SetEase(Ease.InQuad));
+        seq.SetId(this);
     }
 
     private void StopScalePulse()
     {
-        _scaleStage = 0;
-        _scaleTimer = 0f;
-
+        transform.DOKill();
         if (_originalScale != Vector3.zero)
         {
             transform.localScale = _originalScale;
         }
     }
 
-    private void Update()
-    {
-        if (_scaleStage == 0 && _pendingCapacityGain <= 0)
-        {
-            return;
-        }
 
-        if (_scaleStage != 0)
-        {
-            _scaleTimer += Time.deltaTime;
-
-            if (_scaleStage == 1)
-            {
-                float t = Mathf.Clamp01(_scaleTimer / Mathf.Max(0.0001f, scaleUpDuration));
-                transform.localScale = Vector3.Lerp(_baseScale, _originalScale * scaleUp, t);
-                if (t >= 1f)
-                {
-                    _scaleStage = 2;
-                    _scaleTimer = 0f;
-                }
-            }
-            else if (_scaleStage == 2)
-            {
-                float t = Mathf.Clamp01(_scaleTimer / Mathf.Max(0.0001f, scaleDownDuration));
-                transform.localScale = Vector3.Lerp(_originalScale * scaleUp, _originalScale, t);
-                if (t >= 1f)
-                {
-                    transform.localScale = _originalScale;
-                    _scaleStage = 0;
-                    _scaleTimer = 0f;
-                }
-            }
-        }
-
-        // Capacity updates are batched once per frame to reduce heavy UI/event churn on Luna.
-        FlushQueuedCapacityGain();
-        FlushDeliveredEvent();
-    }
 
     private void OnDisable()
     {
@@ -440,15 +406,18 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     {
         int safeGain = Mathf.Max(1, gained);
 
-        // Pillar can be disabled/despawned while spawned bricks are still flying to the capacity bar.
-        // In that case Update() won't run to flush batched gain, so apply immediately to keep UI/gameplay in sync.
         if (!batchCapacityGainPerFrame || !isActiveAndEnabled)
         {
             ApplyCapacityGain(safeGain);
             return;
         }
-
+        
+        bool wasEmpty = _pendingCapacityGain == 0;
         _pendingCapacityGain += safeGain;
+        if (wasEmpty)
+        {
+            DOVirtual.DelayedCall(0.02f, FlushQueuedCapacityGain, false).SetId(this);
+        }
     }
 
     private void FlushQueuedCapacityGain()
@@ -462,10 +431,15 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
 
     private void QueueDeliveredEvent(int gained)
     {
+        bool wasEmpty = _pendingDeliveredEventGain == 0;
         _pendingDeliveredEventGain += Mathf.Max(1, gained);
         if (!isActiveAndEnabled)
         {
             FlushDeliveredEvent();
+        }
+        else if (wasEmpty)
+        {
+            DOVirtual.DelayedCall(0.02f, FlushDeliveredEvent, false).SetId(this);
         }
     }
 
@@ -543,9 +517,9 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     private void EnsureHitTextEffect(bool allowAddRuntime)
     {
         if (hitTextFlyEffect != null) return;
-        hitTextFlyEffect = GetComponentInChildren<HitTextFlyEffect>(true);
-        if (hitTextFlyEffect == null && allowAddRuntime)
-            hitTextFlyEffect = gameObject.AddComponent<HitTextFlyEffect>();
+#if UNITY_EDITOR
+        Debug.LogWarning($"[CapacityIncreasePillar] hitTextFlyEffect missing on {name}. Please assign in Inspector.");
+#endif
     }
 
     private void EnsureDespawnScaleEffect()

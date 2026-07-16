@@ -246,9 +246,11 @@ namespace WeaponCraft
             {
                 var batch = BuildBatch();
 
+                EnsureVisualSystem();
                 if (visualSystem != null && batch.Count > 0)
                 {
                     yield return visualSystem.PlayBatch(batch);
+                    visualSystem.EnsureSyncedWith(items);
                 }
 
                 // Return operations to pool

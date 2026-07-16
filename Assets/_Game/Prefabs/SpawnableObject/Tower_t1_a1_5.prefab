@@ -343,27 +343,22 @@ MonoBehaviour:
   RightOffset: 0
   deathScaleEffect: {fileID: 0}
   _tutElement: {fileID: 0}
-  autoAddHitTextFlyEffectAtRuntime: 1
+  autoAddHitTextFlyEffectAtRuntime: 0
   _hitComponent: {fileID: 4852332088695781464}
   healthComponent: {fileID: 8145146069618088512}
   currentHpText: {fileID: 6589273797468325807}
   maxHpText: {fileID: 0}
   blockDebrisController: {fileID: 7229887573008007063}
   hitTextFlyEffect: {fileID: 4263060515600946823}
-  towerVisualRoot: {fileID: 4738565461119830803}
   destroySfx: 17
   hitByWheelSfx: 12
   nonWheelHitEffectType: 16
-  moneyRoot: {fileID: 6326261627148179680}
   moneyDropImpulse: 1.5
   moneyGroundY: 1
   dropMoneyOnWheelDestroy: 1
   scaleUp: 1.08
   scaleUpDuration: 0.08
   scaleDownDuration: 0.15
-  onTowerDestroyedFallback:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &8145146069618088512
 MonoBehaviour:
   m_ObjectHideFlags: 0

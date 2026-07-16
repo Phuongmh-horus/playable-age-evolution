@@ -8,6 +8,7 @@ using GamePlay.HealthSystems;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using DG.Tweening;
 
 namespace GamePlay.Managers
 {
@@ -59,12 +60,9 @@ namespace GamePlay.Items
         [SerializeField] private float scaleUpDuration = 0.08f;
         [SerializeField] private float scaleDownDuration = 0.15f;
 
-        [Header("Events")]
-        [SerializeField] private UnityEvent onTowerDestroyedFallback;
-
         // ===== Cached data (NO runtime scan) =====
         private readonly List<CurrencyDropItem> _moneyItems = new List<CurrencyDropItem>(32);
-        private readonly List<Rigidbody> _moneyRB = new List<Rigidbody>(32);
+        //private readonly List<Rigidbody> _moneyRB = new List<Rigidbody>(32);
         private readonly List<Collider> _moneyCol = new List<Collider>(32);
         private readonly List<Transform> _towerVisuals = new List<Transform>(32);
         private DropCurrencyEffect _dropCurrencyEffect;
@@ -80,8 +78,11 @@ namespace GamePlay.Items
         private int _hitFxCountThisFrame;
         private int _lastHitFxFrame = -1;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
+            autoAddHitTextFlyEffectAtRuntime = false;
+
             // Entity type
             if (_entityType == Entities.EntityType.None || _entityType == Entities.EntityType.Item)
                 _entityType = Entities.EntityType.FinishTower;
@@ -93,7 +94,7 @@ namespace GamePlay.Items
         private void CacheAll()
         {
             _moneyItems.Clear();
-            _moneyRB.Clear();
+            // _moneyRB.Clear();
             _moneyCol.Clear();
             _towerVisuals.Clear();
 
@@ -109,7 +110,7 @@ namespace GamePlay.Items
                 if (currency != null)
                 {
                     _moneyItems.Add(currency);
-                    _moneyRB.Add(t.GetComponent<Rigidbody>());
+                    // _moneyRB.Add(t.GetComponent<Rigidbody>());
                     _moneyCol.Add(t.GetComponent<Collider>());
                     continue;
                 }
@@ -129,6 +130,7 @@ namespace GamePlay.Items
         public override void Initialize()
         {
             base.Initialize();
+            EnsureCollisionRegistration();
 
             if (healthComponent != null)
             {
@@ -161,6 +163,7 @@ namespace GamePlay.Items
         {
             if (healthComponent != null)
                 healthComponent.OnHealthChanged -= HandleHealthChanged;
+            transform.DOKill();
         }
 
         private void HandleHealthChanged(int current, int max)
@@ -227,7 +230,21 @@ namespace GamePlay.Items
             if (SoundManager.Instance != null && destroySfx != AudioClipName.None)
                 SoundManager.Instance.PlayOneShot(destroySfx);
 
-            onTowerDestroyedFallback?.Invoke();
+        }
+
+        private void EnsureCollisionRegistration()
+        {
+            if (_hitComponent == null) return;
+            _hitComponent.Initialize();
+
+            if (Pack.Hitable != null && !ReferenceEquals(Pack.Hitable, _hitComponent))
+            {
+                CollisionSystem.Unregister(Pack.Hitable);
+            }
+
+            Pack.Hitable = _hitComponent;
+            ActiveFlags |= CapabilityFlags.Hit;
+            CollisionSystem.Register(_hitComponent, transform);
         }
 
         private void DropMoneyItems()
@@ -243,18 +260,20 @@ namespace GamePlay.Items
                 t.SetParent(null, true);
                 t.gameObject.SetActive(true);
 
-                var rb = _moneyRB[i];
-                if (rb != null)
-                {
-                    rb.velocity = Vector3.zero;
-                    rb.isKinematic = true;
-                }
+                // var rb = _moneyRB[i];
+                // if (rb != null)
+                // {
+                //     rb.velocity = Vector3.zero;
+                //     rb.isKinematic = true;
+                // }
 
                 var col = _moneyCol[i];
                 if (col != null)
                     col.enabled = false;
 
                 currency.Initialize();
+                currency.SetAutoClaimOnGround(true);
+                currency.SetClaimType(CurrencyType.Cash);
                 currency.SetGroundY(moneyGroundY);
 
                 Vector3 dir = (t.position - transform.position).normalized;
@@ -281,41 +300,14 @@ namespace GamePlay.Items
         private void PlayScalePulse()
         {
             if (!isActiveAndEnabled) return;
-            _scaleTimer = 0f;
-            _isScalingUp = true;
-            enabled = true; // bật Update
+
+            DOTween.Kill(transform);
+            transform.localScale = _originalScale;
+            Sequence seq = DOTween.Sequence();
+            seq.Append(transform.DOScale(_originalScale * scaleUp, scaleUpDuration).SetEase(Ease.OutQuad));
+            seq.Append(transform.DOScale(_originalScale, scaleDownDuration).SetEase(Ease.InQuad));
+            seq.SetId(transform);
         }
 
-        private void Update()
-        {
-            if (_scaleTimer < 0f) return;
-
-            _toScale = _originalScale * scaleUp;
-            _scaleTimer += Time.deltaTime;
-
-            if (_isScalingUp)
-            {
-                float k = _scaleTimer / scaleUpDuration;
-                transform.localScale = Vector3.Lerp(_originalScale, _toScale, k);
-
-                if (_scaleTimer >= scaleUpDuration)
-                {
-                    _isScalingUp = false;
-                    _scaleTimer = 0f;
-                }
-            }
-            else
-            {
-                float k = _scaleTimer / scaleDownDuration;
-                transform.localScale = Vector3.Lerp(_toScale, _originalScale, k);
-
-                if (_scaleTimer >= scaleDownDuration)
-                {
-                    _scaleTimer = -1f;
-                    transform.localScale = _originalScale;
-                    enabled = false; //  tắt Update
-                }
-            }
-        }
     }
 }

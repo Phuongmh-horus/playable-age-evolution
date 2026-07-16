@@ -74,7 +74,47 @@ namespace WeaponCraft
         private readonly List<Vector3> _targetPositionsBuffer = new List<Vector3>();
         private readonly List<PendingAddEntry> _orderedAddsBuffer = new List<PendingAddEntry>();
         private readonly List<VisualEntry> _existingEntriesBuffer = new List<VisualEntry>();
-        private readonly List<VisualEntry> _foundEntriesBuffer = new List<VisualEntry>();
+                private readonly List<VisualEntry> _foundEntriesBuffer = new List<VisualEntry>();
+
+        // --- Local Pool for Luna WebGL compatibility ---
+        private Queue<GameObject>[] _weaponPools;
+        
+        private void EnsurePools()
+        {
+            if (_weaponPools == null)
+            {
+                _weaponPools = new Queue<GameObject>[32]; // Max tier
+                for (int i = 0; i < _weaponPools.Length; i++)
+                {
+                    _weaponPools[i] = new Queue<GameObject>();
+                }
+            }
+        }
+
+        private GameObject SpawnWeapon(int tier, GameObject prefab, Transform parent)
+        {
+            EnsurePools();
+            int safeTier = Mathf.Clamp(tier, 1, 31);
+            if (_weaponPools[safeTier].Count > 0)
+            {
+                var go = _weaponPools[safeTier].Dequeue();
+                if (go == null) return SpawnWeapon(tier, prefab, parent);
+                go.transform.SetParent(parent, false);
+                return go;
+            }
+            if (prefab == null) return null;
+            return Instantiate(prefab, parent);
+        }
+
+        private void DespawnWeapon(int tier, GameObject instance)
+        {
+            if (instance == null) return;
+            EnsurePools();
+            int safeTier = Mathf.Clamp(tier, 1, 31);
+            instance.SetActive(false);
+            _weaponPools[safeTier].Enqueue(instance);
+        }
+
         private Camera _mainCamera;
 
         private struct OperationTargetIndexComparer : IComparer<WeaponCraftOperation>
@@ -137,14 +177,14 @@ namespace WeaponCraft
         public void SyncVisuals(List<WeaponItem> currentItems)
         {
             if (currentItems == null) return;
-            
+
             // Clear existing
             for (int i = 0; i < entries.Count; i++)
             {
                 var entry = entries[i];
                 if (entry.Instance != null)
                 {
-                    PoolSystem.Despawn(entry.Instance.transform);
+                    DespawnWeapon(entry.Item.Tier, entry.Instance);
                 }
                 entry.Release();
             }
@@ -158,6 +198,28 @@ namespace WeaponCraft
             }
         }
 
+        public void EnsureSyncedWith(List<WeaponItem> currentItems)
+        {
+            if (currentItems == null) return;
+
+            if (entries.Count != currentItems.Count)
+            {
+                SyncVisuals(currentItems);
+                return;
+            }
+
+            for (int i = 0; i < currentItems.Count; i++)
+            {
+                var entry = entries[i];
+                var item = currentItems[i];
+                if (entry == null || entry.Item != item || entry.Instance == null)
+                {
+                    SyncVisuals(currentItems);
+                    return;
+                }
+            }
+        }
+
         public void PrewarmWeapons(int maxTierToPrewarm = -1)
         {
             if (config == null || config.TierVisuals == null) return;
@@ -165,15 +227,21 @@ namespace WeaponCraft
             int maxTier = maxTierToPrewarm > 0 ? maxTierToPrewarm : config.MaxTier;
             int countToPrewarm = Mathf.Min(maxTier, config.TierVisuals.Count);
 
+            EnsureRoot();
+            EnsurePools();
+
             for (int i = 0; i < countToPrewarm; i++)
             {
-                var prefab = ResolvePrefab(config.TierVisuals[i].Tier);
+                var prefab = ResolvePrefab(i + 1);
                 if (prefab != null)
                 {
                     int count = i == 0 ? 128 : (i == 1 ? 128 : (i == 2 ? 64 : 32));
+                    int safeTier = Mathf.Clamp(i + 1, 1, 31);
                     for (int j = 0; j < count; j++)
                     {
-                        PoolSystem.Prewarm(prefab.transform, 1);
+                        var instance = Instantiate(prefab.gameObject, itemRoot);
+                        instance.SetActive(false);
+                        _weaponPools[safeTier].Enqueue(instance);
                     }
                 }
             }
@@ -195,6 +263,7 @@ namespace WeaponCraft
             _pendingAddsBuffer.Clear();
             for (int i = 0; i < operations.Count; i++)
             {
+                if (this == null) yield break;
                 var operation = operations[i];
                 if (operation == null) continue;
                 if ((int)operation.Type == (int)WeaponCraftOperationType.AddItem)
@@ -226,6 +295,7 @@ namespace WeaponCraft
             _orderedOperationsBuffer.Clear();
             for (int i = 0; i < operations.Count; i++)
             {
+                if (this == null) yield break;
                 var operation = operations[i];
                 if (operation == null || operation.Item == null) continue;
                 _orderedOperationsBuffer.Add(operation);
@@ -239,6 +309,7 @@ namespace WeaponCraft
             for (int i = 0; i < _orderedOperationsBuffer.Count; i++)
             {
                 var operation = _orderedOperationsBuffer[i];
+                if (this == null) yield break;
                 var targetIndex = Mathf.Max(0, operation.TargetIndex);
                 var slot = GetSlotTransform(targetIndex);
                 var startLocalPosition = ConvertWorldToLocalPosition(slot != null ? slot : itemRoot, operation.FlyFromPosition);
@@ -357,6 +428,7 @@ namespace WeaponCraft
                 Vector3 targetPosition = GetSlotLocalPosition(resultIndex);
                 for (int i = 0; i < sourceEntries.Count; i++) PrepareEntryForMove(sourceEntries[i]);
                 yield return AnimateEntries(sourceEntries, targetPosition, GetMergeMoveDuration());
+                if (this == null) yield break;
 
                 float delay = GetMergeSpawnDelay();
                 if (delay > 0f)
@@ -391,8 +463,7 @@ namespace WeaponCraft
             GameObject instance;
             if (prefab != null)
             {
-                Debug.Log($"[WeaponCraftVisualSystem] CreateEntry: Tier={item.Tier}, Prefab={prefab.name}");
-                instance = prefab.gameObject.Spawn(actualParent);
+                instance = SpawnWeapon(item.Tier, prefab.gameObject, actualParent);
             }
             else
             {
@@ -531,8 +602,10 @@ namespace WeaponCraft
 
             if (entry.Instance != null)
             {
-                PoolSystem.Despawn(entry.Instance.transform);
+                DespawnWeapon(entry.Item.Tier, entry.Instance);
             }
+
+            entry.Release();
         }
 
 
@@ -694,7 +767,6 @@ namespace WeaponCraft
             }
 
             var prefab = config.GetPrefabForTier(tier);
-            Debug.Log($"[WeaponCraftVisualSystem] ResolvePrefab: Requested Tier={tier}, Found Prefab={(prefab != null ? prefab.name : "NULL")}");
             return prefab;
         }
 
@@ -747,7 +819,7 @@ namespace WeaponCraft
                 var entry = entries[i];
                 if (entry.Instance != null)
                 {
-                    PoolSystem.Despawn(entry.Instance.transform);
+                    DespawnWeapon(entry.Item.Tier, entry.Instance);
                 }
                 entry.Release();
             }

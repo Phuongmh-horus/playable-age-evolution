@@ -35,6 +35,13 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     [SerializeField] private bool autoGenerateMapInEditor = true;
     [SerializeField] private bool autoGenerateContentInEditor = false;
     [SerializeField] private bool regenerateOnEraChangeOnly = true;
+    [SerializeField] private bool usePrebakedMapInPlayMode = true;
+    [SerializeField] private bool usePrebakedContentInPlayMode = true;
+    private EraDataSO _lastEraEditor;
+    private ContentDataSO _lastContentEditor;
+    private ContentDataSO _lastTowerZoneContentEditor;
+    private bool _isGeneratingEditor;
+    private bool _generateQueued;
 
 #endif
     [SerializeField] private bool disableEndGameCameraSwitch = true;
@@ -64,8 +71,8 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     public GamePlayVariable gamePlayVariable;
 
     [Header("Startup Performance")]
-    [SerializeField] private int initItemsPerFrame = 12;
-    [SerializeField] private int spawnItemsPerFrame = 20;
+    [SerializeField] private int initItemsPerFrame = 5; // Reduced to prevent lag spikes
+    [SerializeField] private int spawnItemsPerFrame = 10;
 
     [Header("Startup Flow")]
     [SerializeField] private bool waitForTapBeforeGameplay = true;
@@ -101,6 +108,59 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         return val;
     }
 
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        if (Application.isPlaying) return;
+        if (_isGeneratingEditor) return;
+        if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) return;
+
+        bool eraChanged = playableEra != _lastEraEditor;
+        bool contentChanged = playableContent != _lastContentEditor;
+        bool towerContentChanged = playableTowerZoneContent != _lastTowerZoneContentEditor;
+
+        if (regenerateOnEraChangeOnly && !eraChanged && !contentChanged && !towerContentChanged) return;
+
+        // Defer generation to avoid DestroyImmediate during OnValidate.
+        if (!_generateQueued)
+        {
+            _generateQueued = true;
+            UnityEditor.EditorApplication.delayCall += GenerateInEditor;
+        }
+    }
+#endif
+
+#if UNITY_EDITOR
+    private void GenerateInEditor()
+    {
+        _generateQueued = false;
+        if (Application.isPlaying) return;
+        if (_isGeneratingEditor) return;
+
+        try
+        {
+            _isGeneratingEditor = true;
+
+            if (autoGenerateMapInEditor && playableEra != null && playableEra.MapData != null && mapGenerator != null)
+            {
+                mapGenerator.GenerateMap(playableEra.MapData);
+            }
+
+            if (autoGenerateContentInEditor && playableContent != null && contentGenerator != null)
+            {
+                contentGenerator.GenerateContentData(playableContent, playableTowerZoneContent);
+            }
+
+        }
+        finally
+        {
+            _isGeneratingEditor = false;
+            _lastEraEditor = playableEra;
+            _lastContentEditor = playableContent;
+            _lastTowerZoneContentEditor = playableTowerZoneContent;
+        }
+    }
+#endif
 
     private void Update()
     {
@@ -208,10 +268,35 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
         if (contentGenerator != null)
         {
-            if (contentGenerator.HasPrebakedContent())
-                contentGenerator.UsePrebakedContent(initializeItems: false);
+#if UNITY_EDITOR
+            if (Application.isEditor && !Application.isPlaying && autoGenerateContentInEditor)
+            {
+                yield return StartCoroutine(contentGenerator.GenerateContentDataAsync(
+                    playableContent,
+                    playableTowerZoneContent,
+                    initializeItems: false,
+                    customBatchSize: Mathf.Max(1, spawnItemsPerFrame)
+                ));
+            }
             else
-                yield return StartCoroutine(contentGenerator.GenerateContentDataAsync(playableContent, playableTowerZoneContent, initializeItems: false, customBatchSize: Mathf.Max(1, spawnItemsPerFrame)));
+            {
+#endif
+                if (contentGenerator.HasPrebakedContent())
+                {
+                    contentGenerator.UsePrebakedContent(initializeItems: false);
+                }
+                else
+                {
+                    yield return StartCoroutine(contentGenerator.GenerateContentDataAsync(
+                        playableContent,
+                        playableTowerZoneContent,
+                        initializeItems: false,
+                        customBatchSize: Mathf.Max(1, spawnItemsPerFrame)
+                    ));
+                }
+#if UNITY_EDITOR
+            }
+#endif
         }
 
         // 3. Spawn Army or Turnable
@@ -219,7 +304,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         Vector3 targetPos = playerSpawnRect != null ? playerSpawnRect.position + Vector3.forward * TurnableSpawnOffset : Vector3.zero;
         Vector3 startPos = playerSpawnRect != null ? playerSpawnRect.position + Vector3.forward * 1f : Vector3.zero;
 
-        List<GamePlay.Crushers.CardSpawnRequestData> seedCards = null;
+        List<CardSpawnRequestData> seedCards = null;
 
         if (IsArmyMode)
         {
@@ -263,14 +348,13 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         {
             if (prefab != null)
             {
-                PoolSystem.Prewarm(prefab.transform, 5);
-                yield return null;
+                yield return PoolSystem.PrewarmAsync(prefab.transform, 5, Mathf.Max(1, spawnItemsPerFrame));
             }
         }
 
         if (IsArmyMode && ActiveArmy != null && seedCards != null)
         {
-            ActiveArmy.PrewarmArmyPrefabs(seedCards);
+            yield return StartCoroutine(ActiveArmy.PrewarmArmyPrefabsAsync(seedCards, Mathf.Max(1, spawnItemsPerFrame)));
         }
 
         if (GamePlay.CardSystem.BuffCardSystem.Instance != null)
@@ -285,7 +369,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
         ActiveArmy.SetIntroRun(); // Set run animation
 
-        float speed = 12f; // Adjust movement speed
+        float speed = 15f; // Adjust movement speed
         while (Vector3.Distance(ActiveArmy.transform.position, targetPos) > 0.05f)
         {
             ActiveArmy.transform.position = Vector3.MoveTowards(ActiveArmy.transform.position, targetPos, speed * Time.deltaTime);
@@ -678,7 +762,10 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
         // Spawn a fresh player at the start position for this mode.
         if (playableEra != null)
+        {
+            if (ActiveArmy != null) ActiveArmy.ClearUnits(true);
             SpawnPlayerArmy(playableEra);
+        }
 
         _endGameRoutine = null;
     }
@@ -740,7 +827,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     public void ChangeStatModifierData<TData>(TData statModifierData) where TData : StatModifierData
     {
         if (statModifierData == null) return;
-        if (statModifierData.Type is StatType.None || statModifierData.Armor > 0) return;
+        if (statModifierData.Type == StatType.None || statModifierData.Armor > 0) return;
 
         MarkPrimaryBuffAppliedIfNeeded(statModifierData);
 
@@ -770,15 +857,14 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
             case StatType.Damage:
                 {
-                    if (statModifierData is not CapacityIncreaseGateData gateDamageData)
-                    {
+                    CapacityIncreaseGateData gateDamageData = statModifierData as CapacityIncreaseGateData;
+
+                    if (gateDamageData == null)
                         break;
-                    }
+
                     int damageValue = Mathf.Max(0, gateDamageData.Value);
                     if (damageValue <= 0)
-                    {
                         break;
-                    }
 
                     if (ActiveArmy != null)
                     {
@@ -789,9 +875,13 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
             case StatType.Character:
                 {
-                    if (statModifierData is CapacityIncreaseGateData gateData)
+                    CapacityIncreaseGateData gateData = statModifierData as CapacityIncreaseGateData;
+
+                    if (gateData != null)
                     {
-                        if (gateData.ElementDataList != null && gateData.ElementDataList.Count > 0 && gateData.UpgradeSteps > 0)
+                        if (gateData.ElementDataList != null &&
+                            gateData.ElementDataList.Count > 0 &&
+                            gateData.UpgradeSteps > 0)
                         {
                             AddCharacterCardsFromGate(gateData, CardSpawnEffectType.Drop);
                         }
@@ -800,10 +890,9 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
                             Debug.LogWarning("[GameplayManager] Character upgrade gate resolved with no valid upgrade step.");
                         }
                     }
-
                     else
                     {
-                        Debug.LogWarning($"[GameplayManager] Unknown StatModifierData type for Character: {statModifierData.GetType().Name}");
+                        Debug.LogWarning("[GameplayManager] Unknown StatModifierData type for Character: " + statModifierData.GetType().Name);
                     }
                     break;
                 }
@@ -811,34 +900,37 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             case StatType.CharacterLevel:
                 {
                     int levelBonus = ResolveUpgradeSteps(statModifierData);
-                    if (levelBonus > 0)
+
+                    if (levelBonus > 0 && ActiveArmy != null)
                     {
-                        ActiveArmy?.UpgradeAllUnitsToLevel(levelBonus);
+                        ActiveArmy.UpgradeAllUnitsToLevel(levelBonus);
                     }
 
                     break;
                 }
 
             case StatType.MoveSpeed:
-                gamePlayVariable.ChangeMoveSpeedVariable(statModifierData.Value);
-                break;
+                {
+                    gamePlayVariable.ChangeMoveSpeedVariable(statModifierData.Value);
+                    break;
+                }
 
             case StatType.EvolutionPoint:
-                gamePlayVariable.ChangeEvolutionPointVariable(statModifierData.Value);
-                break;
+                {
+                    gamePlayVariable.ChangeEvolutionPointVariable(statModifierData.Value);
+                    break;
+                }
 
             case StatType.ExplosionShot:
                 {
-                    if (statModifierData is not CapacityIncreaseGateData explosionData)
-                    {
+                    CapacityIncreaseGateData explosionData = statModifierData as CapacityIncreaseGateData;
+
+                    if (explosionData == null)
                         break;
-                    }
 
                     int configuredPercent = Mathf.Max(0, explosionData.Value);
                     if (configuredPercent <= 0)
-                    {
                         break;
-                    }
 
                     _isExplosionShotUnlocked = true;
                     _explosionShotDamagePercent = Mathf.Max(_explosionShotDamagePercent, configuredPercent);
@@ -846,7 +938,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
                 }
         }
     }
-
     public bool CanOfferExplosionShotThisRun()
     {
         return !_hasOfferedExplosionShotThisRun;

@@ -78,6 +78,7 @@ GameObject:
   - component: {fileID: 7309658712502581834}
   - component: {fileID: 6269225836784746350}
   - component: {fileID: 9026976409138068484}
+  - component: {fileID: 1085602945083619314}
   m_Layer: 0
   m_Name: CHARACTER_t2_a3
   m_TagString: Untagged
@@ -183,7 +184,7 @@ MonoBehaviour:
   weaponHolder: {fileID: 3968738927765770549}
   projectilePoint: {fileID: 4885795292978896481}
   bodyscalable: {fileID: 1774609010017332696}
-  effectComponent: {fileID: 0}
+  effectComponent: {fileID: 1085602945083619314}
   attackSfx: 1
   maxAttackSfxPerFrame: 6
   playAttackVfxOnObstacleHit: 0
@@ -214,13 +215,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91f10e903d7445fdb9cd35cf919687a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CacheTransform: {fileID: 0}
+  CacheTransform: {fileID: 4839683856078174234}
   poolEntity: {fileID: 6269225836784746350}
   shapeType: 1
   colliderSize: {x: 1, y: 3, z: 1}
   isActive: 1
   isCustomCaster: 0
   hitTransform: {fileID: 0}
+--- !u!114 &1085602945083619314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8945795331178423522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d25183edf72403999233d1b63044158, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CacheTransform: {fileID: 4839683856078174234}
+  poolEntity: {fileID: 6269225836784746350}
+  effects:
+  - Type: 14
+    VfxPrefab: {fileID: 6069244634948046370, guid: ac7538e53b41618498c868ccb1d1f210, type: 3}
+    ParentToTarget: 1
+    SfxClip: {fileID: 8300000, guid: 16f84bf77323c5f46bebc99242292f42, type: 3}
+    LoopSfx: 0
+    SfxVolume: 0.8
+    WaitForAction: 0
+  audioSource: {fileID: 0}
+  warnIfNoAudioRouteInEditor: 0
 --- !u!1001 &5444489758820020251
 PrefabInstance:
   m_ObjectHideFlags: 0

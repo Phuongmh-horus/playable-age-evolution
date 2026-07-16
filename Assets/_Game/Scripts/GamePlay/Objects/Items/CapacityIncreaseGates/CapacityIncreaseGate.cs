@@ -5,6 +5,7 @@ using GamePlay.CardSystem;
 using GamePlay.Characters;
 using GamePlay.ComponentSystems;
 using GamePlay.Effects;
+using DG.Tweening;
 using UnityEngine;
 
 namespace GamePlay.Items
@@ -115,11 +116,9 @@ namespace GamePlay.Items
 
             if (increaseElements.Count == 0)
             {
-                var childElements = GetComponentsInChildren<IncreaseElement>(true);
-                if (childElements != null && childElements.Length > 0)
-                {
-                    increaseElements.AddRange(childElements);
-                }
+#if UNITY_EDITOR
+                Debug.LogWarning($"[CapacityIncreaseGate] increaseElements is empty on {name}. Please assign in Inspector to avoid runtime search!");
+#endif
             }
 
             if (Data == null)
@@ -503,16 +502,9 @@ namespace GamePlay.Items
 
             Quaternion from = rootAnimTrans.localRotation;
             Quaternion to = from * Quaternion.Euler(91f, 0f, 0f);
-            float elapsed = 0f;
+            
+            yield return rootAnimTrans.DOLocalRotateQuaternion(to, phase3Duration).SetEase(Ease.Linear).WaitForCompletion();
 
-            while (elapsed < phase3Duration)
-            {
-                elapsed += Time.deltaTime;
-                rootAnimTrans.localRotation = Quaternion.Lerp(from, to, elapsed / phase3Duration);
-                yield return null;
-            }
-
-            rootAnimTrans.localRotation = to;
             SoundManager.Instance?.PlayOneShot(AudioClipName.SFX_Ingame_Hero_Upgrade);
         }
 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using GamePlay.AnimationSystems;
 using GamePlay.Characters;
@@ -117,6 +118,7 @@ namespace PlayerArmy
 
         private readonly Dictionary<string, int> _samuraiAttackCounters = new Dictionary<string, int>();
         private float _lastSwordSkillIncrementTime = -1f;
+        private readonly List<GameObject> _prewarmPrefabBuffer = new List<GameObject>(16);
 
         public IReadOnlyList<CharacterUnit> Units => characterUnits;
         public PlayerArmyEffectSystem EffectSystem => effectSystem;
@@ -141,12 +143,6 @@ namespace PlayerArmy
                                          1 << (int)EntityType.FinishTower |
                                          1 << (int)EntityType.GateNewEra;
 
-        private void Awake()
-        {
-            ResolveDependencies();
-            CacheDefaultState();
-            ResetRuntimeSpawnState();
-        }
 
         private bool _isInitialized = false;
 
@@ -188,47 +184,84 @@ namespace PlayerArmy
                 totalAmount += req.Amount;
             }
 
-            List<GameObject> prefabsToPrewarm = new List<GameObject>();
+            BuildArmyPrewarmPrefabList(list, _prewarmPrefabBuffer);
+            if (_prewarmPrefabBuffer.Count == 0) return;
 
-            foreach (var entry in list.Characters)
+            for (int i = 0; i < _prewarmPrefabBuffer.Count; i++)
             {
-                if (entry != null && entry.CharacterPrefab != null)
-                {
-                    prefabsToPrewarm.Add(entry.CharacterPrefab.gameObject);
-
-                    if (entry.WeaponPrefab != null)
-                    {
-                        prefabsToPrewarm.Add(entry.WeaponPrefab);
-                    }
-                }
-            }
-
-            if (weaponProjectilePrefab != null)
-            {
-                prefabsToPrewarm.Add(weaponProjectilePrefab.gameObject);
-            }
-
-            if (prefabsToPrewarm.Count == 0) return;
-
-            foreach (var prefab in prefabsToPrewarm)
-            {
-                int count = (weaponProjectilePrefab != null && prefab == weaponProjectilePrefab.gameObject) ? totalAmount : maxActiveSpawnedUnits;
+                var prefab = _prewarmPrefabBuffer[i];
+                int count = ResolveArmyPrewarmCount(prefab, totalAmount);
                 var poolable = prefab.GetComponent<IPoolable>();
                 if (poolable != null && poolable is Component comp)
                 {
-                    for (int i = 0; i < count; i++)
-                    {
-                        PoolSystem.Prewarm(comp, 1);
-                    }
+                    PoolSystem.Prewarm(comp, count);
                 }
                 else
                 {
-                    for (int i = 0; i < count; i++)
-                    {
-                        PoolSystem.Prewarm(prefab.transform, 1);
-                    }
+                    PoolSystem.Prewarm(prefab.transform, count);
                 }
             }
+        }
+
+        public IEnumerator PrewarmArmyPrefabsAsync(List<CardSpawnRequestData> requests, int maxPerFrame)
+        {
+            if (requests == null || requests.Count == 0) yield break;
+
+            var list = ResolveCharacterList();
+            if (list == null || list.Characters == null) yield break;
+
+            int totalAmount = 0;
+            for (int i = 0; i < requests.Count; i++)
+            {
+                totalAmount += requests[i].Amount;
+            }
+
+            BuildArmyPrewarmPrefabList(list, _prewarmPrefabBuffer);
+
+            int batchSize = Mathf.Max(1, maxPerFrame);
+            for (int i = 0; i < _prewarmPrefabBuffer.Count; i++)
+            {
+                var prefab = _prewarmPrefabBuffer[i];
+                if (prefab == null) continue;
+
+                int count = ResolveArmyPrewarmCount(prefab, totalAmount);
+                var poolable = prefab.GetComponent<IPoolable>();
+                if (poolable is Component comp)
+                {
+                    yield return PoolSystem.PrewarmAsync(comp, count, batchSize);
+                }
+                else
+                {
+                    yield return PoolSystem.PrewarmAsync(prefab.transform, count, batchSize);
+                }
+            }
+        }
+
+        private void BuildArmyPrewarmPrefabList(CharacterListDataSO list, List<GameObject> buffer)
+        {
+            buffer.Clear();
+            if (list == null || list.Characters == null) return;
+
+            for (int i = 0; i < list.Characters.Count; i++)
+            {
+                var entry = list.Characters[i];
+                if (entry == null || entry.CharacterPrefab == null) continue;
+
+                buffer.Add(entry.CharacterPrefab.gameObject);
+
+                if (entry.WeaponPrefab != null)
+                    buffer.Add(entry.WeaponPrefab);
+            }
+
+            if (weaponProjectilePrefab != null)
+                buffer.Add(weaponProjectilePrefab.gameObject);
+        }
+
+        private int ResolveArmyPrewarmCount(GameObject prefab, int totalAmount)
+        {
+            return weaponProjectilePrefab != null && prefab == weaponProjectilePrefab.gameObject
+                ? totalAmount
+                : maxActiveSpawnedUnits;
         }
 
         private void OnDestroy()
@@ -1219,9 +1252,9 @@ namespace PlayerArmy
                 }
 
                 Vector3 tPos = targetTr.position;
-                float distX = Mathf.Abs(tPos.x - myPos.x);
-                float distZ = Mathf.Abs(tPos.z - myPos.z);
-                if (distX > preCullX || distZ > preCullZ)
+                float distX = tPos.x - myPos.x;
+                float distZ = tPos.z - myPos.z;
+                if (distX < -preCullX || distX > preCullX || distZ < -preCullZ || distZ > preCullZ)
                 {
                     continue;
                 }
@@ -1522,19 +1555,18 @@ namespace PlayerArmy
 
                 Vector3 delta = targetTransform.position - origin;
                 float forwardDistance = Vector3.Dot(delta, forward);
-                if (forwardDistance < 0f || forwardDistance > range)
+                if (forwardDistance < 0f || forwardDistance > range || forwardDistance >= bestForward)
                 {
                     continue;
                 }
 
-                float lateralDistance = Mathf.Abs(Vector3.Dot(delta, right));
-                float targetHalfWidth = Mathf.Max(Mathf.Abs(colData.Size.x), Mathf.Abs(colData.Size.z));
+                float lateralDistance = Vector3.Dot(delta, right);
+                if (lateralDistance < 0) lateralDistance = -lateralDistance; // faster than Mathf.Abs
+
+                float targetHalfWidth = colData.Size.x > colData.Size.z ? colData.Size.x : colData.Size.z;
+                if (targetHalfWidth < 0) targetHalfWidth = -targetHalfWidth; // fallback to abs logic just in case
+
                 if (lateralDistance > halfWidth + targetHalfWidth)
-                {
-                    continue;
-                }
-
-                if (forwardDistance >= bestForward)
                 {
                     continue;
                 }
@@ -1775,7 +1807,20 @@ namespace PlayerArmy
 
                 if (_finishTowerHitIdsThisFrame.Add(towerId))
                 {
-                    towerTarget.OnHit(this);
+                    // Kill the final unit too
+                    if (unitsToKill < hitUnits.Count)
+                    {
+                        hitUnits[unitsToKill].RecycleImmediate(true);
+                    }
+
+                    if (GameplayManager.Instance != null)
+                    {
+                        GameplayManager.Instance.EndGame(true);
+                    }
+                    else
+                    {
+                        towerTarget.OnHit(this);
+                    }
                 }
             }
         }

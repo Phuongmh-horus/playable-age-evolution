@@ -82,7 +82,7 @@
             "externalJSLibraries": [],
             "scriptingDefines": [],
             "msbuildVersion": "17.14",
-            "monoVersion": "9.0.14",
+            "monoVersion": "9.0.18",
             "dotnetVersion": ""
         },
         "assets": {
@@ -749,10 +749,10 @@
             ]
         },
         "scenes": [
-            "Assets/_FrameWork/Scenes/S_GamePlay 1.unity"
+            "Assets/_FrameWork/Scenes/S_GamePlay.unity"
         ],
         "disabledScenes": [
-            "Assets/_FrameWork/Scenes/S_GamePlay.unity"
+            "Assets/_FrameWork/Scenes/S_GamePlay 1.unity"
         ],
         "startupScene": 0,
         "packages": {
@@ -784,7 +784,7 @@
         "forceBase64": true,
         "graphicsConstraint": 24,
         "genericCheck": true,
-        "disableAntiAliasing": false,
+        "disableAntiAliasing": true,
         "forceStableRandomSeed": false,
         "unusedModules": [
             {
@@ -2337,10 +2337,6 @@
                 "excluded": false
             },
             {
-                "name": "GamePlay.Items.SwitchIncreaseGateRewardType",
-                "excluded": false
-            },
-            {
                 "name": "GamePlay.Managers.IGameplayFlow",
                 "excluded": false
             },
@@ -2754,10 +2750,6 @@
             },
             {
                 "name": "System.NotImplemented",
-                "excluded": true
-            },
-            {
-                "name": "System.NotImplementedException",
                 "excluded": true
             },
             {
@@ -8853,10 +8845,6 @@
                 "excluded": true
             },
             {
-                "name": "DG.Tweening.DOVirtual",
-                "excluded": true
-            },
-            {
                 "name": "DG.Tweening.EaseFactory",
                 "excluded": true
             },
@@ -8870,10 +8858,6 @@
             },
             {
                 "name": "DG.Tweening.Plugins.StringPluginExtensions",
-                "excluded": true
-            },
-            {
-                "name": "DG.Tweening.ShortcutExtensions",
                 "excluded": true
             },
             {
@@ -8909,10 +8893,6 @@
                 "excluded": true
             },
             {
-                "name": "DG.Tweening.Plugins.QuaternionPlugin",
-                "excluded": true
-            },
-            {
                 "name": "DG.Tweening.Plugins.RectPlugin",
                 "excluded": true
             },
@@ -8929,27 +8909,11 @@
                 "excluded": true
             },
             {
-                "name": "DG.Tweening.Plugins.Vector2Plugin",
-                "excluded": true
-            },
-            {
                 "name": "DG.Tweening.Plugins.Vector3ArrayPlugin",
                 "excluded": true
             },
             {
-                "name": "DG.Tweening.Plugins.Vector3Plugin",
-                "excluded": true
-            },
-            {
                 "name": "DG.Tweening.Plugins.Vector4Plugin",
-                "excluded": true
-            },
-            {
-                "name": "DG.Tweening.Sequence",
-                "excluded": true
-            },
-            {
-                "name": "DG.Tweening.CustomPlugins.PureQuaternionPlugin",
                 "excluded": true
             },
             {
@@ -8982,7 +8946,7 @@
             },
             {
                 "name": "DG.Tweening.AxisConstraint",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "DG.Tweening.Core.DOTweenAnimationType",
@@ -8998,11 +8962,11 @@
             },
             {
                 "name": "DG.Tweening.Core.Enums.FilterType",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "DG.Tweening.Core.Enums.OperationType",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "DG.Tweening.Core.Enums.SpecialStartupMode",
@@ -9034,7 +8998,7 @@
             },
             {
                 "name": "DG.Tweening.Core.TweenManager.CapacityIncreaseMode",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "DG.Tweening.Core.VisualManagerPreset",
@@ -9082,7 +9046,7 @@
             },
             {
                 "name": "DG.Tweening.RotateMode",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "DG.Tweening.ScrambleMode",
@@ -32024,7 +31988,7 @@
                     },
                     {
                         "name": "debugStoreTargetId#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "debugStoreTargetId#set",
@@ -32072,11 +32036,11 @@
                     },
                     {
                         "name": "To$11",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "To$12",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "To$13",
@@ -32084,7 +32048,7 @@
                     },
                     {
                         "name": "To$9",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "To$8",
@@ -32100,7 +32064,7 @@
                     },
                     {
                         "name": "To",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "To$15",
@@ -32180,7 +32144,7 @@
                     },
                     {
                         "name": "Sequence",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Sequence$1",
@@ -32236,11 +32200,11 @@
                     },
                     {
                         "name": "Kill",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Kill$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "PauseAll",
@@ -32568,19 +32532,19 @@
                 "instanceMethods": [
                     {
                         "name": "getDefaultValue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "init",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Reset",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "getHashCode",
@@ -32592,7 +32556,7 @@
                     },
                     {
                         "name": "$clone",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -32722,15 +32686,15 @@
                 "instanceMethods": [
                     {
                         "name": "getDefaultValue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Reset",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "getHashCode",
@@ -32742,7 +32706,7 @@
                     },
                     {
                         "name": "$clone",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -32832,19 +32796,19 @@
                 "instanceMethods": [
                     {
                         "name": "getDefaultValue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Reset",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "$clone",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -34187,16 +34151,6 @@
                 ]
             },
             {
-                "className": "GamePlay.Items.SwitchIncreaseGateRewardConfig",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
                 "className": "GamePlay.Managers.ConveyorManager.BeltItem",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -34719,23 +34673,11 @@
                         "excluded": false
                     },
                     {
-                        "name": "ButtonImpactThenPulseRoutine",
-                        "excluded": false
-                    },
-                    {
                         "name": "WireCTAButtons",
                         "excluded": false
                     },
                     {
                         "name": "EnsureEventSystem",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TextPulseRoutine",
-                        "excluded": false
-                    },
-                    {
-                        "name": "HandMoveRoutine",
                         "excluded": false
                     },
                     {
@@ -35189,6 +35131,26 @@
                     {
                         "name": "OnDestroy",
                         "excluded": true
+                    },
+                    {
+                        "name": "SyncVisuals",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EnsureSyncedWith",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EnsurePools",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SpawnWeapon",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DespawnWeapon",
+                        "excluded": true
                     }
                 ]
             },
@@ -35399,6 +35361,14 @@
                     {
                         "name": "Despawn",
                         "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BuildCapabilityPack",
+                        "excluded": false
                     }
                 ]
             },
@@ -35497,6 +35467,10 @@
                     {
                         "name": "Transform#get",
                         "excluded": true
+                    },
+                    {
+                        "name": "SetPoolEntity",
+                        "excluded": false
                     }
                 ]
             },
@@ -36645,10 +36619,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "WaitThen",
-                        "excluded": false
-                    },
-                    {
                         "name": "ResolveFallbackStateName",
                         "excluded": false
                     },
@@ -36669,27 +36639,11 @@
                         "excluded": true
                     },
                     {
-                        "name": "GetWaitInstruction",
-                        "excluded": false
-                    },
-                    {
                         "name": "PlayStateIfNeeded",
                         "excluded": false
                     },
                     {
-                        "name": "ResolveAndCacheState",
-                        "excluded": false
-                    },
-                    {
-                        "name": "WarmupRemainingStatesAsync",
-                        "excluded": false
-                    },
-                    {
-                        "name": "WarmupPriorityStatesFully",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EvaluateStateOnce",
+                        "name": "Dispose",
                         "excluded": false
                     }
                 ]
@@ -36700,10 +36654,6 @@
                 "instanceMethods": [
                     {
                         "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetCachedColorSync",
                         "excluded": false
                     },
                     {
@@ -36724,10 +36674,6 @@
                     },
                     {
                         "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "BuildCapabilityPackOnce",
                         "excluded": false
                     },
                     {
@@ -36791,10 +36737,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "EnsureWeaponHolder",
-                        "excluded": false
-                    },
-                    {
                         "name": "EnsureProjectilePoint",
                         "excluded": false
                     },
@@ -36820,10 +36762,6 @@
                     },
                     {
                         "name": "ResolveCharacterList",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CacheMainRendererIfNeeded",
                         "excluded": false
                     },
                     {
@@ -36855,14 +36793,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "IsCapabilityActive",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ValidateCapabilityPackState",
-                        "excluded": false
-                    },
-                    {
                         "name": "PlayAttackEffect",
                         "excluded": false
                     },
@@ -36873,14 +36803,6 @@
                     {
                         "name": "EnsureBodyScalable",
                         "excluded": false
-                    },
-                    {
-                        "name": "GetCachedParticleSystems",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetCachedRendererColor",
-                        "excluded": true
                     },
                     {
                         "name": "IsNonEnemyTarget",
@@ -36908,10 +36830,6 @@
                     },
                     {
                         "name": "ScheduleAttackDespawn",
-                        "excluded": true
-                    },
-                    {
-                        "name": "CoAttackDespawnAfterDelay",
                         "excluded": true
                     },
                     {
@@ -37023,10 +36941,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "TargetMaskPropertyName#get",
-                        "excluded": true
-                    },
-                    {
                         "name": "Position#get",
                         "excluded": false
                     }
@@ -37085,10 +36999,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "WaitThenCallback",
-                        "excluded": true
-                    },
-                    {
                         "name": "SafePoolGet",
                         "excluded": false
                     },
@@ -37102,7 +37012,7 @@
                     },
                     {
                         "name": "PlayParticles",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnDisable",
@@ -37407,14 +37317,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "BuildCapabilityPack",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CacheChildrenRootTransform",
-                        "excluded": true
-                    },
-                    {
                         "name": "Dispose",
                         "excluded": true
                     }
@@ -37468,10 +37370,6 @@
                     },
                     {
                         "name": "TargetMask#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
                         "excluded": false
                     },
                     {
@@ -37572,10 +37470,6 @@
                     },
                     {
                         "name": "UpgradeAllUnitsToLevel",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResolveDependencies",
                         "excluded": false
                     },
                     {
@@ -37747,10 +37641,6 @@
                         "excluded": true
                     },
                     {
-                        "name": "ClearQueuedRequests",
-                        "excluded": true
-                    },
-                    {
                         "name": "TryPerformDirectAttack",
                         "excluded": true
                     },
@@ -37828,6 +37718,26 @@
                     },
                     {
                         "name": "PrewarmArmyPrefabs",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PrewarmArmyPrefabsAsync",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BuildArmyPrewarmPrefabList",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResolveArmyPrewarmCount",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ClearQueuedRequests",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ResolveDependencies",
                         "excluded": false
                     }
                 ]
@@ -37963,10 +37873,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "Awake$1",
-                        "excluded": false
-                    },
-                    {
                         "name": "OnDisable",
                         "excluded": false
                     },
@@ -38003,14 +37909,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "EnsureHealthComponent",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EnsureAnimatorComponent",
-                        "excluded": false
-                    },
-                    {
                         "name": "PlayDeathVfx",
                         "excluded": false
                     },
@@ -38029,6 +37927,10 @@
                     {
                         "name": "MarkHealthOverriddenFromContent",
                         "excluded": true
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": true
                     }
                 ]
             },
@@ -38041,10 +37943,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "Awake$1",
-                        "excluded": false
-                    },
-                    {
                         "name": "Initialize",
                         "excluded": false
                     },
@@ -38054,14 +37952,6 @@
                     },
                     {
                         "name": "OnDisable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResolveFlow",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EnsureCollisionRegistration",
                         "excluded": false
                     },
                     {
@@ -38081,34 +37971,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "HandleWheelCollision",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ApplyColor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ApplyColorToRenderers",
-                        "excluded": false
-                    },
-                    {
-                        "name": "BuildColorRendererCache",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResolveColorPropertyId",
-                        "excluded": false
-                    },
-                    {
-                        "name": "IsMoneyRenderer",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CacheMoneyItems",
-                        "excluded": false
-                    },
-                    {
                         "name": "DropMoneyItems",
                         "excluded": false
                     },
@@ -38121,19 +37983,19 @@
                         "excluded": false
                     },
                     {
-                        "name": "DespawnInterval",
-                        "excluded": false
-                    },
-                    {
                         "name": "PlayNonWheelHitEffect",
                         "excluded": false
                     },
                     {
-                        "name": "CacheTowerVisuals",
+                        "name": "CacheAll",
                         "excluded": false
                     },
                     {
-                        "name": "Update",
+                        "name": "EnsureCollisionRegistration",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
                         "excluded": false
                     }
                 ]
@@ -38144,10 +38006,6 @@
                 "instanceMethods": [
                     {
                         "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake$1",
                         "excluded": false
                     },
                     {
@@ -38165,21 +38023,15 @@
                     {
                         "name": "FallbackEndGame",
                         "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "GamePlay.Items.CapacityIncreaseGateData",
-                "staticMethods": [],
-                "instanceMethods": [
+                    },
                     {
-                        "name": "init",
+                        "name": "Awake",
                         "excluded": false
                     }
                 ]
             },
             {
-                "className": "GamePlay.Items.SwitchIncreaseGateData",
+                "className": "GamePlay.Items.CapacityIncreaseGateData",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
@@ -38279,109 +38131,11 @@
                 ]
             },
             {
-                "className": "GamePlay.Items.SwitchIncreaseGate",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake$1",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Initialize",
-                        "excluded": false
-                    },
-                    {
-                        "name": "HandleHitComplete",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AdjustStatModifierValue",
-                        "excluded": false
-                    },
-                    {
-                        "name": "HandleWheelCollision",
-                        "excluded": false
-                    },
-                    {
-                        "name": "HandleNonWheelCollision",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CanApplyReward",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ApplyReward",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResolveRewardIndex",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResolveRewardIndex$1",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EnsureRewardConfigIntegrity",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EnsureRewardTextIntegrity",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EnsureEffectComponentIntegrity",
-                        "excluded": false
-                    },
-                    {
-                        "name": "InitializeEffectComponents",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResolveEffectComponent",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetActiveHitEffect",
-                        "excluded": false
-                    },
-                    {
-                        "name": "UpdateRewardTexts",
-                        "excluded": false
-                    },
-                    {
-                        "name": "StartCollapseAfterReward",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CoCollapseAndDisable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetPortLabel",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetRewardLabel",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
                 "className": "WeaponCraft.GoldModifierGate",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
                         "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake$1",
                         "excluded": false
                     },
                     {
@@ -38487,6 +38241,10 @@
                     {
                         "name": "DespawnInterval",
                         "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
                     }
                 ]
             },
@@ -38496,10 +38254,6 @@
                 "instanceMethods": [
                     {
                         "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake$1",
                         "excluded": false
                     },
                     {
@@ -38597,6 +38351,26 @@
                     {
                         "name": "DespawnInterval",
                         "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryReadPositiveIntAfterMarker",
+                        "excluded": true
+                    },
+                    {
+                        "name": "TryCraftConfiguredRewards",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResolveBaseRewardAmount",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryResolveRewardFromName",
+                        "excluded": true
                     }
                 ]
             },
@@ -40329,10 +40103,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "Awake$1",
-                        "excluded": false
-                    },
-                    {
                         "name": "Start",
                         "excluded": false
                     },
@@ -40362,10 +40132,6 @@
                     },
                     {
                         "name": "PlayScalePulse",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Update",
                         "excluded": false
                     },
                     {
@@ -40422,6 +40188,10 @@
                     },
                     {
                         "name": "BrickLayerPrefab#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
                         "excluded": false
                     }
                 ]
@@ -40540,7 +40310,7 @@
                     },
                     {
                         "name": "LogWarning",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "LogError",
@@ -40696,15 +40466,15 @@
                     },
                     {
                         "name": "GetSequence",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetUpdateType",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "AddActiveTweenToSequence",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "DespawnAll",
@@ -40752,7 +40522,7 @@
                     },
                     {
                         "name": "FilteredOperation",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Complete",
@@ -40764,11 +40534,11 @@
                     },
                     {
                         "name": "ForceInit",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Goto",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Pause",
@@ -40860,7 +40630,7 @@
                     },
                     {
                         "name": "IncreaseCapacities",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ManageOnRewindCallbackWhenAlreadyRewinded",
@@ -40968,7 +40738,7 @@
                     },
                     {
                         "name": "WaitForCompletion",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "WaitForRewind",
@@ -41066,11 +40836,11 @@
                     },
                     {
                         "name": "SetAutoKill$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetId$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetId$2",
@@ -41090,7 +40860,7 @@
                     },
                     {
                         "name": "SetTarget",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetLoops",
@@ -41098,7 +40868,7 @@
                     },
                     {
                         "name": "SetLoops$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetEase$2",
@@ -41130,7 +40900,7 @@
                     },
                     {
                         "name": "SetUpdate",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetUpdate$1",
@@ -41138,7 +40908,7 @@
                     },
                     {
                         "name": "SetUpdate$2",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetInverted",
@@ -41170,7 +40940,7 @@
                     },
                     {
                         "name": "OnStepComplete",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnComplete",
@@ -41194,7 +40964,7 @@
                     },
                     {
                         "name": "Append",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Prepend",
@@ -41206,11 +40976,11 @@
                     },
                     {
                         "name": "Insert",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "AppendInterval",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "PrependInterval",
@@ -41230,7 +41000,7 @@
                     },
                     {
                         "name": "ValidateAddToSequence",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "From",
@@ -41436,7 +41206,7 @@
                     },
                     {
                         "name": "WaitForCompletion",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "WaitForRewind",
@@ -41719,10 +41489,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "Awake$1",
-                        "excluded": false
-                    },
-                    {
                         "name": "Initialize",
                         "excluded": false
                     },
@@ -41743,7 +41509,7 @@
                         "excluded": false
                     },
                     {
-                        "name": "CoDeathScaleDownAndDespawn",
+                        "name": "Awake",
                         "excluded": false
                     }
                 ]
@@ -42577,6 +42343,18 @@
                     {
                         "name": "GetOrCreateRoot",
                         "excluded": false
+                    },
+                    {
+                        "name": "PrewarmAsync",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetOrCreatePool",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PrewarmOne",
+                        "excluded": false
                     }
                 ]
             },
@@ -42600,6 +42378,738 @@
                     },
                     {
                         "name": "Free",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "System.NotImplementedException",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor2",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "DG.Tweening.DOVirtual",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Float",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Int",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Vector3",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Color",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EasedValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EasedValue$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EasedValue$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EasedValue$3",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EasedValue$4",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EasedValue$5",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EasedValue$6",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EasedValue$7",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DelayedCall",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "DG.Tweening.ShortcutExtensions",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "DOColor$5",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOColor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOColor$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOColor$3",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOColor$4",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOColor$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOTimeScale",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOAspect",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOFarClipPlane",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOFieldOfView",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DONearClipPlane",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOOrthoSize",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOPixelRect",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DORect",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOShakePosition",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOShakePosition$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOShakePosition$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOShakePosition$3",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOShakeRotation",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOShakeRotation$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOShakeRotation$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOShakeRotation$3",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOIntensity",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOShadowStrength",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOFade$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOFade$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOFade",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOFloat$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOFloat",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOOffset",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOOffset$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOTiling",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOTiling$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOVector$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOVector",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOResize",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOTime",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOMove",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOMoveX",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOMoveY",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOMoveZ",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOLocalMove",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOLocalMoveX",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOLocalMoveY",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOLocalMoveZ",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DORotate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DORotateQuaternion",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOLocalRotate",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOLocalRotateQuaternion",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DOScale$1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DOScale",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DOScaleX",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOScaleY",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOScaleZ",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOLookAt",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DODynamicLookAt",
+                        "excluded": true
+                    },
+                    {
+                        "name": "LookAt",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOPunchPosition",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOPunchScale",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOPunchRotation",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOShakeScale",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOShakeScale$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOJump",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOLocalJump",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOPath$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOPath",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOLocalPath$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOLocalPath",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOBlendableColor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOBlendableColor$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOBlendableColor$3",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOBlendableColor$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOBlendableMoveBy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOBlendableLocalMoveBy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOBlendableRotateBy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOBlendableLocalRotateBy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOBlendablePunchRotation",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOBlendableScaleBy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOComplete",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOComplete$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOKill",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DOKill$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOFlip",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOFlip$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOGoto",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOGoto$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOPause",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOPause$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOPlay",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOPlay$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOPlayBackwards",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOPlayBackwards$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOPlayForward",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOPlayForward$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DORestart",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DORestart$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DORewind",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DORewind$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOSmoothRewind",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOSmoothRewind$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOTogglePause",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DOTogglePause$1",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "DG.Tweening.Plugins.Vector3Plugin",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Reset",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetFrom$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetFrom",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ConvertToStartValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetRelativeEndValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetChangeValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetSpeedBasedDuration",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EvaluateAndApply",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "DG.Tweening.Sequence",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Setup",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DoStartup",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DoApplyTween",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyInternalCycle",
+                        "excluded": false
+                    },
+                    {
+                        "name": "StableSortSequencedObjs",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsAnyCallbackSet",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DoPrepend",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DoInsert",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DoAppendInterval",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DoPrependInterval",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DoInsertCallback",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateDelay",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Reset",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Validate",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Startup",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyTween",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "DG.Tweening.CustomPlugins.PureQuaternionPlugin",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Plug",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Reset",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetFrom$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetFrom",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ConvertToStartValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetRelativeEndValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetChangeValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetSpeedBasedDuration",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EvaluateAndApply",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "DG.Tweening.Plugins.Vector2Plugin",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Reset",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetFrom$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetFrom",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ConvertToStartValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetRelativeEndValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetChangeValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetSpeedBasedDuration",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EvaluateAndApply",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "DG.Tweening.Plugins.QuaternionPlugin",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Reset",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetFrom$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetFrom",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ConvertToStartValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetRelativeEndValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetChangeValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetSpeedBasedDuration",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EvaluateAndApply",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetEulerValForCalculations",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FlipEulerAngles",
                         "excluded": false
                     }
                 ]

@@ -8,6 +8,7 @@ using GamePlay.Entities;
 using GamePlay.Effects;
 using GamePlay.Items;
 using GamePlay.Weapons;
+using DG.Tweening;
 using Pools;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -77,7 +78,6 @@ namespace GamePlay.Characters
         private static int s_attackSfxCountInFrame = 0;
         private static int s_lastAttackVfxFrame = -1;
         private static int s_attackVfxCountInFrame = 0;
-        private Coroutine _attackDespawnRoutine;
         private bool _isAttackDespawnScheduled;
         private static readonly Dictionary<int, TimedAutoDisable> s_timedAutoDisableCache = new Dictionary<int, TimedAutoDisable>(256);
 
@@ -174,11 +174,7 @@ namespace GamePlay.Characters
         {
             ReleaseCurrentWeapon();
 
-            if (_attackDespawnRoutine != null)
-            {
-                StopCoroutine(_attackDespawnRoutine);
-                _attackDespawnRoutine = null;
-            }
+            DOTween.Kill(this, "AttackDespawn");
             _isAttackDespawnScheduled = false;
 
             RegisterEvents(false);
@@ -437,16 +433,11 @@ namespace GamePlay.Characters
         private Transform EnsureBodyScalable()
         {
             if (bodyscalable != null)
-            {
                 return bodyscalable;
-            }
-
-            if (transform.childCount > 0)
-            {
-                bodyscalable = transform.GetChild(0);
-            }
-
-            return bodyscalable;
+#if UNITY_EDITOR
+            Debug.LogWarning($"[CharacterUnit] BodyScalable missing on {name}. Please assign in Inspector.");
+#endif
+            return transform;
         }
 
         public WeaponUnit DetachWeaponForProjectile()
@@ -478,11 +469,7 @@ namespace GamePlay.Characters
 
         public void RecycleImmediate(bool playDeathVfx = false)
         {
-            if (_attackDespawnRoutine != null)
-            {
-                StopCoroutine(_attackDespawnRoutine);
-                _attackDespawnRoutine = null;
-            }
+            DOTween.Kill(this, "AttackDespawn");
             _isAttackDespawnScheduled = false;
 
             if ((ActiveFlags & CapabilityFlags.Move) != 0) Pack.Mover.Dispose();
@@ -540,12 +527,7 @@ namespace GamePlay.Characters
 
         private void ScheduleAttackDespawn(float delay, bool playDeathVfx)
         {
-            if (_attackDespawnRoutine != null)
-            {
-                StopCoroutine(_attackDespawnRoutine);
-                _attackDespawnRoutine = null;
-            }
-
+            DOTween.Kill(this, "AttackDespawn");
             float safeDelay = Mathf.Max(0f, delay);
             if (safeDelay <= 0f)
             {
@@ -555,16 +537,15 @@ namespace GamePlay.Characters
             }
 
             _isAttackDespawnScheduled = true;
-            _attackDespawnRoutine = StartCoroutine(CoAttackDespawnAfterDelay(safeDelay, playDeathVfx));
+            DOVirtual.DelayedCall(safeDelay, () => {
+                _isAttackDespawnScheduled = false;
+                DespawnInterval(playDeathVfx);
+            }, false).SetId(this).SetId("AttackDespawn");
         }
 
         private void ResetTransientRuntimeState()
         {
-            if (_attackDespawnRoutine != null)
-            {
-                StopCoroutine(_attackDespawnRoutine);
-                _attackDespawnRoutine = null;
-            }
+            DOTween.Kill(this, "AttackDespawn");
 
             _isAttackDespawnScheduled = false;
             RegisterEvents(false);
@@ -573,13 +554,7 @@ namespace GamePlay.Characters
             _isCombatActive = false;
         }
 
-        private IEnumerator CoAttackDespawnAfterDelay(float delay, bool playDeathVfx)
-        {
-            yield return new WaitForSeconds(delay);
-            _attackDespawnRoutine = null;
-            _isAttackDespawnScheduled = false;
-            DespawnInterval(playDeathVfx);
-        }
+
 
         private float ResolveAttackDespawnDelay(float configuredDelay)
         {
@@ -613,9 +588,10 @@ namespace GamePlay.Characters
             vfx.transform.rotation = Quaternion.identity;
             vfx.SetActive(true);
 
-            var autoDisable = GetOrAddTimedAutoDisable(vfx);
-            if (autoDisable == null) return;
-            autoDisable.Play(Mathf.Max(0.05f, dieVfxLifetime));
+            DOVirtual.DelayedCall(Mathf.Max(0.05f, dieVfxLifetime), () =>
+            {
+                if (vfx != null) vfx.SetActive(false);
+            }, false).SetId(vfx);
         }
 
 

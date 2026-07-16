@@ -12,8 +12,6 @@ namespace GamePlay.Entities
     public class PoolEntity : MonoBehaviour, IPoolable
     {
         [SerializeField] protected Transform _transform;
-
-        // --- THÊM DÒNG NÀY Ð? FIX L?I ---
         [SerializeField] protected EntityType _entityType;
         public EntityType EntityType => _entityType;
         // --------------------------------
@@ -23,25 +21,32 @@ namespace GamePlay.Entities
         // --- COMMON CAPABILITY PACK ---
         [HideInInspector] public CapabilityPack Pack;
         [HideInInspector] public CapabilityFlags ActiveFlags;
-        
+
         protected static readonly List<MonoBehaviour> s_mbBuffer = new List<MonoBehaviour>(64);
+        private bool _capabilityPackBuilt;
 
         protected virtual void Awake()
         {
             if (_transform == null) _transform = transform;
         }
 
-        protected void BuildCapabilityPack()
+        protected void BuildCapabilityPack(bool forceRebuild = false)
         {
+            if (_capabilityPackBuilt && !forceRebuild)
+                return;
+
             Pack = default;
             ActiveFlags = CapabilityFlags.None;
             GetComponentsInChildren(true, s_mbBuffer);
-            
+
             for (int i = 0; i < s_mbBuffer.Count; i++)
             {
                 var mb = s_mbBuffer[i];
                 if (mb == null) continue;
-                
+
+                if (mb is BaseComponent baseComponent)
+                    baseComponent.SetPoolEntity(this);
+
                 if (mb is IMover mover) { Pack.Mover = mover; ActiveFlags |= CapabilityFlags.Move; }
                 if (mb is IAttacker attacker) { Pack.Attacker = attacker; ActiveFlags |= CapabilityFlags.Attack; }
                 if (mb is IAnimator animator) { Pack.Animator = animator; ActiveFlags |= CapabilityFlags.Animator; }
@@ -52,6 +57,8 @@ namespace GamePlay.Entities
                 if (mb is IJumper jumper) { Pack.Jumper = jumper; ActiveFlags |= CapabilityFlags.Jump; }
             }
             s_mbBuffer.Clear();
+            _capabilityPackBuilt = true;
+
         }
 
         public virtual void New()

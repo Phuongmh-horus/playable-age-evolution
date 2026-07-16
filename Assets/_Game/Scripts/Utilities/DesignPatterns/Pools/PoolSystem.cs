@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -41,31 +42,28 @@ namespace Pools
             if (prefab == null || count <= 0) return;
             if (!Application.isPlaying) return;
 
-            string key = prefab.name + "_" + prefab.GetType().Name;
-            if (!Pools.TryGetValue(key, out var pool))
-            {
-                var root = GetOrCreateRoot();
-                var poolName = $"[Pool]_{prefab.name}";
-
-                pool = new Pool
-                {
-                    PrefabComponent = prefab,
-                    Root = new GameObject(poolName).transform
-                };
-                if (root != null && pool.Root.parent != root)
-                {
-                    pool.Root.SetParent(root, false);
-                }
-                Pools[key] = pool;
-            }
+            var pool = GetOrCreatePool(prefab);
 
             for (int i = 0; i < count; i++)
             {
-                var go = Object.Instantiate(pool.PrefabComponent.gameObject, pool.Root);
-                var instance = go.GetComponent<IPoolable>();
-                if (instance == null) instance = go.AddComponent<GenericPoolable>();
-                go.SetActive(false);
-                pool.Inactive.Push(instance);
+                PrewarmOne(pool);
+            }
+        }
+
+        public static IEnumerator PrewarmAsync<T>(T prefab, int count, int maxPerFrame) where T : Component
+        {
+            if (prefab == null || count <= 0) yield break;
+            if (!Application.isPlaying) yield break;
+
+            var pool = GetOrCreatePool(prefab);
+            int batchSize = Mathf.Max(1, maxPerFrame);
+
+            for (int i = 0; i < count; i++)
+            {
+                PrewarmOne(pool);
+
+                if ((i + 1) % batchSize == 0)
+                    yield return null;
             }
         }
 
@@ -133,23 +131,7 @@ namespace Pools
         {
             if (prefab == null) return null;
 
-            string key = prefab.name + "_" + prefab.GetType().Name;
-            if (!Pools.TryGetValue(key, out var pool))
-            {
-                var root = GetOrCreateRoot();
-                var poolName = $"[Pool]_{prefab.name}";
-
-                pool = new Pool
-                {
-                    PrefabComponent = prefab,
-                    Root = new GameObject(poolName).transform
-                };
-                if (root != null && pool.Root.parent != root)
-                {
-                    pool.Root.SetParent(root, false);
-                }
-                Pools[key] = pool;
-            }
+            var pool = GetOrCreatePool(prefab);
 
             IPoolable instance = null;
             if (pool.Inactive.Count > 0)
@@ -166,6 +148,37 @@ namespace Pools
             pool.Active.Add(instance);
             PoolByInstance[instance] = pool;
             return ((Component)instance).gameObject.GetComponent(prefab.GetType());
+        }
+
+        private static Pool GetOrCreatePool(Component prefab)
+        {
+            string key = prefab.name + "_" + prefab.GetType().Name;
+            if (Pools.TryGetValue(key, out var pool))
+                return pool;
+
+            var root = GetOrCreateRoot();
+            var poolName = $"[Pool]_{prefab.name}";
+
+            pool = new Pool
+            {
+                PrefabComponent = prefab,
+                Root = new GameObject(poolName).transform
+            };
+
+            if (root != null && pool.Root.parent != root)
+                pool.Root.SetParent(root, false);
+
+            Pools[key] = pool;
+            return pool;
+        }
+
+        private static void PrewarmOne(Pool pool)
+        {
+            var go = Object.Instantiate(pool.PrefabComponent.gameObject, pool.Root);
+            var instance = go.GetComponent<IPoolable>();
+            if (instance == null) instance = go.AddComponent<GenericPoolable>();
+            go.SetActive(false);
+            pool.Inactive.Push(instance);
         }
 
         public static void Despawn(Component poolableComp)

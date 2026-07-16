@@ -7,6 +7,7 @@ using GamePlay.Weapons;
 using GamePlay.HealthSystems;
 using GamePlay.ComponentSystems;
 using GamePlay.Effects;
+using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 using Pools;
@@ -62,8 +63,9 @@ namespace GamePlay.Enemies
         }
 #endif
 
-        private void Awake()
+        protected override void Awake()
         {
+        base.Awake();
             // [FIX] Ensure EntityType is Enemy at runtime
             if (_entityType == EntityType.None)
             {
@@ -106,9 +108,7 @@ namespace GamePlay.Enemies
             if (EnemyManager.Instance != null)
                 EnemyManager.Instance.RegisterEnemy(this);
 
-            EnsureAnimatorComponent();
             _healthComponent = Pack.Healable as HealthComponent;
-            EnsureHealthComponent();
             EnsureHitTextEffect(false);
             _despawnHandled = false;
 
@@ -225,57 +225,9 @@ namespace GamePlay.Enemies
             }
         }
 
-        private void EnsureHealthComponent()
-        {
-            if (Pack.Healable != null) return;
-
-            GetComponentsInChildren(true, s_enemyBuffer);
-            for (int i = 0; i < s_enemyBuffer.Count; i++)
-            {
-                if (s_enemyBuffer[i] is HealthComponent hc)
-                {
-                    _healthComponent = hc;
-                    break;
-                }
-            }
-            s_enemyBuffer.Clear();
-            if (_healthComponent == null)
-            {
-                _healthComponent = gameObject.AddComponent<HealthComponent>();
-            }
-
-            if (defaultMaxHealth > 0 && !_healthOverriddenFromContent)
-            {
-                _healthComponent.SetMaxHealth(defaultMaxHealth, refill: true);
-            }
-
-            Pack.Healable = _healthComponent;
-            ActiveFlags |= CapabilityFlags.Heal;
-
-            _healthComponent.Initialize();
-            _healthComponent.OnHealthChange += HandleHealthChange;
-        }
-
         public void MarkHealthOverriddenFromContent()
         {
             _healthOverriddenFromContent = true;
-        }
-
-        private void EnsureAnimatorComponent()
-        {
-            if (Pack.Animator != null) return;
-            GetComponentsInChildren(true, s_enemyBuffer);
-            for (int i = 0; i < s_enemyBuffer.Count; i++)
-            {
-                if (s_enemyBuffer[i] is IAnimator animator)
-                {
-                    Pack.Animator = animator;
-                    ActiveFlags |= CapabilityFlags.Animator;
-                    animator.Initialize();
-                    break;
-                }
-            }
-            s_enemyBuffer.Clear();
         }
 
         private void PlayDeathVfx()
@@ -293,9 +245,10 @@ namespace GamePlay.Enemies
             vfx.transform.rotation = Quaternion.identity;
             vfx.SetActive(true);
 
-            var autoDisable = GetOrAddTimedAutoDisable(vfx);
-            if (autoDisable == null) return;
-            autoDisable.Play(Mathf.Max(0.05f, dieVfxLifetime));
+            DOVirtual.DelayedCall(Mathf.Max(0.05f, dieVfxLifetime), () =>
+            {
+                if (vfx != null) vfx.SetActive(false);
+            }, false).SetId(vfx);
         }
 
         private static TimedAutoDisable GetOrAddTimedAutoDisable(GameObject vfxObject)

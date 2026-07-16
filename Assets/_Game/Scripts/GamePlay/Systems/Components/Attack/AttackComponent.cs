@@ -6,7 +6,9 @@ namespace GamePlay.ComponentSystems
 {
     public class AttackComponent : BaseComponent, IAttacker
     {
-        public event Action<IHitable> OnAttackComplete = delegate { };
+        private static readonly Action<IHitable> NoAttackComplete = _ => { };
+
+        public event Action<IHitable> OnAttackComplete = NoAttackComplete;
 
         [Header("Attack Config (Active Check)")]
         [SerializeField] protected int damage = 1; // [FIX] Default to 1 (safe) instead of 50 to avoid "x10 damage" bug if value missing
@@ -25,6 +27,10 @@ namespace GamePlay.ComponentSystems
         [Header("Debug")]
         [SerializeField] protected bool isCustomCaster;
         [SerializeField] protected Transform casterTransform;
+        private bool _sizeSanitized;
+        private AttackTargetPreset _cachedPreset;
+        private EntityType _cachedAttackTarget;
+        private EntityType _cachedOwnerType;
 
         /// <summary>
         /// Preset patterns for common attack configurations
@@ -59,18 +65,27 @@ namespace GamePlay.ComponentSystems
         public override void Initialize()
         {
             base.Initialize();
-            OnAttackComplete = delegate { };
+            OnAttackComplete = NoAttackComplete;
 
-            // [FIX] Luna serialization issue: size may be default Vector2.one if not deserialized properly
-            // Clamp size to reasonable values for weapon projectiles
-            if (size.x >= 1f || size.y >= 1f)
+            if (!_sizeSanitized)
             {
-                // Default size is likely not deserialized correctly, use safe fallback
-                size = new Vector2(0.5f, 0.6f);
+                if (size.x >= 1f || size.y >= 1f)
+                    size = new Vector2(0.5f, 0.6f);
+
+                _sizeSanitized = true;
             }
 
-            // Runtime: Always calculate targetMask based on preset/target
-            targetMask = CalculateTargetMask();
+            EntityType ownerType = EntityType;
+            if (targetMask == 0 ||
+                _cachedPreset != targetPreset ||
+                _cachedAttackTarget != attackTarget ||
+                _cachedOwnerType != ownerType)
+            {
+                targetMask = CalculateTargetMask(ownerType);
+                _cachedPreset = targetPreset;
+                _cachedAttackTarget = attackTarget;
+                _cachedOwnerType = ownerType;
+            }
 
             // if (targetMask == 0)
             // {
@@ -80,14 +95,20 @@ namespace GamePlay.ComponentSystems
 
         public void SetTargetPreset(AttackTargetPreset preset)
         {
+            if (targetPreset == preset && targetMask != 0)
+                return;
+
             targetPreset = preset;
             targetMask = GetPresetMask(preset);
+            _cachedPreset = preset;
+            _cachedAttackTarget = attackTarget;
+            _cachedOwnerType = EntityType;
         }
 
         /// <summary>
         /// Tính toán targetMask từ preset hoặc attackTarget
         /// </summary>
-        private uint CalculateTargetMask()
+        private uint CalculateTargetMask(EntityType ownerType)
         {
 
 
@@ -99,20 +120,20 @@ namespace GamePlay.ComponentSystems
 
             // Priority 1.5: Safe default for Character units (factory/pillar interactions)
             // If inspector left default attackTarget=Enemy, still allow Character to hit Factory/ResourceTower.
-            if (attackTarget == EntityType.Enemy && EntityType == EntityType.Character)
+            if (attackTarget == EntityType.Enemy && ownerType == EntityType.Character)
             {
                 return GetPresetMask(AttackTargetPreset.Character);
             }
 
             // Priority 2: Auto-detect based on owner EntityType
-            if (attackTarget == EntityType.None && EntityType != EntityType.None)
+            if (attackTarget == EntityType.None && ownerType != EntityType.None)
             {
                 AttackTargetPreset preset = AttackTargetPreset.Default;
-                if (EntityType == EntityType.Character)
+                if (ownerType == EntityType.Character)
                     preset = AttackTargetPreset.Character;
-                else if (EntityType == EntityType.Enemy)
+                else if (ownerType == EntityType.Enemy)
                     preset = AttackTargetPreset.Enemy;
-                else if (EntityType == EntityType.Wheel)
+                else if (ownerType == EntityType.Wheel)
                     preset = AttackTargetPreset.Wheel;
 
                 return GetPresetMask(preset);

@@ -586,20 +586,9 @@ namespace GamePlay.Crushers
             // Match reference movement flow:
             // - KnockBack uses timed lerp to a target position.
             // - Active/Spawning use smoothed forward speed and smoothed strafe.
-            if (currentState == WheelState.KnockBack)
-            {
-                _knockbackTimer += dt;
-                float duration = variable != null ? Mathf.Max(variable.KnockbackDuration, 0.01f) : 0.3f;
-                float t = Mathf.Clamp01(_knockbackTimer / duration);
-                transform.position = Vector3.Lerp(_knockbackStartPos, _knockbackTargetPos, t);
+            if (currentState == WheelState.KnockBack) return;
 
-                if (_knockbackTimer >= duration)
-                {
-                    _knockbackTimer = 0f;
-                    SetState(WheelState.Active);
-                }
-            }
-            else
+            if (currentState != WheelState.KnockBack)
             {
                 float targetSpeed = GetForwardSpeed();
                 if (currentState == WheelState.SpawningCard && variable != null)
@@ -880,10 +869,11 @@ namespace GamePlay.Crushers
             if (applyKnockback && currentState != WheelState.KnockBack)
             {
                 SetState(WheelState.KnockBack);
-                _knockbackTimer = 0f;
-                _knockbackStartPos = transform.position;
+                DOTween.Kill(transform);
                 float knockbackDistance = variable != null ? variable.KnockbackDistance : 1f;
-                _knockbackTargetPos = transform.position - transform.forward * knockbackDistance;
+                float knockbackDuration = variable != null ? Mathf.Max(variable.KnockbackDuration, 0.01f) : 0.3f;
+                Vector3 targetPos = transform.position - transform.forward * knockbackDistance;
+                transform.DOMove(targetPos, knockbackDuration).SetEase(Ease.OutQuad).OnComplete(() => SetState(WheelState.Active)).SetId(transform);
             }
 
             // Always remove a card on enemy hit (including projectiles)
@@ -1009,7 +999,7 @@ namespace GamePlay.Crushers
                 return;
             }
 
-            var cardIns = Instantiate(cardPrefab, slotParent); // Simple Instantiate for now or Pool if available
+            var cardIns = cardPrefab.Spawn(slotParent.position, slotParent.rotation, slotParent);
             // cardIns is CardUnit
             cardIns.Initialize(runtimeCard.CardType, runtimeCard.Id, level, charData.CardData.Material, charData.CardData.Sprite);
 

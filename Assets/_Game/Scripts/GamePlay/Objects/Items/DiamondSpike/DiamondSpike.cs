@@ -2,6 +2,7 @@ using System.Collections;
 using GamePlay.CombatSystems;
 using GamePlay.ComponentSystems;
 using GamePlay.Effects;
+using DG.Tweening;
 using GamePlay.HealthSystems;
 using GamePlay.Items;
 using UnityEngine;
@@ -25,8 +26,9 @@ public class DiamondSpike : StatModifierItem<StatModifierDiamondSpikeData>
     protected bool _isDead;
     protected Vector3 _originalScale;
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         if (_entityType == GamePlay.Entities.EntityType.None || _entityType == GamePlay.Entities.EntityType.Item)
         {
             _entityType = GamePlay.Entities.EntityType.ResourceTower; // Giống Capacity Pillar
@@ -87,7 +89,7 @@ public class DiamondSpike : StatModifierItem<StatModifierDiamondSpikeData>
         if (current <= 0)
         {
             _isDead = true;
-            StartCoroutine(CoDeathScaleDownAndDespawn());
+            transform.DOScale(Vector3.zero, scaleDownDuration).SetEase(Ease.InQuad).OnComplete(DespawnInterval);
         }
     }
 
@@ -126,19 +128,4 @@ public class DiamondSpike : StatModifierItem<StatModifierDiamondSpikeData>
         }
     }
 
-    protected IEnumerator CoDeathScaleDownAndDespawn()
-    {
-        Vector3 startScale = transform.localScale;
-        float t = 0;
-        while (t < scaleDownDuration)
-        {
-            t += Time.deltaTime;
-            float normalizedTime = t / scaleDownDuration;
-            transform.localScale = Vector3.Lerp(startScale, Vector3.zero, normalizedTime);
-            yield return null;
-        }
-        transform.localScale = Vector3.zero;
-
-        DespawnInterval();
-    }
 }

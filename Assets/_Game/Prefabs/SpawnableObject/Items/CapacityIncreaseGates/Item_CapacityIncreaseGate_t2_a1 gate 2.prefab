@@ -2660,6 +2660,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _transform: {fileID: 0}
   _entityType: 9
+  ActiveFlags: 0
   damage: 0
   targetMask:
     serializedVersion: 2
@@ -2668,10 +2669,6 @@ MonoBehaviour:
   shapeType: 1
   colliderOffsets: {x: 0, y: 0, z: 0}
   colliderSize: {x: 15, y: 2.5, z: 0.5}
-  _components:
-  - {fileID: 8138363187892157136}
-  - {fileID: 2018191943066992144}
-  ActiveFlags: 0
   LeftOffset: 0
   RightOffset: 0
   deathScaleEffect: {fileID: 0}
@@ -2683,18 +2680,18 @@ MonoBehaviour:
     Armor: 0
     ElementDataList:
     - Type: 9
-      Value: 200
+      Value: 250
       ValueUpgrade: 20
       StartLevel: 0
       Cost: 10
-      UpgradeRequire: 15
+      UpgradeRequire: 10
       BuffDef: {fileID: 11400000, guid: 8159d8b7d5b5f3f439f183f36f3a9743, type: 2}
     - Type: 3
       Value: 5
       ValueUpgrade: 5
       StartLevel: 0
       Cost: 10
-      UpgradeRequire: 8
+      UpgradeRequire: 5
       BuffDef: {fileID: 0}
     - Type: 4
       Value: 1

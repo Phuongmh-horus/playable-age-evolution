@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using DG.Tweening;
 using System.Collections.Generic;
 using GamePlay.ComponentSystems;
 using UnityEngine;
@@ -33,23 +34,22 @@ namespace GamePlay.AnimationSystems
         [Tooltip("Các animation khác cần resolve VÀ evaluate thật sự ngay (vd Move/Run, vì hay dùng ngay sau khi spawn). Idle luôn được ưu tiên mặc định.")]
         [SerializeField] private List<AnimationType> priorityAnimationTypes = new List<AnimationType> { AnimationType.Move, AnimationType.Attack };
 
-        private static readonly AnimationType[] s_forceEvaluatedWarmupTypes = { AnimationType.Move, AnimationType.Attack };
+        private AnimationMapping[] _cache;
 
 
-        private readonly Dictionary<AnimationType, AnimationMapping> _cache = new Dictionary<AnimationType, AnimationMapping>();
-        private readonly Dictionary<AnimationType, string> _fallbackStateCache = new Dictionary<AnimationType, string>();
-        private readonly Dictionary<AnimationType, int> _stateHashCache = new Dictionary<AnimationType, int>();
-        private readonly Dictionary<AnimationType, float> _clipLengthCache = new Dictionary<AnimationType, float>();
-        private readonly Dictionary<float, WaitForSeconds> _waitCache = new Dictionary<float, WaitForSeconds>(8);
-        private Coroutine _waitRoutine;
+
+
         private int _lastPlayedStateHash;
         private int _lastPlayedFrame = -1;
-        private Coroutine _deferredWarmupRoutine;
-        private readonly HashSet<AnimationType> _resolvedTypes = new HashSet<AnimationType>();
+
+        private bool _cacheBuilt;
+        private bool _animatorSettingsApplied;
 
         private static readonly AnimationType[] s_animationTypes = (AnimationType[])Enum.GetValues(typeof(AnimationType));
-        private static readonly Dictionary<int, Dictionary<AnimationType, string>> s_controllerFallbackCache =
-            new Dictionary<int, Dictionary<AnimationType, string>>(16);
+        private static readonly Dictionary<int, string[]> s_controllerFallbackCache = new Dictionary<int, string[]>(16);
+        private static readonly Dictionary<int, int[]> s_controllerStateHashCache = new Dictionary<int, int[]>(16);
+        private static readonly Dictionary<int, float[]> s_controllerClipLengthCache = new Dictionary<int, float[]>(16);
+        private static readonly HashSet<int> s_controllerWarmedUp = new HashSet<int>();
 
         private static readonly int HASH_MultiplierSpeed = Animator.StringToHash("AnimMultiplierSpeed");
 
@@ -65,6 +65,7 @@ namespace GamePlay.AnimationSystems
         {
             base.OnValidate();
             ValidateAnimator();
+            _cacheBuilt = false;
             BuildCache();
         }
 #endif
@@ -87,11 +88,11 @@ namespace GamePlay.AnimationSystems
 
         private void BuildCache()
         {
-            _cache.Clear();
-            _fallbackStateCache.Clear();
-            _stateHashCache.Clear();
-            _clipLengthCache.Clear();
-            _resolvedTypes.Clear();
+            if (_cacheBuilt)
+                return;
+
+            _cache = new AnimationMapping[32]; // Max enum buffer
+            _cacheBuilt = true;
             if (mappings == null) return;
 
             for (int i = 0; i < mappings.Count; i++)
@@ -99,8 +100,18 @@ namespace GamePlay.AnimationSystems
                 var m = mappings[i];
                 if (string.IsNullOrEmpty(m.StateName)) continue;
 
-                _cache[m.Type] = m;
+                int index = (int)m.Type;
+                if (index >= 0 && index < _cache.Length)
+                {
+                    _cache[index] = m;
+                }
             }
+        }
+
+        public override void Dispose()
+        {
+            DOTween.Kill(this);
+            base.Dispose();
         }
 
         public override void Initialize()
@@ -109,119 +120,50 @@ namespace GamePlay.AnimationSystems
             // Playable Fix: Ensure Animator is assigned in Inspector
             if (animator == null) ValidateAnimator();
 
-            if (animator != null)
+            if (animator != null && !_animatorSettingsApplied)
             {
                 animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                _animatorSettingsApplied = true;
             }
 
             WarmupControllerFallbackCache();
-            WarmupPriorityStatesFully();
             UpdateMultiplierSpeed(1f);
             PlayAnimation(initialAnimationType, 0f);
-
-            if (_deferredWarmupRoutine != null) StopCoroutine(_deferredWarmupRoutine);
-            _deferredWarmupRoutine = StartCoroutine(WarmupRemainingStatesAsync());
         }
 
-        private void WarmupPriorityStatesFully()
-        {
-            ResolveAndCacheState(initialAnimationType);
 
-            if (priorityAnimationTypes != null)
-            {
-                for (int i = 0; i < priorityAnimationTypes.Count; i++)
-                    ResolveAndCacheState(priorityAnimationTypes[i]);
-            }
-
-            if (animator == null) return;
-
-            // Luôn đảm bảo Move + Attack được evaluate thật, bất kể prefab cũ đã lưu
-            // priorityAnimationTypes thiếu Move hay chưa (Unity không tự áp default mới cho asset đã lưu).
-            for (int i = 0; i < s_forceEvaluatedWarmupTypes.Length; i++)
-                EvaluateStateOnce(s_forceEvaluatedWarmupTypes[i]);
-
-            if (priorityAnimationTypes != null)
-            {
-                for (int i = 0; i < priorityAnimationTypes.Count; i++)
-                    EvaluateStateOnce(priorityAnimationTypes[i]);
-            }
-        }
-
-        private void EvaluateStateOnce(AnimationType type)
-        {
-            if (animator == null) return;
-            if (!_stateHashCache.TryGetValue(type, out int stateHash)) return;
-            animator.Play(stateHash, 0, 0f);
-            animator.Update(0f);
-        }
-
-        private void ResolveAndCacheState(AnimationType type)
-        {
-            if (_resolvedTypes.Contains(type)) return;
-
-            if (_cache.TryGetValue(type, out var mapped) && !string.IsNullOrEmpty(mapped.StateName))
-                GetOrCreateStateHash(type, mapped.StateName);
-            else
-            {
-                string fallback = ResolveFallbackStateName(type);
-                if (!string.IsNullOrEmpty(fallback))
-                    GetOrCreateStateHash(type, fallback);
-            }
-
-            _resolvedTypes.Add(type);
-        }
-
-        private IEnumerator WarmupRemainingStatesAsync()
-        {
-            for (int i = 0; i < s_animationTypes.Length; i++)
-            {
-                var type = s_animationTypes[i];
-                if (_resolvedTypes.Contains(type)) continue;
-
-                ResolveAndCacheState(type);
-                yield return null; // spread across frames, one low-priority state resolved per frame
-            }
-
-            _deferredWarmupRoutine = null;
-        }
 
         public void PlayAnimation(AnimationType animationType, float waitForAction = 0.5f, Action onComplete = null)
         {
-            int stateHash = 0;
             if (animator != null)
             {
-                if (_cache.TryGetValue(animationType, out var m))
+                int typeIndex = (int)animationType;
+                int stateHash = 0;
+
+                if (_cache != null && typeIndex >= 0 && typeIndex < _cache.Length && !string.IsNullOrEmpty(_cache[typeIndex].StateName))
                 {
-                    stateHash = GetOrCreateStateHash(animationType, m.StateName);
-                    // float crossFadeTime = m.CrossFadeTime > 0f ? m.CrossFadeTime : defaultCrossFadeTime;
-                    // if (crossFadeTime > 0f)
-                    //     animator.CrossFadeInFixedTime(stateHash, crossFadeTime);
-                    // else
-                    PlayStateIfNeeded(stateHash);
+                    stateHash = GetOrCreateStateHash(animationType, _cache[typeIndex].StateName);
                 }
                 else
                 {
                     string targetState = ResolveFallbackStateName(animationType);
                     stateHash = GetOrCreateStateHash(animationType, targetState);
-                    // if (defaultCrossFadeTime > 0f)
-                    //     animator.CrossFadeInFixedTime(stateHash, defaultCrossFadeTime);
-                    // else
-                    PlayStateIfNeeded(stateHash);
                 }
+
+                PlayStateIfNeeded(stateHash);
             }
 
             if (onComplete == null)
                 return;
 
-            if (_waitRoutine != null) StopCoroutine(_waitRoutine);
+            DOTween.Kill(this);
             if (waitForAction <= 0f)
             {
                 onComplete.Invoke();
-                _waitRoutine = null;
                 return;
             }
 
-            _waitRoutine = StartCoroutine(WaitThen(waitForAction, onComplete));
+            DOVirtual.DelayedCall(waitForAction, () => { onComplete?.Invoke(); }, false).SetId(this);
         }
 
         public void UpdateMultiplierSpeed(float amount)
@@ -232,30 +174,27 @@ namespace GamePlay.AnimationSystems
 
         public float GetAnimationClipLength(AnimationType animationType)
         {
-            if (_clipLengthCache.TryGetValue(animationType, out float cached))
-                return cached;
+            var controller = animator != null ? animator.runtimeAnimatorController : null;
+            if (controller != null)
+            {
+                int controllerId = controller.GetInstanceID();
+                if (s_controllerClipLengthCache.TryGetValue(controllerId, out var lengths))
+                {
+                    int index = (int)animationType;
+                    if (index >= 0 && index < lengths.Length)
+                    {
+                        if (lengths[index] > 0f) return lengths[index];
 
-            float length = ComputeAnimationClipLength(animationType);
-            _clipLengthCache[animationType] = length;
-            return length;
+                        float length = ComputeAnimationClipLength(animationType);
+                        lengths[index] = length;
+                        return length;
+                    }
+                }
+            }
+            return ComputeAnimationClipLength(animationType);
         }
 
-        private IEnumerator WaitThen(float t, Action onComplete)
-        {
-            if (t > 0f) yield return GetWaitInstruction(t);
-            onComplete?.Invoke();
-            _waitRoutine = null;
-        }
 
-        private WaitForSeconds GetWaitInstruction(float duration)
-        {
-            if (_waitCache.TryGetValue(duration, out var wait))
-                return wait;
-
-            wait = new WaitForSeconds(duration);
-            _waitCache[duration] = wait;
-            return wait;
-        }
 
         private void PlayStateIfNeeded(int stateHash)
         {
@@ -271,46 +210,35 @@ namespace GamePlay.AnimationSystems
 
         private string ResolveFallbackStateName(AnimationType animationType)
         {
-            if (_fallbackStateCache.TryGetValue(animationType, out var cachedState) && !string.IsNullOrEmpty(cachedState))
-                return cachedState;
-
-            string enumName = animationType.ToString();
-            string targetState = enumName;
-
             var controller = animator != null ? animator.runtimeAnimatorController : null;
             if (TryResolveFromControllerCache(controller, animationType, out var cachedControllerState) &&
                 !string.IsNullOrEmpty(cachedControllerState))
             {
-                targetState = cachedControllerState;
+                return cachedControllerState;
             }
-            else if (controller != null)
-            {
-                var clips = controller.animationClips;
-                for (int i = 0; i < clips.Length; i++)
-                {
-                    var clip = clips[i];
-                    if (clip == null || string.IsNullOrEmpty(clip.name)) continue;
-
-                    if (clip.name.IndexOf(enumName, StringComparison.OrdinalIgnoreCase) >= 0)
-                    {
-                        targetState = clip.name;
-                        break;
-                    }
-                }
-            }
-
-            _fallbackStateCache[animationType] = targetState;
-            return targetState;
+            return animationType.ToString();
         }
 
         private int GetOrCreateStateHash(AnimationType animationType, string stateName)
         {
-            if (_stateHashCache.TryGetValue(animationType, out int cached))
-                return cached;
+            var controller = animator != null ? animator.runtimeAnimatorController : null;
+            if (controller != null)
+            {
+                int controllerId = controller.GetInstanceID();
+                if (s_controllerStateHashCache.TryGetValue(controllerId, out var hashes))
+                {
+                    int index = (int)animationType;
+                    if (index >= 0 && index < hashes.Length)
+                    {
+                        if (hashes[index] != 0) return hashes[index];
 
-            int hash = Animator.StringToHash(stateName);
-            _stateHashCache[animationType] = hash;
-            return hash;
+                        int hash = Animator.StringToHash(stateName);
+                        hashes[index] = hash;
+                        return hash;
+                    }
+                }
+            }
+            return Animator.StringToHash(stateName);
         }
 
         private void WarmupControllerFallbackCache()
@@ -319,20 +247,24 @@ namespace GamePlay.AnimationSystems
             if (controller == null) return;
 
             int controllerId = controller.GetInstanceID();
-            if (s_controllerFallbackCache.ContainsKey(controllerId)) return;
+            if (s_controllerWarmedUp.Contains(controllerId)) return;
+
+            s_controllerWarmedUp.Add(controllerId);
+
+            var map = new string[32];
+            s_controllerStateHashCache[controllerId] = new int[32];
+            s_controllerClipLengthCache[controllerId] = new float[32];
+
+            for (int t = 0; t < s_animationTypes.Length; t++)
+            {
+                int index = (int)s_animationTypes[t];
+                if (index >= 0 && index < map.Length)
+                    map[index] = s_animationTypes[t].ToString();
+            }
 
             var clips = controller.animationClips;
-            var map = new Dictionary<AnimationType, string>(s_animationTypes.Length);
-
-            // Default every type to its own enum name first (cheap, no allocation beyond the dict).
-            for (int t = 0; t < s_animationTypes.Length; t++)
-                map[s_animationTypes[t]] = s_animationTypes[t].ToString();
-
             if (clips != null && clips.Length > 0)
             {
-                // Fast path: single pass building an exact-name lookup (O(clips)). Most projects name
-                // their clips to match the AnimationType enum exactly (e.g. "Idle", "Run"), so this
-                // covers the common case without ever touching the O(types * clips) substring scan.
                 var exactByName = new Dictionary<string, string>(clips.Length, StringComparer.OrdinalIgnoreCase);
                 for (int i = 0; i < clips.Length; i++)
                 {
@@ -346,26 +278,26 @@ namespace GamePlay.AnimationSystems
                 {
                     var animType = s_animationTypes[t];
                     string enumName = animType.ToString();
-                    if (exactByName.TryGetValue(enumName, out var exactMatch))
-                        map[animType] = exactMatch;
-                }
+                    int index = (int)animType;
 
-                // Slow path: only for the types that didn't get an exact match above (rare in
-                // practice), fall back to the original substring scan.
-                for (int t = 0; t < s_animationTypes.Length; t++)
-                {
-                    var animType = s_animationTypes[t];
-                    string enumName = animType.ToString();
-                    if (exactByName.ContainsKey(enumName)) continue; // already resolved exactly
-
-                    for (int i = 0; i < clips.Length; i++)
+                    if (index >= 0 && index < map.Length)
                     {
-                        var clip = clips[i];
-                        if (clip == null || string.IsNullOrEmpty(clip.name)) continue;
-                        if (clip.name.IndexOf(enumName, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                        if (exactByName.TryGetValue(enumName, out var exactMatch))
+                        {
+                            map[index] = exactMatch;
+                            continue;
+                        }
 
-                        map[animType] = clip.name;
-                        break;
+                        for (int i = 0; i < clips.Length; i++)
+                        {
+                            var clip = clips[i];
+                            if (clip == null || string.IsNullOrEmpty(clip.name)) continue;
+                            if (clip.name.IndexOf(enumName, StringComparison.OrdinalIgnoreCase) >= 0)
+                            {
+                                map[index] = clip.name;
+                                break;
+                            }
+                        }
                     }
                 }
             }
@@ -385,7 +317,13 @@ namespace GamePlay.AnimationSystems
             if (!s_controllerFallbackCache.TryGetValue(controllerId, out var map) || map == null)
                 return false;
 
-            return map.TryGetValue(animationType, out stateName);
+            int index = (int)animationType;
+            if (index >= 0 && index < map.Length)
+            {
+                stateName = map[index];
+                return true;
+            }
+            return false;
         }
 
         private float ComputeAnimationClipLength(AnimationType animationType)
@@ -394,8 +332,9 @@ namespace GamePlay.AnimationSystems
             if (controller == null) return 0f;
 
             string targetState = null;
-            if (_cache.TryGetValue(animationType, out var mapped) && !string.IsNullOrEmpty(mapped.StateName))
-                targetState = mapped.StateName;
+            int index = (int)animationType;
+            if (_cache != null && index >= 0 && index < _cache.Length && !string.IsNullOrEmpty(_cache[index].StateName))
+                targetState = _cache[index].StateName;
             else
                 targetState = ResolveFallbackStateName(animationType);
 

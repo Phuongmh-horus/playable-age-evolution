@@ -17,7 +17,7 @@ namespace GamePlay.Items
     /// 
     /// Không phụ thuộc Alchemy/KBCore/... (phù hợp build playable/Luna).
     /// </summary>
-    public class ItemUnit : GamePlay.Entities.PoolEntity, IAttacker, IComponent, IHitable
+    public class ItemUnit : PoolEntity, IAttacker, IComponent, IHitable
     {
         [Header("Attack Settings")]
         [SerializeField] private int damage = 0;
@@ -46,7 +46,7 @@ namespace GamePlay.Items
         [SerializeField] protected GamePlayTutElement _tutElement;
 
         [Header("Runtime Fallbacks")]
-        [SerializeField] private bool autoAddHitTextFlyEffectAtRuntime = true;
+        [SerializeField] protected bool autoAddHitTextFlyEffectAtRuntime = true;
 
         private bool _initDataFirst;
 

@@ -51,8 +51,9 @@ namespace WeaponCraft
         private bool _awaitingGoldReset;
         private int _lastBreakFxFrame = -1;
 
-        protected void Awake()
+        protected override void Awake()
         {
+        base.Awake();
             _progressMpb = new MaterialPropertyBlock();
 
 
@@ -144,9 +145,12 @@ namespace WeaponCraft
             if (healthComponent != null)
             {
                 shouldRefreshEvents = true;
-                Pack.Healable = healthComponent;
-                ActiveFlags |= CapabilityFlags.Heal;
-                healthComponent.Initialize();
+                if (!ReferenceEquals(Pack.Healable, healthComponent))
+                {
+                    Pack.Healable = healthComponent;
+                    ActiveFlags |= CapabilityFlags.Heal;
+                    healthComponent.Initialize();
+                }
                 healthComponent.SetImmortal(false);
                 healthComponent.SetMaxHealth(healthComponent.MaxHealth, refill: true);
 

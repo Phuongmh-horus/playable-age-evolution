@@ -120,6 +120,7 @@ namespace GamePlay.CombatSystems
 
             public float StartTime;
             public float Duration;
+            public float InvDuration;
             public float Distance;
 
             public float RotationSpeed;
@@ -300,6 +301,7 @@ namespace GamePlay.CombatSystems
                 Direction = dir,
                 StartTime = Time.time,
                 Duration = Mathf.Max(0.01f, duration),
+                InvDuration = 1f / Mathf.Max(0.01f, duration),
                 Distance = Mathf.Max(0.1f, distance),
                 RotationSpeed = rotationSpeed,
                 SpinAxis = spinAxis,
@@ -390,9 +392,9 @@ namespace GamePlay.CombatSystems
                 }
 
                 // Active movement
-                float t = Mathf.Clamp01((now - p.StartTime) / p.Duration);
+                float t = Mathf.Clamp01((now - p.StartTime) * p.InvDuration);
 
-                float previousT = Mathf.Clamp01((now - Time.deltaTime - p.StartTime) / p.Duration);
+                float previousT = Mathf.Clamp01((now - Time.deltaTime - p.StartTime) * p.InvDuration);
                 Vector3 previousPos = EvaluateProjectilePosition(p, previousT);
                 Vector3 pos = EvaluateProjectilePosition(p, t);
                 p.Transform.position = pos;
@@ -404,9 +406,8 @@ namespace GamePlay.CombatSystems
                     if (direction.sqrMagnitude > 0.001f)
                     {
                         Quaternion lookRot = Quaternion.LookRotation(direction);
-                        float spinAngle = (now - p.StartTime) * p.RotationSpeed * Mathf.Rad2Deg;
-                        Quaternion spinRot = Quaternion.AngleAxis(spinAngle, ResolveSpinAxis(p.SpinAxis));
-                        p.Transform.rotation = lookRot * spinRot;
+                        float spinAngle = (now - p.StartTime) * p.RotationSpeed * 57.29578f; // Mathf.Rad2Deg
+                        p.Transform.rotation = lookRot * Quaternion.AngleAxis(spinAngle, ResolveSpinAxis(p.SpinAxis));
                     }
                 }
 
