@@ -2658,7 +2658,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 235fd7a100f34bfea1f4ab35aef40f23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _transform: {fileID: 0}
+  _transform: {fileID: 7946232523800976864}
   _entityType: 9
   ActiveFlags: 0
   damage: 0
@@ -2712,7 +2712,7 @@ MonoBehaviour:
   - {fileID: 6177337895132972719}
   - {fileID: 3266378038250233432}
   - {fileID: 1672813137585863256}
-  goldDrainDuration: 2
+  goldDrainDuration: 3
   goldDrainEffectInterval: 0.12
   phase3Duration: 0.75
   goldDrainTimeScale: 0.8
@@ -2753,7 +2753,7 @@ MonoBehaviour:
   effects:
   - Type: 8
     VfxPrefab: {fileID: 0}
-    ParentToTarget: 1
+    ParentToTarget: 0
     SfxClip: {fileID: 8300000, guid: 95f56e33280291f44a6e2b62ea8c3b9a, type: 3}
     LoopSfx: 1
     SfxVolume: 0.7

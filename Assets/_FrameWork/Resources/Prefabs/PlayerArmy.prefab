@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 2817626840353155447}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 24.8}
+  m_LocalPosition: {x: 0, y: 0, z: 15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -79,15 +79,20 @@ MonoBehaviour:
   rangedAttackSize: {x: 1.8, y: 6}
   attackOriginOffset: 0.9
   attackInterval: 1
-  attackDamage: 1
-  projectileDistance: 25
+  attackDamage: 46
+  projectileDistance: 27
   projectileDuration: 0.4
   projectileRotationSpeed: -600
   unitscalevalue: 1.3
   weaponProjectilePrefab: {fileID: 1917486832313472047, guid: f30a6f86236169c47a7020f977500093, type: 3}
   inputManager: {fileID: 5783931141563337667}
   effectSystem: {fileID: 16920303580411128}
-  characterUnits: []
+  characterUnits:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!114 &6950826998701772421
 MonoBehaviour:
   m_ObjectHideFlags: 0

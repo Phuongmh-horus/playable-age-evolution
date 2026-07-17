@@ -71,7 +71,7 @@ namespace GamePlay.Items
 
         protected override void Awake()
         {
-        base.Awake();
+            base.Awake();
             SetupArmorParts();
             _textDepthMpb = new MaterialPropertyBlock();
             _progressMpb = new MaterialPropertyBlock();
@@ -260,7 +260,7 @@ namespace GamePlay.Items
             DOTween.Kill(transform, "Bend");
             transform.localRotation = _baseRotation;
             Quaternion toRot = _baseRotation * Quaternion.Euler(-bendAngle, 0f, 0f);
-            
+
             Sequence seq = DOTween.Sequence();
             seq.Append(transform.DOLocalRotateQuaternion(toRot, bendDuration).SetEase(Ease.OutQuad));
             seq.Append(transform.DOLocalRotateQuaternion(_baseRotation, returnDuration).SetEase(Ease.InQuad));

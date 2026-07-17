@@ -53,7 +53,7 @@ namespace WeaponCraft
 
         protected override void Awake()
         {
-        base.Awake();
+            base.Awake();
             _progressMpb = new MaterialPropertyBlock();
 
 
@@ -62,29 +62,9 @@ namespace WeaponCraft
                 _entityType = GamePlay.Entities.EntityType.PowerGate;
             }
 
-            if (progressSprite == null)
-            {
-                progressSprite = GetComponentInChildren<SpriteRenderer>(true);
-            }
-
-            if (collectText == null)
-            {
-                collectText = GetComponentInChildren<TMP_Text>(true);
-            }
-
             if (bonusCollectText != null)
             {
                 bonusCollectText.text = string.Format(bonusCollectFormat, Data != null ? Data.Value : 0);
-            }
-
-            if (effectComponent == null)
-            {
-                effectComponent = GetComponentInChildren<EffectComponent>(true);
-            }
-
-            if (hitTextFlyEffect == null)
-            {
-                hitTextFlyEffect = GetComponentInChildren<HitTextFlyEffect>(true);
             }
 
             _originalScale = transform.localScale;
@@ -137,10 +117,6 @@ namespace WeaponCraft
 
             bool shouldRefreshEvents = false;
 
-            if (healthComponent == null)
-            {
-                healthComponent = GetComponentInChildren<HealthComponent>(true);
-            }
 
             if (healthComponent != null)
             {
@@ -158,11 +134,6 @@ namespace WeaponCraft
                 UpdateHealthVisual(healthComponent.CurrentHealth, healthComponent.MaxHealth);
             }
 
-            if (hitComponent == null)
-            {
-                hitComponent = GetComponentInChildren<HitComponent>(true);
-            }
-
             if (hitComponent != null)
             {
                 shouldRefreshEvents = true;
@@ -176,11 +147,6 @@ namespace WeaponCraft
                 ActiveFlags |= CapabilityFlags.Hit;
                 hitComponent.Initialize();
                 CollisionSystem.Register(hitComponent, hitComponent.transform);
-            }
-
-            if (effectComponent == null)
-            {
-                effectComponent = GetComponentInChildren<EffectComponent>(true);
             }
 
             if (effectComponent != null)

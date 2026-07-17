@@ -28,6 +28,8 @@ public class HitTextFlyEffect : MonoBehaviour
 
     public static void TickActiveControllers(float deltaTime)
     {
+        if (activeControllers.Count == 0) return;  // Early exit: no active text effects
+
         for (int i = activeControllers.Count - 1; i >= 0; i--)
         {
             var controller = activeControllers[i];

@@ -171,44 +171,14 @@ namespace PlayerArmy
             }
         }
 
-        public void PrewarmArmyPrefabs(List<CardSpawnRequestData> requests)
-        {
-            if (requests == null || requests.Count == 0) return;
-
-            var list = ResolveCharacterList();
-            if (list == null || list.Characters == null) return;
-
-            int totalAmount = 0;
-            foreach (var req in requests)
-            {
-                totalAmount += req.Amount;
-            }
-
-            BuildArmyPrewarmPrefabList(list, _prewarmPrefabBuffer);
-            if (_prewarmPrefabBuffer.Count == 0) return;
-
-            for (int i = 0; i < _prewarmPrefabBuffer.Count; i++)
-            {
-                var prefab = _prewarmPrefabBuffer[i];
-                int count = ResolveArmyPrewarmCount(prefab, totalAmount);
-                var poolable = prefab.GetComponent<IPoolable>();
-                if (poolable != null && poolable is Component comp)
-                {
-                    PoolSystem.Prewarm(comp, count);
-                }
-                else
-                {
-                    PoolSystem.Prewarm(prefab.transform, count);
-                }
-            }
-        }
-
         public IEnumerator PrewarmArmyPrefabsAsync(List<CardSpawnRequestData> requests, int maxPerFrame)
         {
+            Debug.Log($"Prewarming army prefabs: {requests != null || requests.Count > 0}");
             if (requests == null || requests.Count == 0) yield break;
+            Debug.Log(2);
 
+            //cOUNT
             var list = ResolveCharacterList();
-            if (list == null || list.Characters == null) yield break;
 
             int totalAmount = 0;
             for (int i = 0; i < requests.Count; i++)
@@ -1045,16 +1015,9 @@ namespace PlayerArmy
                 return characterList;
             }
 
-            if (GameplayManager.Instance != null)
-            {
-                var era = GameplayManager.Instance.PlayableEra;
-                if (era != null)
-                {
-                    characterList = era.CharacterList;
-                }
-            }
 
-            return characterList;
+
+            return null;
         }
 
         private void ClearSceneUnits()

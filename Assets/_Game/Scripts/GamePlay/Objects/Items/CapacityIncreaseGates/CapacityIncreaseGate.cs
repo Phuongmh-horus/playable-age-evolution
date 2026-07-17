@@ -30,7 +30,7 @@ namespace GamePlay.Items
         [SerializeField, Range(0.1f, 1f)] private float goldDrainTimeScale = 0.75f;
 
         [Header("Buff Applied Effect")]
-        [SerializeField] private EffectType buffAppliedEffectType = EffectType.Upgrade;
+        [SerializeField] private EffectType buffAppliedEffectType = EffectType.Land;
 
         private readonly Dictionary<int, List<CharacterUnit>> _beltUnits = new Dictionary<int, List<CharacterUnit>>();
         private int _beltUnitCount;
@@ -502,7 +502,7 @@ namespace GamePlay.Items
 
             Quaternion from = rootAnimTrans.localRotation;
             Quaternion to = from * Quaternion.Euler(91f, 0f, 0f);
-            
+
             yield return rootAnimTrans.DOLocalRotateQuaternion(to, phase3Duration).SetEase(Ease.Linear).WaitForCompletion();
 
             SoundManager.Instance?.PlayOneShot(AudioClipName.SFX_Ingame_Hero_Upgrade);

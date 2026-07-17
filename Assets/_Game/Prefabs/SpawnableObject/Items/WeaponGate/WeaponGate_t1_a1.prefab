@@ -134,8 +134,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee579661839b2c04f92dd07e58d3b413, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _transform: {fileID: 0}
+  _transform: {fileID: 2607385523528647007}
   _entityType: 10
+  ActiveFlags: 0
   damage: 0
   targetMask:
     serializedVersion: 2
@@ -144,11 +145,6 @@ MonoBehaviour:
   shapeType: 1
   colliderOffsets: {x: 0, y: 0, z: 0}
   colliderSize: {x: 5, y: 10, z: 0.5}
-  _components:
-  - {fileID: 4121081224317654720}
-  - {fileID: 1298791220465758178}
-  - {fileID: 3104628499467934408}
-  ActiveFlags: 0
   LeftOffset: 0
   RightOffset: 0
   deathScaleEffect: {fileID: 0}
@@ -189,8 +185,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91f10e903d7445fdb9cd35cf919687a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CacheTransform: {fileID: 0}
-  poolEntity: {fileID: 0}
+  CacheTransform: {fileID: 2607385523528647007}
+  poolEntity: {fileID: 3153615525941649065}
   shapeType: 1
   colliderSize: {x: 5, y: 10, z: 0.5}
   isActive: 1

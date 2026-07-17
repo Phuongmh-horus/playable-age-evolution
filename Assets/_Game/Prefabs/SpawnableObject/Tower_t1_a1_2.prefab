@@ -531,6 +531,10 @@ PrefabInstance:
       propertyPath: claimDelayOnGround
       value: 0.15
       objectReference: {fileID: 0}
+    - target: {fileID: 5291765111413347149, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
+      propertyPath: autoAddHitTextFlyEffectAtRuntime
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -574,10 +578,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6559064526266539981, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 895790860934455893}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
 --- !u!4 &4672240609076104059 stripped
 Transform:
@@ -600,43 +601,3 @@ AudioSource:
   m_CorrespondingSourceObject: {fileID: 4893640322163411761, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   m_PrefabInstance: {fileID: 1098366764232447511}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &6068693611796498906 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6559064526266539981, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
-  m_PrefabInstance: {fileID: 1098366764232447511}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &895790860934455893
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6068693611796498906}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c7583438b750a7b499edfaa30005ebde, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _transform: {fileID: 0}
-  _entityType: 0
-  ActiveFlags: 0
-  damage: 0
-  targetMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  size: {x: 1, y: 1}
-  shapeType: 1
-  colliderOffsets: {x: 0, y: 0, z: 0}
-  colliderSize: {x: 1, y: 1, z: 1}
-  LeftOffset: 0
-  RightOffset: 0
-  deathScaleEffect: {fileID: 0}
-  _tutElement: {fileID: 0}
-  autoAddHitTextFlyEffectAtRuntime: 1
-  Type: 0
-  Amount: 0
-  autoClaimOnGround: 1
-  randomBonusRange: {x: 0, y: 0}
-  claimDelayOnGround: 0.5
-  groundY: 0
-  canClaim: 0

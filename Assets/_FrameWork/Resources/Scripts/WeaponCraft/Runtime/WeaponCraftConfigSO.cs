@@ -53,12 +53,8 @@ using UnityEngine;
         {
             int safeTier = Mathf.Max(1, tier);
 
-            // Fast reliable load for Luna / WebGL to prevent Missing Prefabs issue
-            var resourcePrefab = Resources.Load<GameObject>($"Prefabs/WeaponItem/Card_t2_i{safeTier}");
-            if (resourcePrefab != null)
-            {
-                return resourcePrefab;
-            }
+            // Removed Resources.Load to force using explicit tierVisuals references
+            // which prevents Luna from creating empty/missing prefabs
 
             if (tierVisuals != null)
             {

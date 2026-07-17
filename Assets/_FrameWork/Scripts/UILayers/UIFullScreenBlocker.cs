@@ -28,7 +28,7 @@ public class UIFullScreenBlocker : MonoSingleton<UIFullScreenBlocker>
 
     public void Lock()
     {
-        Debug.Log("1");
+        // Debug.Log("1");
         _lockCount = Mathf.Max(0, _lockCount) + 1;
 
         if (_unlockDelayRoutine != null)

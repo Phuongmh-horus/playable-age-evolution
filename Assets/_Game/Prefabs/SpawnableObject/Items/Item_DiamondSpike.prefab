@@ -88,8 +88,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5c0d880e1b8c1043a396ca8821f5573, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _transform: {fileID: 0}
+  _transform: {fileID: 7572064103627902536}
   _entityType: 6
+  ActiveFlags: 0
   damage: 0
   targetMask:
     serializedVersion: 2
@@ -98,12 +99,6 @@ MonoBehaviour:
   shapeType: 1
   colliderOffsets: {x: 0, y: 0, z: 0}
   colliderSize: {x: 1, y: 1, z: 1}
-  _components:
-  - {fileID: 7199493790759161465}
-  - {fileID: 3305469035467610568}
-  - {fileID: 3865059263644596875}
-  - {fileID: 549135698182384725}
-  ActiveFlags: 0
   LeftOffset: 0
   RightOffset: 0
   deathScaleEffect: {fileID: 0}

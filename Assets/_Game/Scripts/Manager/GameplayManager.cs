@@ -89,6 +89,10 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     private bool _endGameSfxPlayed;
     private WeaponCraft.WeaponItem _mainWeapon;
 
+    // Tick optimization: frame skipping for heavy effects
+    private int _tickFrameCounter;
+    private const int TIMED_DISABLE_SKIP_FRAMES = 2;  // Update every 2 frames (~30fps instead of 60fps)
+
     // Reflection caches for Luna-compatible render optimization (avoid per-call lookup/alloc).
     private static readonly PropertyInfo SkinnedQualityProperty =
         typeof(SkinnedMeshRenderer).GetProperty("quality", BindingFlags.Instance | BindingFlags.Public);
@@ -162,16 +166,26 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     }
 #endif
 
+    // Optimized tick system: frame skipping + early exits for empty collections
     private void Update()
     {
         float dt = Time.deltaTime;
+        _tickFrameCounter++;
+
+        // Critical effects: every frame (smooth animations)
         HitTextFlyEffect.TickActiveControllers(dt);
         BrickFallMotion.TickActiveMotions(dt);
-        DebrisBlock.TickActiveBlocks(dt);
         CurrencyDropItem.TickActiveDrops(dt);
-        DeathScaleEffect.TickActiveEffects(dt);
-        TimedAutoDisable.TickActiveInstances(dt);
-        //TextureScroller.TickActiveScrollers(dt);
+
+        // Important effects: every frame (game logic)
+        // DeathScaleEffect.TickActiveEffects(dt);
+        DebrisBlock.TickActiveBlocks(dt);
+
+        // Optimizable effects: frame skip (low visual impact if delayed)
+        if ((_tickFrameCounter & TIMED_DISABLE_SKIP_FRAMES) == 0)
+        {
+            TimedAutoDisable.TickActiveInstances(dt);
+        }
     }
 
     public void AddCurrency(CurrencyType type, int amount, Vector3 worldPosition = default)
@@ -205,7 +219,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     private Coroutine _startGameRoutine;
     private Coroutine _endGameRoutine;
     private readonly List<CardSpawnRequestData> _singleRequestBuffer = new List<CardSpawnRequestData>(1);
-    private readonly List<CardSpawnRequestData> _cardRequestsBuffer = new List<CardSpawnRequestData>(16);
     private readonly List<IHitable> _collisionHitablesBuffer = new List<IHitable>(128);
     private readonly List<Transform> _collisionTransformsBuffer = new List<Transform>(128);
     private bool _hasOfferedExplosionShotThisRun;
@@ -258,14 +271,14 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         yield return null;
 
         // 2. Generate Map and Content Synchronously
-        bool hasPrebakedMap = mapGenerator != null && mapGenerator.GetActiveSegments().Count > 0;
+        bool hasPrebakedMap = mapGenerator.GetActiveSegments().Count > 0;
         bool shouldRegenerateMap = !hasPrebakedMap || (mapGenerator != null && mapGenerator.CurrentMapData != null && playableEra != null && mapGenerator.CurrentMapData != playableEra.MapData);
 
         if (shouldRegenerateMap && mapGenerator != null && playableEra != null)
         {
             mapGenerator.GenerateMap(playableEra.MapData);
         }
-
+        //Editor
         if (contentGenerator != null)
         {
 #if UNITY_EDITOR
@@ -300,24 +313,25 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         }
 
         // 3. Spawn Army or Turnable
-        var playerSpawnRect = mapGenerator != null ? mapGenerator.GetSpawnPlayerTransform() : null;
-        Vector3 targetPos = playerSpawnRect != null ? playerSpawnRect.position + Vector3.forward * TurnableSpawnOffset : Vector3.zero;
-        Vector3 startPos = playerSpawnRect != null ? playerSpawnRect.position + Vector3.forward * 1f : Vector3.zero;
+        var playerSpawnRect = mapGenerator.GetSpawnPlayerTransform();
+        Vector3 targetPos = playerSpawnRect.position + Vector3.forward * TurnableSpawnOffset;
+        Vector3 startPos = playerSpawnRect.position + Vector3.forward * 1f;
 
         List<CardSpawnRequestData> seedCards = null;
 
         if (IsArmyMode)
         {
-            if (ActiveArmy != null) Destroy(ActiveArmy.gameObject);
-            ActiveArmy = Instantiate(playerArmyPrefab, transform);
+            //  if (ActiveArmy != null) Destroy(ActiveArmy.gameObject);
+            //  ActiveArmy = Instantiate(playerArmyPrefab, transform);
+            ActiveArmy = playerArmyPrefab;
             ActiveArmy.transform.position = startPos;
-            ActiveArmy.transform.rotation = playerSpawnRect != null ? playerSpawnRect.rotation : Quaternion.identity;
+            ActiveArmy.transform.rotation = Quaternion.identity;
 
             if (mapGenerator != null) mapGenerator.BindWheelTransform(ActiveArmy.BodyTransform);
             CameraManager.Instance.SetPlayerTransform(ActiveArmy.BodyTransform);
             ActiveArmy.Initialize();
 
-            seedCards = (initialCards != null && initialCards.Count > 0) ? initialCards : BuildInitialWheelCardsFromRuntimeState();
+            seedCards = initialCards;
 
             // Add cards instantly
             ActiveArmy.AddCards(seedCards, CardSpawnEffectType.DropWithoutAction);
@@ -351,9 +365,10 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
                 yield return PoolSystem.PrewarmAsync(prefab.transform, 5, Mathf.Max(1, spawnItemsPerFrame));
             }
         }
-
-        if (IsArmyMode && ActiveArmy != null && seedCards != null)
+        Debug.Log("Prewarm Extra VFX done");
+        if (IsArmyMode && ActiveArmy != null)
         {
+            Debug.Log("Prewarm Armssssy Prefabs");
             yield return StartCoroutine(ActiveArmy.PrewarmArmyPrefabsAsync(seedCards, Mathf.Max(1, spawnItemsPerFrame)));
         }
 

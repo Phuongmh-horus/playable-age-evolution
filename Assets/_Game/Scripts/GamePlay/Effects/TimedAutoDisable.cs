@@ -14,7 +14,9 @@ namespace GamePlay.Effects
 
         public static void TickActiveInstances(float dt)
         {
-            float now = Time.time;
+            if (_activeInstances.Count == 0) return;  // Early exit: no active instances
+
+            float now = Time.time;  // Cache Time.time once per call
             for (int i = _activeInstances.Count - 1; i >= 0; i--)
             {
                 var instance = _activeInstances[i];
