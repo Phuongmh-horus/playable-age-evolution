@@ -219,6 +219,7 @@ public class LunaUIManager : MonoBehaviour
         if (GameplayManager.Instance != null)
         {
             GameplayManager.Instance.StartGame();
+            GameplayManager.Instance.ContinueGame();
         }
 
         GameEventBus.OnGameStart?.Invoke();

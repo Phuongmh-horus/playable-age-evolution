@@ -47,7 +47,6 @@ GameObject:
   - component: {fileID: 5595958327530874920}
   - component: {fileID: 541503871385063422}
   - component: {fileID: 5920788375034802597}
-  - component: {fileID: 19838973751128647}
   m_Layer: 0
   m_Name: Gate_t2_a3
   m_TagString: Untagged
@@ -121,6 +120,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _transform: {fileID: 0}
   _entityType: 20
+  ActiveFlags: 0
   damage: 0
   targetMask:
     serializedVersion: 2
@@ -129,10 +129,6 @@ MonoBehaviour:
   shapeType: 1
   colliderOffsets: {x: 0, y: 5, z: -2}
   colliderSize: {x: 25, y: 10, z: 2}
-  _components:
-  - {fileID: 5595958327530874920}
-  - {fileID: 541503871385063422}
-  ActiveFlags: 0
   LeftOffset: 0
   RightOffset: 0
   deathScaleEffect: {fileID: 0}
@@ -211,29 +207,6 @@ LODGroup:
     fadeTransitionWidth: 0
     renderers: []
   m_Enabled: 1
---- !u!114 &19838973751128647
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5145062523385656456}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72b34632467904349bea8edf958a700d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  zNearThreshold: 150
-  zMidThreshold: 300
-  nearLOD0: 0.6
-  midLOD0: 0.5
-  farLOD0: 0.3
-  nearLOD1: 0.3
-  midLOD1: 0.2
-  farLOD1: 0.1
-  nearLOD2: 0.06
-  midLOD2: 0.03
-  farLOD2: 0.01
 --- !u!1001 &1667627034812437872
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -247,7 +220,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8874401599056081656, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8874401599056081656, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8874401599056081656, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8874401599056081656, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -295,7 +280,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7874838076428583635, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7874838076428583635, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7874838076428583635, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7874838076428583635, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7824568269403220249, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -303,7 +300,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7824568269403220249, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7824568269403220249, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7824568269403220249, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7824568269403220249, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -6976038277860504428, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -311,7 +320,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -6976038277860504428, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -6976038277860504428, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6976038277860504428, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6976038277860504428, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -6939262374697676208, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -323,7 +344,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -6939262374697676208, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -6939262374697676208, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6939262374697676208, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6939262374697676208, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -6652554515637857915, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -331,7 +364,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -6652554515637857915, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -6652554515637857915, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6652554515637857915, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6652554515637857915, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -4912258013794023461, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -339,7 +384,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -4912258013794023461, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -4912258013794023461, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4912258013794023461, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4912258013794023461, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -4321834265345263067, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -347,7 +404,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -4321834265345263067, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -4321834265345263067, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4321834265345263067, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4321834265345263067, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -2750988568009068127, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -355,7 +424,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -2750988568009068127, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -2750988568009068127, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2750988568009068127, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2750988568009068127, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -2371951782042524675, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -375,7 +456,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -1910385195639821442, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -1910385195639821442, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1910385195639821442, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1910385195639821442, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -629498572490530529, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -383,7 +476,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -629498572490530529, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -629498572490530529, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -629498572490530529, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -629498572490530529, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 44916522847257733, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -395,7 +500,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 44916522847257733, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 44916522847257733, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 44916522847257733, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 44916522847257733, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 342296453987105245, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -403,7 +520,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 342296453987105245, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 342296453987105245, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 342296453987105245, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 342296453987105245, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 570507366692111657, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -427,7 +556,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1082251941146648807, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1082251941146648807, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1082251941146648807, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1082251941146648807, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4496470807306293835, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -435,7 +576,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4496470807306293835, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4496470807306293835, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4496470807306293835, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4496470807306293835, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5090024954625995105, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -443,7 +596,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5090024954625995105, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5090024954625995105, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5090024954625995105, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5090024954625995105, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5294200769554628166, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -451,7 +616,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5294200769554628166, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5294200769554628166, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5294200769554628166, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5294200769554628166, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5583835260086082011, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -459,7 +636,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5583835260086082011, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5583835260086082011, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5583835260086082011, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5583835260086082011, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7633176928075828876, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -467,7 +656,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7633176928075828876, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7633176928075828876, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7633176928075828876, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7633176928075828876, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7820565842909385187, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -475,7 +676,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7820565842909385187, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7820565842909385187, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7820565842909385187, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7820565842909385187, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8188131838759044228, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -483,7 +696,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8188131838759044228, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8188131838759044228, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8188131838759044228, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8188131838759044228, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8842600733856719644, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -491,7 +716,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8842600733856719644, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8842600733856719644, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8842600733856719644, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8842600733856719644, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8882269691656769983, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
@@ -499,7 +736,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8882269691656769983, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8882269691656769983, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8882269691656769983, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8882269691656769983, guid: 9e93b12ec9cff1b4c83c0cb3aef375bd, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -575,7 +824,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -5696416027117915398, guid: 3a5c23a87b9ea2c4fba2821b8556ab94, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5696416027117915398, guid: 3a5c23a87b9ea2c4fba2821b8556ab94, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5696416027117915398, guid: 3a5c23a87b9ea2c4fba2821b8556ab94, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5696416027117915398, guid: 3a5c23a87b9ea2c4fba2821b8556ab94, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -3953282325438550896, guid: 3a5c23a87b9ea2c4fba2821b8556ab94, type: 3}
@@ -595,7 +856,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1390719562645063805, guid: 3a5c23a87b9ea2c4fba2821b8556ab94, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1390719562645063805, guid: 3a5c23a87b9ea2c4fba2821b8556ab94, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1390719562645063805, guid: 3a5c23a87b9ea2c4fba2821b8556ab94, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1390719562645063805, guid: 3a5c23a87b9ea2c4fba2821b8556ab94, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6022234341931539814, guid: 3a5c23a87b9ea2c4fba2821b8556ab94, type: 3}
@@ -615,7 +888,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6915429683651096512, guid: 3a5c23a87b9ea2c4fba2821b8556ab94, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6915429683651096512, guid: 3a5c23a87b9ea2c4fba2821b8556ab94, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6915429683651096512, guid: 3a5c23a87b9ea2c4fba2821b8556ab94, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6915429683651096512, guid: 3a5c23a87b9ea2c4fba2821b8556ab94, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7391886814110878636, guid: e068cea96457d6248a90662b2d73ec56, type: 3}

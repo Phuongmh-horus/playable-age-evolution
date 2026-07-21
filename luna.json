@@ -8817,10 +8817,6 @@
                 "excluded": true
             },
             {
-                "name": "DG.Tweening.Core.Debugger.Sequence",
-                "excluded": true
-            },
-            {
                 "name": "DG.Tweening.Core.DOTweenExternalCommand",
                 "excluded": true
             },
@@ -9319,6 +9315,18 @@
             {
                 "name": "CardSystem.Data.BuffStatType",
                 "excluded": true
+            },
+            {
+                "name": "WeaponCraft.CraftOpType",
+                "excluded": false
+            },
+            {
+                "name": "WeaponCraft.WeaponCraftVisualSystem.SlotEntry",
+                "excluded": false
+            },
+            {
+                "name": "WeaponCraft.WeaponCraftVisualSystem.TierTag",
+                "excluded": false
             }
         ],
         "unusedMethods": [
@@ -11824,7 +11832,7 @@
                     },
                     {
                         "name": "ctor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "System$Collections$IEnumerator$reset",
@@ -11840,7 +11848,7 @@
                     },
                     {
                         "name": "$clone",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -14642,7 +14650,7 @@
                     },
                     {
                         "name": "getDefaultValue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "System$ITupleInternal$Size#get",
@@ -14650,11 +14658,11 @@
                     },
                     {
                         "name": "$ctor1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "equals",
@@ -14706,7 +14714,7 @@
                     },
                     {
                         "name": "$clone",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -21776,7 +21784,7 @@
                     },
                     {
                         "name": "targetDisplay#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "targetDisplay#set",
@@ -21832,7 +21840,7 @@
                     },
                     {
                         "name": "ScreenToViewportPoint",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ViewportToScreenPoint",
@@ -26352,7 +26360,7 @@
                     },
                     {
                         "name": "blockingObjects#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "blockingObjects#set",
@@ -26898,7 +26906,7 @@
                     },
                     {
                         "name": "OnDisable",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Update",
@@ -34067,32 +34075,6 @@
                 ]
             },
             {
-                "className": "GamePlay.Effects.TimedAutoDisable",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Play",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnDisable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TickActiveInstances",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
                 "className": "GamePlay.Effects.VFX_SyncParticleColor",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -34298,10 +34280,6 @@
                     },
                     {
                         "name": "BindWheelTransform",
-                        "excluded": false
-                    },
-                    {
-                        "name": "RebuildBackgroundChunks",
                         "excluded": false
                     },
                     {
@@ -35013,115 +34991,7 @@
                         "excluded": false
                     },
                     {
-                        "name": "PlayBatch",
-                        "excluded": false
-                    },
-                    {
-                        "name": "PlayAddGroup",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CommitAddEntries",
-                        "excluded": false
-                    },
-                    {
-                        "name": "PlayMergeOperation",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CreateEntry",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ReflowAllEntries",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AnimateEntries$1",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AnimateEntries",
-                        "excluded": false
-                    },
-                    {
-                        "name": "FindEntries",
-                        "excluded": false
-                    },
-                    {
-                        "name": "RemoveEntry",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetSlotLocalPosition",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetSlotTransform",
-                        "excluded": false
-                    },
-                    {
-                        "name": "PrepareEntryForMove",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AttachEntryToSlot",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetEntryPosition",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetEntryPosition",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResolvePrefab",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetAddDuration",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetMergeMoveDuration",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetReflowDuration",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetMergeSpawnDelay",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EnsureRoot",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetEntryParent",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CreateFallbackInstance",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetSlotLocalStartPosition",
-                        "excluded": true
-                    },
-                    {
-                        "name": "ClearEntries",
-                        "excluded": true
-                    },
-                    {
                         "name": "AddInstant",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ConvertWorldToLocalPosition",
                         "excluded": false
                     },
                     {
@@ -35137,46 +35007,64 @@
                         "excluded": false
                     },
                     {
-                        "name": "EnsureSyncedWith",
+                        "name": "ResolveCanvas",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayOps",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ClearAllSlots",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EnsureTierTag",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetRT",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FillArray",
                         "excluded": true
                     },
                     {
-                        "name": "EnsurePools",
+                        "name": "SlotCount#get",
                         "excluded": false
                     },
                     {
-                        "name": "SpawnWeapon",
+                        "name": "EnsureSlotData",
                         "excluded": false
                     },
                     {
-                        "name": "DespawnWeapon",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "WeaponCraft.WeaponCraftVisualSystem.VisualEntry",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "RectTransform#get",
+                        "name": "GetSlotRT",
                         "excluded": false
                     },
                     {
-                        "name": "Transform#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "init",
+                        "name": "ClearSlot",
                         "excluded": false
                     },
                     {
-                        "name": "Get",
+                        "name": "SlotCentreInRoot",
                         "excluded": false
                     },
                     {
-                        "name": "Release",
-                        "excluded": true
+                        "name": "WorldToRootLocal",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TurnOnSlotVisual",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SpawnFlyPrefab",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DespawnFlyPrefab",
+                        "excluded": false
                     }
                 ]
             },
@@ -36127,6 +36015,14 @@
                     {
                         "name": "SpawnPlayerArmy",
                         "excluded": true
+                    },
+                    {
+                        "name": "CoPhase1_MapContentAndArmy",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoPhase2_PrewarmAssets",
+                        "excluded": false
                     }
                 ]
             },
@@ -36367,39 +36263,7 @@
                         "excluded": false
                     },
                     {
-                        "name": "ProcessQueue",
-                        "excluded": false
-                    },
-                    {
-                        "name": "NotifyMainWeaponChanged",
-                        "excluded": false
-                    },
-                    {
-                        "name": "BuildBatch",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TryFindLowestCraftableTier",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CollectSources",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SortItems",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CompareItems",
-                        "excluded": false
-                    },
-                    {
                         "name": "GetSequence",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EnsureSequence",
                         "excluded": false
                     },
                     {
@@ -36408,10 +36272,6 @@
                     },
                     {
                         "name": "GetMaxTier",
-                        "excluded": false
-                    },
-                    {
-                        "name": "FindLowestCraftableTier",
                         "excluded": false
                     },
                     {
@@ -36447,27 +36307,47 @@
                         "excluded": false
                     },
                     {
-                        "name": "GetScreenCenterWorldPosition",
-                        "excluded": true
-                    },
-                    {
-                        "name": "HandleMergeVisualCompleted",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TryEquipIfHigher",
-                        "excluded": false
-                    },
-                    {
                         "name": "PlayLocalUpgradeEffect",
                         "excluded": false
                     },
                     {
-                        "name": "ResolveUpgradeEffectComponent",
+                        "name": "Prewarm",
                         "excluded": false
                     },
                     {
-                        "name": "Prewarm",
+                        "name": "Enqueue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ProcessLoop",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResolveMerges",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FindLowestMergeable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnMergeAnimationCompleted",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DrainPendingIntoItems",
+                        "excluded": false
+                    },
+                    {
+                        "name": "NotifyTopChanged",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryEquip",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddSequence",
                         "excluded": false
                     }
                 ]
@@ -36654,10 +36534,6 @@
                 "instanceMethods": [
                     {
                         "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetOrAddTimedAutoDisable",
                         "excluded": false
                     },
                     {
@@ -36952,14 +36828,6 @@
                 "instanceMethods": [
                     {
                         "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetOrAddTimedAutoDisable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "HasParticleSystems",
                         "excluded": false
                     },
                     {
@@ -37349,10 +37217,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "GetHoneycombRingAxialPosition",
-                        "excluded": false
-                    },
-                    {
                         "name": "BodyTransform#get",
                         "excluded": false
                     },
@@ -37417,23 +37281,7 @@
                         "excluded": false
                     },
                     {
-                        "name": "SpawnCharacterUnit",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CreateRuntimeCharacterUnit",
-                        "excluded": false
-                    },
-                    {
                         "name": "ResolveSpawnLevel",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SpawnUnits",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResolveSharedNextAttackTimeForSpawn",
                         "excluded": false
                     },
                     {
@@ -37482,10 +37330,6 @@
                     },
                     {
                         "name": "ResetRuntimeSpawnState",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetHoneycombSpawnPosition",
                         "excluded": false
                     },
                     {
@@ -37657,10 +37501,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "GetOrBuildHoneycombRingPositions",
-                        "excluded": false
-                    },
-                    {
                         "name": "CompareHoneycombPosition",
                         "excluded": false
                     },
@@ -37717,10 +37557,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "PrewarmArmyPrefabs",
-                        "excluded": false
-                    },
-                    {
                         "name": "PrewarmArmyPrefabsAsync",
                         "excluded": false
                     },
@@ -37729,15 +37565,39 @@
                         "excluded": false
                     },
                     {
-                        "name": "ResolveArmyPrewarmCount",
-                        "excluded": false
-                    },
-                    {
                         "name": "ClearQueuedRequests",
                         "excluded": true
                     },
                     {
                         "name": "ResolveDependencies",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetHoneycombRingAxialPosition",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetOrBuildHoneycombRingPositions",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SpawnCharacterUnit",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CreateRuntimeCharacterUnit",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SpawnUnits",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResolveSharedNextAttackTimeForSpawn",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetHoneycombSpawnPosition",
                         "excluded": false
                     }
                 ]
@@ -37866,10 +37726,6 @@
                 "instanceMethods": [
                     {
                         "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetOrAddTimedAutoDisable",
                         "excluded": false
                     },
                     {
@@ -38082,7 +37938,7 @@
                     },
                     {
                         "name": "DespawnInterval",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "AddCharacter",
@@ -38126,6 +37982,14 @@
                     },
                     {
                         "name": "FixTextDepthImmediate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnEnable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ScaleDownRoutine",
                         "excluded": false
                     }
                 ]
@@ -38244,6 +38108,10 @@
                     },
                     {
                         "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoHandleWheelCollisionAfterPulse",
                         "excluded": false
                     }
                 ]
@@ -38371,6 +38239,10 @@
                     {
                         "name": "TryResolveRewardFromName",
                         "excluded": true
+                    },
+                    {
+                        "name": "CoHandleWheelCollisionAfterPulse",
+                        "excluded": false
                     }
                 ]
             },
@@ -39649,10 +39521,6 @@
                 "staticMethods": [],
                 "instanceMethods": [
                     {
-                        "name": "GetScreenPos",
-                        "excluded": false
-                    },
-                    {
                         "name": "init",
                         "excluded": false
                     },
@@ -39682,6 +39550,10 @@
                     },
                     {
                         "name": "PrewarmCards",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetLocalPos",
                         "excluded": false
                     }
                 ]
@@ -40193,6 +40065,14 @@
                     {
                         "name": "Awake",
                         "excluded": false
+                    },
+                    {
+                        "name": "CoScalePulse",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoHandleWheelCollisionAfterPulse",
+                        "excluded": false
                     }
                 ]
             },
@@ -40330,7 +40210,7 @@
                     },
                     {
                         "name": "LogInvalidTween",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "LogNestedTween",
@@ -40526,7 +40406,7 @@
                     },
                     {
                         "name": "Complete",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Flip",
@@ -41999,90 +41879,6 @@
                 ]
             },
             {
-                "className": "WeaponCraft.WeaponCraftSystem.ItemComparer",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "compare",
-                        "excluded": false
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "WeaponCraft.WeaponCraftVisualSystem.OperationTargetIndexComparer",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "compare",
-                        "excluded": false
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "WeaponCraft.WeaponCraftVisualSystem.PendingAddTargetIndexComparer",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "compare",
-                        "excluded": false
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "GamePlay.ComponentSystems.PlayableLODManager",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Start",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ApplyLODSettings",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
                 "className": "System.StringComparer",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -42143,24 +41939,6 @@
                 ]
             },
             {
-                "className": "WeaponCraft.WeaponCraftVisualSystem.PendingAddEntry",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Release",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
                 "className": "UnityEngine.U2D.SpriteAtlas",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -42182,40 +41960,6 @@
                     },
                     {
                         "name": "GetSprites$1",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "WeaponCraft.WeaponCraftSystem.IncomingItem",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "$ctor1",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "getHashCode",
-                        "excluded": true
-                    },
-                    {
-                        "name": "equals",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$clone",
                         "excluded": true
                     }
                 ]
@@ -43111,6 +42855,310 @@
                     {
                         "name": "FlipEulerAngles",
                         "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "CullingCell",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetSqrDistanceToPoint",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "CullingComponent",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "GridOrigin#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CellCountX#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CellCountX#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CellCountZ#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CellCountZ#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CellSizeX#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CellSizeX#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CellSizeZ#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CellSizeZ#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "FrameInterval#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FrameInterval#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DefaultCullDistance#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DefaultCullDistance#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "TargetTransform#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TargetTransform#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GridOriginTransform#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GridOriginTransform#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDrawGizmosSelected",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "CullingObject",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "IsDynamic#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsDynamic#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CustomCullDistance#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnEnable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDisable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetCulled",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryRegister",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ForceSetCulled",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "CullingState",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "CullingSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "InitializeGrid",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Register",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Unregister",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddDynamicObject",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RemoveDynamicObject",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetCellFromPosition",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PerformCullingCheck",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetTargetPosition",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "MeshRendererCullingObject",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyCulling",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "WeaponCraft.WeaponCraftSystem.PendingItem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "WeaponCraft.CraftOp",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "WeaponCraft.WeaponCraftSystem.ItemComparer",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "compare",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "DG.Tweening.Core.Debugger.Sequence",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "LogAddToNullSequence",
+                        "excluded": true
+                    },
+                    {
+                        "name": "LogAddToInactiveSequence",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LogAddToLockedSequence",
+                        "excluded": true
+                    },
+                    {
+                        "name": "LogAddNullTween",
+                        "excluded": true
+                    },
+                    {
+                        "name": "LogAddInactiveTween",
+                        "excluded": true
+                    },
+                    {
+                        "name": "LogAddAlreadySequencedTween",
+                        "excluded": true
                     }
                 ]
             }

@@ -53,11 +53,10 @@ using UnityEngine;
         {
             int safeTier = Mathf.Max(1, tier);
 
-            // Removed Resources.Load to force using explicit tierVisuals references
-            // which prevents Luna from creating empty/missing prefabs
-
+            // Use ONLY hard-reference tierVisuals — Resources.Load is unreliable on Luna/WebGL
             if (tierVisuals != null)
             {
+                // First pass: exact tier match
                 for (int i = 0; i < tierVisuals.Count; i++)
                 {
                     var entry = tierVisuals[i];
@@ -67,6 +66,7 @@ using UnityEngine;
                     }
                 }
 
+                // Second pass: ordered index fallback (tier 1 = index 0, etc.)
                 int orderedIndex = safeTier - 1;
                 if (orderedIndex >= 0 && orderedIndex < tierVisuals.Count)
                 {

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using GamePlay.CollisionSystems;
 using GamePlay.CombatSystems;
@@ -61,6 +62,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     private Vector3 _baseScale;
     private Vector3 _originalScale;
     private int _nextReplacementIndex;
+    private Coroutine _scalePulseRoutine;
 
     [SerializeField] private int _currentLayerCount;
     [SerializeField] private int _currentBrickIndex;
@@ -232,6 +234,18 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
 
     protected override void HandleWheelCollision()
     {
+        PlayScalePulse();
+        StartCoroutine(CoHandleWheelCollisionAfterPulse());
+    }
+
+    private IEnumerator CoHandleWheelCollisionAfterPulse()
+    {
+        float waitTime = Mathf.Max(0f, scaleUpDuration + scaleDownDuration);
+        if (waitTime > 0f)
+        {
+            yield return new WaitForSeconds(waitTime);
+        }
+
         base.HandleWheelCollision();
     }
 
@@ -367,27 +381,66 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
 
     private void PlayScalePulse()
     {
-        transform.DOKill();
+        if (!isActiveAndEnabled) return;
+
+        Vector3 currentScale = transform.localScale;
+        if (_originalScale == Vector3.zero)
+        {
+            _originalScale = currentScale;
+        }
+
+        if (_scalePulseRoutine != null)
+        {
+            StopCoroutine(_scalePulseRoutine);
+            _scalePulseRoutine = null;
+        }
+
+        _scalePulseRoutine = StartCoroutine(CoScalePulse(currentScale));
+    }
+
+    private System.Collections.IEnumerator CoScalePulse(Vector3 from)
+    {
+        Vector3 to = _originalScale * scaleUp;
+
+        float t = 0f;
+        while (t < scaleUpDuration)
+        {
+            t += Time.deltaTime;
+            float k = Mathf.Clamp01(t / Mathf.Max(0.0001f, scaleUpDuration));
+            transform.localScale = Vector3.Lerp(from, to, k);
+            yield return null;
+        }
+
+        t = 0f;
+        while (t < scaleDownDuration)
+        {
+            t += Time.deltaTime;
+            float k = Mathf.Clamp01(t / Mathf.Max(0.0001f, scaleDownDuration));
+            transform.localScale = Vector3.Lerp(to, _originalScale, k);
+            yield return null;
+        }
+
         transform.localScale = _originalScale;
-        Sequence seq = DOTween.Sequence();
-        seq.Append(transform.DOScale(_originalScale * scaleUp, scaleUpDuration).SetEase(Ease.OutQuad));
-        seq.Append(transform.DOScale(_originalScale, scaleDownDuration).SetEase(Ease.InQuad));
-        seq.SetId(this);
+        _scalePulseRoutine = null;
     }
 
     private void StopScalePulse()
     {
-        transform.DOKill();
+        if (_scalePulseRoutine != null)
+        {
+            StopCoroutine(_scalePulseRoutine);
+            _scalePulseRoutine = null;
+        }
+
         if (_originalScale != Vector3.zero)
         {
             transform.localScale = _originalScale;
         }
     }
 
-
-
     private void OnDisable()
     {
+        StopScalePulse();
         _ignoreBrickCallbacks = false;
         FlushQueuedCapacityGain();
         FlushDeliveredEvent();
@@ -411,7 +464,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
             ApplyCapacityGain(safeGain);
             return;
         }
-        
+
         bool wasEmpty = _pendingCapacityGain == 0;
         _pendingCapacityGain += safeGain;
         if (wasEmpty)
@@ -552,7 +605,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     }
 
 #if UNITY_EDITOR
-    private void OnDrawGizmosSelected()
+    private new void OnDrawGizmosSelected()
     {
         if (bricksRoot == null) return;
         Gizmos.color = Color.yellow;

@@ -220,8 +220,20 @@ namespace WeaponCraft
         protected override void HandleWheelCollision()
         {
             CashOutGold();
-            DespawnInterval();
+            PlayScalePulse();
             Pack.Effector?.PlayEffect(EffectType.Land);
+            StartCoroutine(CoHandleWheelCollisionAfterPulse());
+        }
+
+        private IEnumerator CoHandleWheelCollisionAfterPulse()
+        {
+            float waitTime = Mathf.Max(0f, scaleUpDuration + scaleDownDuration);
+            if (waitTime > 0f)
+            {
+                yield return new WaitForSeconds(waitTime);
+            }
+
+            DespawnInterval();
         }
 
         protected override void HandleNonWheelCollision(IAttacker source)
@@ -338,22 +350,23 @@ namespace WeaponCraft
 
             _lastScalePulseFrame = Time.frameCount;
 
+            Vector3 currentScale = transform.localScale;
+            if (_originalScale == Vector3.zero)
+            {
+                _originalScale = currentScale;
+            }
+
             if (_scalePulseRoutine != null)
             {
                 StopCoroutine(_scalePulseRoutine);
+                _scalePulseRoutine = null;
             }
 
-            _scalePulseRoutine = StartCoroutine(CoScalePulse());
+            _scalePulseRoutine = StartCoroutine(CoScalePulse(currentScale));
         }
 
-        private IEnumerator CoScalePulse()
+        private IEnumerator CoScalePulse(Vector3 from)
         {
-            if (_originalScale == Vector3.zero)
-            {
-                _originalScale = transform.localScale;
-            }
-
-            Vector3 from = _originalScale;
             Vector3 to = _originalScale * scaleUp;
 
             float t = 0f;

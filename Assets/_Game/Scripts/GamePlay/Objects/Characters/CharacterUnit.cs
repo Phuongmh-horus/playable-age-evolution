@@ -72,14 +72,13 @@ namespace GamePlay.Characters
         [SerializeField] private int maxDeathVfxPerFrame = 10;
         [SerializeField] private bool playDeathVfxOnAttackDespawn = false;
         [SerializeField] private Renderer _mainRenderer;
-        private static int s_lastDeathVfxFrame = -1;
-        private static int s_deathVfxCountInFrame = 0;
+        private static float s_lastDeathVfxTime = -999f;  // Time-based cooldown for death VFX
+        private const float DEATH_VFX_COOLDOWN = 0.1f;      // 0.1 second cooldown - max 1 VFX per second
         private static int s_lastAttackSfxFrame = -1;
         private static int s_attackSfxCountInFrame = 0;
         private static int s_lastAttackVfxFrame = -1;
         private static int s_attackVfxCountInFrame = 0;
         private bool _isAttackDespawnScheduled;
-        private static readonly Dictionary<int, TimedAutoDisable> s_timedAutoDisableCache = new Dictionary<int, TimedAutoDisable>(256);
 
         public Transform ProjectilePoint => EnsureProjectilePoint();
 
@@ -537,7 +536,8 @@ namespace GamePlay.Characters
             }
 
             _isAttackDespawnScheduled = true;
-            DOVirtual.DelayedCall(safeDelay, () => {
+            DOVirtual.DelayedCall(safeDelay, () =>
+            {
                 _isAttackDespawnScheduled = false;
                 DespawnInterval(playDeathVfx);
             }, false).SetId(this).SetId("AttackDespawn");
@@ -580,6 +580,9 @@ namespace GamePlay.Characters
             if (!CanSpawnDeathVfxThisFrame())
                 return;
 
+            // Update last VFX spawn time (start cooldown)
+            s_lastDeathVfxTime = Time.time;
+
             var spawnPos = Transform.position + dieVfxOffset;
             var vfx = SafePoolGet(dieVfxPrefab);
             if (vfx == null) return;
@@ -592,23 +595,6 @@ namespace GamePlay.Characters
             {
                 if (vfx != null) vfx.SetActive(false);
             }, false).SetId(vfx);
-        }
-
-
-
-        private static TimedAutoDisable GetOrAddTimedAutoDisable(GameObject vfxObject)
-        {
-            if (vfxObject == null) return null;
-
-            int key = vfxObject.GetInstanceID();
-            if (s_timedAutoDisableCache.TryGetValue(key, out var cached) && cached != null)
-                return cached;
-
-            if (!vfxObject.TryGetComponent(out cached))
-                cached = vfxObject.AddComponent<TimedAutoDisable>();
-
-            s_timedAutoDisableCache[key] = cached;
-            return cached;
         }
 
         private CharacterListDataSO ResolveCharacterList()
@@ -651,18 +637,15 @@ namespace GamePlay.Characters
 
         private bool CanSpawnDeathVfxThisFrame()
         {
-            if (Time.frameCount != s_lastDeathVfxFrame)
-            {
-                s_lastDeathVfxFrame = Time.frameCount;
-                s_deathVfxCountInFrame = 0;
-            }
+            // Time-based cooldown: only allow 1 VFX spawn per DEATH_VFX_COOLDOWN seconds
+            // If multiple characters die within 1 second, only the first one spawns VFX
+            float now = Time.time;
+            float timeSinceLastVfx = now - s_lastDeathVfxTime;
 
-            int frameCap = Mathf.Max(1, maxDeathVfxPerFrame);
-            if (s_deathVfxCountInFrame >= frameCap)
-                return false;
+            if (timeSinceLastVfx < DEATH_VFX_COOLDOWN)
+                return false;  // Cooldown not finished yet
 
-            s_deathVfxCountInFrame++;
-            return true;
+            return true;  // Cooldown finished, allow spawn
         }
 
         private bool CanPlayAttackSfxThisFrame()

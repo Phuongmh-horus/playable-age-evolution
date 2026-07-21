@@ -54,9 +54,9 @@ MeshRenderer:
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
+  m_MotionVectors: 2
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
@@ -100,8 +100,7 @@ GameObject:
   - component: {fileID: 4263060515600946823}
   - component: {fileID: -7239696538845763034}
   - component: {fileID: 4692578061521761579}
-  - component: {fileID: 7859921456388913607}
-  - component: {fileID: -3709249963112609840}
+  - component: {fileID: 3786853866910093268}
   m_Layer: 0
   m_Name: Tower_t1_a1_3
   m_TagString: Untagged
@@ -293,31 +292,7 @@ MonoBehaviour:
     WaitForAction: 0.5
   audioSource: {fileID: 4263720862812074328}
   warnIfNoAudioRouteInEditor: 0
---- !u!205 &7859921456388913607
-LODGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7725728750486215032}
-  serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
-  m_Size: 1
-  m_FadeMode: 0
-  m_AnimateCrossFading: 0
-  m_LastLODIsBillboard: 0
-  m_LODs:
-  - screenRelativeHeight: 0.6
-    fadeTransitionWidth: 0
-    renderers: []
-  - screenRelativeHeight: 0.3
-    fadeTransitionWidth: 0
-    renderers: []
-  - screenRelativeHeight: 0.06
-    fadeTransitionWidth: 0
-    renderers: []
-  m_Enabled: 1
---- !u!114 &-3709249963112609840
+--- !u!114 &3786853866910093268
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -326,20 +301,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 7725728750486215032}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72b34632467904349bea8edf958a700d, type: 3}
+  m_Script: {fileID: 11500000, guid: e4338e7afe378744c880d0f09cb4669e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  zNearThreshold: 150
-  zMidThreshold: 300
-  nearLOD0: 0.6
-  midLOD0: 0.5
-  farLOD0: 0.3
-  nearLOD1: 0.3
-  midLOD1: 0.2
-  farLOD1: 0.1
-  nearLOD2: 0.06
-  midLOD2: 0.03
-  farLOD2: 0.01
+  isDynamic: 0
+  customCullDistance: -1
+  targetRenderers:
+  - {fileID: 7132962160155231417}
+  - {fileID: 363213641543760339}
+  - {fileID: 4689940709944888792}
 --- !u!1 &8658184793415247711
 GameObject:
   m_ObjectHideFlags: 0
@@ -389,9 +359,9 @@ MeshRenderer:
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
+  m_MotionVectors: 2
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
@@ -519,6 +489,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6326261627148179680}
     m_Modifications:
+    - target: {fileID: 1891277854551506640, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1891277854551506640, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1891277854551506640, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
+      propertyPath: m_ReflectionProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4534439711159034648, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
       propertyPath: m_Name
       value: CashDropItem
@@ -595,5 +577,10 @@ Transform:
 --- !u!82 &4263720862812074328 stripped
 AudioSource:
   m_CorrespondingSourceObject: {fileID: 4893640322163411761, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
+  m_PrefabInstance: {fileID: 8701645501063363177}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7132962160155231417 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1891277854551506640, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   m_PrefabInstance: {fileID: 8701645501063363177}
   m_PrefabAsset: {fileID: 0}

@@ -34,7 +34,6 @@ namespace GamePlay.Enemies
         private Renderer _mainRenderer;
         private static int s_lastDeathVfxFrame = -1;
         private static int s_deathVfxCountInFrame = 0;
-        private static readonly Dictionary<int, TimedAutoDisable> s_timedAutoDisableCache = new Dictionary<int, TimedAutoDisable>(128);
 
         private WeaponUnit _currentWeapon;
         private bool _despawnHandled;
@@ -65,7 +64,7 @@ namespace GamePlay.Enemies
 
         protected override void Awake()
         {
-        base.Awake();
+            base.Awake();
             // [FIX] Ensure EntityType is Enemy at runtime
             if (_entityType == EntityType.None)
             {
@@ -250,22 +249,6 @@ namespace GamePlay.Enemies
                 if (vfx != null) vfx.SetActive(false);
             }, false).SetId(vfx);
         }
-
-        private static TimedAutoDisable GetOrAddTimedAutoDisable(GameObject vfxObject)
-        {
-            if (vfxObject == null) return null;
-
-            int key = vfxObject.GetInstanceID();
-            if (s_timedAutoDisableCache.TryGetValue(key, out var cached) && cached != null)
-                return cached;
-
-            if (!vfxObject.TryGetComponent(out cached))
-                cached = vfxObject.AddComponent<TimedAutoDisable>();
-
-            s_timedAutoDisableCache[key] = cached;
-            return cached;
-        }
-
         private bool CanSpawnDeathVfxThisFrame()
         {
             if (Time.frameCount != s_lastDeathVfxFrame)

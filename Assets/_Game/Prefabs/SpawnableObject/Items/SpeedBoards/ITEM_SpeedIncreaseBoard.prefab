@@ -66,16 +66,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 281a9d122de3420b8e48c019cf560b7a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Transform: {fileID: 3431717218738406583}
-  EntityType: 12
-  _components:
-  - _underlyingValue: {fileID: 1171376345638167831}
+  _transform: {fileID: 0}
+  _entityType: 0
   ActiveFlags: 0
+  damage: 0
+  targetMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  size: {x: 1, y: 1}
+  shapeType: 1
+  colliderOffsets: {x: 0, y: 0, z: 0}
+  colliderSize: {x: 1, y: 1, z: 1}
   LeftOffset: 0
   RightOffset: 0
   deathScaleEffect: {fileID: 0}
+  _tutElement: {fileID: 0}
+  autoAddHitTextFlyEffectAtRuntime: 1
   Data:
-    Type: 4
+    Type: 5
     Value: 0
     Armor: 0
 --- !u!114 &3089815168156431927
@@ -174,6 +182,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2702896480227636118, guid: 7344a6235f550ad49ab4542d0f93c96a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6192483396509649097, guid: 7344a6235f550ad49ab4542d0f93c96a, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6192483396509649097, guid: 7344a6235f550ad49ab4542d0f93c96a, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6192483396509649097, guid: 7344a6235f550ad49ab4542d0f93c96a, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6192483396509649097, guid: 7344a6235f550ad49ab4542d0f93c96a, type: 3}

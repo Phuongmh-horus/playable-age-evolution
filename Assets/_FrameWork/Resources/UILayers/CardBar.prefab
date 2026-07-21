@@ -547,8 +547,11 @@ MonoBehaviour:
   - {fileID: 5781496409157820680}
   - {fileID: 5486176119540723050}
   - {fileID: 3848617599166896948}
-  mergeSpeedMultiplier: 2
-  itemRoot: {fileID: 3514711001494441823}
+  flyDuration: 0.25
+  mergeDuration: 0.25
+  mergePopDuration: 0.3
+  mergeSpawnDelay: 0.05
+  weaponCraftItemsContainer: {fileID: 0}
 --- !u!114 &497724058267817544
 MonoBehaviour:
   m_ObjectHideFlags: 0

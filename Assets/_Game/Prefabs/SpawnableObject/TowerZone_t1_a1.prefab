@@ -10,8 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5484453530933575412}
   - component: {fileID: 6366132878052682648}
-  - component: {fileID: 6273210606327933342}
-  - component: {fileID: -6180855522244490050}
+  - component: {fileID: 6936227317367463253}
   m_Layer: 0
   m_Name: TowerZone_t1_a1
   m_TagString: Untagged
@@ -49,6 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _transform: {fileID: 0}
   _entityType: 0
+  ActiveFlags: 0
   damage: 0
   targetMask:
     serializedVersion: 2
@@ -57,38 +57,12 @@ MonoBehaviour:
   shapeType: 1
   colliderOffsets: {x: 0, y: 0, z: 0}
   colliderSize: {x: 1, y: 1, z: 1}
-  _components: []
-  ActiveFlags: 0
   LeftOffset: 0
   RightOffset: 0
   deathScaleEffect: {fileID: 0}
   _tutElement: {fileID: 0}
   autoAddHitTextFlyEffectAtRuntime: 1
---- !u!205 &6273210606327933342
-LODGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 429979745031014762}
-  serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
-  m_Size: 1
-  m_FadeMode: 0
-  m_AnimateCrossFading: 0
-  m_LastLODIsBillboard: 0
-  m_LODs:
-  - screenRelativeHeight: 0.6
-    fadeTransitionWidth: 0
-    renderers: []
-  - screenRelativeHeight: 0.3
-    fadeTransitionWidth: 0
-    renderers: []
-  - screenRelativeHeight: 0.1
-    fadeTransitionWidth: 0
-    renderers: []
-  m_Enabled: 1
---- !u!114 &-6180855522244490050
+--- !u!114 &6936227317367463253
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -97,20 +71,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 429979745031014762}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72b34632467904349bea8edf958a700d, type: 3}
+  m_Script: {fileID: 11500000, guid: e4338e7afe378744c880d0f09cb4669e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  zNearThreshold: 150
-  zMidThreshold: 300
-  nearLOD0: 0.6
-  midLOD0: 0.5
-  farLOD0: 0.3
-  nearLOD1: 0.3
-  midLOD1: 0.2
-  farLOD1: 0.1
-  nearLOD2: 0.06
-  midLOD2: 0.03
-  farLOD2: 0.01
+  isDynamic: 0
+  customCullDistance: -1
+  targetRenderers:
+  - {fileID: 866877231340914579}
+  - {fileID: 8704537594932618033}
+  - {fileID: 8192815154620690610}
 --- !u!1 &1242099316867448133
 GameObject:
   m_ObjectHideFlags: 0
@@ -196,9 +165,9 @@ MeshRenderer:
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
+  m_MotionVectors: 2
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
@@ -239,7 +208,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -5950116142727116776, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5950116142727116776, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5950116142727116776, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5950116142727116776, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -5950116142727116776, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
@@ -255,7 +236,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -2763083672794944326, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -2763083672794944326, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2763083672794944326, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2763083672794944326, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -2763083672794944326, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
@@ -289,6 +282,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 6412778073114365505}
   m_SourcePrefab: {fileID: 100100000, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
+--- !u!23 &866877231340914579 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -5950116142727116776, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
+  m_PrefabInstance: {fileID: 2408076541257699211}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2801676189169657952 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
@@ -320,3 +318,8 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 14.841228, y: 14.067074, z: 15.034191}
   m_Center: {x: 0.0059781075, y: -7.007024, z: 0.00454998}
+--- !u!23 &8704537594932618033 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -2763083672794944326, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
+  m_PrefabInstance: {fileID: 2408076541257699211}
+  m_PrefabAsset: {fileID: 0}

@@ -2621,8 +2621,8 @@ GameObject:
   - component: {fileID: 4524268157165728757}
   - component: {fileID: 8138363187892157136}
   - component: {fileID: 2018191943066992144}
-  - component: {fileID: 7008674479636810945}
-  - component: {fileID: -3838472183686090872}
+  - component: {fileID: 8811651060096582542}
+  - component: {fileID: 6520500971894393317}
   m_Layer: 0
   m_Name: Item_CapacityIncreaseGate_t2_a1 gate 2
   m_TagString: Untagged
@@ -2687,7 +2687,7 @@ MonoBehaviour:
       UpgradeRequire: 10
       BuffDef: {fileID: 11400000, guid: 8159d8b7d5b5f3f439f183f36f3a9743, type: 2}
     - Type: 3
-      Value: 5
+      Value: 10
       ValueUpgrade: 5
       StartLevel: 0
       Cost: 10
@@ -2755,43 +2755,115 @@ MonoBehaviour:
     VfxPrefab: {fileID: 0}
     ParentToTarget: 0
     SfxClip: {fileID: 8300000, guid: 95f56e33280291f44a6e2b62ea8c3b9a, type: 3}
-    LoopSfx: 1
-    SfxVolume: 0.7
+    LoopSfx: 0
+    SfxVolume: 1
     WaitForAction: 0.25
   - Type: 18
     VfxPrefab: {fileID: 0}
-    ParentToTarget: 1
+    ParentToTarget: 0
     SfxClip: {fileID: 8300000, guid: db12146efa7b0aa4186a2f6f59f49cf8, type: 3}
     LoopSfx: 0
     SfxVolume: 1
     WaitForAction: 0.25
-  audioSource: {fileID: 0}
+  audioSource: {fileID: 8811651060096582542}
   warnIfNoAudioRouteInEditor: 0
---- !u!205 &7008674479636810945
-LODGroup:
+--- !u!82 &8811651060096582542
+AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5534066927484507522}
-  serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
-  m_Size: 1
-  m_FadeMode: 0
-  m_AnimateCrossFading: 0
-  m_LastLODIsBillboard: 0
-  m_LODs:
-  - screenRelativeHeight: 0.6
-    fadeTransitionWidth: 0
-    renderers: []
-  - screenRelativeHeight: 0.3
-    fadeTransitionWidth: 0
-    renderers: []
-  - screenRelativeHeight: 0.06
-    fadeTransitionWidth: 0
-    renderers: []
   m_Enabled: 1
---- !u!114 &-3838472183686090872
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &6520500971894393317
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2800,20 +2872,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 5534066927484507522}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72b34632467904349bea8edf958a700d, type: 3}
+  m_Script: {fileID: 11500000, guid: e4338e7afe378744c880d0f09cb4669e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  zNearThreshold: 150
-  zMidThreshold: 300
-  nearLOD0: 0.6
-  midLOD0: 0.5
-  farLOD0: 0.3
-  nearLOD1: 0.3
-  midLOD1: 0.2
-  farLOD1: 0.1
-  nearLOD2: 0.06
-  midLOD2: 0.03
-  farLOD2: 0.01
+  isDynamic: 0
+  customCullDistance: -1
+  targetRenderers:
+  - {fileID: 4405214322874773282}
+  - {fileID: 8830364547613298942}
+  - {fileID: 2679738211931535853}
+  - {fileID: 7104957723390789169}
+  - {fileID: 2662677547689488924}
+  - {fileID: 1226944838114413866}
+  - {fileID: 1359700079564277467}
 --- !u!1 &5752904557130572907
 GameObject:
   m_ObjectHideFlags: 0
@@ -4361,9 +4432,19 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 70d8f9e8cd54646488bd80d50cd50dca, type: 3}
+--- !u!23 &4405214322874773282 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8463518671112856521, guid: 70d8f9e8cd54646488bd80d50cd50dca, type: 3}
+  m_PrefabInstance: {fileID: 5212356324556836075}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5754680069075626752 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 70d8f9e8cd54646488bd80d50cd50dca, type: 3}
+  m_PrefabInstance: {fileID: 5212356324556836075}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8830364547613298942 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -5558071201499636715, guid: 70d8f9e8cd54646488bd80d50cd50dca, type: 3}
   m_PrefabInstance: {fileID: 5212356324556836075}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5783786130154019364
@@ -4439,8 +4520,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 70d8f9e8cd54646488bd80d50cd50dca, type: 3}
+--- !u!23 &2679738211931535853 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8463518671112856521, guid: 70d8f9e8cd54646488bd80d50cd50dca, type: 3}
+  m_PrefabInstance: {fileID: 5783786130154019364}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6327165681185078735 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 70d8f9e8cd54646488bd80d50cd50dca, type: 3}
+  m_PrefabInstance: {fileID: 5783786130154019364}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7104957723390789169 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -5558071201499636715, guid: 70d8f9e8cd54646488bd80d50cd50dca, type: 3}
   m_PrefabInstance: {fileID: 5783786130154019364}
   m_PrefabAsset: {fileID: 0}

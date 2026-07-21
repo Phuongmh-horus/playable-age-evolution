@@ -1,0 +1,53 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+  UnityEngine.UI -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\UnityEngine.UI.dll
+  UnityEngine.TestRunner -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\UnityEngine.TestRunner.dll
+  UnityEditor.TestRunner -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\UnityEditor.TestRunner.dll
+  UnityEditor.UI -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\UnityEditor.UI.dll
+  Unity.Settings.Editor -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\Unity.Settings.Editor.dll
+  Unity.Performance.Profile-Analyzer.Editor -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\Unity.Performance.Profile-Analyzer.Editor.dll
+  PlayableExporter.Editor -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\PlayableExporter.Editor.dll
+  Unity.EditorCoroutines.Editor -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\Unity.EditorCoroutines.Editor.dll
+  Unity.TextMeshPro -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\Unity.TextMeshPro.dll
+  Unity.VSCode.Editor -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\Unity.VSCode.Editor.dll
+  Unity.2D.Sprite.Editor -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\Unity.2D.Sprite.Editor.dll
+  Unity.VisualStudio.Editor -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\Unity.VisualStudio.Editor.dll
+  Unity.TestTools.CodeCoverage.Editor.OpenCover.Model -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\Unity.TestTools.CodeCoverage.Editor.OpenCover.Model.dll
+  Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection.dll
+  Unity.Rider.Editor -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\Unity.Rider.Editor.dll
+  DOTween.Modules -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\DOTween.Modules.dll
+  MCPForUnity.Runtime -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\MCPForUnity.Runtime.dll
+  Unity.TestTools.CodeCoverage.Editor -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\Unity.TestTools.CodeCoverage.Editor.dll
+  MCPForUnity.Editor -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\MCPForUnity.Editor.dll
+  Unity.TextMeshPro.Editor -> E:\GitProjects\playable-age-evolution\Temp\bin\Debug\Unity.TextMeshPro.Editor.dll
+E:\GitProjects\playable-age-evolution\Assets\_Game\Scripts\GamePlay\Effects\CurrencyDropItem.cs(76,18): warning CS0114: 'CurrencyDropItem.Awake()' hides inherited member 'PoolEntity.Awake()'. To make the current member override that implementation, add the override keyword. Otherwise add the new keyword. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_Game\Scripts\GamePlay\Objects\Items\CapacityIncreasePillars\CapacityIncreasePillar.cs(388,13): error CS0305: Using the generic type 'IEnumerator<T>' requires 1 type arguments [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_Game\Scripts\GamePlay\Objects\Items\ItemUnit.cs(153,35): warning CS0108: 'ItemUnit.EntityType' hides inherited member 'PoolEntity.EntityType'. Use the new keyword if hiding was intended. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_Game\Scripts\GamePlay\Objects\Items\ItemUnit.cs(179,26): warning CS0108: 'ItemUnit.Transform' hides inherited member 'PoolEntity.Transform'. Use the new keyword if hiding was intended. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\EraRevolution\Scripts\RoadSegment.cs(67,22): warning CS0114: 'RoadSegment.Awake()' hides inherited member 'PoolEntity.Awake()'. To make the current member override that implementation, add the override keyword. Otherwise add the new keyword. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_Game\Scripts\GamePlay\Systems\Components\Oscillator\OscillatorComponent.cs(22,21): warning CS0114: 'OscillatorComponent.Initialize()' hides inherited member 'BaseComponent.Initialize()'. To make the current member override that implementation, add the override keyword. Otherwise add the new keyword. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_Game\Scripts\GamePlay\Systems\Components\Oscillator\OscillatorComponent.cs(27,21): warning CS0114: 'OscillatorComponent.Dispose()' hides inherited member 'BaseComponent.Dispose()'. To make the current member override that implementation, add the override keyword. Otherwise add the new keyword. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_Game\Scripts\GamePlay\Objects\Wheels\WheelUnit.cs(337,26): warning CS0108: 'WheelUnit.Transform' hides inherited member 'PoolEntity.Transform'. Use the new keyword if hiding was intended. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_FrameWork\Resources\Scripts\PlayerArmy\AttackProjectile.cs(19,49): warning CS0108: 'AttackProjectile.Pack' hides inherited member 'PoolEntity.Pack'. Use the new keyword if hiding was intended. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_FrameWork\Resources\Scripts\PlayerArmy\AttackProjectile.cs(20,50): warning CS0108: 'AttackProjectile.ActiveFlags' hides inherited member 'PoolEntity.ActiveFlags'. Use the new keyword if hiding was intended. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_FrameWork\Resources\Scripts\PlayerArmy\AttackProjectile.cs(103,22): warning CS0108: 'AttackProjectile.BuildCapabilityPack(bool)' hides inherited member 'PoolEntity.BuildCapabilityPack(bool)'. Use the new keyword if hiding was intended. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+
+Build FAILED.
+
+E:\GitProjects\playable-age-evolution\Assets\_Game\Scripts\GamePlay\Effects\CurrencyDropItem.cs(76,18): warning CS0114: 'CurrencyDropItem.Awake()' hides inherited member 'PoolEntity.Awake()'. To make the current member override that implementation, add the override keyword. Otherwise add the new keyword. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_Game\Scripts\GamePlay\Objects\Items\ItemUnit.cs(153,35): warning CS0108: 'ItemUnit.EntityType' hides inherited member 'PoolEntity.EntityType'. Use the new keyword if hiding was intended. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_Game\Scripts\GamePlay\Objects\Items\ItemUnit.cs(179,26): warning CS0108: 'ItemUnit.Transform' hides inherited member 'PoolEntity.Transform'. Use the new keyword if hiding was intended. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\EraRevolution\Scripts\RoadSegment.cs(67,22): warning CS0114: 'RoadSegment.Awake()' hides inherited member 'PoolEntity.Awake()'. To make the current member override that implementation, add the override keyword. Otherwise add the new keyword. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_Game\Scripts\GamePlay\Systems\Components\Oscillator\OscillatorComponent.cs(22,21): warning CS0114: 'OscillatorComponent.Initialize()' hides inherited member 'BaseComponent.Initialize()'. To make the current member override that implementation, add the override keyword. Otherwise add the new keyword. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_Game\Scripts\GamePlay\Systems\Components\Oscillator\OscillatorComponent.cs(27,21): warning CS0114: 'OscillatorComponent.Dispose()' hides inherited member 'BaseComponent.Dispose()'. To make the current member override that implementation, add the override keyword. Otherwise add the new keyword. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_Game\Scripts\GamePlay\Objects\Wheels\WheelUnit.cs(337,26): warning CS0108: 'WheelUnit.Transform' hides inherited member 'PoolEntity.Transform'. Use the new keyword if hiding was intended. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_FrameWork\Resources\Scripts\PlayerArmy\AttackProjectile.cs(19,49): warning CS0108: 'AttackProjectile.Pack' hides inherited member 'PoolEntity.Pack'. Use the new keyword if hiding was intended. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_FrameWork\Resources\Scripts\PlayerArmy\AttackProjectile.cs(20,50): warning CS0108: 'AttackProjectile.ActiveFlags' hides inherited member 'PoolEntity.ActiveFlags'. Use the new keyword if hiding was intended. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_FrameWork\Resources\Scripts\PlayerArmy\AttackProjectile.cs(103,22): warning CS0108: 'AttackProjectile.BuildCapabilityPack(bool)' hides inherited member 'PoolEntity.BuildCapabilityPack(bool)'. Use the new keyword if hiding was intended. [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+E:\GitProjects\playable-age-evolution\Assets\_Game\Scripts\GamePlay\Objects\Items\CapacityIncreasePillars\CapacityIncreasePillar.cs(388,13): error CS0305: Using the generic type 'IEnumerator<T>' requires 1 type arguments [E:\GitProjects\playable-age-evolution\Assembly-CSharp.csproj]
+    10 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:02.92
+
+Workload updates are available. Run `dotnet workload list` for more information.

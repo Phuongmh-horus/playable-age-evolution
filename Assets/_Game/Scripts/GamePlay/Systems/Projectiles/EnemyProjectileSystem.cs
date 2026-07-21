@@ -18,7 +18,6 @@ namespace GamePlay.CombatSystems
         [SerializeField, Min(0f)] private float explosionShotVfxHitCooldown = 0.08f;
         private GameObject _cachedExplosionVfxPrefab;
         private bool _didTryLoadExplosionVfxFromResources;
-        private readonly Dictionary<int, TimedAutoDisable> _explosionAutoDisableCache = new Dictionary<int, TimedAutoDisable>(16);
         private readonly Dictionary<int, float> _lastExplosionVfxByTarget = new Dictionary<int, float>(64);
         private float _lastExplosionVfxTime;
         private Vector3 _lastExplosionVfxPosition;
@@ -827,18 +826,8 @@ namespace GamePlay.CombatSystems
         {
             if (vfx == null) return;
             int id = vfx.GetInstanceID();
-            if (!_explosionAutoDisableCache.TryGetValue(id, out TimedAutoDisable autoDisable) || autoDisable == null)
-            {
-                autoDisable = vfx.GetComponent<TimedAutoDisable>();
-                if (autoDisable == null)
-                {
-                    autoDisable = vfx.AddComponent<TimedAutoDisable>();
-                }
 
-                _explosionAutoDisableCache[id] = autoDisable;
-            }
 
-            autoDisable.Play(explosionShotVfxLifetime);
         }
 
         // ExplosionShot / splash AOE feature removed for this playable branch.

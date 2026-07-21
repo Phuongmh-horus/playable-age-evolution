@@ -33,7 +33,6 @@ namespace GamePlay.ComponentSystems
         [SerializeField] private List<EffectEntry> effects = new List<EffectEntry>();
 
         private EffectEntry[] _runtime;
-        private static readonly Dictionary<int, TimedAutoDisable> s_timedAutoDisableCache = new Dictionary<int, TimedAutoDisable>(128);
         private static readonly Dictionary<int, ParticleSystem[]> s_particleSystemsCache = new Dictionary<int, ParticleSystem[]>(128);
         private static readonly Dictionary<int, bool> s_uiVfxPrefabCache = new Dictionary<int, bool>(64);
         private bool _cacheBuilt;
@@ -118,6 +117,7 @@ namespace GamePlay.ComponentSystems
                 return audioSource;
             }
 
+            // Fallback: Thử tìm component AudioSource gắn trên object hoặc các child
             ResolveAudioSource(logIfMissingInEditor: false);
             if (audioSource != null)
             {
@@ -417,27 +417,6 @@ namespace GamePlay.ComponentSystems
 
             _activeLoopingEffectType = EffectType.None;
             _activeLoopingClip = null;
-        }
-
-        private static TimedAutoDisable GetOrAddTimedAutoDisable(GameObject vfxObject)
-        {
-            if (vfxObject == null) return null;
-
-            int key = vfxObject.GetInstanceID();
-            if (s_timedAutoDisableCache.TryGetValue(key, out var cached) && cached != null)
-                return cached;
-
-            if (!vfxObject.TryGetComponent(out cached))
-                cached = vfxObject.AddComponent<TimedAutoDisable>();
-
-            s_timedAutoDisableCache[key] = cached;
-            return cached;
-        }
-
-        private static bool HasParticleSystems(GameObject vfxObject)
-        {
-            var particleSystems = GetCachedParticleSystems(vfxObject);
-            return particleSystems != null && particleSystems.Length > 0;
         }
 
         private static ParticleSystem[] GetCachedParticleSystems(GameObject vfxObject)

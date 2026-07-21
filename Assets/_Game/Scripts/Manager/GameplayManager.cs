@@ -180,12 +180,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         // Important effects: every frame (game logic)
         // DeathScaleEffect.TickActiveEffects(dt);
         DebrisBlock.TickActiveBlocks(dt);
-
-        // Optimizable effects: frame skip (low visual impact if delayed)
-        if ((_tickFrameCounter & TIMED_DISABLE_SKIP_FRAMES) == 0)
-        {
-            TimedAutoDisable.TickActiveInstances(dt);
-        }
     }
 
     public void AddCurrency(CurrencyType type, int amount, Vector3 worldPosition = default)
@@ -265,135 +259,24 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
         if (LunaUIManager.Instance != null)
         {
-            LunaUIManager.Instance.SetUIVisibility(false); // Hide everything initially
+            LunaUIManager.Instance.SetUIVisibility(false);
         }
 
         yield return null;
 
-        // 2. Generate Map and Content Synchronously
-        bool hasPrebakedMap = mapGenerator.GetActiveSegments().Count > 0;
-        bool shouldRegenerateMap = !hasPrebakedMap || (mapGenerator != null && mapGenerator.CurrentMapData != null && playableEra != null && mapGenerator.CurrentMapData != playableEra.MapData);
+        // ==============================================================================
+        // [A/B TEST BLOCK] - BẬT/TẮT (COMMENT) CÁC PHASE DƯỚI ĐÂY ĐỂ TEST
+        // ==============================================================================
 
-        if (shouldRegenerateMap && mapGenerator != null && playableEra != null)
-        {
-            mapGenerator.GenerateMap(playableEra.MapData);
-        }
-        //Editor
-        if (contentGenerator != null)
-        {
-#if UNITY_EDITOR
-            if (Application.isEditor && !Application.isPlaying && autoGenerateContentInEditor)
-            {
-                yield return StartCoroutine(contentGenerator.GenerateContentDataAsync(
-                    playableContent,
-                    playableTowerZoneContent,
-                    initializeItems: false,
-                    customBatchSize: Mathf.Max(1, spawnItemsPerFrame)
-                ));
-            }
-            else
-            {
-#endif
-                if (contentGenerator.HasPrebakedContent())
-                {
-                    contentGenerator.UsePrebakedContent(initializeItems: false);
-                }
-                else
-                {
-                    yield return StartCoroutine(contentGenerator.GenerateContentDataAsync(
-                        playableContent,
-                        playableTowerZoneContent,
-                        initializeItems: false,
-                        customBatchSize: Mathf.Max(1, spawnItemsPerFrame)
-                    ));
-                }
-#if UNITY_EDITOR
-            }
-#endif
-        }
+        // Phần 1: Map, Content, Player Army & Weapon Projectile
+        yield return StartCoroutine(CoPhase1_MapContentAndArmy());
 
-        // 3. Spawn Army or Turnable
-        var playerSpawnRect = mapGenerator.GetSpawnPlayerTransform();
-        Vector3 targetPos = playerSpawnRect.position + Vector3.forward * TurnableSpawnOffset;
-        Vector3 startPos = playerSpawnRect.position + Vector3.forward * 1f;
+        // Phần 2: Prewarm Asset (Extra VFX, Weapon Item, Buff Card, Sword Skill...)
+        yield return StartCoroutine(CoPhase2_PrewarmAssets());
 
-        List<CardSpawnRequestData> seedCards = null;
+        // ==============================================================================
 
-        if (IsArmyMode)
-        {
-            //  if (ActiveArmy != null) Destroy(ActiveArmy.gameObject);
-            //  ActiveArmy = Instantiate(playerArmyPrefab, transform);
-            ActiveArmy = playerArmyPrefab;
-            ActiveArmy.transform.position = startPos;
-            ActiveArmy.transform.rotation = Quaternion.identity;
-
-            if (mapGenerator != null) mapGenerator.BindWheelTransform(ActiveArmy.BodyTransform);
-            CameraManager.Instance.SetPlayerTransform(ActiveArmy.BodyTransform);
-            ActiveArmy.Initialize();
-
-            seedCards = initialCards;
-
-            // Add cards instantly
-            ActiveArmy.AddCards(seedCards, CardSpawnEffectType.DropWithoutAction);
-            //   OptimizeRenderHierarchy(ActiveArmy.transform);
-        }
-
-        if (EnemyManager.Instance != null) EnemyManager.Instance.UnregisterAllEnemies();
-        EnemyProjectileSystem.UnregisterPlayer();
-
-        // 4. Initialize Content Synchronously over a few frames
-        if (contentGenerator != null && contentGenerator.generatedObjects != null)
-        {
-            int batchSize = Mathf.Max(1, initItemsPerFrame);
-            for (int i = 0; i < contentGenerator.generatedObjects.Count; i++)
-            {
-                var item = contentGenerator.generatedObjects[i];
-                if (item != null)
-                {
-                    item.Initialize();
-
-                }
-                if ((i + 1) % batchSize == 0) yield return null;
-            }
-        }
-
-        // 5. Prewarm Extra VFX
-        foreach (var prefab in extraVfxPrefabs)
-        {
-            if (prefab != null)
-            {
-                yield return PoolSystem.PrewarmAsync(prefab.transform, 5, Mathf.Max(1, spawnItemsPerFrame));
-            }
-        }
-        Debug.Log("Prewarm Extra VFX done");
-        if (IsArmyMode && ActiveArmy != null)
-        {
-            Debug.Log("Prewarm Armssssy Prefabs");
-            yield return StartCoroutine(ActiveArmy.PrewarmArmyPrefabsAsync(seedCards, Mathf.Max(1, spawnItemsPerFrame)));
-        }
-
-        if (GamePlay.CardSystem.BuffCardSystem.Instance != null)
-        {
-            GamePlay.CardSystem.BuffCardSystem.Instance.PrewarmCards();
-        }
-
-        if (WeaponCraft.WeaponCraftSystem.Instance != null)
-        {
-            WeaponCraft.WeaponCraftSystem.Instance.Prewarm();
-        }
-
-        ActiveArmy.SetIntroRun(); // Set run animation
-
-        float speed = 15f; // Adjust movement speed
-        while (Vector3.Distance(ActiveArmy.transform.position, targetPos) > 0.05f)
-        {
-            ActiveArmy.transform.position = Vector3.MoveTowards(ActiveArmy.transform.position, targetPos, speed * Time.deltaTime);
-            yield return null;
-        }
-        ActiveArmy.transform.position = targetPos;
-        ActiveArmy.SetIdle();
-
-        // 7. Setup Camera and Milestone
+        // 7. Setup Camera and Milestone (Luôn chạy để đảm bảo flow game không bị treo)
         var trackPreview = CameraManager.Instance.GetCameraFollow().GetStateByName(CameraFollow.CameraStateName.TrackPreview) as TrackPreviewCameraState;
         if (trackPreview && mapGenerator != null && mapGenerator.activeSegments != null && mapGenerator.activeSegments.Count > 0)
         {
@@ -435,6 +318,121 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         }
     }
 
+    private IEnumerator CoPhase1_MapContentAndArmy()
+    {
+        // Generate Map
+        bool hasPrebakedMap = mapGenerator.GetActiveSegments().Count > 0;
+        bool shouldRegenerateMap = !hasPrebakedMap || (mapGenerator != null && mapGenerator.CurrentMapData != null && playableEra != null && mapGenerator.CurrentMapData != playableEra.MapData);
+
+        if (shouldRegenerateMap && mapGenerator != null && playableEra != null)
+        {
+            mapGenerator.GenerateMap(playableEra.MapData);
+        }
+
+        // Generate Content
+        if (contentGenerator != null)
+        {
+#if UNITY_EDITOR
+            if (Application.isEditor && !Application.isPlaying && autoGenerateContentInEditor)
+            {
+                yield return StartCoroutine(contentGenerator.GenerateContentDataAsync(playableContent, playableTowerZoneContent, false, Mathf.Max(1, spawnItemsPerFrame)));
+            }
+            else
+            {
+#endif
+                if (contentGenerator.HasPrebakedContent()) contentGenerator.UsePrebakedContent(false);
+                else yield return StartCoroutine(contentGenerator.GenerateContentDataAsync(playableContent, playableTowerZoneContent, false, Mathf.Max(1, spawnItemsPerFrame)));
+#if UNITY_EDITOR
+            }
+#endif
+        }
+
+        // Spawn / Binding Army
+        var playerSpawnRect = mapGenerator.GetSpawnPlayerTransform();
+        Vector3 targetPos = playerSpawnRect.position + Vector3.forward * TurnableSpawnOffset;
+        Vector3 startPos = playerSpawnRect.position + Vector3.forward * 1f;
+
+        if (IsArmyMode)
+        {
+            // Sử dụng object có sẵn trên scene
+            ActiveArmy = playerArmyPrefab;
+            ActiveArmy.transform.position = startPos;
+            ActiveArmy.transform.rotation = Quaternion.identity;
+
+            if (mapGenerator != null) mapGenerator.BindWheelTransform(ActiveArmy.BodyTransform);
+            if (CameraManager.Instance != null)
+            {
+                CameraManager.Instance.SetPlayerTransform(ActiveArmy.BodyTransform);
+            }
+            ActiveArmy.Initialize();
+            var seedCards = (initialCards != null && initialCards.Count > 0)
+                ? initialCards
+                : BuildInitialWheelCardsFromRuntimeState();
+            ActiveArmy.AddCards(seedCards, CardSpawnEffectType.DropWithoutAction);
+            ActiveArmy.SetActive();
+        }
+
+        if (EnemyManager.Instance != null) EnemyManager.Instance.UnregisterAllEnemies();
+        EnemyProjectileSystem.UnregisterPlayer();
+
+        // Initialize Content Items
+        if (contentGenerator != null && contentGenerator.generatedObjects != null)
+        {
+            int batchSize = Mathf.Max(1, initItemsPerFrame);
+            for (int i = 0; i < contentGenerator.generatedObjects.Count; i++)
+            {
+                var item = contentGenerator.generatedObjects[i];
+                if (item != null) item.Initialize();
+                if ((i + 1) % batchSize == 0) yield return null;
+            }
+        }
+
+        // Prewarm Army Prefabs & Weapon Projectiles
+        if (IsArmyMode && ActiveArmy != null)
+        {
+            yield return StartCoroutine(ActiveArmy.PrewarmArmyPrefabsAsync(Mathf.Max(1, spawnItemsPerFrame)));
+        }
+
+        // Army Move Sequence
+        if (IsArmyMode && ActiveArmy != null)
+        {
+            ActiveArmy.SetIntroRun();
+            float speed = 30f;
+            while (Vector3.Distance(ActiveArmy.transform.position, targetPos) > 0.05f)
+            {
+                ActiveArmy.transform.position = Vector3.MoveTowards(ActiveArmy.transform.position, targetPos, speed * Time.deltaTime);
+                yield return null;
+            }
+            ActiveArmy.transform.position = targetPos;
+            ActiveArmy.SetIdle();
+        }
+    }
+
+    private IEnumerator CoPhase2_PrewarmAssets()
+    {
+        // Prewarm Extra VFX
+        foreach (var prefab in extraVfxPrefabs)
+        {
+            if (prefab != null)
+            {
+                yield return PoolSystem.PrewarmAsync(prefab.transform, 5, Mathf.Max(1, spawnItemsPerFrame));
+            }
+        }
+
+        // Prewarm Buff Cards
+        if (GamePlay.CardSystem.BuffCardSystem.Instance != null)
+        {
+            GamePlay.CardSystem.BuffCardSystem.Instance.PrewarmCards();
+        }
+
+        // Prewarm Weapon Craft (Sword Skill, Drops, v.v..)
+        if (WeaponCraft.WeaponCraftSystem.Instance != null)
+        {
+            WeaponCraft.WeaponCraftSystem.Instance.Prewarm();
+        }
+
+        yield return null;
+    }
     public void RunUpgradeEffect()
     {
         if (ActiveArmy == null)
@@ -821,6 +819,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     public void ContinueGame()
     {
+        IsGameStarted = true;
         Turnable?.SetActive();
         ActiveArmy?.SetActive();
     }
