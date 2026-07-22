@@ -72,7 +72,7 @@ namespace GamePlay.CardSystem
             if (cardVisualPrefab == null) return;
 
             int slotCapacity = cardSlots != null && cardSlots.Count > 0 ? cardSlots.Count : 8;
-            int amountToPrewarm = Mathf.Clamp(slotCapacity * 3, 12, 24);
+            int amountToPrewarm = Mathf.Clamp(slotCapacity * 2, 5, 15);
 
             for (int i = 0; i < amountToPrewarm; i++)
             {
@@ -114,9 +114,11 @@ namespace GamePlay.CardSystem
             float spacing = 300f;
             float totalWidth = (total - 1) * spacing;
             float offsetX = -totalWidth * 0.5f + index * spacing;
+            float offsetY = 220f;
 
             Vector3 startLocalPos = GetLocalPos(sourceWorldTransform != null ? sourceWorldTransform.position : Vector3.zero);
-            Vector3 centerLocalPos = new Vector3(offsetX, 200f, 0f); // Local offset from center of canvas (which has pivot 0.5, 0.5)
+            Vector2 screenCenter = GetScreenCenterLocal();
+            Vector3 centerLocalPos = new Vector3(screenCenter.x + offsetX, screenCenter.y + offsetY, 0f);
             Vector3 destLocalPos = centerLocalPos;
 
             var visualGo = cardVisualPrefab.gameObject.Spawn();
@@ -129,9 +131,9 @@ namespace GamePlay.CardSystem
             var prefabRect = cardVisualPrefab.GetComponent<RectTransform>();
             if (prefabRect != null && rect != null)
             {
-                rect.anchorMin = prefabRect.anchorMin;
-                rect.anchorMax = prefabRect.anchorMax;
-                rect.pivot = prefabRect.pivot;
+                rect.anchorMin = new Vector2(0.5f, 0.5f);
+                rect.anchorMax = new Vector2(0.5f, 0.5f);
+                rect.pivot = new Vector2(0.5f, 0.5f);
                 rect.sizeDelta = prefabRect.sizeDelta;
                 rect.anchoredPosition = Vector2.zero;
                 rect.localRotation = Quaternion.identity;
@@ -175,9 +177,11 @@ namespace GamePlay.CardSystem
             float spacing = 300f;
             float totalWidth = (total - 1) * spacing;
             float offsetX = -totalWidth * 0.5f + index * spacing;
+            float offsetY = 220f;
 
             Vector3 startLocalPos = GetLocalPos(sourceWorldTransform != null ? sourceWorldTransform.position : Vector3.zero);
-            Vector3 centerLocalPos = new Vector3(offsetX, 200f, 0f);
+            Vector2 screenCenter = GetScreenCenterLocal();
+            Vector3 centerLocalPos = new Vector3(screenCenter.x + offsetX, screenCenter.y + offsetY, 0f);
             Vector3 destLocalPos = centerLocalPos;
 
             var visual = customPrefab.gameObject.Spawn();
@@ -196,9 +200,9 @@ namespace GamePlay.CardSystem
             var prefabRect = customPrefab.GetComponent<RectTransform>();
             if (prefabRect != null && rect != null)
             {
-                rect.anchorMin = prefabRect.anchorMin;
-                rect.anchorMax = prefabRect.anchorMax;
-                rect.pivot = prefabRect.pivot;
+                rect.anchorMin = new Vector2(0.5f, 0.5f);
+                rect.anchorMax = new Vector2(0.5f, 0.5f);
+                rect.pivot = new Vector2(0.5f, 0.5f);
                 rect.sizeDelta = prefabRect.sizeDelta;
                 rect.anchoredPosition = Vector2.zero;
                 rect.localRotation = Quaternion.identity;
@@ -305,6 +309,27 @@ namespace GamePlay.CardSystem
             if (targetSlot != null) rect.position = targetSlot.position;
             else rect.anchoredPosition = to;
             rect.localScale = Vector3.one * targetScale;
+        }
+
+        private Vector2 GetScreenCenterLocal()
+        {
+            if (targetCanvas == null) return Vector2.zero;
+
+            Camera mainCam = Camera.main;
+            Camera uiCam = targetCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : targetCanvas.worldCamera;
+            if (uiCam == null && targetCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            {
+                uiCam = mainCam;
+            }
+
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                targetCanvas.GetComponent<RectTransform>(),
+                new Vector2(Screen.width * 0.5f, Screen.height * 0.5f),
+                uiCam,
+                out Vector2 localCenter
+            );
+
+            return localCenter;
         }
 
         private Vector3 GetLocalPos(Vector3 worldPos)

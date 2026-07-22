@@ -2,7 +2,7 @@
     "version": "7.0.0",
     "projectId": "63ccf8777b0e90446b06eab6c8eae0c6",
     "applicationID": 39501,
-    "creativeName": "AE_t2_a3_thang",
+    "creativeName": "AE_t2_a1_thang",
     "pgServer": "EU",
     "window": {
         "‐⁏": true
@@ -346,7 +346,11 @@
                 "Stubs/AppsFlyer",
                 "Stubs/IronSource",
                 "Stubs/Vungle",
-                "Stubs/MoreMountains.NiceVibrations"
+                "Stubs/MoreMountains.NiceVibrations",
+                "Assets/_FrameWork/Sprites/GameUnit/Diamond.png",
+                "Assets/_Game/Arts/Vfx/Prefab/VFX_Optimizing/AGE_VFX_Explosion_shot.prefab",
+                "Assets/_Game/Prefabs/SpawnableObject/Items/Item_DiamondSpike.prefab",
+                "Assets/Kho/Feature/texture/T_finish_diamond.png"
             ],
             "includes": [
                 "Assets/Kho/Feature/material/M_pluspeople_lock.mat",
@@ -9315,10 +9319,6 @@
             {
                 "name": "CardSystem.Data.BuffStatType",
                 "excluded": true
-            },
-            {
-                "name": "WeaponCraft.CraftOpType",
-                "excluded": false
             },
             {
                 "name": "WeaponCraft.WeaponCraftVisualSystem.SlotEntry",
@@ -34020,7 +34020,11 @@
                     },
                     {
                         "name": "WarmupRuntimeCaches",
-                        "excluded": true
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
                     }
                 ]
             },
@@ -35011,10 +35015,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "PlayOps",
-                        "excluded": false
-                    },
-                    {
                         "name": "ClearAllSlots",
                         "excluded": false
                     },
@@ -35064,6 +35064,14 @@
                     },
                     {
                         "name": "DespawnFlyPrefab",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayMilestones",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetFlyRoot",
                         "excluded": false
                     }
                 ]
@@ -35504,6 +35512,10 @@
                     },
                     {
                         "name": "Start",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoDespawnVfx",
                         "excluded": false
                     }
                 ]
@@ -36323,19 +36335,11 @@
                         "excluded": false
                     },
                     {
-                        "name": "ResolveMerges",
-                        "excluded": false
-                    },
-                    {
                         "name": "FindLowestMergeable",
                         "excluded": false
                     },
                     {
                         "name": "OnMergeAnimationCompleted",
-                        "excluded": false
-                    },
-                    {
-                        "name": "DrainPendingIntoItems",
                         "excluded": false
                     },
                     {
@@ -36348,6 +36352,10 @@
                     },
                     {
                         "name": "AddSequence",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetSlotTiers",
                         "excluded": false
                     }
                 ]
@@ -37473,10 +37481,6 @@
                         "excluded": true
                     },
                     {
-                        "name": "OnUpdate",
-                        "excluded": true
-                    },
-                    {
                         "name": "Dispose",
                         "excluded": true
                     },
@@ -38099,10 +38103,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "EnsureDespawnScaleEffect",
-                        "excluded": false
-                    },
-                    {
                         "name": "DespawnInterval",
                         "excluded": false
                     },
@@ -38113,6 +38113,10 @@
                     {
                         "name": "CoHandleWheelCollisionAfterPulse",
                         "excluded": false
+                    },
+                    {
+                        "name": "CoScaleDownAndDespawn",
+                        "excluded": true
                     }
                 ]
             },
@@ -38243,6 +38247,10 @@
                     {
                         "name": "CoHandleWheelCollisionAfterPulse",
                         "excluded": false
+                    },
+                    {
+                        "name": "CoScaleDownAndDespawn",
+                        "excluded": true
                     }
                 ]
             },
@@ -39555,6 +39563,10 @@
                     {
                         "name": "GetLocalPos",
                         "excluded": false
+                    },
+                    {
+                        "name": "GetScreenCenterLocal",
+                        "excluded": false
                     }
                 ]
             },
@@ -40055,10 +40067,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "EnsureDespawnScaleEffect",
-                        "excluded": false
-                    },
-                    {
                         "name": "BrickLayerPrefab#get",
                         "excluded": false
                     },
@@ -40073,6 +40081,10 @@
                     {
                         "name": "CoHandleWheelCollisionAfterPulse",
                         "excluded": false
+                    },
+                    {
+                        "name": "CoScaleDownAndDespawn",
+                        "excluded": true
                     }
                 ]
             },
@@ -43109,20 +43121,6 @@
                 ]
             },
             {
-                "className": "WeaponCraft.CraftOp",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
                 "className": "WeaponCraft.WeaponCraftSystem.ItemComparer",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -43743,7 +43741,7 @@
                         "maxWidth": 512,
                         "maxHeight": 512,
                         "format": "png32",
-                        "compression": "quantQuality",
+                        "compression": "quantSize",
                         "quality": 65,
                         "script": "",
                         "ext": "",
@@ -44832,8 +44830,8 @@
                     {
                         "maxWidth": 512,
                         "maxHeight": 512,
-                        "format": "jpeg",
-                        "compression": "quantSize",
+                        "format": "png32",
+                        "compression": "quantQuality",
                         "quality": 65,
                         "script": "",
                         "ext": "",
@@ -44918,6 +44916,46 @@
                         "script": "",
                         "ext": "",
                         "name": "Assets/_FrameWork/Resources/Prefabs/WeaponItem/weapon_spriteatlas.spriteatlas"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_FrameWork/Sprites/MainMenu/BG_fog.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantQuality",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Scenes/MTD_VFX/JMO Assets/Cartoon FX Remaster/CFXR Assets/Graphics/cfxr smoke cloud x4.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/VFX_Library/Textures/cfxr spikes impact dissolve.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_Game/Shaders/fill-image.jpg"
                     }
                 ]
             },

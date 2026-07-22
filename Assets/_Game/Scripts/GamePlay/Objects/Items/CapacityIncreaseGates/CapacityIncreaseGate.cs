@@ -416,7 +416,7 @@ namespace GamePlay.Items
                 {
                     goldDrainFxTimer = 0f;
                     activeElement.ShowGoldDrainFeedback();
-                    
+
                     var effector = _gateEffectComponent != null ? _gateEffectComponent : Pack.Effector;
                     effector?.PlayEffect(
                         EffectType.Land,
@@ -621,15 +621,15 @@ namespace GamePlay.Items
                 _gateEffectComponent.StopEffect(EffectType.Land);
             else
                 Pack.Effector?.StopEffect(EffectType.Land);
-                
+
             ClearBelts();
-            
+
             if (Pack.Hitable != null)
             {
                 CollisionSystem.Unregister(Pack.Hitable);
             }
-            
-            StartCoroutine(ScaleDownRoutine());
+
+            //StartCoroutine(ScaleDownRoutine());
         }
 
         private System.Collections.IEnumerator ScaleDownRoutine()

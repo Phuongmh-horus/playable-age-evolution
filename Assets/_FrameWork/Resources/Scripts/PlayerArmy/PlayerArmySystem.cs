@@ -178,7 +178,12 @@ namespace PlayerArmy
                 var prefab = _prewarmPrefabBuffer[i];
                 if (prefab == null) continue;
 
-                int count = Mathf.Max(5, maxActiveSpawnedUnits);
+                int count = 10; // default to 15 for weapons/projectiles
+                if (prefab.GetComponent<CharacterUnit>() != null)
+                {
+                    count = 7; // prewarm 7 for character units
+                }
+
                 var poolable = prefab.GetComponent<IPoolable>();
                 if (poolable is Component comp)
                 {
@@ -202,9 +207,16 @@ namespace PlayerArmy
                 for (int i = 0; i < list.Characters.Count; i++)
                 {
                     var entry = list.Characters[i];
-                    if (entry != null && entry.WeaponPrefab != null)
+                    if (entry != null)
                     {
-                        buffer.Add(entry.WeaponPrefab);
+                        if (entry.WeaponPrefab != null)
+                        {
+                            buffer.Add(entry.WeaponPrefab);
+                        }
+                        if (entry.CharacterPrefab != null)
+                        {
+                            buffer.Add(entry.CharacterPrefab.gameObject);
+                        }
                     }
                 }
             }
@@ -589,7 +601,8 @@ namespace PlayerArmy
         {
             if (this == null || !IsActive || unit == null || weaponPrefab == null || samuraiConfig == null) return;
 
-            float duration = Mathf.Max(0.55f, projectileDuration);
+            float speed = samuraiConfig.ProjectileSpeed > 0 ? samuraiConfig.ProjectileSpeed : 60f;
+            float duration = distance / speed;
             var swordProjectile = weaponPrefab.Spawn(startPoint, rotation, null);
             if (swordProjectile != null)
             {
@@ -725,10 +738,6 @@ namespace PlayerArmy
         private int ResolveEffectiveAttackDamage()
         {
             return Mathf.Max(1, attackDamage);
-        }
-
-        public void OnUpdate(float dt)
-        {
         }
 
         public void Dispose()
@@ -1444,7 +1453,7 @@ namespace PlayerArmy
                                     Rotation = rotation,
                                     Distance = distance,
                                     Damage = damage * 2,
-                                    RemainingDelay = 0.15f + (i * 0.15f)
+                                    RemainingDelay = 0.2f + (i * 0.15f)
                                 });
                             }
                             _samuraiAttackCounters[buffId] = count;
@@ -1747,7 +1756,10 @@ namespace PlayerArmy
                 hitUnits[i].RecycleImmediate(true);
             }
 
-            // Nếu đây là unit cuối cùng chạm vào tháp
+            // Đảm bảo tháp nhận sát thương / sự kiện va chạm từ army
+            towerTarget.OnHit(this);
+
+            // Nếu đây là unit cuối cùng chạm vào tháp, gọi EndGame
             if (activeCount - unitsToKill <= 1)
             {
                 int towerId = towerTarget.GetHashCode();
@@ -1760,19 +1772,9 @@ namespace PlayerArmy
 
                 if (_finishTowerHitIdsThisFrame.Add(towerId))
                 {
-                    // Kill the final unit too
-                    if (unitsToKill < hitUnits.Count)
-                    {
-                        hitUnits[unitsToKill].RecycleImmediate(true);
-                    }
-
                     if (GameplayManager.Instance != null)
                     {
                         GameplayManager.Instance.EndGame(true);
-                    }
-                    else
-                    {
-                        towerTarget.OnHit(this);
                     }
                 }
             }
