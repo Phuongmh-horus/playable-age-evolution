@@ -17,9 +17,22 @@ public class ContentDataSO : ScriptableObject
     [TextArea(2, 4)]
     public string Description;
 
-    [FormerlySerializedAs("Objects")]
-    [Header("Spawnable Objects")]
-    [Tooltip("Danh sách các object được sắp xếp từ đầu đến cuối map")]
+    [System.Serializable]
+    public class SegmentData
+    {
+        public string SegmentName = "Main";
+        public float Length = 100f;
+        public float HeightOffset = 0f;
+        public float RoadLength = -1f;
+        public Color SegmentColor = new Color(0.7f, 0.85f, 1f, 0.25f);
+        public List<SpawnableObject> SpawnableObjects = new List<SpawnableObject>();
+    }
+
+    [Header("Segments")]
+    public List<SegmentData> Segments = new List<SegmentData>();
+
+    [Header("Legacy Content (Fallback)")]
+    [Tooltip("Dữ liệu cũ nếu chưa dùng Segments")]
     public List<SpawnableObject> SpawnableObjects = new List<SpawnableObject>();
 
     /// <summary>
@@ -27,7 +40,13 @@ public class ContentDataSO : ScriptableObject
     /// </summary>
     public List<SpawnableObject> GetObjectsByType(EntityType type)
     {
-        return SpawnableObjects.FindAll(obj => obj.Prefab.EntityType == type);
+        List<SpawnableObject> results = new List<SpawnableObject>();
+        foreach (var seg in Segments)
+        {
+            if (seg.SpawnableObjects != null)
+                results.AddRange(seg.SpawnableObjects.FindAll(obj => obj.Prefab != null && obj.Prefab.EntityType == type));
+        }
+        return results;
     }
 
     /// <summary>
@@ -35,7 +54,13 @@ public class ContentDataSO : ScriptableObject
     /// </summary>
     public SpawnableObject GetObjectAtPosition(float position, float tolerance = 1f)
     {
-        return SpawnableObjects.Find(obj => Mathf.Abs(obj.PositionOnMap - position) <= tolerance);
+        foreach (var seg in Segments)
+        {
+            if (seg.SpawnableObjects == null) continue;
+            var found = seg.SpawnableObjects.Find(obj => Mathf.Abs(obj.PositionOnMap - position) <= tolerance);
+            if (found != null) return found;
+        }
+        return null;
     }
 
     private void OnValidate()
@@ -60,7 +85,11 @@ public class ContentDataSO : ScriptableObject
     [ContextMenu("Sort by Position")]
     public void SortByPosition()
     {
-        SpawnableObjects.Sort((a, b) => a.PositionOnMap.CompareTo(b.PositionOnMap));
+        foreach (var seg in Segments)
+        {
+            if (seg.SpawnableObjects != null)
+                seg.SpawnableObjects.Sort((a, b) => a.PositionOnMap.CompareTo(b.PositionOnMap));
+        }
         UnityEditor.EditorUtility.SetDirty(this);
     }
 #endif
@@ -74,19 +103,23 @@ public class ContentDataSO : ScriptableObject
         var seenReferences = new System.Collections.Generic.HashSet<ItemUnitPropertyOverride>();
         bool foundShared = false;
 
-        foreach (var obj in SpawnableObjects)
+        foreach (var seg in Segments)
         {
-            if (obj.propertyOverrides != null)
+            if (seg.SpawnableObjects == null) continue;
+            foreach (var obj in seg.SpawnableObjects)
             {
-                foreach (var propertyOverride in obj.propertyOverrides)
+                if (obj.propertyOverrides != null)
                 {
-                    if (propertyOverride != null)
+                    foreach (var propertyOverride in obj.propertyOverrides)
                     {
-                        if (!seenReferences.Add(propertyOverride))
+                        if (propertyOverride != null)
                         {
-                            // Shared reference detected!
-                            foundShared = true;
-                            Debug.LogWarning($"[ContentDataSO] Shared property override reference detected! This can cause unexpected behavior.");
+                            if (!seenReferences.Add(propertyOverride))
+                            {
+                                // Shared reference detected!
+                                foundShared = true;
+                                Debug.LogWarning($"[ContentDataSO] Shared property override reference detected! This can cause unexpected behavior.");
+                            }
                         }
                     }
                 }

@@ -233,162 +233,103 @@ namespace WeaponCraft
 
         // ── Main Animation Flow ───────────────────────────────────────────────────
 
-        public IEnumerator PlayOps(List<CraftOp> addOps, List<CraftOp> mergeOps, List<WeaponItem> finalItems)
+        public IEnumerator PlayMilestones(Vector3 gateFlyFrom, List<List<int>> milestones)
         {
-            var flyGos = new List<GameObject>();
-            Sequence seq = DOTween.Sequence();
-
-            // 1. Snapshot old state
-            var oldState = new Dictionary<WeaponItem, int>(_itemToSlot);
-
-            // Turn off all real slots to avoid duplication during animation
-            for (int i = 0; i < slots.Count; i++) ClearSlot(i);
+            if (milestones == null || milestones.Count == 0) yield break;
 
             Vector2 uiCenterLocal = Vector2.zero;
             if (weaponCraftItemsContainer != null)
-            {
                 uiCenterLocal = SlotCentreInRoot(weaponCraftItemsContainer);
+
+            // -- Step 1: Gate -> Container -> Slots (Initial Fill) --
+            var firstMilestone = milestones[0];
+
+            // Gate to Container
+            Vector2 gatePosLocal = WorldToRootLocal(gateFlyFrom);
+            var gateFlyGo = SpawnFlyPrefab(1);
+            if (gateFlyGo != null)
+            {
+                var rt = GetRT(gateFlyGo);
+                if (rt != null)
+                {
+                    rt.anchoredPosition = gatePosLocal;
+                    rt.localScale = Vector3.one;
+                }
+                gateFlyGo.SetActive(true);
+                yield return DOTween.To(() => rt.anchoredPosition, x => rt.anchoredPosition = x, uiCenterLocal, flyDuration).SetEase(Ease.OutQuad).WaitForCompletion();
+                DespawnFlyPrefab(gateFlyGo);
             }
 
-            // 2. Handle Adds (Gate -> Container -> FinalSlot)
-            if (addOps != null && addOps.Count > 0)
+            // Container to Slots (Simulate filling up to the first milestone)
+            var flyGos = new List<GameObject>();
+            Sequence initSeq = DOTween.Sequence();
+
+            for (int i = 1; i < firstMilestone.Count; i++)
             {
-                Vector2 gatePosLocal = WorldToRootLocal(addOps[0].FlyFrom);
-                var gateFlyGo = SpawnFlyPrefab(1);
-                if (gateFlyGo != null)
+                int tier = firstMilestone[i];
+                if (tier <= 0) continue;
+
+                Vector2 targetPos = SlotCentreInRoot(GetSlotRT(i));
+                var go = SpawnFlyPrefab(tier);
+                if (go != null)
                 {
-                    var rt = GetRT(gateFlyGo);
+                    var rt = GetRT(go);
                     if (rt != null)
                     {
-                        rt.anchoredPosition = gatePosLocal;
+                        rt.anchoredPosition = uiCenterLocal;
                         rt.localScale = Vector3.one;
                     }
-                    gateFlyGo.SetActive(true);
-                    yield return DOTween.To(() => rt.anchoredPosition, x => rt.anchoredPosition = x, uiCenterLocal, flyDuration).SetEase(Ease.OutQuad).WaitForCompletion();
-                    DespawnFlyPrefab(gateFlyGo);
-                }
+                    go.SetActive(true);
+                    flyGos.Add(go);
 
-                for (int i = 0; i < addOps.Count; i++)
-                {
-                    var op = addOps[i];
-                    int finalSlot = finalItems.IndexOf(op.Result);
-                    if (finalSlot < 0) continue;
-
-                    finalSlot = Mathf.Clamp(finalSlot, 0, _slotData.Length - 1);
-                    Vector2 targetPos = SlotCentreInRoot(GetSlotRT(finalSlot));
-
-                    var go = SpawnFlyPrefab(op.Result.Tier);
-                    if (go != null)
-                    {
-                        var rt = GetRT(go);
-                        if (rt != null)
-                        {
-                            rt.anchoredPosition = uiCenterLocal;
-                            rt.localScale = Vector3.one;
-                        }
-                        go.SetActive(true);
-                        flyGos.Add(go);
-
-                        float delay = i * 0.05f;
-                        seq.Insert(delay, DOTween.To(() => rt.anchoredPosition, x => rt.anchoredPosition = x, targetPos, flyDuration).SetEase(Ease.OutQuad));
-                    }
-                }
-            }
-
-            // 3. Handle Merges (Sources -> TargetSlot)
-            if (mergeOps != null)
-            {
-                for (int opIdx = 0; opIdx < mergeOps.Count; opIdx++)
-                {
-                    var op = mergeOps[opIdx];
-                    int finalSlot = finalItems.IndexOf(op.Result);
-                    if (finalSlot < 0) continue;
-
-                    finalSlot = Mathf.Clamp(finalSlot, 0, _slotData.Length - 1);
-                    Vector2 mergeTarget = SlotCentreInRoot(GetSlotRT(finalSlot));
-
-                    if (op.Sources != null)
-                    {
-                        for (int i = 0; i < op.Sources.Count; i++)
-                        {
-                            var src = op.Sources[i];
-                            if (src == null || !oldState.TryGetValue(src, out int srcSlot)) continue;
-
-                            Vector2 startAP = SlotCentreInRoot(GetSlotRT(srcSlot));
-                            var go = SpawnFlyPrefab(src.Tier);
-                            if (go != null)
-                            {
-                                var rt = GetRT(go);
-                                if (rt != null)
-                                {
-                                    rt.anchoredPosition = startAP;
-                                    rt.localScale = Vector3.one;
-                                }
-                                go.SetActive(true);
-                                flyGos.Add(go);
-
-                                float delay = opIdx * 0.08f;
-                                seq.Insert(delay, DOTween.To(() => rt.anchoredPosition, x => rt.anchoredPosition = x, mergeTarget, mergeDuration).SetEase(Ease.InBack));
-                            }
-                        }
-                    }
-                }
-            }
-
-            // 4. Handle Shifts (Unchanged items moving to new slots)
-            foreach (var kvp in oldState)
-            {
-                var item = kvp.Key;
-                int oldSlot = kvp.Value;
-
-                int newSlot = finalItems.IndexOf(item);
-                if (newSlot >= 0)
-                {
-                    newSlot = Mathf.Clamp(newSlot, 0, _slotData.Length - 1);
-
-                    Vector2 startAP = SlotCentreInRoot(GetSlotRT(oldSlot));
-                    Vector2 endAP = SlotCentreInRoot(GetSlotRT(newSlot));
-
-                    var go = SpawnFlyPrefab(item.Tier);
-                    if (go != null)
-                    {
-                        var rt = GetRT(go);
-                        if (rt != null)
-                        {
-                            rt.anchoredPosition = startAP;
-                            rt.localScale = Vector3.one;
-                        }
-                        go.SetActive(true);
-                        flyGos.Add(go);
-
-                        if (newSlot != oldSlot)
-                        {
-                            seq.Insert(0f, DOTween.To(() => rt.anchoredPosition, x => rt.anchoredPosition = x, endAP, flyDuration).SetEase(Ease.InOutQuad));
-                        }
-                    }
+                    float delay = i * 0.05f;
+                    initSeq.Insert(delay, DOTween.To(() => rt.anchoredPosition, x => rt.anchoredPosition = x, targetPos, flyDuration).SetEase(Ease.OutQuad));
                 }
             }
 
             if (flyGos.Count > 0)
-                yield return seq.WaitForCompletion();
+                yield return initSeq.WaitForCompletion();
 
             for (int i = 0; i < flyGos.Count; i++) DespawnFlyPrefab(flyGos[i]);
 
-            // Pop effect for merge results
-            if (mergeOps != null)
+            // Turn on real visuals for first milestone
+            for (int i = 1; i < firstMilestone.Count; i++)
             {
+                if (firstMilestone[i] > 0) TurnOnSlotVisual(i, firstMilestone[i]);
+                else ClearSlot(i);
+            }
+
+            // -- Step 2: Chain Reaction Milestones (Slide-Up) --
+            for (int m = 1; m < milestones.Count; m++)
+            {
+                var nextState = milestones[m];
+                var prevState = milestones[m - 1];
+                int previousTopTier = prevState.Count > 0 ? prevState[0] : 0;
+                int nextTopTier = nextState.Count > 0 ? nextState[0] : 0;
+
                 if (mergeSpawnDelay > 0f) yield return new WaitForSeconds(mergeSpawnDelay);
 
-                for (int opIdx = 0; opIdx < mergeOps.Count; opIdx++)
+                flyGos.Clear();
+                Sequence transitionSeq = DOTween.Sequence();
+                BuildTransitionAnimations(prevState, nextState, flyGos, transitionSeq);
+
+                // Hide real visuals while sliding
+                for (int i = 0; i < slots.Count; i++) ClearSlot(i);
+
+                if (flyGos.Count > 0)
+                    yield return transitionSeq.WaitForCompletion();
+
+                for (int i = 0; i < flyGos.Count; i++) DespawnFlyPrefab(flyGos[i]);
+
+                // Turn on real visuals for next milestone
+                for (int i = 0; i < nextState.Count; i++)
                 {
-                    var op = mergeOps[opIdx];
-                    int finalSlot = finalItems.IndexOf(op.Result);
-                    if (finalSlot < 0) continue;
+                    if (nextState[i] > 0) TurnOnSlotVisual(i, nextState[i]);
+                }
 
-                    finalSlot = Mathf.Clamp(finalSlot, 0, _slotData.Length - 1);
-                    TurnOnSlotVisual(finalSlot, op.Result.Tier);
-
-                    if (_slotVisuals[finalSlot].TryGetValue(op.Result.Tier, out var resultGo) && resultGo != null)
+                if (nextTopTier > 0 && nextTopTier != previousTopTier)
+                {
+                    if (_slotVisuals[0].TryGetValue(nextTopTier, out var resultGo) && resultGo != null)
                     {
                         var rt = GetRT(resultGo);
                         if (rt != null)
@@ -397,8 +338,11 @@ namespace WeaponCraft
                             rt.DOScale(Vector3.one, mergePopDuration).SetEase(Ease.OutBack);
                         }
                     }
-                    OnMergeCompleted?.Invoke(op.Result);
+                    OnMergeCompleted?.Invoke(new WeaponItem(nextTopTier));
                 }
+
+                // Add delay so player can see the intermediate tier before the next merge clears it
+                yield return new WaitForSeconds(0.3f);
             }
         }
 
@@ -438,10 +382,15 @@ namespace WeaponCraft
 
         private RectTransform GetSlotRT(int index) => (index >= 0 && index < slots.Count) ? slots[index] : null;
 
+        private RectTransform GetFlyRoot()
+        {
+            return (weaponCraftItemsContainer != null ? weaponCraftItemsContainer : transform) as RectTransform;
+        }
+
         private Vector2 SlotCentreInRoot(RectTransform slotRT)
         {
             if (slotRT == null) return Vector2.zero;
-            var root = transform as RectTransform;
+            var root = GetFlyRoot();
             if (root == null) return Vector2.zero;
             var corners = new Vector3[4];
             slotRT.GetWorldCorners(corners);
@@ -450,7 +399,7 @@ namespace WeaponCraft
 
         private Vector2 WorldToRootLocal(Vector3 worldPos)
         {
-            var root = transform as RectTransform;
+            var root = GetFlyRoot();
             if (root == null) return Vector2.zero;
             if (_canvas == null) ResolveCanvas();
 
@@ -472,6 +421,105 @@ namespace WeaponCraft
             var arr = new Vector2[count];
             for (int i = 0; i < count; i++) arr[i] = value;
             return arr;
+        }
+
+        private void BuildTransitionAnimations(
+            List<int> prevState,
+            List<int> nextState,
+            List<GameObject> flyGos,
+            Sequence sequence)
+        {
+            var prevTierQueues = new Dictionary<int, Queue<int>>();
+            for (int i = 0; i < prevState.Count; i++)
+            {
+                int tier = prevState[i];
+                if (tier <= 0) continue;
+
+                if (!prevTierQueues.TryGetValue(tier, out var queue))
+                {
+                    queue = new Queue<int>();
+                    prevTierQueues[tier] = queue;
+                }
+
+                queue.Enqueue(i);
+            }
+
+            var matchedPrev = new bool[prevState.Count];
+            var matchedNext = new bool[nextState.Count];
+            var createdSlots = new List<int>();
+
+            for (int nextIndex = 0; nextIndex < nextState.Count; nextIndex++)
+            {
+                int tier = nextState[nextIndex];
+                if (tier <= 0) continue;
+
+                if (!prevTierQueues.TryGetValue(tier, out var queue) || queue.Count == 0) continue;
+
+                int prevIndex = queue.Dequeue();
+                matchedPrev[prevIndex] = true;
+                matchedNext[nextIndex] = true;
+
+                SpawnTransitionVisual(prevIndex, nextIndex, tier, flyGos, sequence, flyDuration);
+            }
+
+            var consumedSlots = new List<int>();
+            for (int prevIndex = 0; prevIndex < prevState.Count; prevIndex++)
+            {
+                if (!matchedPrev[prevIndex] && prevState[prevIndex] > 0)
+                {
+                    consumedSlots.Add(prevIndex);
+                }
+            }
+
+            for (int nextIndex = 0; nextIndex < nextState.Count; nextIndex++)
+            {
+                if (!matchedNext[nextIndex] && nextState[nextIndex] > 0)
+                {
+                    createdSlots.Add(nextIndex);
+                }
+            }
+
+            if (createdSlots.Count == 0 || consumedSlots.Count == 0)
+            {
+                return;
+            }
+
+            for (int i = 0; i < consumedSlots.Count; i++)
+            {
+                int targetSlotIndex = createdSlots[Mathf.Min(i, createdSlots.Count - 1)];
+                SpawnTransitionVisual(consumedSlots[i], targetSlotIndex, prevState[consumedSlots[i]], flyGos, sequence, mergeDuration);
+            }
+        }
+
+        private void SpawnTransitionVisual(
+            int fromSlotIndex,
+            int toSlotIndex,
+            int tier,
+            List<GameObject> flyGos,
+            Sequence sequence,
+            float duration)
+        {
+            if (tier <= 0) return;
+
+            Vector2 startPos = SlotCentreInRoot(GetSlotRT(fromSlotIndex));
+            Vector2 endPos = SlotCentreInRoot(GetSlotRT(toSlotIndex));
+
+            var go = SpawnFlyPrefab(tier);
+            if (go == null) return;
+
+            var rt = GetRT(go);
+            if (rt == null)
+            {
+                DespawnFlyPrefab(go);
+                return;
+            }
+
+            rt.anchoredPosition = startPos;
+            rt.localScale = Vector3.one;
+
+            go.SetActive(true);
+            flyGos.Add(go);
+            sequence.Insert(0f, DOTween.To(() => rt.anchoredPosition, x => rt.anchoredPosition = x, endPos, duration).SetEase(Ease.InOutQuad));
         }
 
         private sealed class SlotEntry

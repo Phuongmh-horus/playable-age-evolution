@@ -108,14 +108,23 @@ namespace GamePlay.Map
 
         public bool HasPrebakedContent()
         {
-            for (int i = 0; i < transform.childCount; i++)
+            if (mapGenerator != null)
             {
-                var child = transform.GetChild(i);
-                if (child == null) continue;
-                if (child.GetComponent<RoadSegment>() != null) continue;
-                if (child.GetComponent<ItemUnit>() != null) return true;
+                var segments = mapGenerator.GetActiveSegments();
+                if (segments != null)
+                {
+                    foreach (var seg in segments)
+                    {
+                        if (seg == null) continue;
+                        for (int i = 0; i < seg.Transform.childCount; i++)
+                        {
+                            var child = seg.Transform.GetChild(i);
+                            if (child != null && child.GetComponent<ItemUnit>() != null && !IsRoadSegmentRoot(child))
+                                return true;
+                        }
+                    }
+                }
             }
-
             return false;
         }
 
@@ -126,28 +135,37 @@ namespace GamePlay.Map
             instanceToPrefabMap.Clear();
             GateNewEraTrans = null;
 
-            var prebakedItems = GetComponentsInChildren<ItemUnit>(true);
-            for (int i = 0; i < prebakedItems.Length; i++)
+            if (mapGenerator != null)
             {
-                var item = prebakedItems[i];
-                if (item == null) continue;
-                if (item.transform == transform) continue;
-
-                if (IsRoadSegmentRoot(item.transform))
-                    continue;
-
-                if (initializeItems && Application.isPlaying)
-                    item.Initialize();
-
-                generatedObjects.Add(item);
-
-                if (item.EntityType == EntityType.GateNewEra)
-                    GateNewEraTrans = item.transform;
-
-                if (item.EntityType == EntityType.FinishTower)
+                var segments = mapGenerator.GetActiveSegments();
+                if (segments != null)
                 {
-                    float positionOnMap = item.transform.position.z - Position.z;
-                    MilestonePoints.Add(positionOnMap);
+                    foreach (var seg in segments)
+                    {
+                        if (seg == null) continue;
+                        for (int i = 0; i < seg.Transform.childCount; i++)
+                        {
+                            var child = seg.Transform.GetChild(i);
+                            if (child == null) continue;
+                            var item = child.GetComponent<ItemUnit>();
+                            if (item == null) continue;
+                            if (IsRoadSegmentRoot(item.transform)) continue;
+
+                            if (initializeItems && Application.isPlaying)
+                                item.Initialize();
+
+                            generatedObjects.Add(item);
+
+                            if (item.EntityType == EntityType.GateNewEra)
+                                GateNewEraTrans = item.transform;
+
+                            if (item.EntityType == EntityType.FinishTower)
+                            {
+                                float positionOnMap = item.transform.position.z - Position.z;
+                                MilestonePoints.Add(positionOnMap);
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -210,48 +228,126 @@ namespace GamePlay.Map
             }
 
             ClearGeneratedContent(destroyImmediate);
-            SpawnFromContentData(contentData, initializeItems);
-            SpawnFromContentData(contentTowerZoneData, initializeItems);
+            SpawnFromContentData(contentData, initializeItems, false);
+            SpawnFromContentData(contentTowerZoneData, initializeItems, true);
         }
 
-        private void SpawnFromContentData(ContentDataSO sourceData, bool initializeItems)
+        
+        private void SpawnFromContentData(ContentDataSO sourceData, bool initializeItems, bool isTowerZone)
         {
-            if (sourceData == null || sourceData.SpawnableObjects == null || sourceData.SpawnableObjects.Count == 0)
+            if (sourceData == null)
                 return;
 
-            Vector3 basePosition = Position;
-            for (int i = 0; i < sourceData.SpawnableObjects.Count; i++)
+            if (sourceData.Segments != null && sourceData.Segments.Count > 0)
             {
-                var spawnable = sourceData.SpawnableObjects[i];
-                if (spawnable == null || spawnable.Prefab == null) continue;
-
-                if (spawnable.Prefab.EntityType == EntityType.FinishTower)
-                    MilestonePoints.Add(spawnable.PositionOnMap);
-
-                Vector3 spawnPosition = basePosition + Vector3.forward * spawnable.PositionOnMap + spawnable.PositionOffset;
-                Quaternion spawnRotation = Quaternion.Euler(spawnable.Rotation);
-
-                // [FIX] SafeSpawnItemUnit avoids Luna pool registry exceptions
-                ItemUnit itemUnit = SafeSpawnItemUnit(spawnable.Prefab, spawnPosition, spawnRotation, transform);
-
-                if (itemUnit == null)
+                for (int segIdx = 0; segIdx < sourceData.Segments.Count; segIdx++)
                 {
-                    Debug.LogError($"[MapContentGenerator] Failed to spawn object at index {i} from data '{sourceData.name}'.");
-                    continue;
+                    var seg = sourceData.Segments[segIdx];
+                    Transform parentSegment = transform;
+                    if (mapGenerator != null && mapGenerator.GetActiveSegments().Count > 0)
+                    {
+                        int targetIndex = segIdx;
+                        if (isTowerZone && contentData != null && contentData.Segments != null)
+                        {
+                            targetIndex += contentData.Segments.Count;
+                        }
+
+                        if (targetIndex < mapGenerator.GetActiveSegments().Count)
+                            parentSegment = mapGenerator.GetActiveSegments()[targetIndex].Transform;
+                        else
+                            parentSegment = mapGenerator.GetActiveSegments()[mapGenerator.GetActiveSegments().Count - 1].Transform;
+                    }
+
+                    if (seg.SpawnableObjects != null)
+                    {
+                        for (int i = 0; i < seg.SpawnableObjects.Count; i++)
+                        {
+                            var spawnable = seg.SpawnableObjects[i];
+                            SpawnSingleObject(spawnable, parentSegment, initializeItems, sourceData, segIdx, i);
+                        }
+                    }
+                }
+            }
+
+            if (sourceData.SpawnableObjects != null && sourceData.SpawnableObjects.Count > 0)
+            {
+                Transform parentSegment = transform;
+                if (mapGenerator != null && mapGenerator.GetActiveSegments().Count > 0)
+                {
+                    if (isTowerZone)
+                    {
+                        var segments = mapGenerator.GetActiveSegments();
+                        parentSegment = segments[segments.Count - 1].Transform;
+                    }
+                    else
+                    {
+                        parentSegment = mapGenerator.GetActiveSegments()[0].Transform;
+                    }
                 }
 
-                itemUnit.transform.localScale = spawnable.Scale;
-                spawnable.ApplyPropertyOverrides(itemUnit);
-
-                if (initializeItems && Application.isPlaying)
-                    itemUnit.Initialize();
-
-                generatedObjects.Add(itemUnit);
-                instanceToPrefabMap[itemUnit.gameObject] = spawnable.Prefab.gameObject;
-
-                if (itemUnit.EntityType == EntityType.GateNewEra)
-                    GateNewEraTrans = itemUnit.transform;
+                for (int i = 0; i < sourceData.SpawnableObjects.Count; i++)
+                {
+                    var spawnable = sourceData.SpawnableObjects[i];
+                    SpawnSingleObject(spawnable, parentSegment, initializeItems, sourceData, -1, i);
+                }
             }
+        }
+
+        
+        private void SpawnSingleObject(SpawnableObject spawnable, Transform parentSegment, bool initializeItems, ContentDataSO sourceData = null, int segmentIdx = -1, int itemIdx = -1)
+        {
+            if (spawnable == null || spawnable.Prefab == null) return;
+
+            if (spawnable.Prefab.EntityType == EntityType.FinishTower)
+                MilestonePoints.Add(spawnable.PositionOnMap);
+
+            Vector3 segmentBasePos = Position;
+            if (parentSegment != transform && parentSegment != null)
+            {
+                segmentBasePos = parentSegment.position;
+            }
+
+            Vector3 spawnPosition = segmentBasePos + Vector3.forward * spawnable.PositionOnMap + spawnable.PositionOffset;
+            Quaternion spawnRotation = Quaternion.Euler(spawnable.Rotation);
+
+            ItemUnit itemUnit = SafeSpawnItemUnit(spawnable.Prefab, spawnPosition, spawnRotation, parentSegment);
+
+            if (itemUnit == null)
+            {
+                Debug.LogError($"[MapContentGenerator] Failed to spawn object from data.");
+                return;
+            }
+
+            itemUnit.transform.localScale = spawnable.Scale;
+            spawnable.ApplyPropertyOverrides(itemUnit);
+
+#if UNITY_EDITOR
+            if (sourceData != null)
+            {
+                var linker = itemUnit.gameObject.GetComponent<ContentDataLinker>();
+                if (linker == null) linker = itemUnit.gameObject.AddComponent<ContentDataLinker>();
+                linker.Link(sourceData, segmentIdx, itemIdx, spawnable.PositionOnMap, spawnable.Scale);
+            }
+#endif
+
+            if (initializeItems && Application.isPlaying)
+                itemUnit.Initialize();
+
+            generatedObjects.Add(itemUnit);
+            instanceToPrefabMap[itemUnit.gameObject] = spawnable.Prefab.gameObject;
+
+            if (itemUnit.EntityType == EntityType.GateNewEra)
+                GateNewEraTrans = itemUnit.transform;
+        }
+
+        
+        private struct SpawnTask
+        {
+            public SpawnableObject Spawnable;
+            public Transform Parent;
+            public ContentDataSO SourceData;
+            public int SegmentIndex;
+            public int ItemIndex;
         }
 
         private IEnumerator CoSpawnObjectsFromContentBatched(bool destroyImmediate, bool initializeItems, int batchSize)
@@ -266,30 +362,97 @@ namespace GamePlay.Map
 
             int safeBatchSize = Mathf.Max(1, batchSize);
             int spawnedThisBatch = 0;
-            int totalSpawnables = 0;
             Vector3 basePosition = Position;
-            if (contentData != null && contentData.SpawnableObjects != null)
-                totalSpawnables += contentData.SpawnableObjects.Count;
-            if (contentTowerZoneData != null && contentTowerZoneData.SpawnableObjects != null)
-                totalSpawnables += contentTowerZoneData.SpawnableObjects.Count;
-            if (generatedObjects.Capacity < totalSpawnables)
+
+            List<SpawnTask> allTasks = new List<SpawnTask>();
+
+            void EnqueueData(ContentDataSO data, bool isTowerZone)
             {
-                generatedObjects.Capacity = totalSpawnables;
+                if (data != null)
+                {
+                    if (data.Segments != null && data.Segments.Count > 0)
+                    {
+                        for (int segIdx = 0; segIdx < data.Segments.Count; segIdx++)
+                        {
+                            Transform parentSegment = transform;
+                            if (mapGenerator != null && mapGenerator.GetActiveSegments().Count > 0)
+                            {
+                                int targetIndex = segIdx;
+                                if (isTowerZone && contentData != null && contentData.Segments != null)
+                                {
+                                    targetIndex += contentData.Segments.Count;
+                                }
+
+                                if (targetIndex < mapGenerator.GetActiveSegments().Count)
+                                    parentSegment = mapGenerator.GetActiveSegments()[targetIndex].Transform;
+                                else
+                                    parentSegment = mapGenerator.GetActiveSegments()[mapGenerator.GetActiveSegments().Count - 1].Transform;
+                            }
+
+                            var seg = data.Segments[segIdx];
+                            if (seg.SpawnableObjects != null)
+                            {
+                                for (int i = 0; i < seg.SpawnableObjects.Count; i++)
+                                {
+                                    allTasks.Add(new SpawnTask { Spawnable = seg.SpawnableObjects[i], Parent = parentSegment, SourceData = data, SegmentIndex = segIdx, ItemIndex = i });
+                                }
+                            }
+                        }
+                    }
+
+                    if (data.SpawnableObjects != null && data.SpawnableObjects.Count > 0)
+                    {
+                        Transform parentSegment = transform;
+                        if (mapGenerator != null && mapGenerator.GetActiveSegments().Count > 0)
+                        {
+                            if (isTowerZone)
+                            {
+                                var activeSegs = mapGenerator.GetActiveSegments();
+                                parentSegment = activeSegs[activeSegs.Count - 1].Transform;
+                            }
+                            else
+                            {
+                                parentSegment = mapGenerator.GetActiveSegments()[0].Transform;
+                            }
+                        }
+
+                        for (int i = 0; i < data.SpawnableObjects.Count; i++)
+                        {
+                            allTasks.Add(new SpawnTask { Spawnable = data.SpawnableObjects[i], Parent = parentSegment, SourceData = data, SegmentIndex = -1, ItemIndex = i });
+                        }
+                    }
+                }
             }
-            var mainSpawnables = contentData != null ? contentData.SpawnableObjects : null;
-            for (int index = 0; mainSpawnables != null && index < mainSpawnables.Count; index++)
+
+            EnqueueData(contentData, false);
+            EnqueueData(contentTowerZoneData, true);
+
+            if (generatedObjects.Capacity < allTasks.Count)
             {
-                var spawnable = mainSpawnables[index];
+                generatedObjects.Capacity = allTasks.Count;
+            }
+
+            for (int index = 0; index < allTasks.Count; index++)
+            {
+                var task = allTasks[index];
+                var spawnable = task.Spawnable;
+                var parentTrans = task.Parent;
+
                 if (spawnable == null || spawnable.Prefab == null) continue;
 
                 if (spawnable.Prefab.EntityType == EntityType.FinishTower)
                     MilestonePoints.Add(spawnable.PositionOnMap);
 
-                Vector3 spawnPosition = basePosition + Vector3.forward * spawnable.PositionOnMap + spawnable.PositionOffset;
+                Vector3 segmentBasePos = basePosition;
+                if (parentTrans != transform && parentTrans != null)
+                {
+                    segmentBasePos = parentTrans.position;
+                }
+
+                Vector3 spawnPosition = segmentBasePos + Vector3.forward * spawnable.PositionOnMap + spawnable.PositionOffset;
                 Quaternion spawnRotation = Quaternion.Euler(spawnable.Rotation);
 
-                // [FIX] SafeSpawnItemUnit
-                ItemUnit itemUnit = SafeSpawnItemUnit(spawnable.Prefab, spawnPosition, spawnRotation, transform);
+                ItemUnit itemUnit = SafeSpawnItemUnit(spawnable.Prefab, spawnPosition, spawnRotation, parentTrans);
 
                 if (itemUnit == null)
                 {
@@ -300,46 +463,14 @@ namespace GamePlay.Map
                 itemUnit.transform.localScale = spawnable.Scale;
                 spawnable.ApplyPropertyOverrides(itemUnit);
 
-                if (initializeItems && Application.isPlaying)
-                    itemUnit.Initialize();
-
-                generatedObjects.Add(itemUnit);
-                instanceToPrefabMap[itemUnit.gameObject] = spawnable.Prefab.gameObject;
-
-                if (itemUnit.EntityType == EntityType.GateNewEra)
-                    GateNewEraTrans = itemUnit.transform;
-
-                spawnedThisBatch++;
-                if (spawnedThisBatch >= safeBatchSize)
+#if UNITY_EDITOR
+                if (task.SourceData != null)
                 {
-                    spawnedThisBatch = 0;
-                    yield return null;
+                    var linker = itemUnit.gameObject.GetComponent<ContentDataLinker>();
+                    if (linker == null) linker = itemUnit.gameObject.AddComponent<ContentDataLinker>();
+                    linker.Link(task.SourceData, task.SegmentIndex, task.ItemIndex, spawnable.PositionOnMap, spawnable.Scale);
                 }
-            }
-
-            var towerSpawnables = contentTowerZoneData != null ? contentTowerZoneData.SpawnableObjects : null;
-            for (int index = 0; towerSpawnables != null && index < towerSpawnables.Count; index++)
-            {
-                var spawnable = towerSpawnables[index];
-                if (spawnable == null || spawnable.Prefab == null) continue;
-
-                if (spawnable.Prefab.EntityType == EntityType.FinishTower)
-                    MilestonePoints.Add(spawnable.PositionOnMap);
-
-                Vector3 spawnPosition = basePosition + Vector3.forward * spawnable.PositionOnMap + spawnable.PositionOffset;
-                Quaternion spawnRotation = Quaternion.Euler(spawnable.Rotation);
-
-                // [FIX] SafeSpawnItemUnit
-                ItemUnit itemUnit = SafeSpawnItemUnit(spawnable.Prefab, spawnPosition, spawnRotation, transform);
-
-                if (itemUnit == null)
-                {
-                    Debug.LogError("[MapContentGenerator] Failed to spawn object.");
-                    continue;
-                }
-
-                itemUnit.transform.localScale = spawnable.Scale;
-                spawnable.ApplyPropertyOverrides(itemUnit);
+#endif
 
                 if (initializeItems && Application.isPlaying)
                     itemUnit.Initialize();
@@ -365,12 +496,24 @@ namespace GamePlay.Map
             if (!Application.isPlaying && destroyImmediate)
             {
                 var toDelete = new List<GameObject>();
-                foreach (Transform child in transform)
+                if (mapGenerator != null)
                 {
-                    if (child == null) continue;
-                    if (child.GetComponent<RoadSegment>() != null) continue;
-                    if (child.GetComponent<ItemUnit>() != null)
-                        toDelete.Add(child.gameObject);
+                    var segments = mapGenerator.GetActiveSegments();
+                    if (segments != null)
+                    {
+                        foreach (var seg in segments)
+                        {
+                            if (seg == null) continue;
+                            for (int i = 0; i < seg.Transform.childCount; i++)
+                            {
+                                var child = seg.Transform.GetChild(i);
+                                if (child == null) continue;
+                                if (IsRoadSegmentRoot(child)) continue;
+                                if (child.GetComponent<ItemUnit>() != null)
+                                    toDelete.Add(child.gameObject);
+                            }
+                        }
+                    }
                 }
 
                 foreach (var obj in toDelete)
@@ -395,6 +538,84 @@ namespace GamePlay.Map
             GateNewEraTrans = null;
         }
 
+#if UNITY_EDITOR
+        [ContextMenu("Save Changes To SO")]
+        public void SaveChangesToSO()
+        {
+            var linkers = FindObjectsOfType<ContentDataLinker>();
+            int updatedCount = 0;
+            foreach (var linker in linkers)
+            {
+                if (linker == null || linker.SourceDataSO == null) continue;
+
+                // Find the parent segment to calculate relative Z
+                float relativeZ = 0f;
+                var parentSegment = linker.transform.parent;
+                if (parentSegment != null)
+                {
+                    relativeZ = linker.transform.position.z - parentSegment.position.z;
+                }
+                else
+                {
+                    relativeZ = linker.transform.position.z - Position.z;
+                }
+
+                Vector3 newScale = linker.transform.localScale;
+
+                bool changed = false;
+                if (linker.SegmentIndex >= 0)
+                {
+                    if (linker.SegmentIndex < linker.SourceDataSO.Segments.Count)
+                    {
+                        var seg = linker.SourceDataSO.Segments[linker.SegmentIndex];
+                        if (seg.SpawnableObjects != null && linker.ItemIndex < seg.SpawnableObjects.Count)
+                        {
+                            var spawnable = seg.SpawnableObjects[linker.ItemIndex];
+                            if (!Mathf.Approximately(spawnable.PositionOnMap, relativeZ) || spawnable.Scale != newScale)
+                            {
+                                spawnable.PositionOnMap = relativeZ;
+                                spawnable.Scale = newScale;
+                                changed = true;
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    // Legacy Content
+                    if (linker.SourceDataSO.SpawnableObjects != null && linker.ItemIndex < linker.SourceDataSO.SpawnableObjects.Count)
+                    {
+                        var spawnable = linker.SourceDataSO.SpawnableObjects[linker.ItemIndex];
+                        if (!Mathf.Approximately(spawnable.PositionOnMap, relativeZ) || spawnable.Scale != newScale)
+                        {
+                            spawnable.PositionOnMap = relativeZ;
+                            spawnable.Scale = newScale;
+                            changed = true;
+                        }
+                    }
+                }
+
+                if (changed)
+                {
+                    UnityEditor.EditorUtility.SetDirty(linker.SourceDataSO);
+                    linker.OriginalPositionOnMap = relativeZ;
+                    linker.OriginalScale = newScale;
+                    updatedCount++;
+                }
+            }
+
+            if (updatedCount > 0)
+            {
+                UnityEditor.AssetDatabase.SaveAssets();
+                Debug.Log($"[MapContentGenerator] Updated {updatedCount} objects to SO!");
+            }
+            else
+            {
+                Debug.Log("[MapContentGenerator] No changes detected.");
+            }
+        }
+#endif
+
         #endregion
 
         #region Optional random generation
@@ -416,18 +637,22 @@ namespace GamePlay.Map
 
             if (spawnablePrefabs == null || spawnablePrefabs.Count == 0)
             {
-                if (contentData.SpawnableObjects != null)
+                if (contentData.Segments != null)
                 {
                     spawnablePrefabs = new List<GameObject>();
                     var dedupe = new HashSet<GameObject>();
-                    for (int i = 0; i < contentData.SpawnableObjects.Count; i++)
+                    foreach (var seg in contentData.Segments)
                     {
-                        var entry = contentData.SpawnableObjects[i];
-                        if (entry == null || entry.Prefab == null) continue;
-                        GameObject prefabGo = entry.Prefab.gameObject;
-                        if (prefabGo == null) continue;
-                        if (dedupe.Add(prefabGo))
-                            spawnablePrefabs.Add(prefabGo);
+                        if (seg.SpawnableObjects == null) continue;
+                        for (int i = 0; i < seg.SpawnableObjects.Count; i++)
+                        {
+                            var entry = seg.SpawnableObjects[i];
+                            if (entry == null || entry.Prefab == null) continue;
+                            GameObject prefabGo = entry.Prefab.gameObject;
+                            if (prefabGo == null) continue;
+                            if (dedupe.Add(prefabGo))
+                                spawnablePrefabs.Add(prefabGo);
+                        }
                     }
                 }
             }

@@ -28,6 +28,8 @@ namespace GamePlay.Map
         [SerializeField, Min(0.01f)] private float cullUpdateMoveThreshold = 0.15f;
         [SerializeField] private ForwardAxis mapForwardAxis = ForwardAxis.Z;
         [SerializeField] private bool forwardAxisPositive = true;
+        [SerializeField] private float finishLengthDelay = 15f;
+        [SerializeField] private float segmentGap = 45f; // Gap between segments for gates
         [SerializeField] private bool disableWholeBackgroundChunk = true;
 
         public List<RoadSegment> activeSegments = new List<RoadSegment>();
@@ -61,10 +63,10 @@ namespace GamePlay.Map
             return segments[0].EntryPoint;
         }
 
-        public void GenerateMap(MapDataSO mapDataSo)
+        public void GenerateMap(MapDataSO mapDataSo, ContentDataSO contentDataSo = null, ContentDataSO towerZoneContentSo = null)
         {
             mapData = mapDataSo;
-            GenerateAllSegmentsFromData();
+            GenerateAllSegmentsFromData(contentDataSo, towerZoneContentSo);
         }
 
         public MapDataSO CurrentMapData => mapData;
@@ -81,7 +83,7 @@ namespace GamePlay.Map
             EnsureBackgroundCullRoutine();
         }
 
-        private void GenerateAllSegmentsFromData()
+        private void GenerateAllSegmentsFromData(ContentDataSO contentDataSo = null, ContentDataSO towerZoneContentSo = null)
         {
             ClearMap();
 
@@ -91,8 +93,46 @@ namespace GamePlay.Map
                 return;
             }
 
-            // Playable: spawn duy nhất 1 RoadSegment
-            SpawnSegment();
+            int totalSegments = 0;
+            if (contentDataSo != null && contentDataSo.Segments != null) totalSegments += contentDataSo.Segments.Count;
+            if (towerZoneContentSo != null && towerZoneContentSo.Segments != null) totalSegments += towerZoneContentSo.Segments.Count;
+
+            if (totalSegments > 0)
+            {
+                int currentSegment = 0;
+                if (contentDataSo != null && contentDataSo.Segments != null)
+                {
+                    for (int i = 0; i < contentDataSo.Segments.Count; i++)
+                    {
+                        var segData = contentDataSo.Segments[i];
+                        bool isLast = currentSegment == totalSegments - 1;
+                        SpawnSegment(segData.Length, isLast ? mapData.FinishLength : 0f);
+                        currentSegment++;
+                    }
+                }
+
+                if (towerZoneContentSo != null && towerZoneContentSo.Segments != null)
+                {
+                    for (int i = 0; i < towerZoneContentSo.Segments.Count; i++)
+                    {
+                        var segData = towerZoneContentSo.Segments[i];
+                        bool isLast = currentSegment == totalSegments - 1;
+                        SpawnSegment(segData.Length, isLast ? mapData.FinishLength : 0f);
+                        currentSegment++;
+                    }
+                }
+            }
+            else
+            {
+                SpawnSegment(mapData.ContentLength, mapData.FinishLength);
+            }
+
+#if UNITY_EDITOR
+            if (!Application.isPlaying)
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene);
+            }
+#endif
 
             // Background theo era/map
             if (backGroundParent != null && mapData.BackGround != null)
@@ -100,17 +140,23 @@ namespace GamePlay.Map
                 _backGroundGO = Instantiate(mapData.BackGround, backGroundParent);
             }
 
-            //RebuildBackgroundChunks();
             EnsureBackgroundCullRoutine();
         }
 
         private void ClearMap()
         {
             // Clear children road segments
-            for (int i = transform.childCount - 1; i >= 0; i--)
+#if UNITY_EDITOR
+            foreach (var seg in activeSegments)
             {
-                SafeDestroy(transform.GetChild(i).gameObject);
+                if (seg != null) UnityEditor.Undo.DestroyObjectImmediate(seg.gameObject);
             }
+#else
+            foreach (var seg in activeSegments)
+            {
+                if (seg != null) DestroyImmediate(seg.gameObject);
+            }
+#endif
 
             if (backGroundParent != null && clearAllBackgroundChildren)
             {
@@ -135,84 +181,6 @@ namespace GamePlay.Map
         private void OnDisable()
         {
             StopBackgroundCullRoutine();
-        }
-
-        // private void RebuildBackgroundChunks()
-        // {
-        //     ClearBackgroundChunks();
-
-        //     if (!enablePassedBackgroundCulling) return;
-
-        //     Transform sourceRoot = _backGroundGO != null ? _backGroundGO.transform : backGroundParent;
-        //     if (sourceRoot == null) return;
-
-        //     var allRenderers = sourceRoot.GetComponentsInChildren<Renderer>(true);
-        //     if (allRenderers == null || allRenderers.Length == 0)
-        //     {
-        //         return;
-        //     }
-
-        //     var uniqueRoots = new HashSet<Transform>();
-        //     for (int i = 0; i < allRenderers.Length; i++)
-        //     {
-        //         var renderer = allRenderers[i];
-        //         if (renderer == null) continue;
-
-        //         Transform chunkRoot = ResolveChunkRoot(renderer.transform, sourceRoot);
-        //         if (chunkRoot == null) continue;
-        //         if (!uniqueRoots.Add(chunkRoot)) continue;
-
-        //         TryAddBackgroundChunk(chunkRoot);
-        //     }
-        // }
-
-        private void TryAddBackgroundChunk(Transform chunkRoot)
-        {
-            if (chunkRoot == null) return;
-
-            var renderers = chunkRoot.GetComponentsInChildren<Renderer>(true);
-            if (renderers == null || renderers.Length == 0) return;
-
-            float minForward = float.MaxValue;
-            float maxForward = float.MinValue;
-            for (int i = 0; i < renderers.Length; i++)
-            {
-                var renderer = renderers[i];
-                if (renderer == null) continue;
-
-                float rendererMin = GetSignedRendererMinForward(renderer);
-                float rendererMax = GetSignedRendererMaxForward(renderer);
-                if (rendererMin < minForward) minForward = rendererMin;
-                if (rendererMax > maxForward) maxForward = rendererMax;
-            }
-
-            if (maxForward <= float.MinValue) return;
-
-            var chunk = new BackgroundChunk
-            {
-                Root = chunkRoot,
-                Renderers = renderers,
-                MinForward = minForward,
-                MaxForward = maxForward,
-                IsVisible = true
-            };
-
-            // Ensure all chunks start visible on each generation/reload.
-            SetChunkVisible(chunk, true);
-            _backgroundChunks.Add(chunk);
-        }
-
-        private static Transform ResolveChunkRoot(Transform leaf, Transform sourceRoot)
-        {
-            if (leaf == null || sourceRoot == null) return leaf;
-
-            var current = leaf;
-            while (current.parent != null && current.parent != sourceRoot)
-            {
-                current = current.parent;
-            }
-
-            return current;
         }
 
         private void EnsureBackgroundCullRoutine()
@@ -363,7 +331,26 @@ namespace GamePlay.Map
             }
         }
 
-        private RoadSegment SpawnSegment()
+        public void PushSegments(int startSegmentIndex, float offsetZ)
+        {
+            if (startSegmentIndex < 0 || startSegmentIndex >= activeSegments.Count) return;
+
+            for (int i = startSegmentIndex; i < activeSegments.Count; i++)
+            {
+                var seg = activeSegments[i];
+                if (seg != null && seg.Transform != null)
+                {
+                    seg.Transform.position += new Vector3(0, 0, offsetZ);
+                }
+            }
+
+            if (lastExitPoint != null)
+            {
+                // To keep lastExitPoint in sync if we add more segments later (not typical in runtime, but safe)
+            }
+        }
+
+        private RoadSegment SpawnSegment(float contentLength, float finishLength)
         {
             if (mapData == null || mapData.RoadSegment == null)
             {
@@ -374,19 +361,40 @@ namespace GamePlay.Map
             RoadSegment segmentPrefab = mapData.RoadSegment;
 
             RoadSegment newSegment = Instantiate(segmentPrefab, transform);
+#if UNITY_EDITOR
+            if (!Application.isPlaying)
+                UnityEditor.Undo.RegisterCreatedObjectUndo(newSegment.gameObject, "Spawn Segment");
+#endif
 
-            // Apply custom dimensions from MapDataSO
-            newSegment.SetLength(mapData.ContentLength, mapData.FinishLength);
+            newSegment.SetLength(contentLength, finishLength);
 
-            // Connect with previous (ở đây chỉ 1 segment, nhưng vẫn để đúng logic nối)
             if (lastExitPoint != null && newSegment.EntryPoint != null)
             {
                 Vector3 entryOffset = newSegment.Transform.position - newSegment.EntryPoint.position;
-                newSegment.Transform.position = lastExitPoint.position + entryOffset;
+                float extraGap = activeSegments.Count > 0 ? segmentGap : 0f;
+                newSegment.Transform.position = lastExitPoint.position + entryOffset + Vector3.forward * extraGap;
             }
 
             lastExitPoint = newSegment.ExitPoint != null ? newSegment.ExitPoint : newSegment.Transform;
             activeSegments.Add(newSegment);
+
+            // Hide RoadBack if this is not the first segment
+            if (activeSegments.Count > 1)
+            {
+                newSegment.HideRoadBack();
+            }
+            else
+            {
+                newSegment.ShowRoadBack();
+            }
+
+#if UNITY_EDITOR
+            if (!Application.isPlaying)
+            {
+                UnityEditor.EditorUtility.SetDirty(newSegment.gameObject);
+                UnityEditor.EditorUtility.SetDirty(newSegment);
+            }
+#endif
 
             return newSegment;
         }

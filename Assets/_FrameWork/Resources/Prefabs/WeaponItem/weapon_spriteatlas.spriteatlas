@@ -51,41 +51,41 @@ SpriteAtlas:
     isAtlasV2: 0
     cachedData: {fileID: 0}
     packedSpriteRenderDataKeys:
-    - 3f70d421d11c86244a58d097cd2ea879: 21300000
+    - b9aad820ad41f0f40abe8936d5bb4d86: 21300000
+    - e18cf3d0ddedd5f43be83ed84777020b: 21300000
+    - 96463271a715bd14c9cd83236f1477df: 21300000
     - dd253af11971a424c972967e4585f7d7: 21300000
-    - 8fe99c12ad3651543a51bf5b3fd99183: 21300000
+    - 8c90ae026c8293a47a45f58f52c2c474: 21300000
     - 3276c342081065a4c833316c9eb547d1: 21300000
-    - 16c51713aefccdf42b43bc5e83c3a4ac: 21300000
     - e26c707426513c34ea69630e8530a987: 21300000
     - 93e05a96fb75f6b45a01c14fbcb0502d: 21300000
-    - 5aaa85f7ffed20e46badbf5fc530ce1a: 21300000
-    - 1802c1f85c8a1f246b5174b6f52e3865: 21300000
-    - e4c1c00a4eecd70449eadfb3e6e53825: 21300000
+    - 454841e7dc74012438caf96aa9b58de7: 21300000
+    - e189c448e4ce19e40a2abb509c554a8c: 21300000
     - 2d704f9e2c305334fba0ffc58455e15c: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
-  - {fileID: 21300000, guid: 3f70d421d11c86244a58d097cd2ea879, type: 3}
+  - {fileID: 21300000, guid: b9aad820ad41f0f40abe8936d5bb4d86, type: 3}
+  - {fileID: 21300000, guid: e18cf3d0ddedd5f43be83ed84777020b, type: 3}
+  - {fileID: 21300000, guid: 96463271a715bd14c9cd83236f1477df, type: 3}
   - {fileID: 21300000, guid: dd253af11971a424c972967e4585f7d7, type: 3}
-  - {fileID: 21300000, guid: 8fe99c12ad3651543a51bf5b3fd99183, type: 3}
+  - {fileID: 21300000, guid: 8c90ae026c8293a47a45f58f52c2c474, type: 3}
   - {fileID: 21300000, guid: 3276c342081065a4c833316c9eb547d1, type: 3}
-  - {fileID: 21300000, guid: 16c51713aefccdf42b43bc5e83c3a4ac, type: 3}
   - {fileID: 21300000, guid: e26c707426513c34ea69630e8530a987, type: 3}
   - {fileID: 21300000, guid: 93e05a96fb75f6b45a01c14fbcb0502d, type: 3}
-  - {fileID: 21300000, guid: 5aaa85f7ffed20e46badbf5fc530ce1a, type: 3}
-  - {fileID: 21300000, guid: 1802c1f85c8a1f246b5174b6f52e3865, type: 3}
-  - {fileID: 21300000, guid: e4c1c00a4eecd70449eadfb3e6e53825, type: 3}
+  - {fileID: 21300000, guid: 454841e7dc74012438caf96aa9b58de7, type: 3}
+  - {fileID: 21300000, guid: e189c448e4ce19e40a2abb509c554a8c, type: 3}
   - {fileID: 21300000, guid: 2d704f9e2c305334fba0ffc58455e15c, type: 3}
   m_PackedSpriteNamesToIndex:
-  - card_blue
+  - card_orange_2
+  - card_red_2
+  - card_yellow_2
   - Icon_vk_t2_a3_lv3
-  - card_green
+  - card_blue_2
   - Icon_vk_t2_a3_lv5
-  - card_purple
   - Icon_vk_t2_a3_lv6
   - icon_vk_t2_a3_lv8
-  - card_yellow
-  - card_orange
-  - card_gray
+  - card_purple_2
+  - card_green_2
   - Icon_vk_t2_a3_lv2
   m_RenderDataMap: {}
   m_Tag: weapon_spriteatlas

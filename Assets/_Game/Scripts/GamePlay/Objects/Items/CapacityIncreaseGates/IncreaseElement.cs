@@ -115,9 +115,18 @@ namespace GamePlay.Items
         public void InitProgress(int maxGold)
         {
             if (slider == null) return;
+
+            if (maxGold == int.MaxValue)
+            {
+                slider.minValue = 0f;
+                slider.maxValue = 1f;
+                slider.value = 1f;
+                return;
+            }
+
             slider.minValue = 0f;
-            slider.maxValue = maxGold;
-            slider.value = maxGold;
+            slider.maxValue = Mathf.Max(1f, maxGold);
+            slider.value = 0f;
         }
 
         public void RefreshByLevelCard()
@@ -136,9 +145,6 @@ namespace GamePlay.Items
             elementData = data;
             if (elementData == null) return;
 
-            if (goldText != null)
-                goldText.text = data.Cost.ToString();
-
             _statData = new CapacityIncreaseGateData()
             {
                 Type = elementData.Type,
@@ -148,6 +154,7 @@ namespace GamePlay.Items
             };
 
             m_levelCard = data.StartLevel;
+            RefreshCostLabel();
             if (spriteCardTypeData != null && spriteCardTypeData.TryGetSprite(m_levelCard, out var spriteBackground))
                 iconBackground.sprite = spriteBackground.Unknown;
 
@@ -157,7 +164,7 @@ namespace GamePlay.Items
         public void UpdateProgress(int remainingGold)
         {
             if (slider != null)
-                slider.value = remainingGold;
+                slider.value = Mathf.Clamp(remainingGold, slider.minValue, slider.maxValue);
         }
 
         public void UpdateLevelCard(int level)
@@ -199,6 +206,7 @@ namespace GamePlay.Items
                 else iconBackground.enabled = false;
             }
 
+            RefreshCostLabel();
             ApplyVisualState();
         }
 
@@ -258,6 +266,17 @@ namespace GamePlay.Items
             }
 
             return null;
+        }
+
+        private void RefreshCostLabel()
+        {
+            if (goldText == null)
+            {
+                return;
+            }
+
+            int nextCost = GetNextUpgradeCost();
+            goldText.text = nextCost == int.MaxValue ? "MAX" : nextCost.ToString();
         }
     }
 }

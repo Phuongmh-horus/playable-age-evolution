@@ -26,7 +26,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3335973189251605133}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -2.1}
+  m_LocalPosition: {x: 0, y: 0, z: -2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -267,7 +267,6 @@ GameObject:
   - component: {fileID: 4852332088695781464}
   - component: {fileID: 7105555401399310678}
   - component: {fileID: 8145146069618088512}
-  - component: {fileID: 7229887573008007063}
   - component: {fileID: 4263060515600946823}
   - component: {fileID: -7239696538845763034}
   - component: {fileID: 4692578061521761579}
@@ -292,7 +291,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2532535681195983224}
+  - {fileID: 589411606722585779}
   - {fileID: 4738565461119830803}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -347,7 +346,7 @@ MonoBehaviour:
   healthComponent: {fileID: 8145146069618088512}
   currentHpText: {fileID: 6589273797468325807}
   maxHpText: {fileID: 0}
-  blockDebrisController: {fileID: 7229887573008007063}
+  blockDebrisController: {fileID: 0}
   hitTextFlyEffect: {fileID: 4263060515600946823}
   destroySfx: 17
   hitByWheelSfx: 12
@@ -373,28 +372,6 @@ MonoBehaviour:
   maxHealth: 10
   currentHealth: 10
   isImmortal: 0
---- !u!114 &7229887573008007063
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7725728750486215032}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 28d9bfee05f88d34fa45631e07a1dff1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitComponent: {fileID: 4852332088695781464}
-  debrisPrefab: {fileID: -7361016770618091757, guid: 16f12356266c72349931df68844d688e, type: 3}
-  minBlocks: 5
-  maxBlocks: 10
-  explosionForce: 5
-  upwardForce: 3
-  lifetime: 2
-  blockScaleRange: {x: 0.66, y: 0.88}
-  BaseColor: {r: 0.23529412, g: 0.8, b: 0.15686275, a: 1}
-  prewarmPoolCount: 30
 --- !u!114 &4263060515600946823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -461,7 +438,7 @@ MonoBehaviour:
     LoopSfx: 0
     SfxVolume: 1
     WaitForAction: 0.5
-  audioSource: {fileID: 3503759529552683749}
+  audioSource: {fileID: 301386708131017454}
   warnIfNoAudioRouteInEditor: 0
 --- !u!114 &9063561857844642581
 MonoBehaviour:
@@ -481,142 +458,13 @@ MonoBehaviour:
   - {fileID: 6771203129957582607}
   - {fileID: 2235910112059578993}
   - {fileID: 2255654107934682587}
---- !u!1 &8719291428649503445
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2532535681195983224}
-  - component: {fileID: 3503759529552683749}
-  m_Layer: 0
-  m_Name: Tower
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2532535681195983224
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8719291428649503445}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 589411606722585779}
-  m_Father: {fileID: 6326261627148179680}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!82 &3503759529552683749
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8719291428649503445}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1001 &5172118567956019679
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 2532535681195983224}
+    m_TransformParent: {fileID: 6326261627148179680}
     m_Modifications:
     - target: {fileID: 1891277854551506640, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
       propertyPath: m_MotionVectors
@@ -633,6 +481,10 @@ PrefabInstance:
     - target: {fileID: 4534439711159034648, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
       propertyPath: m_Name
       value: CashDropItem
+      objectReference: {fileID: 0}
+    - target: {fileID: 4534439711159034648, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5291765111413347149, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
       propertyPath: Amount
@@ -691,6 +543,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
+--- !u!82 &301386708131017454 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 4893640322163411761, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
+  m_PrefabInstance: {fileID: 5172118567956019679}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &589411606722585779 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}

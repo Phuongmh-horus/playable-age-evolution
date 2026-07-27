@@ -68,6 +68,8 @@ namespace PlayerArmy
 
         private readonly HashSet<int> _currentEnemyContactIds = new HashSet<int>();
         private readonly HashSet<int> _previousEnemyContactIds = new HashSet<int>();
+        private readonly HashSet<int> _currentEnvironmentContactIds = new HashSet<int>();
+        private readonly HashSet<int> _previousEnvironmentContactIds = new HashSet<int>();
         private readonly Queue<CharacterUnit> _activeSpawnedUnits = new Queue<CharacterUnit>();
         private readonly Dictionary<int, float> _nextAttackTimes = new Dictionary<int, float>();
 
@@ -178,7 +180,12 @@ namespace PlayerArmy
                 var prefab = _prewarmPrefabBuffer[i];
                 if (prefab == null) continue;
 
-                int count = Mathf.Max(5, maxActiveSpawnedUnits);
+                int count = 10; // default to 10 for weapons/projectiles
+                if (prefab.GetComponent<CharacterUnit>() != null)
+                {
+                    count = 7; // prewarm 7 for character units
+                }
+
                 var poolable = prefab.GetComponent<IPoolable>();
                 if (poolable is Component comp)
                 {
@@ -202,9 +209,16 @@ namespace PlayerArmy
                 for (int i = 0; i < list.Characters.Count; i++)
                 {
                     var entry = list.Characters[i];
-                    if (entry != null && entry.WeaponPrefab != null)
+                    if (entry != null)
                     {
-                        buffer.Add(entry.WeaponPrefab);
+                        if (entry.WeaponPrefab != null)
+                        {
+                            buffer.Add(entry.WeaponPrefab);
+                        }
+                        if (entry.CharacterPrefab != null)
+                        {
+                            buffer.Add(entry.CharacterPrefab.gameObject);
+                        }
                     }
                 }
             }
@@ -375,14 +389,16 @@ namespace PlayerArmy
 
             UpdateMovement(dt);
 
-            UpdateCollisionChecks();
-
             if (currentState == PlayerArmyState.Active)
             {
+                UpdateCollisionChecks();
                 UpdateCharacterAttacks();
+                UpdatePendingProjectileAttacks();
             }
-
-            UpdatePendingProjectileAttacks();
+            else
+            {
+                ClearContactState();
+            }
         }
 
         public void AddUnit(CharacterUnit unit, bool parentToRoot = true)
@@ -589,7 +605,8 @@ namespace PlayerArmy
         {
             if (this == null || !IsActive || unit == null || weaponPrefab == null || samuraiConfig == null) return;
 
-            float duration = Mathf.Max(0.55f, projectileDuration);
+            float speed = samuraiConfig.ProjectileSpeed > 0 ? samuraiConfig.ProjectileSpeed : 60f;
+            float duration = distance / speed;
             var swordProjectile = weaponPrefab.Spawn(startPoint, rotation, null);
             if (swordProjectile != null)
             {
@@ -727,10 +744,6 @@ namespace PlayerArmy
             return Mathf.Max(1, attackDamage);
         }
 
-        public void OnUpdate(float dt)
-        {
-        }
-
         public void Dispose()
         {
             ClearUnits(true);
@@ -739,6 +752,8 @@ namespace PlayerArmy
         public void SetIdle()
         {
             currentState = PlayerArmyState.Idle;
+            ClearPendingProjectileAttacks();
+            ClearContactState();
             foreach (var unit in characterUnits)
             {
                 if (unit != null && unit.IsActive)
@@ -751,6 +766,8 @@ namespace PlayerArmy
         public void SetActive()
         {
             currentState = PlayerArmyState.Active;
+            ClearPendingProjectileAttacks();
+            ClearContactState();
             if (characterUnits != null)
             {
                 for (int i = 0; i < characterUnits.Count; i++)
@@ -759,7 +776,7 @@ namespace PlayerArmy
                     {
                         characterUnits[i].ShowWeapon();
                         characterUnits[i].PlayAnimation(AnimationType.Idle, 0f, null);
-                        _nextAttackTimes[characterUnits[i].GetInstanceID()] = Time.time;
+                        _nextAttackTimes[characterUnits[i].GetInstanceID()] = Time.time; //+ Mathf.Max(0.05f, attackInterval);
                     }
                 }
             }
@@ -768,6 +785,8 @@ namespace PlayerArmy
         public void SetIntroRun()
         {
             currentState = PlayerArmyState.IntroRun;
+            ClearPendingProjectileAttacks();
+            ClearContactState();
             foreach (var unit in characterUnits)
             {
                 if (unit != null)
@@ -775,6 +794,19 @@ namespace PlayerArmy
                     unit.PlayAnimation(AnimationType.Move, 0f, null);
                 }
             }
+        }
+
+        private void ClearPendingProjectileAttacks()
+        {
+            _pendingProjectileAttacks.Clear();
+        }
+
+        private void ClearContactState()
+        {
+            _previousEnemyContactIds.Clear();
+            _currentEnemyContactIds.Clear();
+            _previousEnvironmentContactIds.Clear();
+            _currentEnvironmentContactIds.Clear();
         }
 
         public void AddCards(List<CardSpawnRequestData> requests, CardSpawnEffectType effectType)
@@ -1179,6 +1211,7 @@ namespace PlayerArmy
             }
 
             _currentEnemyContactIds.Clear();
+            _currentEnvironmentContactIds.Clear();
             Vector3 myPos = Position;
             Vector2 mySize = Size;
             uint myMask = TargetMask;
@@ -1209,7 +1242,9 @@ namespace PlayerArmy
                 Vector3 tPos = targetTr.position;
                 float distX = tPos.x - myPos.x;
                 float distZ = tPos.z - myPos.z;
-                if (distX < -preCullX || distX > preCullX || distZ < -preCullZ || distZ > preCullZ)
+                float absDistX = Mathf.Abs(distX);
+                float absDistZ = Mathf.Abs(distZ);
+                if (absDistX > preCullX || absDistZ > preCullZ)
                 {
                     continue;
                 }
@@ -1231,8 +1266,8 @@ namespace PlayerArmy
                     tHalfX = tHalfZ;
                 }
 
-                bool hitX = distX <= (myHalfX + tHalfX);
-                bool hitZ = distZ <= (myHalfZ + tHalfZ);
+                bool hitX = absDistX <= (myHalfX + tHalfX);
+                bool hitZ = absDistZ <= (myHalfZ + tHalfZ);
                 if (!hitX || !hitZ)
                 {
                     continue;
@@ -1254,12 +1289,20 @@ namespace PlayerArmy
                 }
                 else if (IsEnvironmentTarget(target.EntityType))
                 {
-                    target.OnHit(this);
+                    int environmentInstanceId = targetTr.GetInstanceID();
+                    _currentEnvironmentContactIds.Add(environmentInstanceId);
+
+                    if (!_previousEnvironmentContactIds.Contains(environmentInstanceId))
+                    {
+                        target.OnHit(this);
+                    }
                 }
             }
 
             _previousEnemyContactIds.Clear();
             _previousEnemyContactIds.UnionWith(_currentEnemyContactIds);
+            _previousEnvironmentContactIds.Clear();
+            _previousEnvironmentContactIds.UnionWith(_currentEnvironmentContactIds);
         }
 
         private void UpdateCharacterAttacks()
@@ -1357,6 +1400,11 @@ namespace PlayerArmy
 
         private void UpdatePendingProjectileAttacks()
         {
+            if (currentState != PlayerArmyState.Active)
+            {
+                return;
+            }
+
             if (_pendingProjectileAttacks.Count == 0) return;
 
             float now = Time.time;
@@ -1444,7 +1492,7 @@ namespace PlayerArmy
                                     Rotation = rotation,
                                     Distance = distance,
                                     Damage = damage * 2,
-                                    RemainingDelay = 0.15f + (i * 0.15f)
+                                    RemainingDelay = 0.2f + (i * 0.15f)
                                 });
                             }
                             _samuraiAttackCounters[buffId] = count;
@@ -1747,7 +1795,10 @@ namespace PlayerArmy
                 hitUnits[i].RecycleImmediate(true);
             }
 
-            // Nếu đây là unit cuối cùng chạm vào tháp
+            // Đảm bảo tháp nhận sát thương / sự kiện va chạm từ army
+            towerTarget.OnHit(this);
+
+            // Nếu đây là unit cuối cùng chạm vào tháp, gọi EndGame
             if (activeCount - unitsToKill <= 1)
             {
                 int towerId = towerTarget.GetHashCode();
@@ -1760,19 +1811,9 @@ namespace PlayerArmy
 
                 if (_finishTowerHitIdsThisFrame.Add(towerId))
                 {
-                    // Kill the final unit too
-                    if (unitsToKill < hitUnits.Count)
-                    {
-                        hitUnits[unitsToKill].RecycleImmediate(true);
-                    }
-
                     if (GameplayManager.Instance != null)
                     {
                         GameplayManager.Instance.EndGame(true);
-                    }
-                    else
-                    {
-                        towerTarget.OnHit(this);
                     }
                 }
             }

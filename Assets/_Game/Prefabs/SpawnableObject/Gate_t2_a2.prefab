@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 339970361375460278}
   - component: {fileID: 4823132366964389165}
   - component: {fileID: 4455122943675190163}
-  - component: {fileID: 1007570529018368410}
   m_Layer: 0
   m_Name: Gate_t2_a2
   m_TagString: Untagged
@@ -95,7 +94,7 @@ MonoBehaviour:
   size: {x: 1, y: 1}
   shapeType: 1
   colliderOffsets: {x: 0, y: 5, z: 0}
-  colliderSize: {x: 25, y: 10, z: 5}
+  colliderSize: {x: 25, y: 10, z: 3}
   LeftOffset: 0
   RightOffset: 0
   deathScaleEffect: {fileID: 0}
@@ -122,7 +121,7 @@ MonoBehaviour:
   CacheTransform: {fileID: 8408177387080963098}
   poolEntity: {fileID: 339970361375460278}
   shapeType: 1
-  colliderSize: {x: 25, y: 10, z: 5}
+  colliderSize: {x: 25, y: 10, z: 3}
   isActive: 1
   isCustomCaster: 0
   hitTransform: {fileID: 0}
@@ -150,30 +149,6 @@ MonoBehaviour:
     WaitForAction: 0.5
   audioSource: {fileID: 0}
   warnIfNoAudioRouteInEditor: 0
---- !u!205 &1007570529018368410
-LODGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 656618291378180028}
-  serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
-  m_Size: 1
-  m_FadeMode: 0
-  m_AnimateCrossFading: 0
-  m_LastLODIsBillboard: 0
-  m_LODs:
-  - screenRelativeHeight: 0.6
-    fadeTransitionWidth: 0
-    renderers: []
-  - screenRelativeHeight: 0.3
-    fadeTransitionWidth: 0
-    renderers: []
-  - screenRelativeHeight: 0.06
-    fadeTransitionWidth: 0
-    renderers: []
-  m_Enabled: 1
 --- !u!1 &4762600400720566678
 GameObject:
   m_ObjectHideFlags: 0

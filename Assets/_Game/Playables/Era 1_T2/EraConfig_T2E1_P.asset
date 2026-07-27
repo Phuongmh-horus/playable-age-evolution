@@ -19,7 +19,7 @@ MonoBehaviour:
   MapData: {fileID: 11400000, guid: a62d6f53020796144bd9d218dae14237, type: 2}
   Milestone: {fileID: -5449997642435284869, guid: 97c3b4b5644eb034da2747a11d57758e, type: 3}
   Contents:
-  - {fileID: 11400000, guid: 38f303fa86abc2c489635d3d74b7fe93, type: 2}
+  - {fileID: 11400000, guid: b43e81717757ce14a9883140bfdc1acc, type: 2}
   - {fileID: 11400000, guid: 31008b45e634ac44896a24b6514098f9, type: 2}
   CharacterList: {fileID: 11400000, guid: a0a4046a522e97b4ca8b615cafd20aa6, type: 2}
   Turntable: {fileID: 0}

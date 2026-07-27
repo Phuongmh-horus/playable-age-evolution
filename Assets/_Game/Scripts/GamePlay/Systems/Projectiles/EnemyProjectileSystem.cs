@@ -702,10 +702,11 @@ namespace GamePlay.CombatSystems
             int splashDamage = Mathf.Max(1, Mathf.CeilToInt(projectile.Attacker.Damage * (percent / 100f)));
             var splashAttacker = GetExplosionShotAttacker();
             splashAttacker.Setup(splashDamage, projectile.Attacker.TargetMask, projectile.Attacker.EntityType, hitPosition);
-            if (ShouldSpawnExplosionShotVfx(primaryTarget, hitPosition))
-            {
-                SpawnExplosionShotVfx(hitPosition);
-            }
+            // Bỏ vfx explosion shot theo yêu cầu tối ưu playable ad
+            // if (ShouldSpawnExplosionShotVfx(primaryTarget, hitPosition))
+            // {
+            //     SpawnExplosionShotVfx(hitPosition);
+            // }
 
             _aoeAppliedTargets.Clear();
             _aoeAppliedTargets.Add(primaryTarget);
@@ -726,7 +727,8 @@ namespace GamePlay.CombatSystems
             for (int i = 0; i < count; i++)
             {
                 var target = collisionSystem.GetTargetBySortedIndex(i);
-                if (!ShouldApplyAoeToTarget(target, primaryTarget, splashAttacker.TargetMask)) continue;
+                uint categoryBits = collisionSystem.GetMask(i);
+                if (!ShouldApplyAoeToTarget(target, primaryTarget, splashAttacker.TargetMask, categoryBits)) continue;
                 if (_aoeAppliedTargets.Contains(target)) continue;
 
                 var targetTr = collisionSystem.GetTransform(i);
@@ -739,13 +741,38 @@ namespace GamePlay.CombatSystems
             splashAttacker.Dispose();
         }
 
-        private bool ShouldApplyAoeToTarget(IHitable target, IHitable primaryTarget, uint targetMask)
+        private bool ShouldApplyAoeToTarget(IHitable target, IHitable primaryTarget, uint targetMask, uint categoryBits = 0)
         {
             if (target == null || !target.IsActive) return false;
             if (ReferenceEquals(target, primaryTarget)) return false;
             if (ReferenceEquals(target, _playerHitable)) return false;
-            uint bit = 1u << (int)target.EntityType;
-            return (targetMask & bit) != 0;
+
+            uint bit = categoryBits;
+            if (bit == 0)
+            {
+                bit = TryGetTargetCategoryBit(target);
+            }
+
+            return bit != 0 && (targetMask & bit) != 0;
+        }
+
+        private static uint TryGetTargetCategoryBit(IHitable target)
+        {
+            if (target == null) return 0;
+
+            if (target is Object unityObject && unityObject == null)
+            {
+                return 0;
+            }
+
+            try
+            {
+                return 1u << (int)target.EntityType;
+            }
+            catch (MissingReferenceException)
+            {
+                return 0;
+            }
         }
 
         private static bool IsInsideRadius(Vector3 center, IHitable target, float radiusSqr, float radius, Vector3? overridePosition = null)
@@ -827,7 +854,16 @@ namespace GamePlay.CombatSystems
             if (vfx == null) return;
             int id = vfx.GetInstanceID();
 
+            StartCoroutine(CoDespawnVfx(vfx, explosionShotVfxLifetime));
+        }
 
+        private System.Collections.IEnumerator CoDespawnVfx(GameObject vfx, float delay)
+        {
+            yield return new WaitForSeconds(delay);
+            if (vfx != null)
+            {
+                vfx.Despawn();
+            }
         }
 
         // ExplosionShot / splash AOE feature removed for this playable branch.

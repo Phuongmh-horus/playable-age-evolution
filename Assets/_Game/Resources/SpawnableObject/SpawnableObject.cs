@@ -21,6 +21,11 @@ public class SpawnableObject
     [Tooltip("Scale của object")]
     public Vector3 Scale = Vector3.one;
 
+    public SpawnableObject()
+    {
+        Scale = Vector3.one;
+    }
+
     [Header("Property Overrides")]
     [Tooltip("Override properties của ItemUnit khi spawn")]
     [SerializeReference]

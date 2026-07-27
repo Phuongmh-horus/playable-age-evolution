@@ -346,7 +346,11 @@
                 "Stubs/AppsFlyer",
                 "Stubs/IronSource",
                 "Stubs/Vungle",
-                "Stubs/MoreMountains.NiceVibrations"
+                "Stubs/MoreMountains.NiceVibrations",
+                "Assets/_FrameWork/Sprites/GameUnit/Diamond.png",
+                "Assets/_Game/Arts/Vfx/Prefab/VFX_Optimizing/AGE_VFX_Explosion_shot.prefab",
+                "Assets/_Game/Prefabs/SpawnableObject/Items/Item_DiamondSpike.prefab",
+                "Assets/Kho/Feature/texture/T_finish_diamond.png"
             ],
             "includes": [
                 "Assets/Kho/Feature/material/M_pluspeople_lock.mat",
@@ -751,9 +755,7 @@
         "scenes": [
             "Assets/_FrameWork/Scenes/S_GamePlay.unity"
         ],
-        "disabledScenes": [
-            "Assets/_FrameWork/Scenes/S_GamePlay 1.unity"
-        ],
+        "disabledScenes": [],
         "startupScene": 0,
         "packages": {
             "default": {
@@ -9125,10 +9127,6 @@
                 "excluded": true
             },
             {
-                "name": "ShuffleLocationSystem",
-                "excluded": true
-            },
-            {
                 "name": "TimelineDataSO",
                 "excluded": true
             },
@@ -9225,10 +9223,6 @@
                 "excluded": true
             },
             {
-                "name": "ShuffleLocationSystem.RowAxis",
-                "excluded": true
-            },
-            {
                 "name": "SoundMixerGroup",
                 "excluded": true
             },
@@ -9317,16 +9311,36 @@
                 "excluded": true
             },
             {
-                "name": "WeaponCraft.CraftOpType",
-                "excluded": false
-            },
-            {
                 "name": "WeaponCraft.WeaponCraftVisualSystem.SlotEntry",
                 "excluded": false
             },
             {
                 "name": "WeaponCraft.WeaponCraftVisualSystem.TierTag",
                 "excluded": false
+            },
+            {
+                "name": "GamePlay.Effects.ParticleFadeConfig",
+                "excluded": true
+            },
+            {
+                "name": "GamePlay.Map.MapContentGenerator.SpawnTask",
+                "excluded": true
+            },
+            {
+                "name": "GamePlay.Map.MapContentTracker",
+                "excluded": true
+            },
+            {
+                "name": "GamePlay.Effects.ParticleFadeEffect_SpaceGate",
+                "excluded": true
+            },
+            {
+                "name": "GamePlay.ComponentSystems.IEffect",
+                "excluded": true
+            },
+            {
+                "name": "GamePlay.Effects.Particles.IParticleEffect",
+                "excluded": true
             }
         ],
         "unusedMethods": [
@@ -20852,7 +20866,7 @@
                     },
                     {
                         "name": "IsChildOf",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "TransformPoint$1",
@@ -34020,7 +34034,11 @@
                     },
                     {
                         "name": "WarmupRuntimeCaches",
-                        "excluded": true
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
                     }
                 ]
             },
@@ -34251,6 +34269,10 @@
                     {
                         "name": "IsRoadSegmentRoot",
                         "excluded": false
+                    },
+                    {
+                        "name": "SpawnSingleObject",
+                        "excluded": true
                     }
                 ]
             },
@@ -34258,10 +34280,6 @@
                 "className": "GamePlay.Map.MapGenerator",
                 "staticMethods": [],
                 "instanceMethods": [
-                    {
-                        "name": "ResolveChunkRoot",
-                        "excluded": false
-                    },
                     {
                         "name": "CurrentMapData#get",
                         "excluded": false
@@ -34280,10 +34298,6 @@
                     },
                     {
                         "name": "BindWheelTransform",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TryAddBackgroundChunk",
                         "excluded": false
                     },
                     {
@@ -34344,6 +34358,10 @@
                     },
                     {
                         "name": "SpawnSegment",
+                        "excluded": true
+                    },
+                    {
+                        "name": "PushSegments",
                         "excluded": true
                     }
                 ]
@@ -34855,6 +34873,10 @@
                     {
                         "name": "ApplyPropertyOverrides",
                         "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
                     }
                 ]
             },
@@ -35011,10 +35033,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "PlayOps",
-                        "excluded": false
-                    },
-                    {
                         "name": "ClearAllSlots",
                         "excluded": false
                     },
@@ -35064,6 +35082,22 @@
                     },
                     {
                         "name": "DespawnFlyPrefab",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayMilestones",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetFlyRoot",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BuildTransitionAnimations",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SpawnTransitionVisual",
                         "excluded": false
                     }
                 ]
@@ -35504,6 +35538,14 @@
                     },
                     {
                         "name": "Start",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoDespawnVfx",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryGetTargetCategoryBit",
                         "excluded": false
                     }
                 ]
@@ -36323,19 +36365,11 @@
                         "excluded": false
                     },
                     {
-                        "name": "ResolveMerges",
-                        "excluded": false
-                    },
-                    {
                         "name": "FindLowestMergeable",
                         "excluded": false
                     },
                     {
                         "name": "OnMergeAnimationCompleted",
-                        "excluded": false
-                    },
-                    {
-                        "name": "DrainPendingIntoItems",
                         "excluded": false
                     },
                     {
@@ -36348,6 +36382,10 @@
                     },
                     {
                         "name": "AddSequence",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetSlotTiers",
                         "excluded": false
                     }
                 ]
@@ -37137,6 +37175,14 @@
                     {
                         "name": "ClearConveyor",
                         "excluded": true
+                    },
+                    {
+                        "name": "ShowRoadBack",
+                        "excluded": true
+                    },
+                    {
+                        "name": "HideRoadBack",
+                        "excluded": true
                     }
                 ]
             },
@@ -37473,10 +37519,6 @@
                         "excluded": true
                     },
                     {
-                        "name": "OnUpdate",
-                        "excluded": true
-                    },
-                    {
                         "name": "Dispose",
                         "excluded": true
                     },
@@ -37598,6 +37640,14 @@
                     },
                     {
                         "name": "GetHoneycombSpawnPosition",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ClearPendingProjectileAttacks",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ClearContactState",
                         "excluded": false
                     }
                 ]
@@ -37921,18 +37971,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "CollisionSequence",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Phase2",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Phase3",
-                        "excluded": false
-                    },
-                    {
                         "name": "HandleNonWheelCollision",
                         "excluded": false
                     },
@@ -37947,10 +37985,6 @@
                     {
                         "name": "GetRandomEligibleElement",
                         "excluded": false
-                    },
-                    {
-                        "name": "BuildDefaultElementDataList",
-                        "excluded": true
                     },
                     {
                         "name": "IsExplosionShotElement",
@@ -37977,19 +38011,63 @@
                         "excluded": false
                     },
                     {
-                        "name": "TryActivateElement",
+                        "name": "Update",
                         "excluded": false
                     },
                     {
-                        "name": "FixTextDepthImmediate",
+                        "name": "FadeTeleGate",
                         "excluded": false
                     },
                     {
-                        "name": "OnEnable",
+                        "name": "TriggerExitRoutine",
                         "excluded": false
                     },
                     {
-                        "name": "ScaleDownRoutine",
+                        "name": "DestroySelfAndPreviousSegment",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ExtendMainRoadSteps",
+                        "excluded": false
+                    },
+                    {
+                        "name": "StartCoinFlyAndFadeEnter",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BuildSpendPlan",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryPreparePlannedElement",
+                        "excluded": false
+                    },
+                    {
+                        "name": "StartVisualSpendRoutine",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResetVisualSpendState",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CoReplayVisualSpendPlan",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CompleteVisualSpendPlan",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyVisualPlanTo",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FinishUpgrades",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetTargetSpendByPlayerProgress",
                         "excluded": false
                     }
                 ]
@@ -38099,10 +38177,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "EnsureDespawnScaleEffect",
-                        "excluded": false
-                    },
-                    {
                         "name": "DespawnInterval",
                         "excluded": false
                     },
@@ -38113,6 +38187,10 @@
                     {
                         "name": "CoHandleWheelCollisionAfterPulse",
                         "excluded": false
+                    },
+                    {
+                        "name": "CoScaleDownAndDespawn",
+                        "excluded": true
                     }
                 ]
             },
@@ -38243,6 +38321,10 @@
                     {
                         "name": "CoHandleWheelCollisionAfterPulse",
                         "excluded": false
+                    },
+                    {
+                        "name": "CoScaleDownAndDespawn",
+                        "excluded": true
                     }
                 ]
             },
@@ -39555,6 +39637,10 @@
                     {
                         "name": "GetLocalPos",
                         "excluded": false
+                    },
+                    {
+                        "name": "GetScreenCenterLocal",
+                        "excluded": false
                     }
                 ]
             },
@@ -39724,10 +39810,14 @@
                     },
                     {
                         "name": "FindChildByNameContains",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ApplyVisualState",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RefreshCostLabel",
                         "excluded": false
                     }
                 ]
@@ -39963,6 +40053,10 @@
                     {
                         "name": "HandleWheelCollision",
                         "excluded": true
+                    },
+                    {
+                        "name": "HandleNonWheelCollision",
+                        "excluded": true
                     }
                 ]
             },
@@ -40055,10 +40149,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "EnsureDespawnScaleEffect",
-                        "excluded": false
-                    },
-                    {
                         "name": "BrickLayerPrefab#get",
                         "excluded": false
                     },
@@ -40073,6 +40163,10 @@
                     {
                         "name": "CoHandleWheelCollisionAfterPulse",
                         "excluded": false
+                    },
+                    {
+                        "name": "CoScaleDownAndDespawn",
+                        "excluded": true
                     }
                 ]
             },
@@ -40852,7 +40946,7 @@
                     },
                     {
                         "name": "Join",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Insert",
@@ -40952,7 +41046,7 @@
                     },
                     {
                         "name": "SetOptions$12",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetOptions$15",
@@ -42368,7 +42462,7 @@
                     },
                     {
                         "name": "DOMoveZ",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "DOLocalMove",
@@ -42384,7 +42478,7 @@
                     },
                     {
                         "name": "DOLocalMoveZ",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "DORotate",
@@ -42420,7 +42514,7 @@
                     },
                     {
                         "name": "DOScaleZ",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "DOLookAt",
@@ -43109,20 +43203,6 @@
                 ]
             },
             {
-                "className": "WeaponCraft.CraftOp",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
                 "className": "WeaponCraft.WeaponCraftSystem.ItemComparer",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -43158,6 +43238,56 @@
                     },
                     {
                         "name": "LogAddAlreadySequencedTween",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "ContentDataSO.SegmentData",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "GamePlay.Items.CapacityIncreaseGate.VisualSpendPhase",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "GamePlay.Map.ContentDataLinker",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Link",
                         "excluded": true
                     }
                 ]
@@ -43743,7 +43873,7 @@
                         "maxWidth": 512,
                         "maxHeight": 512,
                         "format": "png32",
-                        "compression": "quantQuality",
+                        "compression": "quantSize",
                         "quality": 65,
                         "script": "",
                         "ext": "",
@@ -44832,8 +44962,8 @@
                     {
                         "maxWidth": 512,
                         "maxHeight": 512,
-                        "format": "jpeg",
-                        "compression": "quantSize",
+                        "format": "png32",
+                        "compression": "quantQuality",
                         "quality": 65,
                         "script": "",
                         "ext": "",
@@ -44918,6 +45048,66 @@
                         "script": "",
                         "ext": "",
                         "name": "Assets/_FrameWork/Resources/Prefabs/WeaponItem/weapon_spriteatlas.spriteatlas"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_FrameWork/Sprites/MainMenu/BG_fog.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantQuality",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Scenes/MTD_VFX/JMO Assets/Cartoon FX Remaster/CFXR Assets/Graphics/cfxr smoke cloud x4.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/VFX_Library/Textures/cfxr spikes impact dissolve.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_Game/Shaders/fill-image.jpg"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Scenes/MTD_VFX/Age_evolution/mesh/Noise50.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Scenes/MTD_VFX/Age_evolution/Texture_materials/dot_light.png"
                     }
                 ]
             },

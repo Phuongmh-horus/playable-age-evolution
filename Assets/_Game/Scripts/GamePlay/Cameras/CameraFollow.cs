@@ -20,6 +20,7 @@ public class CameraFollow : MonoBehaviour
         Finish,
         FollowPlayerBeforeWin,
         LoseState,
+        SpaceGate
     }
 
     [System.Serializable]
