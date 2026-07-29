@@ -370,15 +370,15 @@ namespace GamePlay.Items
 
                 if (mySegIndex >= 0 && mySegIndex + 1 < segments.Count)
                 {
-                    float pullbackOffset = 1.5f;
+                    float pullbackOffset = 0f;
                     if (increaseElements != null && increaseElements.Count >= 3)
                     {
-                        pullbackOffset += 2.0f;
+                        pullbackOffset += 4.5f;
                     }
-                    else if (stepCount >= 5)
-                    {
-                        pullbackOffset += 1.5f;
-                    }
+                    // else if (stepCount >= 5)
+                    // {
+                    //     pullbackOffset += 1f;
+                    // }
 
                     for (int i = mySegIndex + 1; i < segments.Count; i++)
                     {

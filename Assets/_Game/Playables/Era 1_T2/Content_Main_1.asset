@@ -47,7 +47,7 @@ MonoBehaviour:
       overrideMaxHp: 0
       maxHp: 0
     - Prefab: {fileID: 4524268157165728757, guid: b0838959935472d45baa5feba5178c93, type: 3}
-      PositionOnMap: 178
+      PositionOnMap: 177
       PositionOffset: {x: 0, y: 0, z: 0}
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
@@ -85,7 +85,7 @@ MonoBehaviour:
       overrideMaxHp: 0
       maxHp: 0
     - Prefab: {fileID: 4524268157165728757, guid: f89e3f2b84d91b54a86da47ade9f8d3e, type: 3}
-      PositionOnMap: 148
+      PositionOnMap: 147
       PositionOffset: {x: 0, y: 0, z: 0}
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}

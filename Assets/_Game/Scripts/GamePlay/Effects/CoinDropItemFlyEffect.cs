@@ -185,7 +185,7 @@ namespace GamePlay.Effects
             StopActiveFlight();
         }
 
-        public static void SpawnAndFly(Transform prefab, Vector3 startPos, Func<Vector3> getTargetPos, int count = 1, float duration = 0.5f, float arcHeight = 2f, Action onComplete = null)
+        public static void SpawnAndFly(Transform prefab, Vector3 startPos, Func<Vector3> getTargetPos, int count = 1, float duration = 2.5f, float arcHeight = 2.5f, Action onComplete = null)
         {
             if (prefab == null || count <= 0)
             {
@@ -225,7 +225,7 @@ namespace GamePlay.Effects
             }
         }
 
-        public static void SpawnAndFly(Transform prefab, Vector3 startPos, Vector3 targetPos, int count = 1, float duration = 0.5f, float arcHeight = 2f, Action onComplete = null)
+        public static void SpawnAndFly(Transform prefab, Vector3 startPos, Vector3 targetPos, int count = 1, float duration = 2.5f, float arcHeight = 2f, Action onComplete = null)
         {
             SpawnAndFly(prefab, startPos, () => targetPos, count, duration, arcHeight, onComplete);
         }

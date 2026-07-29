@@ -49,9 +49,9 @@ MonoBehaviour:
   minRotationSpeed: 360
   maxRotationSpeed: 720
   rotateAlways: 1
-  defaultDuration: 0.5
-  arcHeight: 2
-  lateralSpread: 1
+  defaultDuration: 2
+  arcHeight: 2.5
+  lateralSpread: 2
   startScale: 1
   endScale: 0.75
   autoDespawnOnComplete: 1
