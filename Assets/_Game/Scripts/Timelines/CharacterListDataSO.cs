@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using GamePlay.Characters;
 using GamePlay.Crushers;
-using GamePlay.Weapons;
 using UnityEngine;
 using UnityEngine.Serialization;
 

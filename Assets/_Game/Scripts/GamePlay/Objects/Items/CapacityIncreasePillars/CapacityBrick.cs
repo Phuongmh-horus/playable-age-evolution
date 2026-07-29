@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 // using Alchemy.Inspector;
 using GamePlay.Items;
 using UnityEngine;
@@ -49,7 +47,7 @@ public class CapacityBrick : MonoBehaviour
         {
             Debug.LogWarning("Brick Mesh Renderer is not assigned or has zero size.");
         }
-    } 
+    }
 
     public void ActivateBrickEffect()
     {

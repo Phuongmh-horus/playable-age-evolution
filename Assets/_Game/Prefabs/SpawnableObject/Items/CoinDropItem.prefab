@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5758147707504516460}
+  - component: {fileID: 631232993191633561}
   m_Layer: 0
   m_Name: CoinDropItem
   m_TagString: Untagged
@@ -32,6 +33,28 @@ Transform:
   - {fileID: 5766078424964136350}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &631232993191633561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4534439711159034648}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e7bcc8af41d6d8479dd3de32cb39dcd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rotationAxis: {x: 0, y: 1, z: 0}
+  minRotationSpeed: 360
+  maxRotationSpeed: 720
+  rotateAlways: 1
+  defaultDuration: 0.5
+  arcHeight: 2
+  lateralSpread: 1
+  startScale: 1
+  endScale: 0.75
+  autoDespawnOnComplete: 1
 --- !u!1001 &6309403141296790133
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40,14 +63,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5758147707504516460}
     m_Modifications:
-    - target: {fileID: -7511558181221131132, guid: 8e7b18947abb1604289eb9bc117185cb, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: 8e7b18947abb1604289eb9bc117185cb, type: 3}
-      propertyPath: m_ReceiveShadows
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3f3d36600e592f444a4ee599aa240ffa, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0
@@ -91,6 +106,14 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 3f3d36600e592f444a4ee599aa240ffa, type: 3}
       propertyPath: m_Name
       value: energystone
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8e7b18947abb1604289eb9bc117185cb, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8e7b18947abb1604289eb9bc117185cb, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

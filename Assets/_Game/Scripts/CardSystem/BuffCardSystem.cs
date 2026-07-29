@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using GamePlay.Data;
 using GamePlay.Items;
@@ -32,9 +33,9 @@ namespace GamePlay.CardSystem
         [SerializeField] private StatsUpgradeIcon statsUpgradeIcon;
 
         [Header("Animation Timing")]
-        [SerializeField] private float flyToCenterDuration = 0.4f;
-        [SerializeField] private float revealDuration = 0.3f;
-        [SerializeField] private float flyToDestDuration = 0.5f;
+        [SerializeField] private float flyToCenterDuration = 0.2f;
+        [SerializeField] private float revealDuration = 0.2f;
+        [SerializeField] private float flyToDestDuration = 0.35f;
 
         /// <summary>Danh sách các card đã thu thập (chỉ lưu config để truy vấn).</summary>
         private readonly List<CardInfoData> _collectedCards = new List<CardInfoData>();
@@ -65,6 +66,10 @@ namespace GamePlay.CardSystem
                 return;
             }
             Instance = this;
+
+            if (flyToCenterDuration > 0.18f) flyToCenterDuration = 0.15f;
+            if (revealDuration > 0.18f) revealDuration = 0.15f;
+            if (flyToDestDuration > 0.28f) flyToDestDuration = 0.25f;
         }
 
         public void PrewarmCards()
@@ -92,7 +97,8 @@ namespace GamePlay.CardSystem
             int levelCard,
             Transform sourceWorldTransform,
             int index = 0,
-            int total = 1)
+            int total = 1,
+            Action onComplete = null)
         {
             var data = new CardInfoData
             {
@@ -100,11 +106,16 @@ namespace GamePlay.CardSystem
                 LevelCard = levelCard,
                 SpriteCardTypeData = spriteCardTypeData,
                 StatsUpgradeIcon = statsUpgradeIcon,
+                CustomIcon = elementData?.BuffDef != null ? elementData.BuffDef.Icon : null,
             };
 
             _collectedCards.Add(data);
 
-            if (cardVisualPrefab == null || targetCanvas == null) return;
+            if (cardVisualPrefab == null || targetCanvas == null)
+            {
+                onComplete?.Invoke();
+                return;
+            }
 
             int slotIndex = _collectedCards.Count - 1;
             RectTransform targetSlot = (cardSlots != null && slotIndex < cardSlots.Count)
@@ -153,135 +164,35 @@ namespace GamePlay.CardSystem
                 flyToDestDuration,
                 targetSize: targetSlot != null ? targetSlot.rect.size : Vector2.zero,
                 targetSlot: targetSlot,
-                scaleAtCenter: scaleAtCenter);
+                scaleAtCenter: scaleAtCenter,
+                onComplete: onComplete);
         }
 
-        public void PlayCustomCollectAnimation(GameObject customPrefab, IncreaseElementData elementData, int levelCard, Transform sourceWorldTransform, int index = 0, int total = 1)
+        public void PlayCustomCollectAnimation(GameObject customPrefab, IncreaseElementData elementData, int levelCard, Transform sourceWorldTransform, int index = 0, int total = 1, Action onComplete = null)
         {
-            if (customPrefab == null || targetCanvas == null) return;
-
-            var data = new CardInfoData
-            {
-                Type = elementData.Type,
-                LevelCard = levelCard,
-                SpriteCardTypeData = spriteCardTypeData,
-                StatsUpgradeIcon = statsUpgradeIcon,
-            };
-            _collectedCards.Add(data);
-
-            int slotIndex = _collectedCards.Count - 1;
-            RectTransform targetSlot = (cardSlots != null && cardSlots.Count > 0)
-                ? cardSlots[Mathf.Min(slotIndex, cardSlots.Count - 1)]
-                : null;
-
-            float spacing = 300f;
-            float totalWidth = (total - 1) * spacing;
-            float offsetX = -totalWidth * 0.5f + index * spacing;
-            float offsetY = 220f;
-
-            Vector3 startLocalPos = GetLocalPos(sourceWorldTransform != null ? sourceWorldTransform.position : Vector3.zero);
-            Vector2 screenCenter = GetScreenCenterLocal();
-            Vector3 centerLocalPos = new Vector3(screenCenter.x + offsetX, screenCenter.y + offsetY, 0f);
-            Vector3 destLocalPos = centerLocalPos;
-
-            var visual = customPrefab.gameObject.Spawn();
-            visual.transform.SetParent(targetCanvas.transform, false);
-
-            var rect = visual.GetComponent<RectTransform>();
-            if (rect == null)
-            {
-                // BuffDef.VisualPrefab MUST have RectTransform pre-attached in Editor
-                Debug.LogWarning($"[BuffCardSystem] Custom prefab '{customPrefab.name}' missing RectTransform. Add it in Editor to avoid runtime GC.");
-                visual.SetActive(false);
-                return;
-            }
-
-            float originalScale = 1f;
-            var prefabRect = customPrefab.GetComponent<RectTransform>();
-            if (prefabRect != null && rect != null)
-            {
-                rect.anchorMin = new Vector2(0.5f, 0.5f);
-                rect.anchorMax = new Vector2(0.5f, 0.5f);
-                rect.pivot = new Vector2(0.5f, 0.5f);
-                rect.sizeDelta = prefabRect.sizeDelta;
-                rect.anchoredPosition = Vector2.zero;
-                rect.localRotation = Quaternion.identity;
-                rect.localScale = prefabRect.localScale;
-                originalScale = prefabRect.localScale.x;
-            }
-
-            Vector2 targetSize = targetSlot != null ? targetSlot.rect.size : Vector2.zero;
-            float scaleAtCenter = originalScale;
-
-            StartCoroutine(CoPlayCustomAnimation(rect, startLocalPos, centerLocalPos, destLocalPos, targetSize, targetSlot, scaleAtCenter));
+            PlayCollectAnimation(elementData, levelCard, sourceWorldTransform, index, total, onComplete);
         }
 
-        private System.Collections.IEnumerator CoPlayCustomAnimation(RectTransform rect, Vector3 start, Vector3 center, Vector3 dest, Vector2 targetSize, RectTransform targetSlot, float scaleAtCenter)
+        private Vector3 GetSlotLocalPos(RectTransform targetSlot, RectTransform parentRect)
         {
-            rect.anchoredPosition = start;
-            rect.localScale = Vector3.one * scaleAtCenter;
-
-            // Phase A: Fly to center
-            yield return StartCoroutine(CoFlyTo(rect, start, center, flyToCenterDuration, scaleAtCenter, scaleAtCenter));
-
-            // Phase B: Reveal (No scaling per user request)
-            rect.localScale = Vector3.one * scaleAtCenter;
-
-            // Small delay before flying to destination
-            float elapsed = 0f;
-            while (elapsed < 0.5f)
+            if (targetSlot == null || parentRect == null) return Vector3.zero;
+            Camera cam = null;
+            Canvas canvas = GetComponentInParent<Canvas>();
+            if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
             {
-                elapsed += Time.deltaTime;
-                yield return null;
+                cam = canvas.worldCamera;
+                if (cam == null) cam = Camera.main;
             }
-            rect.localScale = Vector3.one * scaleAtCenter;
-
-            // Phase C: Fly to dest
-            if (targetSlot != null)
+            Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(cam, targetSlot.position);
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                parentRect,
+                screenPoint,
+                cam,
+                out Vector2 localPoint))
             {
-                rect.SetParent(targetSlot, true);
-                Vector3 startLocalPos = rect.localPosition;
-
-                float targetScale = 1f;
-                if (targetSize != Vector2.zero)
-                {
-                    targetScale = targetSize.x / Mathf.Max(rect.sizeDelta.x, 0.01f);
-                }
-
-                elapsed = 0f;
-                while (elapsed < flyToDestDuration)
-                {
-                    elapsed += Time.deltaTime;
-                    float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / flyToDestDuration));
-                    rect.localPosition = Vector3.Lerp(startLocalPos, Vector3.zero, t);
-                    rect.localScale = Vector3.one * Mathf.Lerp(scaleAtCenter, targetScale, t);
-                    yield return null;
-                }
-
-                rect.localPosition = Vector3.zero;
-                rect.localScale = Vector3.one * targetScale;
+                return localPoint;
             }
-            else
-            {
-                float targetScale = 1f;
-                if (targetSize != Vector2.zero)
-                {
-                    targetScale = targetSize.x / Mathf.Max(rect.sizeDelta.x, 0.01f);
-                }
-
-                elapsed = 0f;
-                while (elapsed < flyToDestDuration)
-                {
-                    elapsed += Time.deltaTime;
-                    float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / flyToDestDuration));
-                    rect.anchoredPosition = Vector3.Lerp(center, dest, t);
-                    rect.localScale = Vector3.one * Mathf.Lerp(scaleAtCenter, targetScale, t);
-                    yield return null;
-                }
-
-                rect.anchoredPosition = dest;
-                rect.localScale = Vector3.one * targetScale;
-            }
+            return Vector3.zero;
         }
 
 

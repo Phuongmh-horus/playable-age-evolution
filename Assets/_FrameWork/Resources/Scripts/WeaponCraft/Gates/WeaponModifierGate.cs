@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using GamePlay.CollisionSystems;
 using GamePlay.ComponentSystems;
 using GamePlay.CombatSystems;
@@ -639,7 +638,7 @@ namespace WeaponCraft
             }
             transform.localScale = Vector3.zero;
 
-            deathScaleEffect = null;
+            //deathScaleEffect = null;
             DespawnInterval();
         }
     }

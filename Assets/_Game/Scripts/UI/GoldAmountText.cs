@@ -1,9 +1,10 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Pools;
+using DG.Tweening;
 
 [DefaultExecutionOrder(100)]
 [DisallowMultipleComponent]
@@ -25,11 +26,21 @@ public class CurrencyAmountText : MonoBehaviour
     [SerializeField] private Canvas animationCanvas;
     [SerializeField] private RectTransform animationRoot;
 
+    [Header("Coin Drop Item")]
+    [SerializeField] private Transform coinDropItemPrefab;
+    [SerializeField] private int prewarmCount = 10;
+
+    public static CurrencyAmountText Instance { get; private set; }
+
     private readonly List<Image> iconPool = new List<Image>(8);
     private int lastAmount = int.MinValue;
 
     private void Awake()
     {
+        if (currencyKind == CurrencyType.Gold)
+        {
+            Instance = this;
+        }
         if (goldText == null)
         {
             goldText = GetComponent<TMP_Text>();
@@ -50,33 +61,30 @@ public class CurrencyAmountText : MonoBehaviour
         }
     }
 
-    private Coroutine initializeRoutine;
+    private Tween _initializeTween;
 
     private void OnEnable()
     {
-        initializeRoutine = StartCoroutine(InitializeAfterFrames());
+        _initializeTween?.Kill();
+        _initializeTween = DOVirtual.DelayedCall(0.05f, () =>
+        {
+            if (this == null) return;
+            if (coinDropItemPrefab != null)
+            {
+                PoolSystem.Prewarm(coinDropItemPrefab, prewarmCount);
+            }
+            Subscribe();
+            RefreshFromManager();
+            _initializeTween = null;
+        });
     }
 
     private void OnDisable()
     {
-        if (initializeRoutine != null)
-        {
-            StopCoroutine(initializeRoutine);
-            initializeRoutine = null;
-        }
-
+        _initializeTween?.Kill();
+        _initializeTween = null;
+        _spendCountTween?.Kill();
         Unsubscribe();
-    }
-
-    private System.Collections.IEnumerator InitializeAfterFrames()
-    {
-        yield return null;
-        yield return null;
-        yield return null;
-
-        Subscribe();
-        RefreshFromManager();
-        initializeRoutine = null;
     }
 
     private void Subscribe()
@@ -119,11 +127,6 @@ public class CurrencyAmountText : MonoBehaviour
         HandleAmountChanged(amount, worldPosition);
     }
 
-    private void HandleAmountChanged(int amount)
-    {
-        HandleAmountChanged(amount, Vector3.zero);
-    }
-
     private void HandleAmountChanged(int amount, Vector3 worldPosition)
     {
         if (goldText == null)
@@ -132,19 +135,127 @@ public class CurrencyAmountText : MonoBehaviour
         }
 
         bool canAnimateGain = animateOnGoldGain &&
-                              gainIconPrefab != null &&
                               goldIcon != null &&
-                              worldPosition != Vector3.zero &&
                               lastAmount != int.MinValue &&
                               amount > lastAmount;
 
+        bool canAnimateSpend = lastAmount != int.MinValue && amount < lastAmount;
+
         if (canAnimateGain)
         {
-            StartCoroutine(PlayGainAnimation(amount, worldPosition, UpdateTextDisplay));
+            PlayGainAnimation(amount, worldPosition, UpdateTextDisplay);
+        }
+        else if (canAnimateSpend)
+        {
+            PlaySpendCountAnimation(lastAmount, amount, 0.45f);
         }
         else
         {
             UpdateTextDisplay(amount);
+        }
+    }
+
+    private Tween _spendCountTween;
+    private void PlaySpendCountAnimation(int fromAmount, int toAmount, float duration)
+    {
+        _spendCountTween?.Kill();
+        lastAmount = toAmount;
+        _spendCountTween = DOVirtual.Int(fromAmount, toAmount, duration, val =>
+        {
+            if (goldText != null)
+            {
+                goldText.text = val.ToString();
+            }
+        })
+        .SetEase(Ease.OutQuad)
+        .OnComplete(() =>
+        {
+            UpdateTextDisplay(toAmount);
+        });
+    }
+
+    public void PlaySpendCoinsAnimation(Vector3 targetWorldPosition, int count = 6, float duration = 0.45f, Action onComplete = null)
+    {
+        Vector3 defaultStart = GameplayManager.Instance?.ActiveArmy != null
+            ? GameplayManager.Instance.ActiveArmy.transform.position
+            : targetWorldPosition - Vector3.forward * 5f;
+        PlaySpendCoinsAnimation(targetWorldPosition, defaultStart, count, duration, onComplete);
+    }
+
+    public void PlaySpendCoinsAnimation(Vector3 targetWorldPosition, Vector3 startWorldPosition, int count = 10, float duration = 0.45f, Action onComplete = null)
+    {
+        AnimateSpend3DOrUI(targetWorldPosition, startWorldPosition, count, duration, onComplete);
+    }
+
+    private void AnimateSpend3DOrUI(Vector3 targetWorldPosition, Vector3 startWorldPosition, int count, float duration, Action onComplete)
+    {
+        if (coinDropItemPrefab != null && startWorldPosition != Vector3.zero)
+        {
+            int burstCount = Mathf.Max(1, count);
+            SoundManager.Instance?.PlayOneShot(AudioClipName.SFX_FlyCoin);
+            GamePlay.Effects.CoinDropItemFlyEffect.SpawnAndFly(coinDropItemPrefab, startWorldPosition, () => targetWorldPosition, burstCount, duration, 2.0f, onComplete);
+            return;
+        }
+
+        AnimateSpendUI(targetWorldPosition, count, duration, onComplete);
+    }
+
+    private void AnimateSpendUI(Vector3 targetWorldPosition, int count, float duration, Action onComplete)
+    {
+        if (animationCanvas == null || goldIcon == null)
+        {
+            onComplete?.Invoke();
+            return;
+        }
+
+        Canvas canvas = animationCanvas;
+        RectTransform root = animationRoot != null ? animationRoot : canvas.transform as RectTransform;
+        if (root == null)
+        {
+            onComplete?.Invoke();
+            return;
+        }
+
+        Camera sourceCamera = GetMainCamera();
+        if (sourceCamera == null)
+        {
+            onComplete?.Invoke();
+            return;
+        }
+
+        Vector3 targetScreen = sourceCamera.WorldToScreenPoint(targetWorldPosition);
+        if (targetScreen.z <= 0f)
+        {
+            targetScreen = new Vector3(Screen.width * 0.5f, Screen.height * 0.5f, 10f);
+        }
+
+        Camera eventCamera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? GetMainCamera() : null;
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(root, targetScreen, eventCamera, out Vector2 endLocal))
+        {
+            onComplete?.Invoke();
+            return;
+        }
+
+        Vector2 startLocal = root.InverseTransformPoint(goldIcon.rectTransform.position);
+        int burstCount = Mathf.Max(1, count);
+        var icons = new List<Image>(burstCount);
+        for (int i = 0; i < burstCount; i++)
+        {
+            Image icon = GetOrCreateIcon(root);
+            if (icon != null)
+            {
+                icons.Add(icon);
+            }
+        }
+
+        if (icons.Count > 0)
+        {
+            SoundManager.Instance?.PlayOneShot(AudioClipName.SFX_FlyCoin);
+            AnimateIconsBurst(icons, startLocal, endLocal, duration, onComplete);
+        }
+        else
+        {
+            onComplete?.Invoke();
         }
     }
 
@@ -160,42 +271,46 @@ public class CurrencyAmountText : MonoBehaviour
         lastAmount = amount;
     }
 
-    private IEnumerator PlayGainAnimation(int newAmount, Vector3 worldPosition, Action<int> onComplete = null)
+    private void PlayGainAnimation(int newAmount, Vector3 worldPosition, Action<int> onComplete = null)
     {
         if (goldText == null || animationCanvas == null)
         {
-            yield break;
+            onComplete?.Invoke(newAmount);
+            return;
         }
 
         Canvas canvas = animationCanvas;
         RectTransform root = animationRoot != null ? animationRoot : canvas.transform as RectTransform;
         if (root == null)
         {
-            yield break;
+            onComplete?.Invoke(newAmount);
+            return;
         }
 
         Camera sourceCamera = GetMainCamera();
         if (sourceCamera == null)
         {
-            yield break;
+            onComplete?.Invoke(newAmount);
+            return;
         }
 
         Vector3 sourceScreen = sourceCamera.WorldToScreenPoint(worldPosition + worldSourceOffset);
         if (sourceScreen.z <= 0f)
         {
-            yield break;
+            sourceScreen = new Vector3(Screen.width * 0.5f, Screen.height * 0.2f, 5f);
         }
 
         Camera eventCamera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? GetMainCamera() : null;
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(root, sourceScreen, eventCamera, out Vector2 startLocal))
         {
-            yield break;
+            onComplete?.Invoke(newAmount);
+            return;
         }
 
         Vector2 endLocal = root.InverseTransformPoint(goldIcon.rectTransform.position);
-        int burstCount = Mathf.Max(1, gainBurstCount);
-        var icons = new List<Image>(burstCount);
-        for (int i = 0; i < burstCount; i++)
+        int burstCountUI = Mathf.Max(1, gainBurstCount);
+        var icons = new List<Image>(burstCountUI);
+        for (int i = 0; i < burstCountUI; i++)
         {
             Image icon = GetOrCreateIcon(root);
             if (icon != null)
@@ -206,17 +321,34 @@ public class CurrencyAmountText : MonoBehaviour
 
         if (icons.Count > 0)
         {
-            yield return StartCoroutine(AnimateIconsBurst(icons, startLocal, endLocal));
+            SoundManager.Instance?.PlayOneShot(AudioClipName.SFX_FlyCoin);
+            AnimateIconsBurst(icons, startLocal, endLocal, gainBurstDuration, () => onComplete?.Invoke(newAmount));
         }
-
-        onComplete?.Invoke(newAmount);
+        else
+        {
+            onComplete?.Invoke(newAmount);
+        }
     }
 
-    private IEnumerator AnimateIconsBurst(List<Image> icons, Vector2 startLocal, Vector2 endLocal)
+    public Vector3 GetGoldIconWorldPos(Vector3 referenceWorldPos)
+    {
+        Camera cam = GetMainCamera();
+        if (cam == null || goldIcon == null)
+        {
+            return referenceWorldPos + Vector3.up * 5f;
+        }
+
+        Vector3 screenPos = cam.WorldToScreenPoint(goldIcon.transform.position);
+        float depth = Mathf.Max(18f, cam.WorldToScreenPoint(referenceWorldPos).z + 5f);
+        return cam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, depth));
+    }
+
+    private void AnimateIconsBurst(List<Image> icons, Vector2 startLocal, Vector2 endLocal, float customDuration = -1f, Action onComplete = null)
     {
         if (icons == null || icons.Count == 0)
         {
-            yield break;
+            onComplete?.Invoke();
+            return;
         }
 
         int count = icons.Count;
@@ -244,12 +376,12 @@ public class CurrencyAmountText : MonoBehaviour
             icon.gameObject.SetActive(true);
         }
 
-        float duration = Mathf.Max(0.05f, gainBurstDuration);
-        float elapsed = 0f;
-        while (elapsed < duration)
+        float actualDuration = customDuration > 0f ? customDuration : Mathf.Max(0.05f, gainBurstDuration);
+
+        DOVirtual.Float(0f, 1f, actualDuration, t =>
         {
-            elapsed += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsed / duration);
+            if (this == null) return;
+            float easeT = t * t * (3f - 2f * t);
 
             for (int i = 0; i < count; i++)
             {
@@ -260,25 +392,28 @@ public class CurrencyAmountText : MonoBehaviour
                 }
 
                 Vector2 control = controls[i];
-                Vector2 p0p1 = Vector2.Lerp(startLocal, control, t);
-                Vector2 p1p2 = Vector2.Lerp(control, endLocal, t);
-                iconRect.anchoredPosition = Vector2.Lerp(p0p1, p1p2, t);
+                Vector2 p0p1 = Vector2.Lerp(startLocal, control, easeT);
+                Vector2 p1p2 = Vector2.Lerp(control, endLocal, easeT);
+                iconRect.anchoredPosition = Vector2.Lerp(p0p1, p1p2, easeT);
             }
-
-            yield return null;
-        }
-
-        for (int i = 0; i < count; i++)
+        })
+        .SetEase(Ease.Linear)
+        .OnComplete(() =>
         {
-            RectTransform iconRect = rects[i];
-            if (iconRect == null)
+            if (this == null) return;
+            for (int i = 0; i < count; i++)
             {
-                continue;
-            }
+                RectTransform iconRect = rects[i];
+                if (iconRect == null)
+                {
+                    continue;
+                }
 
-            iconRect.anchoredPosition = endLocal;
-            iconRect.gameObject.SetActive(false);
-        }
+                iconRect.anchoredPosition = endLocal;
+                iconRect.gameObject.SetActive(false);
+            }
+            onComplete?.Invoke();
+        });
     }
 
     private Camera GetMainCamera()
@@ -300,7 +435,19 @@ public class CurrencyAmountText : MonoBehaviour
             return pooled;
         }
 
-        RectTransform iconRect = Instantiate(gainIconPrefab, parent, false);
+        RectTransform iconRect = null;
+        if (gainIconPrefab != null)
+        {
+            iconRect = Instantiate(gainIconPrefab, parent, false);
+        }
+        else
+        {
+            var go = new GameObject("GoldGainIcon", typeof(RectTransform), typeof(Image));
+            iconRect = go.GetComponent<RectTransform>();
+            iconRect.sizeDelta = new Vector2(50f, 50f);
+            var img = go.GetComponent<Image>();
+            if (goldIcon != null) img.sprite = goldIcon.sprite;
+        }
         iconRect.name = "GoldGainIcon";
 
         Image icon = iconRect.GetComponent<Image>();

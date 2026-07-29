@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using GamePlay.AnimationSystems;
-using GamePlay.Characters;
 using GamePlay.CombatSystems;
 using GamePlay.ComponentSystems;
 using GamePlay.Weapons;

@@ -26,6 +26,22 @@ namespace GamePlay.Effects
 
         [SerializeField] private bool flyUp = true;
 
+        private static bool s_isPrewarmed = false;
+
+        private void Start()
+        {
+            PrewarmSharedPool(10);
+        }
+
+        public void PrewarmSharedPool(int count = 20)
+        {
+            if (!s_isPrewarmed && currencyDropItemPrefab != null)
+            {
+                s_isPrewarmed = true;
+                PoolSystem.Prewarm(currencyDropItemPrefab, count);
+            }
+        }
+
         /// <summary>
         /// Spawn currency items với số lượng xác định tại vị trí center
         /// </summary>
@@ -69,8 +85,8 @@ namespace GamePlay.Effects
         /// <param name="center">Vị trí spawn</param>
         public void SpawnCurrency(Vector3 center)
         {
-            int count = Random.Range(minCurrencyItems, maxCurrencyItems + 1);
-            SpawnCurrency(center, count);
+            //int count = Random.Range(minCurrencyItems, maxCurrencyItems);
+            SpawnCurrency(center, 1);
         }
 
         private void SpawnCurrencyItem(Vector3 center, float value, bool useRandomPosition = true)

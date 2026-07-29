@@ -632,7 +632,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         }
         transform.localScale = Vector3.zero;
 
-        deathScaleEffect = null;
+        //deathScaleEffect = null;
         DespawnInterval();
     }
 }

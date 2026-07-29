@@ -34,3 +34,82 @@
 ## 2026-07-27: Respect presentation ownership boundaries in UI-driven gameplay flows
 **Pattern**: Some UI elements have exclusive ownership rules, like an equipped slot that should only be fed by merge transitions, or a gate canvas that should only be visible inside a trigger window. If generic fill logic touches those elements, the presentation breaks even when gameplay data is correct.
 **Rule**: Treat special UI owners explicitly in code. Do not let bulk fill/refresh logic write to presentation targets that are meant to be driven by a narrower transition source.
+
+## 2026-07-28: Max-level visual state must be treated as its own terminal UI state
+**Pattern**: If a card/cell reaches max level, reusing the normal "reset progress for next upgrade" path will immediately wipe the full progress bar and active unlock styling, even though there is no next upgrade.
+**Rule**: When progression enters a terminal max state, stop using next-upgrade reset logic. Preserve a dedicated full-progress and unlocked visual state until another explicit state change happens.
+
+## 2026-07-28: Provide screen position fallback for reward triggers behind near clip plane
+**Pattern**: When a trigger awards currency or triggers UI effects after the player passes through (`z <= 0` in camera space), standard `WorldToScreenPoint` checks may abort UI icon flight animations.
+**Rule**: Always check `sourceScreen.z <= 0f` and fall back to a default on-screen coordinate (e.g. bottom-center where the player character is) so currency gain icon animations never fail silently.
+
+## 2026-07-28: Ensure 3D pooled currency animations stop looping audio at gate enter trigger
+**Pattern**: When flying 3D currency objects (`CoinDropItem`) trigger landing effects (`EffectType.Land`) with SFX, looping audio or persisting clips can continue playing after entering the gate.
+**Rule**: Prevent `EffectType.Land` from looping in `EffectComponent` (`LoopSfx && effectType != EffectType.Land`) and explicitly call `StopEffect(EffectType.Land)` and `StopAllAudio()` when crossing the `enterTrigger`.
+
+## 2026-07-28: Use dedicated IPoolable component for 3D currency flight & rotation animation on Luna/WebGL
+**Pattern**: Relying on ad-hoc coroutines in UI scripts to animate 3D coin flight and rotation causes duplication and lacks lifecycle hooks for pooled objects.
+**Rule**: Encapsulate 3D rotation (`Update()`) and Bezier/parabolic curve flight (`FlyTo`/`AnimateParabolaTo`) in a dedicated component (`CoinDropItemFlyEffect` implementing `IPoolable`). Use `CoinDropItemFlyEffect.SpawnAndFly(...)` to spawn and animate bursts cleanly without allocation or Luna/WebGL compatibility issues.
+
+## 2026-07-28: Prefer DOTween (DOVirtual.Float / DOVirtual.DelayedCall) over Coroutines for UI and Flight Animations in Luna/WebGL
+**Pattern**: Spawning dozens of `StartCoroutine` calls for currency bursts or delays causes unnecessary enumerator allocations and GC pressure. Also, `Task.CompletedTask` is unsupported in certain Luna/WebGL target profiles.
+**Rule**: Use DOTween (`DG.Tweening`) via `DOVirtual.Float(0f, 1f, duration, onUpdate)` for continuous lerps and `DOVirtual.DelayedCall(delay, onComplete)` for timers. DOTween is pre-integrated and 100% supported in Luna/WebGL playable builds with zero C# coroutine allocations.
+
+## 2026-07-28: Always randomize multi-item visual bursts (positions, rotations, durations) to avoid visual stacking
+**Pattern**: When spawning a burst of visual items (e.g. `CoinDropItem`), spawning all items with identical position, rotation, duration, and curve height causes 100% visual overlap (stacking into 1 single object).
+**Rule**: Apply random position offsets, random initial rotations, and random duration/arc variations (`Random.Range`) across multiple spawned items so they scatter naturally.
+
+## 2026-07-28: Allow partial progress in currency spend eligibility checks
+**Pattern**: If eligibility checks require `gold >= nextCost`, players with positive gold less than `nextCost` cannot make partial progress on upgrade gates, causing spent-currency checks and UI updates to fail silently.
+**Rule**: Check `nextCost != int.MaxValue && gold > 0` for spend eligibility so partial progress can be applied cleanly.
+
+## 2026-07-28: Ensure 3D UI flight target depth is further forward than start position to prevent visual backward flight
+**Pattern**: When converting UI screen icons to 3D world targets using `ScreenToWorldPoint(x, y, depth)`, calculating `depth = referenceZ * 0.5f` places the target closer to the camera than the starting drop point. Due to perspective, moving closer along Z makes objects look like they fly backwards over the camera instead of rising upwards.
+**Rule**: Always ensure the target depth is greater than or equal to the drop point's camera depth (`depth = Mathf.Max(minDepth, cam.WorldToScreenPoint(referenceWorldPos).z + forwardOffset)`) so 3D currency items visually travel upwards on screen without flying backwards.
+
+## 2026-07-28: Distinguish 2D UI Icon Cache vs 3D Prefab presentation modes for currency gain vs spend
+**Pattern**: Mixing up 3D coin prefabs and 2D UI icon cache bursts across gain and spend animations can violate intended visual hierarchy and user expectations.
+
+## 2026-07-28: Provide screen position fallback for reward triggers behind near clip plane
+**Pattern**: When a trigger awards currency or triggers UI effects after the player passes through (`z <= 0` in camera space), standard `WorldToScreenPoint` checks may abort UI icon flight animations.
+**Rule**: Always check `sourceScreen.z <= 0f` and fall back to a default on-screen coordinate (e.g. bottom-center where the player character is) so currency gain icon animations never fail silently.
+
+## 2026-07-28: Ensure 3D pooled currency animations stop looping audio at gate enter trigger
+**Pattern**: When flying 3D currency objects (`CoinDropItem`) trigger landing effects (`EffectType.Land`) with SFX, looping audio or persisting clips can continue playing after entering the gate.
+**Rule**: Prevent `EffectType.Land` from looping in `EffectComponent` (`LoopSfx && effectType != EffectType.Land`) and explicitly call `StopEffect(EffectType.Land)` and `StopAllAudio()` when crossing the `enterTrigger`.
+
+## 2026-07-28: Use dedicated IPoolable component for 3D currency flight & rotation animation on Luna/WebGL
+**Pattern**: Relying on ad-hoc coroutines in UI scripts to animate 3D coin flight and rotation causes duplication and lacks lifecycle hooks for pooled objects.
+**Rule**: Encapsulate 3D rotation (`Update()`) and Bezier/parabolic curve flight (`FlyTo`/`AnimateParabolaTo`) in a dedicated component (`CoinDropItemFlyEffect` implementing `IPoolable`). Use `CoinDropItemFlyEffect.SpawnAndFly(...)` to spawn and animate bursts cleanly without allocation or Luna/WebGL compatibility issues.
+
+## 2026-07-28: Prefer DOTween (DOVirtual.Float / DOVirtual.DelayedCall) over Coroutines for UI and Flight Animations in Luna/WebGL
+**Pattern**: Spawning dozens of `StartCoroutine` calls for currency bursts or delays causes unnecessary enumerator allocations and GC pressure. Also, `Task.CompletedTask` is unsupported in certain Luna/WebGL target profiles.
+**Rule**: Use DOTween (`DG.Tweening`) via `DOVirtual.Float(0f, 1f, duration, onUpdate)` for continuous lerps and `DOVirtual.DelayedCall(delay, onComplete)` for timers. DOTween is pre-integrated and 100% supported in Luna/WebGL playable builds with zero C# coroutine allocations.
+
+## 2026-07-28: Always randomize multi-item visual bursts (positions, rotations, durations) to avoid visual stacking
+**Pattern**: When spawning a burst of visual items (e.g. `CoinDropItem`), spawning all items with identical position, rotation, duration, and curve height causes 100% visual overlap (stacking into 1 single object).
+**Rule**: Apply random position offsets, random initial rotations, and random duration/arc variations (`Random.Range`) across multiple spawned items so they scatter naturally.
+
+## 2026-07-28: Allow partial progress in currency spend eligibility checks
+**Pattern**: If eligibility checks require `gold >= nextCost`, players with positive gold less than `nextCost` cannot make partial progress on upgrade gates, causing spent-currency checks and UI updates to fail silently.
+**Rule**: Check `nextCost != int.MaxValue && gold > 0` for spend eligibility so partial progress can be applied cleanly.
+
+## 2026-07-28: Ensure 3D UI flight target depth is further forward than start position to prevent visual backward flight
+**Pattern**: When converting UI screen icons to 3D world targets using `ScreenToWorldPoint(x, y, depth)`, calculating `depth = referenceZ * 0.5f` places the target closer to the camera than the starting drop point. Due to perspective, moving closer along Z makes objects look like they fly backwards over the camera instead of rising upwards.
+**Rule**: Always ensure the target depth is greater than or equal to the drop point's camera depth (`depth = Mathf.Max(minDepth, cam.WorldToScreenPoint(referenceWorldPos).z + forwardOffset)`) so 3D currency items visually travel upwards on screen without flying backwards.
+
+## 2026-07-28: Distinguish 2D UI Icon Cache vs 3D Prefab presentation modes for currency gain vs spend
+**Pattern**: Mixing up 3D coin prefabs and 2D UI icon cache bursts across gain and spend animations can violate intended visual hierarchy and user expectations.
+**Rule**: For currency gain (`PlayGainAnimation` from gates/rewards to UI bar), use the 2D UI Icon Cache (`AnimateIconsBurst` on Canvas). For currency spend (`PlaySpendCoinsAnimation` from player army into upgrade gates), use the 3D coin prefab (`coinDropItemPrefab` with `CoinDropItemFlyEffect.SpawnAndFly`).
+
+## 2026-07-28: Never prematurely disable parent Canvas before UI card animations complete in gate upgrade flows
+**Pattern**: Disabling a gate's Canvas (`cellCanvas.SetActive(false)`) immediately upon hitting an exit trigger aborts or hides ongoing reveal and card-flight animations (`BuffCardSystem`) that spawn from or reference that Canvas.
+**Rule**: Keep the gate Canvas active when exiting the trigger if card animations are triggered. Pass a completion callback (`onComplete`) to the card animation system and only disable the Canvas (`cellCanvas.SetActive(false)`) and stop gate effects when the last card arrives at the UI bar. Also implement `OnDisable()` cleanup as a safety fallback.
+
+## 2026-07-28: For gate card reveal animations, rotate and reveal on the gate canvas first before launching flight to UI bar
+**Pattern**: Spawning a new overlay UI card that rotates while flying to the UI card bar creates a confusing visual where the card appears to open mid-flight while the original card on the gate canvas remains closed/unknown.
+**Rule**: Always animate the card reveal (rotate 0->90->0, swap sprite from unknown to normal, enable icon) directly on the gate's canvas (`IncreaseElement` on `cellCanvas`) FIRST. Only after the in-place reveal completes on the canvas, spawn the flying UI card (`UI_CardInfo`) in its already-revealed state to fly smoothly to the UI card bar.
+
+## 2026-07-29: Keep max-level progress bar full, retain active gradient during reveal, and scale road segment pullback offset for multi-card gates
+**Pattern**: Resetting progress sliders via `UpdateProgress(0)` on maxed elements empties the bar, while deactivating visual state before reveal animations turn off active gradients and unlock images. Additionally, fixed pullback offsets (`-1.5f`) fail when multi-card gates extend the road across many steps, leaving visible gaps.
+**Rule**: Always keep slider values full (`slider.value = 1f`) when `IsMaxLevel()` is true, and check `_isRevealing || m_levelCard > 0 || IsMaxLevel()` before toggling gradients and unlock images. For road extensions (`ExtendMainRoadSteps`), dynamically increase segment pullback offsets (`pullbackOffset = 1.5f -> 3.5f`) based on element count and upgrade steps (`increaseElements.Count >= 3` or `stepCount >= 5`).

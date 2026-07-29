@@ -1,4 +1,3 @@
-using System.Collections;
 using GamePlay.CombatSystems;
 using GamePlay.ComponentSystems;
 using GamePlay.Effects;
@@ -39,6 +38,10 @@ public class DiamondSpike : StatModifierItem<StatModifierDiamondSpikeData>
     public override void Initialize()
     {
         base.Initialize();
+        if (dropCurrencyEffect != null)
+        {
+            dropCurrencyEffect.PrewarmSharedPool(20);
+        }
 
         _piecesReleased = 0;
         _isDead = false;

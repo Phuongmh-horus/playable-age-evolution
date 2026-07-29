@@ -147,8 +147,6 @@ MonoBehaviour:
   colliderSize: {x: 5, y: 10, z: 0.5}
   LeftOffset: 0
   RightOffset: 0
-  deathScaleEffect: {fileID: 0}
-  _tutElement: {fileID: 0}
   autoAddHitTextFlyEffectAtRuntime: 1
   Data:
     Type: 0
@@ -371,7 +369,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isDynamic: 0
-  customCullDistance: 150
+  customCullDistance: -1
   targetRenderers:
   - {fileID: 5285798285033745703}
   - {fileID: 7355456135951823299}
@@ -477,7 +475,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 5
+  m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!114 &4672178041300878240
 MonoBehaviour:
@@ -1287,6 +1285,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3156536704974486899}
     m_Modifications:
+    - target: {fileID: 197197124051852349, guid: 517a989bfd373194cad4a24f9f67d48f, type: 3}
+      propertyPath: m_Maskable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 197197124051852349, guid: 517a989bfd373194cad4a24f9f67d48f, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7617573824665440852, guid: 517a989bfd373194cad4a24f9f67d48f, type: 3}
       propertyPath: m_Name
       value: Card_t1_i1
@@ -1295,6 +1301,14 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 2d704f9e2c305334fba0ffc58455e15c, type: 3}
+    - target: {fileID: 7633652420092524602, guid: 517a989bfd373194cad4a24f9f67d48f, type: 3}
+      propertyPath: m_Maskable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7633652420092524602, guid: 517a989bfd373194cad4a24f9f67d48f, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9037713179849525295, guid: 517a989bfd373194cad4a24f9f67d48f, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

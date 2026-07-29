@@ -10,12 +10,10 @@ using GamePlay.Enemies;
 using GamePlay.Items;
 using GamePlay.Managers;
 using GamePlay.Map;
-using GamePlay.OscillationSystems;
 using GamePlay.Effects;
 using PlayerArmy;
 using Pools;
 using UnityEngine;
-using UnityEngine.Rendering;
 using System.Reflection;
 
 public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
@@ -478,7 +476,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     #region Start/End Game (Playable)
 
-    public void StartGame(bool activeTurnable = false)
+    public void StartGame()
     {
         _hasOfferedExplosionShotThisRun = false;
         _isExplosionShotUnlocked = false;

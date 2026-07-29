@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using GamePlay.AnimationSystems;
 using GamePlay.CollisionSystems;
 using GamePlay.CombatSystems;
 using GamePlay.ComponentSystems;
@@ -39,11 +37,11 @@ namespace GamePlay.Items
         public float LeftOffset;
         public float RightOffset;
 
-        [Header("Death Scale Effect")]
-        [SerializeField] public DeathScaleEffect deathScaleEffect;
+        // [Header("Death Scale Effect")]
+        // [SerializeField] public DeathScaleEffect deathScaleEffect;
 
-        [Header("Tutorial Element")]
-        [SerializeField] protected GamePlayTutElement _tutElement;
+        // [Header("Tutorial Element")]
+        // [SerializeField] protected GamePlayTutElement _tutElement;
 
         [Header("Runtime Fallbacks")]
         [SerializeField] protected bool autoAddHitTextFlyEffectAtRuntime = true;
@@ -222,7 +220,7 @@ namespace GamePlay.Items
         {
             InitComponent();
 
-            if (_tutElement) _tutElement.Initialize();
+            //if (_tutElement) _tutElement.Initialize();
 
             // FIX: Prevent infinite recursion if Pack.Hitable is 'this' (ItemUnit/Pillar)
             if ((ActiveFlags & CapabilityFlags.Hit) != 0 && Pack.Hitable != (object)this)
@@ -373,14 +371,14 @@ namespace GamePlay.Items
             if ((ActiveFlags & CapabilityFlags.Oscillate) != 0) Pack.Oscillator.Dispose();
             if ((ActiveFlags & CapabilityFlags.Effector) != 0) Pack.Effector.Dispose();
 
-            if (deathScaleEffect != null)
-            {
-                deathScaleEffect.PlayDeathEffect(onComplete: Despawn);
-            }
-            else
-            {
-                Despawn();
-            }
+            // if (deathScaleEffect != null)
+            // {
+            //     deathScaleEffect.PlayDeathEffect(onComplete: Despawn);
+            // }
+            // else
+            // {
+            Despawn();
+            //}
         }
 
         #endregion

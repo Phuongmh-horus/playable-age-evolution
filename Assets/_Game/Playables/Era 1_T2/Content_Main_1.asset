@@ -17,7 +17,7 @@ MonoBehaviour:
   Description: 
   Segments:
   - SegmentName: Main 0
-    Length: 170
+    Length: 180
     HeightOffset: 0
     RoadLength: -1
     SegmentColor: {r: 0.7, g: 0.85, b: 1, a: 0.25}
@@ -32,22 +32,22 @@ MonoBehaviour:
       maxHp: 0
     - Prefab: {fileID: 3153615525941649065, guid: fb2213d0d7344574c8c32142f2e3f24f, type: 3}
       PositionOnMap: 110
-      PositionOffset: {x: 0, y: 0.0000052453665, z: 0}
-      Rotation: {x: -0.000005008956, y: 0, z: 0}
+      PositionOffset: {x: 3.5, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
       propertyOverrides: []
       overrideMaxHp: 0
       maxHp: 0
     - Prefab: {fileID: 9201111111111111111, guid: 57dd6fff5df9941469f418d309a0cff4, type: 3}
       PositionOnMap: 150
-      PositionOffset: {x: -3.5, y: 0, z: 0}
+      PositionOffset: {x: 0, y: 0, z: 0}
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
       propertyOverrides: []
       overrideMaxHp: 0
       maxHp: 0
     - Prefab: {fileID: 4524268157165728757, guid: b0838959935472d45baa5feba5178c93, type: 3}
-      PositionOnMap: 168.5
+      PositionOnMap: 178
       PositionOffset: {x: 0, y: 0, z: 0}
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
@@ -55,7 +55,7 @@ MonoBehaviour:
       overrideMaxHp: 0
       maxHp: 0
   - SegmentName: Main 1
-    Length: 140
+    Length: 150
     HeightOffset: 0
     RoadLength: -1
     SegmentColor: {r: 0.7, g: 0.85, b: 1, a: 0.25}
@@ -63,6 +63,14 @@ MonoBehaviour:
     - Prefab: {fileID: 2151603510769025371, guid: bcac58a34dc112a4bb3d58c344cac776, type: 3}
       PositionOnMap: 45
       PositionOffset: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0}
+      Scale: {x: 1, y: 1, z: 1}
+      propertyOverrides: []
+      overrideMaxHp: 0
+      maxHp: 0
+    - Prefab: {fileID: 3153615525941649065, guid: fb2213d0d7344574c8c32142f2e3f24f, type: 3}
+      PositionOnMap: 125
+      PositionOffset: {x: -3.5, y: 0, z: 0}
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
       propertyOverrides: []
@@ -76,16 +84,8 @@ MonoBehaviour:
       propertyOverrides: []
       overrideMaxHp: 0
       maxHp: 0
-    - Prefab: {fileID: 3153615525941649065, guid: fb2213d0d7344574c8c32142f2e3f24f, type: 3}
-      PositionOnMap: 125
-      PositionOffset: {x: 0, y: 0, z: 0}
-      Rotation: {x: 0, y: 0, z: 0}
-      Scale: {x: 1, y: 1, z: 1}
-      propertyOverrides: []
-      overrideMaxHp: 0
-      maxHp: 0
     - Prefab: {fileID: 4524268157165728757, guid: f89e3f2b84d91b54a86da47ade9f8d3e, type: 3}
-      PositionOnMap: 138.5
+      PositionOnMap: 148
       PositionOffset: {x: 0, y: 0, z: 0}
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}

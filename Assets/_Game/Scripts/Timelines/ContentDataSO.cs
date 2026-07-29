@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using GamePlay.Entities;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "NewContent", menuName = "Game Config/Content", order = 4)]
 public class ContentDataSO : ScriptableObject

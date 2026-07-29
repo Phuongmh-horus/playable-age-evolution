@@ -339,8 +339,6 @@ MonoBehaviour:
   colliderSize: {x: 4.5, y: 4, z: 4.5}
   LeftOffset: 0
   RightOffset: 0
-  deathScaleEffect: {fileID: 0}
-  _tutElement: {fileID: 0}
   autoAddHitTextFlyEffectAtRuntime: 0
   _hitComponent: {fileID: 4852332088695781464}
   healthComponent: {fileID: 8145146069618088512}

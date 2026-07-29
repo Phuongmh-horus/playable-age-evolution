@@ -1,14 +1,10 @@
 using System;
 using GamePlay.AnimationSystems;
-using GamePlay.CombatSystems;
 using GamePlay.Entities;
 using GamePlay.Items;
 using GamePlay.Weapons;
 using GamePlay.HealthSystems;
-using GamePlay.ComponentSystems;
-using GamePlay.Effects;
 using DG.Tweening;
-using System.Collections.Generic;
 using UnityEngine;
 using Pools;
 

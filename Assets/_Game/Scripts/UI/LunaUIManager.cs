@@ -49,9 +49,6 @@ public class LunaUIManager : MonoBehaviour
     [SerializeField] private bool autoOpenStoreOnEndcard = true;
 
     private Vector2 _handBaseAnchoredPos;
-    private Coroutine _handRoutine;
-    private Coroutine _buttonPulseRoutine;
-    private Coroutine _textRoutine;
     private Vector3 _textBaseScale = Vector3.one;
     private bool _endGameSent;
     private Coroutine _endcardRoutine;

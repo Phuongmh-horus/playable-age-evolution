@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using GamePlay.Items;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -74,65 +73,68 @@ namespace GamePlay.CardSystem
             float scaleAtCenter,
             Action onComplete)
         {
-            // Khoi too: hien dau "?" (Unknown sprite), an icon
-            SetupUnknown(data);
+            // Khởi tạo ngay ở trạng thái đã mở thẻ (vì thẻ đã xoay mở xong trên Canvas của Gate)
+            UpdateVisual(data);
             _rectTransform.anchoredPosition = startScreen;
             _rectTransform.localScale = Vector3.one * scaleAtCenter;
+            _rectTransform.localRotation = Quaternion.identity;
 
-            // Phase A: bay ra trung tâm màn hình
-            yield return StartCoroutine(FlyTo(startScreen, centerScreen, dur1, scaleAtCenter));
+            // Phase: bay về vị trí đích trên UI card bar, đồng thời lerp size về targetSlot
+            Vector3 startPos = _rectTransform.anchoredPosition;
+            Vector3 targetPos = targetSlot != null ? GetSlotLocalPos(targetSlot, _rectTransform.parent as RectTransform) : destScreen;
 
-            // Phase B: reveal � doi sang sprite thuc te + hien icon
-            yield return StartCoroutine(RevealCard(data, dur2, scaleAtCenter));
+            float targetScale = 1f;
+            if (targetSize != Vector2.zero)
+            {
+                targetScale = targetSize.x / Mathf.Max(_rectTransform.sizeDelta.x, 0.01f);
+            }
 
-            // Phase C: bay ve vi tri dich, dong thoi lerp size ve targetSlot
+            float elapsed = 0f;
+            while (elapsed < dur3)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / dur3));
+                _rectTransform.anchoredPosition = Vector3.Lerp(startPos, targetPos, t);
+                _rectTransform.localScale = Vector3.one * Mathf.Lerp(scaleAtCenter, targetScale, t);
+                yield return null;
+            }
+
             if (targetSlot != null)
             {
-                _rectTransform.SetParent(targetSlot, true);
-                Vector3 startLocalPos = _rectTransform.localPosition;
-                
-                float targetScale = 1f;
-                if (targetSize != Vector2.zero)
-                {
-                    targetScale = targetSize.x / Mathf.Max(_rectTransform.sizeDelta.x, 0.01f);
-                }
-
-                float elapsed = 0f;
-                while (elapsed < dur3)
-                {
-                    elapsed += Time.deltaTime;
-                    float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / dur3));
-                    _rectTransform.localPosition = Vector3.Lerp(startLocalPos, Vector3.zero, t);
-                    _rectTransform.localScale = Vector3.one * Mathf.Lerp(scaleAtCenter, targetScale, t);
-                    yield return null;
-                }
-                
-                _rectTransform.localPosition = Vector3.zero;
+                _rectTransform.SetParent(targetSlot, false);
+                _rectTransform.anchoredPosition = Vector2.zero;
                 _rectTransform.localScale = Vector3.one * targetScale;
+                _rectTransform.localRotation = Quaternion.identity;
             }
             else
             {
-                float targetScale = 1f;
-                if (targetSize != Vector2.zero)
-                {
-                    targetScale = targetSize.x / Mathf.Max(_rectTransform.sizeDelta.x, 0.01f);
-                }
-
-                float elapsed = 0f;
-                while (elapsed < dur3)
-                {
-                    elapsed += Time.deltaTime;
-                    float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / dur3));
-                    _rectTransform.anchoredPosition = Vector3.Lerp(centerScreen, destScreen, t);
-                    _rectTransform.localScale = Vector3.one * Mathf.Lerp(scaleAtCenter, targetScale, t);
-                    yield return null;
-                }
-                
                 _rectTransform.anchoredPosition = destScreen;
                 _rectTransform.localScale = Vector3.one * targetScale;
             }
 
             onComplete?.Invoke();
+        }
+
+        private Vector3 GetSlotLocalPos(RectTransform targetSlot, RectTransform parentRect)
+        {
+            if (targetSlot == null || parentRect == null) return Vector3.zero;
+            Camera cam = null;
+            Canvas canvas = GetComponentInParent<Canvas>();
+            if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            {
+                cam = canvas.worldCamera;
+                if (cam == null) cam = Camera.main;
+            }
+            Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(cam, targetSlot.position);
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                parentRect,
+                screenPoint,
+                cam,
+                out Vector2 localPoint))
+            {
+                return localPoint;
+            }
+            return Vector3.zero;
         }
 
         private void SetupUnknown(CardInfoData data)
@@ -157,9 +159,14 @@ namespace GamePlay.CardSystem
                     backgroundImage.sprite = spriteCard.Normal;
             }
 
-            if (iconImage != null && data.StatsUpgradeIcon != null)
+            if (iconImage != null)
             {
-                var icon = data.StatsUpgradeIcon.GetIcon(data.Type);
+                Sprite icon = data.CustomIcon;
+                if (icon == null && data.StatsUpgradeIcon != null)
+                {
+                    icon = data.StatsUpgradeIcon.GetIcon(data.Type);
+                }
+
                 if (icon != null)
                 {
                     iconImage.sprite = icon;
@@ -168,17 +175,31 @@ namespace GamePlay.CardSystem
             }
         }
 
-        private IEnumerator RevealCard(CardInfoData data, float duration, float scaleAtCenter)
+        private IEnumerator FlipRevealCard(CardInfoData data, float duration, float scaleAtCenter)
         {
-            UpdateVisual(data);
-
+            float halfDur = Mathf.Max(0.05f, duration * 0.5f);
             float elapsed = 0f;
-            while (elapsed < duration)
+
+            while (elapsed < halfDur)
             {
                 elapsed += Time.deltaTime;
+                float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / halfDur));
+                _rectTransform.localRotation = Quaternion.Euler(0f, Mathf.Lerp(0f, 90f, t), 0f);
                 yield return null;
             }
 
+            UpdateVisual(data);
+
+            elapsed = 0f;
+            while (elapsed < halfDur)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / halfDur));
+                _rectTransform.localRotation = Quaternion.Euler(0f, Mathf.Lerp(90f, 0f, t), 0f);
+                yield return null;
+            }
+
+            _rectTransform.localRotation = Quaternion.identity;
             _rectTransform.localScale = Vector3.one * scaleAtCenter;
         }
 

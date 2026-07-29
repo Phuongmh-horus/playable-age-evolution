@@ -1,5 +1,4 @@
 using GamePlay.ComponentSystems;
-using UnityEngine;
 
 namespace GamePlay.Effects.Particles
 {

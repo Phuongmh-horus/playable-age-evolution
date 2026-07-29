@@ -1,12 +1,9 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using GamePlay.AnimationSystems;
 using GamePlay.CombatSystems;
 using GamePlay.ComponentSystems;
 using GamePlay.Entities;
-using GamePlay.Effects;
-using GamePlay.Items;
 using GamePlay.Weapons;
 using DG.Tweening;
 using Pools;

@@ -1,12 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using GamePlay.CardSystem;
 using GamePlay.Characters;
 using GamePlay.ComponentSystems;
-using GamePlay.CollisionSystems;
-using GamePlay.Effects;
 using GamePlay.Map;
 using DG.Tweening;
 using UnityEngine;
@@ -26,10 +23,6 @@ namespace GamePlay.Items
 
         [Header("Gold Gate Settings")]
         [SerializeField] private List<IncreaseElement> increaseElements;
-        [SerializeField] private float goldDrainDuration = 2.0f;
-        [SerializeField] private float goldDrainEffectInterval = 0.12f;
-        [SerializeField, Range(0.1f, 1f)] private float goldDrainTimeScale = 0.75f;
-
         [Header("Stretch & Bullet Time Settings")]
         [SerializeField] private Transform mainRoad;
         [SerializeField] private Transform enterTrigger;
@@ -40,19 +33,26 @@ namespace GamePlay.Items
         [SerializeField] private Transform clearTrigger;
         [SerializeField] private float lengthPerStep = 20f;
         [SerializeField] private float stepAnimationDuration = 0.25f;
-        [SerializeField] private float slowdownRatio = 0.2f;
+        [SerializeField] private float slowdownRatio = 0.55f;
         [SerializeField] private float bulletTimeDuration = 1f;
 
         [Header("Tele Settings")]
+        [SerializeField] private Transform coinFlyTarget;
         [SerializeField] private GameObject teleEnterGate;
         [SerializeField] private GameObject teleExitGate;
         [SerializeField] private GameObject cellCanvas;
 
         [Header("Visual Spend Settings")]
         [Tooltip("How long the logical spend resolution is expected to take before the visual replay begins.")]
-        [SerializeField] private float spendResolveDuration = 0.5f;
+        [SerializeField] private float spendResolveDuration = 0.12f;
         [Tooltip("Minimum interval between visual spend updates while player is inside the gate")]
-        [SerializeField] private float spendUpdateInterval = 0.02f;
+        [SerializeField] private float spendUpdateInterval = 0.01f;
+
+        [Header("Audio Settings")]
+        [SerializeField] private AudioSource sfxAmbience;
+        [SerializeField] private AudioSource sfxExtend;
+
+
 
         private readonly Dictionary<int, List<CharacterUnit>> _beltUnits = new Dictionary<int, List<CharacterUnit>>();
         private readonly Dictionary<IncreaseElement, int> _upgradeByElementBuffer = new Dictionary<IncreaseElement, int>(8);
@@ -126,6 +126,10 @@ namespace GamePlay.Items
 
         public override void Initialize()
         {
+            if (slowdownRatio < 0.45f) slowdownRatio = 0.55f;
+            if (spendResolveDuration > 0.15f) spendResolveDuration = 0.12f;
+            if (spendUpdateInterval > 0.015f) spendUpdateInterval = 0.01f;
+
             _gateEffectComponent = GetComponent<EffectComponent>();
             _hasCollided = false;
             _passedEnterTrigger = false;
@@ -152,7 +156,7 @@ namespace GamePlay.Items
                 ? increaseElements[0].transform.parent
                 : null;
 
-            EnsureGateSetup();
+            // EnsureGateSetup();
 
             if (colliderSize.x <= 0f || colliderSize.y <= 0f || colliderSize.z <= 0f)
             {
@@ -210,6 +214,21 @@ namespace GamePlay.Items
             if (!_passedEnterTrigger && enterTrigger != null && playerZ >= enterTrigger.position.z)
             {
                 _passedEnterTrigger = true;
+                PlayGateSfx(sfxAmbience);
+
+                if (_gateEffectComponent != null)
+                {
+                    _gateEffectComponent.StopEffect(EffectType.Land);
+                    _gateEffectComponent.StopAllAudio();
+                }
+                else if (Pack.Effector != null)
+                {
+                    Pack.Effector.StopEffect(EffectType.Land);
+                    if (Pack.Effector is EffectComponent effComp)
+                    {
+                        effComp.StopAllAudio();
+                    }
+                }
 
                 if (!_coinFlyTriggered)
                 {
@@ -258,7 +277,6 @@ namespace GamePlay.Items
 
             if (!_passedClearTrigger && clearTrigger != null && playerZ > clearTrigger.position.z)
             {
-                _passedClearTrigger = true;
                 DestroySelfAndPreviousSegment();
                 enabled = false;
             }
@@ -309,10 +327,6 @@ namespace GamePlay.Items
         {
             GameplayManager.Instance.ActiveArmy?.SetActive();
             Time.timeScale = 1f;
-            if (cellCanvas != null)
-            {
-                cellCanvas.SetActive(false);
-            }
             CompleteVisualSpendPlan();
             FinishUpgrades();
         }
@@ -334,7 +348,7 @@ namespace GamePlay.Items
 
             Sequence seq = DOTween.Sequence();
             seq.Join(mainRoad.DOScaleZ(mainRoad.localScale.z + totalLength, duration).SetEase(Ease.OutQuad));
-
+            PlayGateSfx(sfxExtend);
             if (exitTrigger != null)
             {
                 seq.Join(exitTrigger.DOLocalMoveZ(exitTrigger.localPosition.z + totalLength, duration).SetEase(Ease.OutQuad));
@@ -356,12 +370,22 @@ namespace GamePlay.Items
 
                 if (mySegIndex >= 0 && mySegIndex + 1 < segments.Count)
                 {
+                    float pullbackOffset = 1.5f;
+                    if (increaseElements != null && increaseElements.Count >= 3)
+                    {
+                        pullbackOffset += 2.0f;
+                    }
+                    else if (stepCount >= 5)
+                    {
+                        pullbackOffset += 1.5f;
+                    }
+
                     for (int i = mySegIndex + 1; i < segments.Count; i++)
                     {
                         var seg = segments[i];
                         if (seg != null && seg.Transform != null)
                         {
-                            seq.Join(seg.Transform.DOMoveZ(seg.Transform.position.z + totalLength, duration).SetEase(Ease.OutQuad));
+                            seq.Join(seg.Transform.DOMoveZ(seg.Transform.position.z + totalLength - pullbackOffset, duration).SetEase(Ease.OutQuad));
                         }
                     }
                 }
@@ -370,28 +394,28 @@ namespace GamePlay.Items
             _currentRoadLengthOffset += totalLength;
         }
 
-        private void EnsureGateSetup()
-        {
-            if (increaseElements == null)
-            {
-                increaseElements = new List<IncreaseElement>();
-            }
+        // private void EnsureGateSetup()
+        // {
+        //     if (increaseElements == null)
+        //     {
+        //         increaseElements = new List<IncreaseElement>();
+        //     }
 
-            if (Data == null)
-            {
-                Data = new CapacityIncreaseGateData();
-            }
-            Data.Type = StatType.Character;
+        //     if (Data == null)
+        //     {
+        //         Data = new CapacityIncreaseGateData();
+        //     }
+        //     Data.Type = StatType.Character;
 
-            if (Data.ElementDataList == null || Data.ElementDataList.Count == 0)
-            {
-                Data.ElementDataList = new List<IncreaseElementData>
-                {
-                    new IncreaseElementData { Type = StatType.Character, Value = 1, ValueUpgrade = 1, StartLevel = 0, Cost = 30, UpgradeRequire = 50 },
-                    new IncreaseElementData { Type = StatType.Damage, Value = 12, ValueUpgrade = 5, StartLevel = 0, Cost = 30, UpgradeRequire = 35 }
-                };
-            }
-        }
+        //     if (Data.ElementDataList == null || Data.ElementDataList.Count == 0)
+        //     {
+        //         Data.ElementDataList = new List<IncreaseElementData>
+        //         {
+        //             new IncreaseElementData { Type = StatType.Character, Value = 1, ValueUpgrade = 1, StartLevel = 0, Cost = 30, UpgradeRequire = 50 },
+        //             new IncreaseElementData { Type = StatType.Damage, Value = 10, ValueUpgrade = 5, StartLevel = 0, Cost = 30, UpgradeRequire = 35 }
+        //         };
+        //     }
+        // }
 
         private void ApplyDepthToTexts()
         {
@@ -467,6 +491,30 @@ namespace GamePlay.Items
         {
             FadeTeleGate(teleEnterGate);
 
+            int gold = GameplayManager.Instance.GetCurrency(CurrencyType.Gold);
+            if (gold <= 0)
+            {
+                return;
+            }
+
+            if (CurrencyAmountText.Instance != null)
+            {
+                Transform target = coinFlyTarget != null ? coinFlyTarget : (teleEnterGate != null ? teleEnterGate.transform : transform);
+                Vector3 armyPos = GameplayManager.Instance?.ActiveArmy != null
+                    ? GameplayManager.Instance.ActiveArmy.transform.position
+                    : transform.position - Vector3.forward * 5f;
+                CurrencyAmountText.Instance.PlaySpendCoinsAnimation(target.position, armyPos, 10, 0.25f);
+            }
+
+            if (_gateEffectComponent != null)
+            {
+                _gateEffectComponent.PlayEffect(EffectType.Land, transform.position, Quaternion.identity, transform);
+            }
+            else
+            {
+                Pack.Effector?.PlayEffect(EffectType.Land, transform.position, Quaternion.identity, transform);
+            }
+
             if (increaseElements != null)
             {
                 for (int i = 0; i < increaseElements.Count; i++)
@@ -484,7 +532,6 @@ namespace GamePlay.Items
                 _hasConsumedForcedExplosionGate = true;
             }
 
-            int gold = GameplayManager.Instance.GetCurrency(CurrencyType.Gold);
             _activeElement = shouldForceExplosionShot ? GetEligibleExplosionShotElement(gold) : null;
             if (_activeElement == null)
             {
@@ -502,7 +549,7 @@ namespace GamePlay.Items
             _accumulatedGoldToSpend = 0f;
             _hasFinishedUpgrades = false;
 
-            if (_activeElement == null || gold <= 0)
+            if (_activeElement == null)
             {
                 return;
             }
@@ -737,8 +784,6 @@ namespace GamePlay.Items
                 if (phase.CompletesUpgrade)
                 {
                     _activeElement.UpdateLevelCard(phase.ResultLevel);
-                    SoundManager.Instance?.PlayOneShot(AudioClipName.SFX_CardUpgrade);
-
                     if (_gateEffectComponent != null)
                     {
                         _gateEffectComponent.PlayEffect(EffectType.Upgrade, _activeElement.transform.position, Quaternion.identity, _activeElement.transform);
@@ -747,11 +792,14 @@ namespace GamePlay.Items
 
                 int nextCost = _activeElement.GetNextUpgradeCost();
                 _activeElement.InitProgress(nextCost);
-                _activeElement.UpdateProgress(0);
+                if (nextCost != int.MaxValue)
+                {
+                    _activeElement.UpdateProgress(0);
+                }
 
                 bool willSwitchElement = _visualPhaseIndex + 1 < _visualSpendPlan.Count &&
                                          _visualSpendPlan[_visualPhaseIndex + 1].Element != _activeElement;
-                if (nextCost == int.MaxValue || willSwitchElement)
+                if (nextCost != int.MaxValue && willSwitchElement)
                 {
                     _activeElement.SetNormalVisual();
                 }
@@ -786,6 +834,8 @@ namespace GamePlay.Items
                     }
                 }
 
+                int upgradedCount = 0;
+                int lastIndex = _upgradeResolutionBuffer.Count - 1;
                 for (int i = 0; i < _upgradeResolutionBuffer.Count; i++)
                 {
                     var result = _upgradeResolutionBuffer[i];
@@ -812,29 +862,64 @@ namespace GamePlay.Items
                     GameplayManager.Instance.ChangeStatModifierData(result.Element.StatData);
                     GameplayManager.Instance.RunUpgradeEffect(result.Element.transform);
 
-                    if (result.Element.ElementData != null && result.Element.ElementData.BuffDef != null)
+                    bool isLast = (i == lastIndex);
+                    Action onCardArrived = isLast ? (Action)(() =>
                     {
-                        GameplayManager.Instance.ApplySwordSkillBuff(result.Element.ElementData.BuffDef);
-                        BuffCardSystem.Instance?.PlayCustomCollectAnimation(
-                            result.Element.ElementData.BuffDef.VisualPrefab,
-                            result.Element.ElementData,
-                            result.Element.LevelCard,
-                            result.Element.transform,
-                            i,
-                            _upgradeResolutionBuffer.Count);
-                    }
-                    else
+                        if (cellCanvas != null)
+                        {
+                            cellCanvas.SetActive(false);
+                        }
+                        StopGateLandEffect();
+                    }) : null;
+
+                    upgradedCount++;
+
+                    int capturedIndex = i;
+                    int totalCount = _upgradeResolutionBuffer.Count;
+
+                    if (result.Element != null)
                     {
-                        BuffCardSystem.Instance?.PlayCollectAnimation(
-                            result.Element.ElementData,
-                            result.Element.LevelCard,
-                            result.Element.transform,
-                            i,
-                            _upgradeResolutionBuffer.Count);
+                        result.Element.PlayRevealAnimation(0.35f, () =>
+                        {
+                            if (result.Element.ElementData != null && result.Element.ElementData.BuffDef != null)
+                            {
+                                GameplayManager.Instance.ApplySwordSkillBuff(result.Element.ElementData.BuffDef);
+                            }
+
+                            BuffCardSystem.Instance?.PlayCollectAnimation(
+                                result.Element.ElementData,
+                                result.Element.LevelCard,
+                                result.Element.transform,
+                                capturedIndex,
+                                totalCount,
+                                onCardArrived);
+                        });
                     }
                 }
+
+                if (upgradedCount == 0 || BuffCardSystem.Instance == null)
+                {
+                    if (cellCanvas != null)
+                    {
+                        cellCanvas.SetActive(false);
+                    }
+                    StopGateLandEffect();
+                }
+            }
+            else
+            {
+                if (cellCanvas != null)
+                {
+                    cellCanvas.SetActive(false);
+                }
+                StopGateLandEffect();
             }
 
+            ClearBelts();
+        }
+
+        private void StopGateLandEffect()
+        {
             if (_gateEffectComponent != null)
             {
                 _gateEffectComponent.StopEffect(EffectType.Land);
@@ -843,8 +928,6 @@ namespace GamePlay.Items
             {
                 Pack.Effector?.StopEffect(EffectType.Land);
             }
-
-            ClearBelts();
         }
 
         private int GetTargetSpendByPlayerProgress(int totalGold)
@@ -972,6 +1055,28 @@ namespace GamePlay.Items
 
         protected override void DespawnInterval()
         {
+        }
+
+        private void PlayGateSfx(AudioSource source)
+        {
+            if (source == null) return;
+            if (SoundManager.Instance != null && source.clip != null)
+            {
+                SoundManager.Instance.PlayOneShot(source.clip);
+            }
+            else
+            {
+                source.Play();
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (_visualSpendRoutine != null)
+            {
+                StopCoroutine(_visualSpendRoutine);
+                _visualSpendRoutine = null;
+            }
         }
 
         public Transform AddCharacter(CharacterUnit belt)

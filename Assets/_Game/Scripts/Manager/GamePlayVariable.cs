@@ -1,4 +1,3 @@
-using System;
 using GamePlay.Characters;
 using UnityEngine;
 
@@ -64,7 +63,7 @@ public class GamePlayVariable : ScriptableObject
 
     public void ResetEvolutionVariable()
     {
-        if (EvolutionVariable != null) 
+        if (EvolutionVariable != null)
         {
             EvolutionVariable.ResetValues();
             SyncCapacityDataToPlayerState();

@@ -32,7 +32,7 @@ MonoBehaviour:
   - Level: 9
     PointsRequired: 15000
   - Level: 10
-    PointsRequired: 1000
+    PointsRequired: 1050
   LevelUpgrades: []
   TotalPoints: 0
-  TotalPointsRequired: 31950
+  TotalPointsRequired: 32000

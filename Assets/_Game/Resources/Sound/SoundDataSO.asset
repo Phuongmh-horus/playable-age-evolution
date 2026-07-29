@@ -34,3 +34,6 @@ MonoBehaviour:
   - Name: 8
     Clip: {fileID: 8300000, guid: db12146efa7b0aa4186a2f6f59f49cf8, type: 3}
     VolumeDefault: 1
+  - Name: 5
+    Clip: {fileID: 8300000, guid: db12146efa7b0aa4186a2f6f59f49cf8, type: 3}
+    VolumeDefault: 1

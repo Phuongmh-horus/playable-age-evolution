@@ -535,7 +535,7 @@ namespace WeaponCraft
             }
             transform.localScale = Vector3.zero;
 
-            deathScaleEffect = null;
+            //deathScaleEffect = null;
             DespawnInterval();
         }
     }

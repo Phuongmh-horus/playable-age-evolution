@@ -7,7 +7,6 @@ using GamePlay.Effects;
 using GamePlay.HealthSystems;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Events;
 using DG.Tweening;
 
 namespace GamePlay.Managers
@@ -112,6 +111,7 @@ namespace GamePlay.Items
                     _moneyItems.Add(currency);
                     // _moneyRB.Add(t.GetComponent<Rigidbody>());
                     _moneyCol.Add(t.GetComponent<Collider>());
+                    t.gameObject.SetActive(false);
                     continue;
                 }
 
@@ -131,6 +131,11 @@ namespace GamePlay.Items
         {
             base.Initialize();
             EnsureCollisionRegistration();
+
+            if (_dropCurrencyEffect != null)
+            {
+                _dropCurrencyEffect.PrewarmSharedPool(20);
+            }
 
             if (healthComponent != null)
             {
@@ -282,47 +287,11 @@ namespace GamePlay.Items
 
         private void DropMoneyItems()
         {
-            int dropped = 0;
-
-            for (int i = 0; i < _moneyItems.Count; i++)
+            if (_dropCurrencyEffect != null)
             {
-                var currency = _moneyItems[i];
-                if (currency == null) continue;
-
-                var t = currency.transform;
-                var col = _moneyCol[i];
-
-                // OPTIMIZATION: Disable collider before activating object 
-                // to avoid expensive physics broadphase insertion and removal in the same frame.
-                if (col != null)
-                    col.enabled = false;
-
-                // OPTIMIZATION: Manually preserve world transform to avoid SetParent(null, true) overhead
-                Vector3 wPos = t.position;
-                Quaternion wRot = t.rotation;
-                Vector3 wScale = t.lossyScale;
-
-                t.SetParent(null, false);
-                t.SetPositionAndRotation(wPos, wRot);
-                t.localScale = wScale;
-
-                t.gameObject.SetActive(true);
-
-                currency.Initialize();
-                currency.SetAutoClaimOnGround(true);
-                currency.SetClaimType(CurrencyType.Cash);
-                currency.SetGroundY(moneyGroundY);
-
-                Vector3 dir = (wPos - transform.position).normalized;
-                if (dir == Vector3.zero) dir = Vector3.up;
-
-                currency.Initialize(dir * moneyDropImpulse, currency.Amount > 0 ? currency.Amount : 1f, true);
-
-                dropped++;
+                int count = _moneyItems.Count > 0 ? _moneyItems.Count : 15;
+                _dropCurrencyEffect.SpawnCurrency(transform.position, count);
             }
-
-            if (dropped == 0 && _dropCurrencyEffect != null)
-                _dropCurrencyEffect.SpawnCurrency(transform.position);
         }
 
         private void BreakTowerVisuals()
