@@ -945,7 +945,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3884691176241862919}
-  m_Mesh: {fileID: 3376723336638896411, guid: ec787db66105b3b4e919b4e40864b393, type: 3}
+  m_Mesh: {fileID: -2599716749918112290, guid: 975d9c3bef8168440b31f63403dbce01, type: 3}
 --- !u!23 &6446225360985154267
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2099,6 +2099,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8382030823482654309, guid: ec787db66105b3b4e919b4e40864b393, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 5581236526503370748, guid: 975d9c3bef8168440b31f63403dbce01, type: 3}
     - target: {fileID: -6750851926058070303, guid: ec787db66105b3b4e919b4e40864b393, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.5
@@ -2131,6 +2135,10 @@ PrefabInstance:
       propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3386001256635821673, guid: ec787db66105b3b4e919b4e40864b393, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -2599716749918112290, guid: 975d9c3bef8168440b31f63403dbce01, type: 3}
     - target: {fileID: 919132149155446097, guid: ec787db66105b3b4e919b4e40864b393, type: 3}
       propertyPath: m_Name
       value: firerate_t3_a5

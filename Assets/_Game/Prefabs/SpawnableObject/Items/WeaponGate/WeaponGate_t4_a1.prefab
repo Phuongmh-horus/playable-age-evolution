@@ -315,7 +315,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1630756939748110789}
-  m_Mesh: {fileID: 7922515825721880739, guid: 5a640fa608cfc8e4b97bbd1b1f93ca6b, type: 3}
+  m_Mesh: {fileID: -2599716749918112290, guid: 975d9c3bef8168440b31f63403dbce01, type: 3}
 --- !u!23 &1525625720243601174
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1823,6 +1823,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: firerate_t4_a1
       objectReference: {fileID: 0}
+    - target: {fileID: 1686602912638902023, guid: 5a640fa608cfc8e4b97bbd1b1f93ca6b, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 5581236526503370748, guid: 975d9c3bef8168440b31f63403dbce01, type: 3}
+    - target: {fileID: 3545401626303694730, guid: 5a640fa608cfc8e4b97bbd1b1f93ca6b, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -2599716749918112290, guid: 975d9c3bef8168440b31f63403dbce01, type: 3}
     - target: {fileID: 7154129454362511689, guid: 5a640fa608cfc8e4b97bbd1b1f93ca6b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

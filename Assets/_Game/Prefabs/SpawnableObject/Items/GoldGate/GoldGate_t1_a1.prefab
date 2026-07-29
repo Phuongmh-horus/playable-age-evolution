@@ -53,9 +53,9 @@ MeshRenderer:
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
+  m_MotionVectors: 2
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
@@ -475,9 +475,9 @@ MeshRenderer:
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
+  m_MotionVectors: 2
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
@@ -625,7 +625,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -2.5, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 671566467092983607}
@@ -637,7 +637,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4557486599118060055}
-  m_Mesh: {fileID: 7903411009585084108, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
+  m_Mesh: {fileID: -2599716749918112290, guid: 975d9c3bef8168440b31f63403dbce01, type: 3}
 --- !u!23 &414336628779748633
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -650,9 +650,9 @@ MeshRenderer:
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
+  m_MotionVectors: 2
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
@@ -729,9 +729,9 @@ MeshRenderer:
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
+  m_MotionVectors: 2
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
@@ -877,7 +877,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5697917378938579578}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.33}
+  m_LocalPosition: {x: 0, y: 0, z: 0.12}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -885,7 +885,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1.1, y: 4.35}
+  m_AnchoredPosition: {x: 1.32, y: 4.53}
   m_SizeDelta: {x: 2.6779, y: 2.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &958314775952068255
@@ -900,9 +900,9 @@ MeshRenderer:
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
+  m_MotionVectors: 2
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
@@ -1339,6 +1339,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7139319905358673122, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -2599716749918112290, guid: 975d9c3bef8168440b31f63403dbce01, type: 3}
+    - target: {fileID: -4317362898343085900, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 8296219018145224362, guid: 975d9c3bef8168440b31f63403dbce01, type: 3}
+    - target: {fileID: -1267990955313158157, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 5581236526503370748, guid: 975d9c3bef8168440b31f63403dbce01, type: 3}
     - target: {fileID: -301379431914255054, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.5
@@ -1352,7 +1364,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1046389916081682695, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046389916081682695, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046389916081682695, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046389916081682695, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2419038232459891252, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
@@ -1360,7 +1384,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2419038232459891252, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2419038232459891252, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2419038232459891252, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2419038232459891252, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4998147661412627459, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
@@ -1368,7 +1404,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4998147661412627459, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4998147661412627459, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4998147661412627459, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4998147661412627459, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7460744536918552918, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
@@ -1441,7 +1489,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 8e7b18947abb1604289eb9bc117185cb, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8e7b18947abb1604289eb9bc117185cb, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8e7b18947abb1604289eb9bc117185cb, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8e7b18947abb1604289eb9bc117185cb, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 8e7b18947abb1604289eb9bc117185cb, type: 3}

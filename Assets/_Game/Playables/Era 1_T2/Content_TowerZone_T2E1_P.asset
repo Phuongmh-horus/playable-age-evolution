@@ -251,7 +251,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 353
+    PositionOnMap: 350
     PositionOffset: {x: 5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -265,7 +265,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 353
+    PositionOnMap: 350
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -279,7 +279,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 353
+    PositionOnMap: 350
     PositionOffset: {x: -5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -293,7 +293,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 458e934c34cb90e4f802407a50d9c9d2, type: 3}
-    PositionOnMap: 356.64
+    PositionOnMap: 354.64
     PositionOffset: {x: 2.63, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -307,7 +307,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 458e934c34cb90e4f802407a50d9c9d2, type: 3}
-    PositionOnMap: 356.64
+    PositionOnMap: 354.64
     PositionOffset: {x: -2.54, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -329,7 +329,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 220bec4937cd7104ca210924c9c62dc6, type: 3}
-    PositionOnMap: 359.40002
+    PositionOnMap: 359
     PositionOffset: {x: 5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -343,7 +343,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 220bec4937cd7104ca210924c9c62dc6, type: 3}
-    PositionOnMap: 359.40002
+    PositionOnMap: 359
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -357,7 +357,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 220bec4937cd7104ca210924c9c62dc6, type: 3}
-    PositionOnMap: 360.4
+    PositionOnMap: 359
     PositionOffset: {x: -5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -371,7 +371,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
-    PositionOnMap: 363.05002
+    PositionOnMap: 363.5
     PositionOffset: {x: -2.54, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -385,7 +385,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
-    PositionOnMap: 363.05002
+    PositionOnMap: 363.5
     PositionOffset: {x: 2.63, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -399,7 +399,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 367
+    PositionOnMap: 368
     PositionOffset: {x: 5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -413,7 +413,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 367
+    PositionOnMap: 368
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -427,7 +427,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 367
+    PositionOnMap: 368
     PositionOffset: {x: -5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -441,7 +441,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 458e934c34cb90e4f802407a50d9c9d2, type: 3}
-    PositionOnMap: 370.64
+    PositionOnMap: 372.64
     PositionOffset: {x: 2.63, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -455,7 +455,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 458e934c34cb90e4f802407a50d9c9d2, type: 3}
-    PositionOnMap: 370.64
+    PositionOnMap: 372.64
     PositionOffset: {x: -2.54, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -477,7 +477,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 220bec4937cd7104ca210924c9c62dc6, type: 3}
-    PositionOnMap: 374.40002
+    PositionOnMap: 377
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -491,7 +491,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 220bec4937cd7104ca210924c9c62dc6, type: 3}
-    PositionOnMap: 374.40002
+    PositionOnMap: 377
     PositionOffset: {x: 5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -505,7 +505,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 220bec4937cd7104ca210924c9c62dc6, type: 3}
-    PositionOnMap: 374.40002
+    PositionOnMap: 377
     PositionOffset: {x: -5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -519,7 +519,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
-    PositionOnMap: 378.05002
+    PositionOnMap: 381.5
     PositionOffset: {x: 2.63, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -533,7 +533,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
-    PositionOnMap: 378.05002
+    PositionOnMap: 381.5
     PositionOffset: {x: -2.54, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -547,7 +547,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 382
+    PositionOnMap: 386
     PositionOffset: {x: 5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -561,7 +561,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 382
+    PositionOnMap: 386
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -575,7 +575,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 382
+    PositionOnMap: 386
     PositionOffset: {x: -5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -589,7 +589,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
-    PositionOnMap: 385.64
+    PositionOnMap: 399.64
     PositionOffset: {x: -2.54, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -603,7 +603,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
-    PositionOnMap: 385.64
+    PositionOnMap: 399.64
     PositionOffset: {x: 2.63, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -625,7 +625,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 458e934c34cb90e4f802407a50d9c9d2, type: 3}
-    PositionOnMap: 389.40002
+    PositionOnMap: 395
     PositionOffset: {x: 5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -639,7 +639,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 458e934c34cb90e4f802407a50d9c9d2, type: 3}
-    PositionOnMap: 389.40002
+    PositionOnMap: 395
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -653,7 +653,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 458e934c34cb90e4f802407a50d9c9d2, type: 3}
-    PositionOnMap: 389.40002
+    PositionOnMap: 395
     PositionOffset: {x: -5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -667,7 +667,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 220bec4937cd7104ca210924c9c62dc6, type: 3}
-    PositionOnMap: 393.05002
+    PositionOnMap: 390.5
     PositionOffset: {x: 2.63, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -681,7 +681,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 220bec4937cd7104ca210924c9c62dc6, type: 3}
-    PositionOnMap: 393.05002
+    PositionOnMap: 390.5
     PositionOffset: {x: -2.54, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -695,7 +695,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 397
+    PositionOnMap: 404
     PositionOffset: {x: 5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -709,7 +709,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 397
+    PositionOnMap: 404
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -723,7 +723,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 397
+    PositionOnMap: 404
     PositionOffset: {x: -5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -737,7 +737,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 220bec4937cd7104ca210924c9c62dc6, type: 3}
-    PositionOnMap: 400.64
+    PositionOnMap: 408.64
     PositionOffset: {x: -2.54, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -751,7 +751,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 220bec4937cd7104ca210924c9c62dc6, type: 3}
-    PositionOnMap: 400.64
+    PositionOnMap: 408.64
     PositionOffset: {x: 2.63, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -773,7 +773,35 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 458e934c34cb90e4f802407a50d9c9d2, type: 3}
-    PositionOnMap: 427.5
+    PositionOnMap: 417.5
+    PositionOffset: {x: 2.63, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 2986440129717207096
+    - rid: 2986440129717207097
+    - rid: 2986440129717207098
+    - rid: 2986440129717207099
+    - rid: 2986440129717207100
+    - rid: 2986440129717207101
+    overrideMaxHp: 0
+    maxHp: 10
+  - Prefab: {fileID: 7105555401399310678, guid: 458e934c34cb90e4f802407a50d9c9d2, type: 3}
+    PositionOnMap: 417.5
+    PositionOffset: {x: -2.63, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 2986440129717207102
+    - rid: 2986440129717207103
+    - rid: 2986440129717207104
+    - rid: 2986440129717207105
+    - rid: 2986440129717207106
+    - rid: 2986440129717207107
+    overrideMaxHp: 0
+    maxHp: 10
+  - Prefab: {fileID: 7105555401399310678, guid: 458e934c34cb90e4f802407a50d9c9d2, type: 3}
+    PositionOnMap: 426.5
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -787,7 +815,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 458e934c34cb90e4f802407a50d9c9d2, type: 3}
-    PositionOnMap: 427.5
+    PositionOnMap: 426.5
     PositionOffset: {x: -5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -801,7 +829,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 458e934c34cb90e4f802407a50d9c9d2, type: 3}
-    PositionOnMap: 427.5
+    PositionOnMap: 426.5
     PositionOffset: {x: 5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -815,8 +843,8 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 220bec4937cd7104ca210924c9c62dc6, type: 3}
-    PositionOnMap: 408.05002
-    PositionOffset: {x: -2.54, y: 0, z: 0}
+    PositionOnMap: 435.5
+    PositionOffset: {x: -2.63, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
@@ -829,7 +857,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 220bec4937cd7104ca210924c9c62dc6, type: 3}
-    PositionOnMap: 408.05002
+    PositionOnMap: 435.5
     PositionOffset: {x: 2.63, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -843,7 +871,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
-    PositionOnMap: 412
+    PositionOnMap: 413
     PositionOffset: {x: -5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -857,7 +885,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
-    PositionOnMap: 412
+    PositionOnMap: 413
     PositionOffset: {x: 5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -871,7 +899,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
-    PositionOnMap: 412
+    PositionOnMap: 413
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -885,7 +913,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 415.64
+    PositionOnMap: 422
     PositionOffset: {x: -2.54, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -899,7 +927,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 415.64
+    PositionOnMap: 422
     PositionOffset: {x: 2.63, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -921,7 +949,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 458e934c34cb90e4f802407a50d9c9d2, type: 3}
-    PositionOnMap: 445.5
+    PositionOnMap: 449
     PositionOffset: {x: 5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -935,7 +963,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 458e934c34cb90e4f802407a50d9c9d2, type: 3}
-    PositionOnMap: 445.5
+    PositionOnMap: 449
     PositionOffset: {x: -5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -949,7 +977,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 458e934c34cb90e4f802407a50d9c9d2, type: 3}
-    PositionOnMap: 445.5
+    PositionOnMap: 449
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -963,7 +991,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 220bec4937cd7104ca210924c9c62dc6, type: 3}
-    PositionOnMap: 423.05002
+    PositionOnMap: 453.5
     PositionOffset: {x: 2.63, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -977,7 +1005,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 220bec4937cd7104ca210924c9c62dc6, type: 3}
-    PositionOnMap: 423.05002
+    PositionOnMap: 453.5
     PositionOffset: {x: -2.54, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -991,7 +1019,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
-    PositionOnMap: 427
+    PositionOnMap: 431
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -1005,7 +1033,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
-    PositionOnMap: 427
+    PositionOnMap: 431
     PositionOffset: {x: -5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -1019,7 +1047,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
-    PositionOnMap: 427
+    PositionOnMap: 431
     PositionOffset: {x: 5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -1032,32 +1060,74 @@ MonoBehaviour:
     - rid: 2986439768717918294
     overrideMaxHp: 0
     maxHp: 10
-  - Prefab: {fileID: 7105555401399310678, guid: 220bec4937cd7104ca210924c9c62dc6, type: 3}
-    PositionOnMap: 430.64
+  - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
+    PositionOnMap: 444.5
+    PositionOffset: {x: -2.63, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 2986440129717207040
+    - rid: 2986440129717207041
+    - rid: 2986440129717207042
+    - rid: 2986440129717207043
+    - rid: 2986440129717207044
+    - rid: 2986440129717207045
+    overrideMaxHp: 0
+    maxHp: 10
+  - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
+    PositionOnMap: 444.5
     PositionOffset: {x: 2.63, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5658998658205483910
-    - rid: 5658998658205483911
-    - rid: 5658998658205483912
-    - rid: 2986439768717918286
-    - rid: 2986439768717918287
-    - rid: 2986439768717918288
+    - rid: 2986440129717207046
+    - rid: 2986440129717207047
+    - rid: 2986440129717207048
+    - rid: 2986440129717207049
+    - rid: 2986440129717207050
+    - rid: 2986440129717207051
     overrideMaxHp: 0
     maxHp: 10
-  - Prefab: {fileID: 7105555401399310678, guid: 220bec4937cd7104ca210924c9c62dc6, type: 3}
-    PositionOnMap: 430.64
-    PositionOffset: {x: -2.54, y: 0, z: 0}
+  - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
+    PositionOnMap: 462
+    PositionOffset: {x: -4.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5658998658205483916
-    - rid: 5658998658205483917
-    - rid: 5658998658205483918
-    - rid: 2986439768717918283
-    - rid: 2986439768717918284
-    - rid: 2986439768717918285
+    - rid: 2986440129717207072
+    - rid: 2986440129717207073
+    - rid: 2986440129717207074
+    - rid: 2986440129717207075
+    - rid: 2986440129717207076
+    - rid: 2986440129717207077
+    overrideMaxHp: 0
+    maxHp: 10
+  - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
+    PositionOnMap: 462
+    PositionOffset: {x: 0, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 2986440129717207066
+    - rid: 2986440129717207067
+    - rid: 2986440129717207068
+    - rid: 2986440129717207069
+    - rid: 2986440129717207070
+    - rid: 2986440129717207071
+    overrideMaxHp: 0
+    maxHp: 10
+  - Prefab: {fileID: 7105555401399310678, guid: d8d39bbc3caafde44be7e5184adc0467, type: 3}
+    PositionOnMap: 462
+    PositionOffset: {x: 4.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 2986440129717207058
+    - rid: 2986440129717207059
+    - rid: 2986440129717207060
+    - rid: 2986440129717207061
+    - rid: 2986440129717207062
+    - rid: 2986440129717207063
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 6366132878052682648, guid: 239f3b489beee4d409d72acc7fd374c7, type: 3}
@@ -1069,7 +1139,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 434.40002
+    PositionOnMap: 440
     PositionOffset: {x: -5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -1083,7 +1153,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 434.40002
+    PositionOnMap: 440
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -1097,7 +1167,7 @@ MonoBehaviour:
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
-    PositionOnMap: 434.40002
+    PositionOnMap: 440
     PositionOffset: {x: 5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -1108,6 +1178,48 @@ MonoBehaviour:
     - rid: 2986439768717918277
     - rid: 2986439768717918278
     - rid: 2986439768717918279
+    overrideMaxHp: 0
+    maxHp: 10
+  - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
+    PositionOnMap: 454
+    PositionOffset: {x: -5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 2986440129717207108
+    - rid: 2986440129717207109
+    - rid: 2986440129717207110
+    - rid: 2986440129717207111
+    - rid: 2986440129717207112
+    - rid: 2986440129717207113
+    overrideMaxHp: 0
+    maxHp: 10
+  - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
+    PositionOnMap: 454
+    PositionOffset: {x: 0, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 2986440129717207114
+    - rid: 2986440129717207115
+    - rid: 2986440129717207116
+    - rid: 2986440129717207117
+    - rid: 2986440129717207118
+    - rid: 2986440129717207119
+    overrideMaxHp: 0
+    maxHp: 10
+  - Prefab: {fileID: 7105555401399310678, guid: 431879584e6c5e048a4a9a2fa6485d6c, type: 3}
+    PositionOnMap: 454
+    PositionOffset: {x: 5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 2986440129717207120
+    - rid: 2986440129717207121
+    - rid: 2986440129717207122
+    - rid: 2986440129717207123
+    - rid: 2986440129717207124
+    - rid: 2986440129717207125
     overrideMaxHp: 0
     maxHp: 10
   - Prefab: {fileID: 7105555401399310678, guid: 458e934c34cb90e4f802407a50d9c9d2, type: 3}
@@ -1138,7 +1250,7 @@ MonoBehaviour:
     - rid: 2986439768717918273
     overrideMaxHp: 0
     maxHp: 10
-  - Prefab: {fileID: 5541669518165071482, guid: 35d172eabd33af345a0ff7a7d93f4a69, type: 3}
+  - Prefab: {fileID: 5541669518165071482, guid: 39eec8df49451b347857fa8a688453a6, type: 3}
     PositionOnMap: 480
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
@@ -1752,24 +1864,6 @@ MonoBehaviour:
     - rid: 2986439768717918282
       type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
       data: 
-    - rid: 2986439768717918283
-      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 2986439768717918284
-      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 2986439768717918285
-      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 2986439768717918286
-      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 2986439768717918287
-      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 2986439768717918288
-      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
-      data: 
     - rid: 2986439768717918289
       type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
       data: 
@@ -1795,6 +1889,246 @@ MonoBehaviour:
       type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
       data: 
     - rid: 2986439768717918297
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207040
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 468
+    - rid: 2986440129717207041
+      type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideColor: 0
+        Color: {r: 0, g: 0.5176471, b: 1, a: 1}
+    - rid: 2986440129717207042
+      type: {class: DropCurrencyEffectOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideCurrencyValue: 0
+        CurrencyValue: {x: 25, y: 25}
+    - rid: 2986440129717207043
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207044
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207045
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207046
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 468
+    - rid: 2986440129717207047
+      type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideColor: 0
+        Color: {r: 0, g: 0.5176471, b: 1, a: 1}
+    - rid: 2986440129717207048
+      type: {class: DropCurrencyEffectOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideCurrencyValue: 0
+        CurrencyValue: {x: 25, y: 25}
+    - rid: 2986440129717207049
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207050
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207051
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207058
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 468
+    - rid: 2986440129717207059
+      type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideColor: 0
+        Color: {r: 0, g: 0.5176471, b: 1, a: 1}
+    - rid: 2986440129717207060
+      type: {class: DropCurrencyEffectOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideCurrencyValue: 0
+        CurrencyValue: {x: 25, y: 25}
+    - rid: 2986440129717207061
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207062
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207063
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207066
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 603
+    - rid: 2986440129717207067
+      type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideColor: 0
+        Color: {r: 0, g: 0.5176471, b: 1, a: 1}
+    - rid: 2986440129717207068
+      type: {class: DropCurrencyEffectOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideCurrencyValue: 0
+        CurrencyValue: {x: 25, y: 25}
+    - rid: 2986440129717207069
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207070
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207071
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207072
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 603
+    - rid: 2986440129717207073
+      type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideColor: 0
+        Color: {r: 0, g: 0.5176471, b: 1, a: 1}
+    - rid: 2986440129717207074
+      type: {class: DropCurrencyEffectOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideCurrencyValue: 0
+        CurrencyValue: {x: 25, y: 25}
+    - rid: 2986440129717207075
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207076
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207077
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207096
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 369
+    - rid: 2986440129717207097
+      type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideColor: 0
+        Color: {r: 0, g: 0.5176471, b: 1, a: 1}
+    - rid: 2986440129717207098
+      type: {class: DropCurrencyEffectOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideCurrencyValue: 0
+        CurrencyValue: {x: 25, y: 25}
+    - rid: 2986440129717207099
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207100
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207101
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207102
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 369
+    - rid: 2986440129717207103
+      type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideColor: 0
+        Color: {r: 0, g: 0.5176471, b: 1, a: 1}
+    - rid: 2986440129717207104
+      type: {class: DropCurrencyEffectOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideCurrencyValue: 0
+        CurrencyValue: {x: 25, y: 25}
+    - rid: 2986440129717207105
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207106
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207107
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207108
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 567
+    - rid: 2986440129717207109
+      type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideColor: 0
+        Color: {r: 0, g: 0.5176471, b: 1, a: 1}
+    - rid: 2986440129717207110
+      type: {class: DropCurrencyEffectOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideCurrencyValue: 0
+        CurrencyValue: {x: 25, y: 25}
+    - rid: 2986440129717207111
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207112
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207113
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207114
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 567
+    - rid: 2986440129717207115
+      type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideColor: 0
+        Color: {r: 0, g: 0.5176471, b: 1, a: 1}
+    - rid: 2986440129717207116
+      type: {class: DropCurrencyEffectOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideCurrencyValue: 0
+        CurrencyValue: {x: 25, y: 25}
+    - rid: 2986440129717207117
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207118
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207119
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207120
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 567
+    - rid: 2986440129717207121
+      type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideColor: 0
+        Color: {r: 0, g: 0.5176471, b: 1, a: 1}
+    - rid: 2986440129717207122
+      type: {class: DropCurrencyEffectOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideCurrencyValue: 0
+        CurrencyValue: {x: 25, y: 25}
+    - rid: 2986440129717207123
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207124
+      type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 2986440129717207125
       type: {class: ItemUnitPropertyOverride, ns: , asm: Assembly-CSharp}
       data: 
     - rid: 5658998658205483472
@@ -1846,7 +2180,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 27
+        maxHp: 18
     - rid: 5658998658205483491
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -1861,7 +2195,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 27
+        maxHp: 18
     - rid: 5658998658205483497
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -1921,7 +2255,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 36
+        maxHp: 27
     - rid: 5658998658205483551
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -1936,7 +2270,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 36
+        maxHp: 27
     - rid: 5658998658205483557
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -1951,7 +2285,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 36
+        maxHp: 27
     - rid: 5658998658205483563
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -1966,7 +2300,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 36
+        maxHp: 27
     - rid: 5658998658205483569
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -1981,7 +2315,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 36
+        maxHp: 27
     - rid: 5658998658205483575
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -1996,7 +2330,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 72
+        maxHp: 36
     - rid: 5658998658205483581
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2011,7 +2345,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 72
+        maxHp: 36
     - rid: 5658998658205483587
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2026,7 +2360,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 108
+        maxHp: 36
     - rid: 5658998658205483593
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2041,7 +2375,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 108
+        maxHp: 36
     - rid: 5658998658205483599
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2056,7 +2390,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 108
+        maxHp: 36
     - rid: 5658998658205483605
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2071,7 +2405,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 108
+        maxHp: 72
     - rid: 5658998658205483611
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2086,7 +2420,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 108
+        maxHp: 72
     - rid: 5658998658205483617
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2101,7 +2435,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 108
+        maxHp: 72
     - rid: 5658998658205483623
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2116,7 +2450,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 108
+        maxHp: 72
     - rid: 5658998658205483629
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2131,7 +2465,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 108
+        maxHp: 72
     - rid: 5658998658205483635
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2146,7 +2480,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 144
+        maxHp: 99
     - rid: 5658998658205483641
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2161,7 +2495,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 144
+        maxHp: 99
     - rid: 5658998658205483647
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2176,7 +2510,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 144
+        maxHp: 99
     - rid: 5658998658205483653
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2191,7 +2525,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 144
+        maxHp: 99
     - rid: 5658998658205483659
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2206,7 +2540,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 144
+        maxHp: 99
     - rid: 5658998658205483665
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2221,7 +2555,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 144
+        maxHp: 99
     - rid: 5658998658205483671
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2236,7 +2570,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 144
+        maxHp: 99
     - rid: 5658998658205483677
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2371,7 +2705,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 192
+        maxHp: 333
     - rid: 5658998658205483731
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2386,7 +2720,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 192
+        maxHp: 333
     - rid: 5658998658205483737
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2446,7 +2780,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 208
+        maxHp: 288
     - rid: 5658998658205483761
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2461,7 +2795,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 208
+        maxHp: 288
     - rid: 5658998658205483767
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2476,7 +2810,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 208
+        maxHp: 333
     - rid: 5658998658205483773
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2491,7 +2825,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 208
+        maxHp: 333
     - rid: 5658998658205483779
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2506,7 +2840,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 208
+        maxHp: 333
     - rid: 5658998658205483785
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2521,7 +2855,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 208
+        maxHp: 333
     - rid: 5658998658205483791
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2536,7 +2870,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 208
+        maxHp: 333
     - rid: 5658998658205483797
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2551,7 +2885,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 270
+        maxHp: 369
     - rid: 5658998658205483803
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2566,7 +2900,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 270
+        maxHp: 369
     - rid: 5658998658205483809
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2581,7 +2915,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 270
+        maxHp: 369
     - rid: 5658998658205483815
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2596,7 +2930,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 270
+        maxHp: 434
     - rid: 5658998658205483821
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2611,7 +2945,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 270
+        maxHp: 434
     - rid: 5658998658205483827
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2626,7 +2960,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 270
+        maxHp: 369
     - rid: 5658998658205483833
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2641,7 +2975,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 270
+        maxHp: 369
     - rid: 5658998658205483839
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2656,7 +2990,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 270
+        maxHp: 369
     - rid: 5658998658205483845
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2671,7 +3005,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 338
+        maxHp: 396
     - rid: 5658998658205483851
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2686,7 +3020,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 338
+        maxHp: 396
     - rid: 5658998658205483857
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2701,7 +3035,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 338
+        maxHp: 468
     - rid: 5658998658205483863
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2716,7 +3050,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 338
+        maxHp: 468
     - rid: 5658998658205483869
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2731,7 +3065,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 338
+        maxHp: 468
     - rid: 5658998658205483875
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2746,7 +3080,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 338
+        maxHp: 468
     - rid: 5658998658205483881
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2761,7 +3095,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 456
+        maxHp: 468
     - rid: 5658998658205483887
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2776,7 +3110,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 456
+        maxHp: 432
     - rid: 5658998658205483893
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2791,7 +3125,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 456
+        maxHp: 432
     - rid: 5658998658205483899
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2806,7 +3140,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 456
+        maxHp: 432
     - rid: 5658998658205483905
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2817,41 +3151,11 @@ MonoBehaviour:
       data:
         overrideCurrencyValue: 0
         CurrencyValue: {x: 25, y: 25}
-    - rid: 5658998658205483910
-      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
-      data:
-        overrideMaxHp: 1
-        maxHp: 456
-    - rid: 5658998658205483911
-      type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
-      data:
-        overrideColor: 0
-        Color: {r: 0, g: 0.5176471, b: 1, a: 1}
-    - rid: 5658998658205483912
-      type: {class: DropCurrencyEffectOverride, ns: , asm: Assembly-CSharp}
-      data:
-        overrideCurrencyValue: 0
-        CurrencyValue: {x: 25, y: 25}
-    - rid: 5658998658205483916
-      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
-      data:
-        overrideMaxHp: 1
-        maxHp: 456
-    - rid: 5658998658205483917
-      type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
-      data:
-        overrideColor: 0
-        Color: {r: 0, g: 0.5176471, b: 1, a: 1}
-    - rid: 5658998658205483918
-      type: {class: DropCurrencyEffectOverride, ns: , asm: Assembly-CSharp}
-      data:
-        overrideCurrencyValue: 0
-        CurrencyValue: {x: 25, y: 25}
     - rid: 5658998658205483922
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 608
+        maxHp: 468
     - rid: 5658998658205483923
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2866,7 +3170,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 608
+        maxHp: 468
     - rid: 5658998658205483929
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:
@@ -2881,7 +3185,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 608
+        maxHp: 468
     - rid: 5658998658205483935
       type: {class: CashTowerColorOverride, ns: , asm: Assembly-CSharp}
       data:

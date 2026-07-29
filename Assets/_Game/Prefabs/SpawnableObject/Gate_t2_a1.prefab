@@ -58,7 +58,7 @@ MonoBehaviour:
   size: {x: 1, y: 1}
   shapeType: 1
   colliderOffsets: {x: 0, y: 5, z: 0}
-  colliderSize: {x: 25, y: 10, z: 5}
+  colliderSize: {x: 25, y: 10, z: 3}
   LeftOffset: 0
   RightOffset: 0
   deathScaleEffect: {fileID: 0}
@@ -85,7 +85,7 @@ MonoBehaviour:
   CacheTransform: {fileID: 7674971524874775015}
   poolEntity: {fileID: 5541669518165071482}
   shapeType: 1
-  colliderSize: {x: 25, y: 10, z: 5}
+  colliderSize: {x: 25, y: 10, z: 3}
   isActive: 1
   isCustomCaster: 0
   hitTransform: {fileID: 0}

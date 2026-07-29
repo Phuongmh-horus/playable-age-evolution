@@ -1775,10 +1775,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8203521607925057135, guid: d6b4f370321758c4e83147176f23a4c8, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -2599716749918112290, guid: 975d9c3bef8168440b31f63403dbce01, type: 3}
+    - target: {fileID: -6064256458217712247, guid: d6b4f370321758c4e83147176f23a4c8, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 8296219018145224362, guid: 975d9c3bef8168440b31f63403dbce01, type: 3}
     - target: {fileID: 919132149155446097, guid: d6b4f370321758c4e83147176f23a4c8, type: 3}
       propertyPath: m_Name
       value: firerate_t1_a3
       objectReference: {fileID: 0}
+    - target: {fileID: 8868174063812922856, guid: d6b4f370321758c4e83147176f23a4c8, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 5581236526503370748, guid: 975d9c3bef8168440b31f63403dbce01, type: 3}
     - target: {fileID: -402108473912095389, guid: 628c66c94e73a4344b679cfd11f4ae8d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -40,7 +40,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5327763272317378291}
-  m_Mesh: {fileID: 4895263112691475367, guid: f6db396816c200e4180e2b41e86544ff, type: 3}
+  m_Mesh: {fileID: -6514857234472175724, guid: 335b800176743d447beaaabae9e26eeb, type: 3}
 --- !u!23 &7543930569608567675
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -61,7 +61,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 84483ba803483d64c8a0f5fd4d1f794f, type: 2}
+  - {fileID: 2100000, guid: 078842bd10333204baf17bf8ef65322d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -127,7 +127,7 @@ GameObject:
   - component: {fileID: -7707594578077794551}
   - component: {fileID: -3211529467480085398}
   m_Layer: 0
-  m_Name: Weapon_t2_a3_lv3
+  m_Name: Weapon_t3_a3_lv6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

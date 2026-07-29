@@ -2,7 +2,7 @@
     "version": "7.0.0",
     "projectId": "63ccf8777b0e90446b06eab6c8eae0c6",
     "applicationID": 39501,
-    "creativeName": "AE_t2_a1_thang",
+    "creativeName": "AE_t3_a3_thang",
     "pgServer": "EU",
     "window": {
         "‐⁏": true
@@ -88,20 +88,24 @@
         "assets": {
             "export": [],
             "excludes": [
+                "Assets/Kho/Feature/mesh/firerate_t2_a1.fbx",
+                "Assets/Kho/Feature/mesh/firerate_t2_a3.fbx",
                 "Assets/Kho/Feature/mesh/pillar_block.fbx",
                 "Assets/Kho/Feature/mesh/pillar_block_new.fbx",
+                "Assets/Kho/Feature/mesh/plusgate_t2_a1.fbx",
                 "Assets/Kho/Feature/mesh/pluspeople.fbx",
                 "Assets/Kho/Feature/mesh/pluspeople_lock.fbx",
                 "Assets/Kho/Feature/mesh/pluspeople_lock1.fbx",
                 "Assets/Kho/Feature/mesh/sawblade.fbx",
-                "Assets/Kho/Main_charater/mesh/clo_t1_a3_lv11.fbx",
-                "Assets/Kho/Main_charater/mesh/clo_t1_a4_lv9.fbx",
-                "Assets/Kho/Main_charater/mesh/clo_t2_a2_lv9.fbx",
-                "Assets/Kho/Main_charater/mesh/clo_t3_a3_lv9.fbx",
-                "Assets/Kho/Main_charater/mesh/clo_t3_a4_lv11.fbx",
-                "Assets/Kho/Main_charater/mesh/clo_t3_a5_lv11.fbx",
-                "Assets/Kho/Main_charater/mesh/clo_t4_a1_lv9.fbx",
-                "Assets/Kho/Main_charater/mesh/clo_t4_a5_lv9.fbx",
+                "Assets/Kho/Feature/texture/T_finish_diamond.png",
+                "Assets/Kho/Main_charater/material/M_clo_t2_a3_lv2.mat",
+                "Assets/Kho/Main_charater/material/M_clo_t2_a3_lv9.mat",
+                "Assets/Kho/Main_charater/mesh/vk_t2_a3.fbx",
+                "Assets/Kho/Main_charater/texture/T_clo_t2_a1_lv3_w.png",
+                "Assets/Kho/Main_charater/texture/T_clo_t2_a1_lv5_w.png",
+                "Assets/Kho/Main_charater/texture/T_clo_t2_a1_lv7_w.tga",
+                "Assets/Kho/Main_charater/texture/T_clo_t2_a3_lv1.tga",
+                "Assets/Kho/Main_charater/texture/T_clo_t2_a3_lv9.png",
                 "Assets/TextMesh Pro/Fonts/",
                 "Assets/TextMesh Pro/Resources/Fonts & Materials/",
                 "Assets/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset",
@@ -113,14 +117,17 @@
                 "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/_exclude/runner_anim_victory.fbx",
                 "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/_exclude/runner_anim_walk.fbx",
                 "Assets/_FrameWork/Resources/Animations/Anim_Age_breakers/_exclude/runner_anim_walk_atk.fbx",
-                "Assets/_FrameWork/Resources/Prefabs/Item_CapacityIncreaseFactory_t1_a1.prefab",
                 "Assets/_FrameWork/Resources_Remote/Animations/Singles/Pillar_BlockUnlock.anim",
                 "Assets/_FrameWork/Resources_Remote/Booster/",
+                "Assets/_FrameWork/Sprites/GameUnit/Diamond.png",
                 "Assets/_FrameWork/Sprites/GameUnit/Gem.png",
                 "Assets/_Game/Arts/Age/Era16.png",
                 "Assets/_Game/Arts/Age/Era8.png",
                 "Assets/_Game/Arts/Vfx/Prefab/",
+                "Assets/_Game/Arts/Vfx/Prefab/VFX_Optimizing/AGE_VFX_Explosion_shot.prefab",
                 "Assets/_Game/Arts/Vfx/Prefab/AGE_VFX_Collect_Card_TakeCard.prefab",
+                "Assets/_Game/Prefabs/SpawnableObject/Items/Item_DiamondSpike.prefab",
+                "Assets/_FrameWork/Resources/Prefabs/Item_CapacityIncreaseFactory_t1_a1.prefab",
                 "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer1.prefab",
                 "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer2.prefab",
                 "Assets/_Game/Resources_moved/CapacityIncreasePillar/BrickLayer3.prefab",
@@ -347,10 +354,8 @@
                 "Stubs/IronSource",
                 "Stubs/Vungle",
                 "Stubs/MoreMountains.NiceVibrations",
-                "Assets/_FrameWork/Sprites/GameUnit/Diamond.png",
-                "Assets/_Game/Arts/Vfx/Prefab/VFX_Optimizing/AGE_VFX_Explosion_shot.prefab",
-                "Assets/_Game/Prefabs/SpawnableObject/Items/Item_DiamondSpike.prefab",
-                "Assets/Kho/Feature/texture/T_finish_diamond.png"
+                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/Icon/Icon_vk_t2_a1_lv5.png",
+                "Assets/Kho/Main_charater/mesh/clo_t2_a3_lv9.fbx"
             ],
             "includes": [
                 "Assets/Kho/Feature/material/M_pluspeople_lock.mat",
@@ -9327,6 +9332,14 @@
             {
                 "name": "WeaponCraft.WeaponCraftVisualSystem.TierTag",
                 "excluded": false
+            },
+            {
+                "name": "GamePlay.Utilities.EraAssetSwapper.EraMappingProfile",
+                "excluded": true
+            },
+            {
+                "name": "GamePlay.Utilities.EraAssetSwapper.AssetPair",
+                "excluded": true
             }
         ],
         "unusedMethods": [
@@ -44956,6 +44969,36 @@
                         "script": "",
                         "ext": "",
                         "name": "Assets/_Game/Shaders/fill-image.jpg"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a4_lv11_w.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Assets/texture/T_Gate_t4_a1.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Assets/texture/T_Gate_t3_a3.tga"
                     }
                 ]
             },
@@ -45053,8 +45096,8 @@
                     {
                         "channels": 1,
                         "startTime": "00:00.000",
-                        "endTime": "00:26.000",
-                        "lengthInSeconds": 26.0,
+                        "endTime": "00:17.445",
+                        "lengthInSeconds": 17.44499969482422,
                         "bitrate": 64,
                         "script": "",
                         "ext": "",
@@ -45167,6 +45210,13 @@
                         "simplificationPercentage": 30,
                         "linkCloseVertices": true,
                         "name": "Assets/Kho/Assets/mesh/road_finish.fbx"
+                    },
+                    {
+                        "halfPrecision": true,
+                        "useSimplification": false,
+                        "simplificationPercentage": 30,
+                        "linkCloseVertices": true,
+                        "name": "Assets/Kho/Main_charater/mesh/clo_t4_a1_lv9.fbx"
                     }
                 ]
             },
