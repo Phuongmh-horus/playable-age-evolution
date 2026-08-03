@@ -2087,7 +2087,7 @@ Transform:
   m_GameObject: {fileID: 4180458313448490659}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -15}
+  m_LocalPosition: {x: 0, y: 0, z: -23}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2997,6 +2997,13 @@ MonoBehaviour:
     Value: 0
     Armor: 0
     ElementDataList:
+    - Type: 3
+      Value: 10
+      ValueUpgrade: 10
+      StartLevel: 0
+      Cost: 5
+      UpgradeRequire: 10
+      BuffDef: {fileID: 0}
     - Type: 9
       Value: 200
       ValueUpgrade: 20
@@ -3004,13 +3011,6 @@ MonoBehaviour:
       Cost: 5
       UpgradeRequire: 10
       BuffDef: {fileID: 11400000, guid: c23a613ec331caa4ba8199a2b2905a88, type: 2}
-    - Type: 3
-      Value: 25
-      ValueUpgrade: 10
-      StartLevel: 0
-      Cost: 5
-      UpgradeRequire: 10
-      BuffDef: {fileID: 0}
     - Type: 4
       Value: 1
       ValueUpgrade: 1
@@ -3033,7 +3033,7 @@ MonoBehaviour:
   prepareExitTrigger: {fileID: 8661938479910940556}
   exitCameraTrigger: {fileID: 4772334303027411425}
   clearTrigger: {fileID: 5482341989530806600}
-  lengthPerStep: 19
+  lengthPerStep: 18
   stepAnimationDuration: 0.2
   slowdownRatio: 0.9
   bulletTimeDuration: 1
@@ -3041,6 +3041,8 @@ MonoBehaviour:
   teleEnterGate: {fileID: 1340076736401431165}
   teleExitGate: {fileID: 551001887967122557}
   cellCanvas: {fileID: 7482831618874142288}
+  teleFadeDuration: 1
+  teleLengthFadeMax: 3
   spendResolveDuration: 0.2
   spendUpdateInterval: 0.02
   sfxAmbience: {fileID: 7969699331508102564}

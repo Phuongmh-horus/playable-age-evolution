@@ -35,16 +35,12 @@ namespace GamePlay.Characters
         [SerializeField, Min(0f)] private float obstacleAttackDespawnDelay = 0.5f;
         [SerializeField, Min(0f)] private float enemyAttackDespawnDelay = 0.5f;
 
-        [Header("Character Config (Playable Override)")]
-        [Tooltip("Nếu set, CharacterUnit sẽ dùng list này thay vì ConfigHolder era.")]
-        [SerializeField] private CharacterListDataSO overrideCharacterList;
-        [SerializeField] private float moveSpeed = 15f;
-
         [Header("Hit Settings")]
         [SerializeField] private ShapeType hitShapeType = ShapeType.Cylinder;
         [SerializeField] private Vector3 hitColliderSize = new Vector3(0.6f, 1.2f, 0.6f);
 
         [SerializeField] public int Level = -1;
+        public float NextAttackTime;
 
         private GameObject _currentWeapon;
         private WeaponUnit _currentWeaponUnit;
@@ -596,13 +592,6 @@ namespace GamePlay.Characters
 
         private CharacterListDataSO ResolveCharacterList()
         {
-            if (overrideCharacterList != null)
-            {
-                if (_resolvedCharacterList != overrideCharacterList)
-                    _resolvedCharacterList = overrideCharacterList;
-
-                return _resolvedCharacterList;
-            }
 
             if (_resolvedCharacterList != null)
                 return _resolvedCharacterList;

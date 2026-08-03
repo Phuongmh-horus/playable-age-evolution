@@ -55,18 +55,6 @@ public class LunaUIManager : MonoBehaviour
     private bool _useCtaOnlyPulse;
     private bool _tutorialPauseApplied;
 
-    private void OnEnable()
-    {
-        GameEventBus.OnGameEnd += HandleGameEnd;
-        GameEventBus.OnShowCTA += HandleShowCTA;
-    }
-
-    private void OnDisable()
-    {
-        GameEventBus.OnGameEnd -= HandleGameEnd;
-        GameEventBus.OnShowCTA -= HandleShowCTA;
-    }
-
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -81,10 +69,17 @@ public class LunaUIManager : MonoBehaviour
             tutorialLayer.SetActive(false);
             tutorialTMPText = tutorialLayer.GetComponentInChildren<TMP_Text>(true);
         }
+
+        GameEventBus.OnGameEnd -= HandleGameEnd;
+        GameEventBus.OnGameEnd += HandleGameEnd;
+        GameEventBus.OnShowCTA -= HandleShowCTA;
+        GameEventBus.OnShowCTA += HandleShowCTA;
     }
 
     private void OnDestroy()
     {
+        GameEventBus.OnGameEnd -= HandleGameEnd;
+        GameEventBus.OnShowCTA -= HandleShowCTA;
         if (Instance == this) Instance = null;
     }
 
@@ -177,18 +172,20 @@ public class LunaUIManager : MonoBehaviour
 
     private void Update()
     {
-        if (tutorialLayer != null && tutorialLayer.activeSelf)
+        if (tutorialLayer == null || !tutorialLayer.activeSelf)
         {
-            if (pauseOnTutorial && !_tutorialPauseApplied)
-            {
-                ForcePauseGame();
-                _tutorialPauseApplied = true;
-            }
+            return;
+        }
 
-            if (Input.GetMouseButtonDown(0) || Input.touchCount > 0)
-            {
-                StartGameplayFromTutorial();
-            }
+        if (pauseOnTutorial && !_tutorialPauseApplied)
+        {
+            ForcePauseGame();
+            _tutorialPauseApplied = true;
+        }
+
+        if (Input.GetMouseButtonDown(0) || Input.touchCount > 0)
+        {
+            StartGameplayFromTutorial();
         }
     }
 

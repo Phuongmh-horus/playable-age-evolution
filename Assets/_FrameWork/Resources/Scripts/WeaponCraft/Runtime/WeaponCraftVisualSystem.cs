@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
+using UnityEngine.UI;
 
 namespace WeaponCraft
 {
@@ -27,6 +28,7 @@ namespace WeaponCraft
 
         // Fast item -> slot-index lookup.
         private readonly Dictionary<WeaponItem, int> _itemToSlot = new Dictionary<WeaponItem, int>(32);
+        private readonly Dictionary<int, VisualRefs> _visualRefsCache = new Dictionary<int, VisualRefs>(64);
 
         // Fly animation pool (temporarily instantiated at root).
         private readonly Dictionary<int, Queue<GameObject>> _flyPool = new Dictionary<int, Queue<GameObject>>(16);
@@ -57,6 +59,7 @@ namespace WeaponCraft
             if (_slotData != null)
                 for (int i = 0; i < _slotData.Length; i++) _slotData[i] = null;
             _itemToSlot.Clear();
+            _visualRefsCache.Clear();
         }
 
         private void EnsureSlotData()
@@ -97,6 +100,7 @@ namespace WeaponCraft
                     foreach (var tag in tags)
                     {
                         _slotVisuals[i][tag.Tier] = tag.gameObject;
+                        ApplyTierVisualState(tag.gameObject, tag.Tier);
                         tag.gameObject.SetActive(false);
                     }
                 }
@@ -108,6 +112,7 @@ namespace WeaponCraft
                         var child = slotParent.GetChild(childIndex);
                         int tier = childIndex + 1; // Assuming child 0 is tier 1
                         _slotVisuals[i][tier] = child.gameObject;
+                        ApplyTierVisualState(child.gameObject, tier);
                         child.gameObject.SetActive(false);
                     }
                 }
@@ -129,6 +134,7 @@ namespace WeaponCraft
                     var newRt = GetRT(go);
                     if (newRt != null) newRt.localScale = Vector3.one;
                     EnsureTierTag(go, tier);
+                    ApplyTierVisualState(go, tier);
                     _flyPool[tier].Enqueue(go);
                 }
             }
@@ -147,6 +153,7 @@ namespace WeaponCraft
 
             if (visuals.TryGetValue(tier, out var go) && go != null)
             {
+                ApplyTierVisualState(go, tier);
                 go.SetActive(true);
             }
             else
@@ -169,6 +176,7 @@ namespace WeaponCraft
                 {
                     go = Instantiate(configVis.Prefab, slots[slotIndex], false);
                     EnsureTierTag(go, tier);
+                    ApplyTierVisualState(go, tier);
                     visuals[tier] = go;
                     go.SetActive(true);
                 }
@@ -358,6 +366,7 @@ namespace WeaponCraft
                     pooled.transform.SetParent(weaponCraftItemsContainer != null ? weaponCraftItemsContainer : transform, false);
                     var pooledRt = GetRT(pooled);
                     if (pooledRt != null) pooledRt.localScale = Vector3.one;
+                    ApplyTierVisualState(pooled, tier);
                     return pooled;
                 }
             }
@@ -415,6 +424,61 @@ namespace WeaponCraft
         }
 
         private static RectTransform GetRT(GameObject go) => go != null ? go.GetComponent<RectTransform>() : null;
+
+        private void ApplyTierVisualState(GameObject go, int tier)
+        {
+            if (go == null) return;
+
+            var refs = GetOrCreateVisualRefs(go);
+            if (refs == null || refs.IconImage == null) return;
+
+            Sprite icon = _config != null ? _config.GetIconForTier(tier) : null;
+            if (icon == null) return;
+
+            refs.IconImage.sprite = icon;
+            refs.IconImage.enabled = true;
+            refs.IconImage.SetAllDirty();
+        }
+
+        private VisualRefs GetOrCreateVisualRefs(GameObject go)
+        {
+            if (go == null) return null;
+
+            int key = go.GetInstanceID();
+            if (_visualRefsCache.TryGetValue(key, out var cached))
+            {
+                return cached;
+            }
+
+            var refs = new VisualRefs
+            {
+                IconImage = FindImageByName(go.transform, "iconImage")
+            };
+
+            _visualRefsCache[key] = refs;
+            return refs;
+        }
+
+        private static Image FindImageByName(Transform root, string targetName)
+        {
+            if (root == null || string.IsNullOrEmpty(targetName)) return null;
+
+            if (string.Equals(root.name, targetName, System.StringComparison.OrdinalIgnoreCase))
+            {
+                return root.GetComponent<Image>();
+            }
+
+            for (int i = 0; i < root.childCount; i++)
+            {
+                var result = FindImageByName(root.GetChild(i), targetName);
+                if (result != null)
+                {
+                    return result;
+                }
+            }
+
+            return null;
+        }
 
         private static Vector2[] FillArray(Vector2 value, int count)
         {
@@ -525,6 +589,11 @@ namespace WeaponCraft
         private sealed class SlotEntry
         {
             public WeaponItem Item;
+        }
+
+        private sealed class VisualRefs
+        {
+            public Image IconImage;
         }
 
         [DisallowMultipleComponent]

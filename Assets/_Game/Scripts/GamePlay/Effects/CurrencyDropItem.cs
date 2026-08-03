@@ -140,9 +140,10 @@ public class CurrencyDropItem : ItemUnit
     {
         canClaim = true;
 
-        _initialVelocity = initialVelocity;
-
-        Amount = value;
+        if (value >= 0f)
+        {
+            Amount = value;
+        }
         if (randomBonusRange != Vector2.zero)
             Amount += Random.Range(randomBonusRange.x, randomBonusRange.y);
 

@@ -48,8 +48,8 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     [SerializeField] private AudioClipName winEndcardSfx = AudioClipName.SFX_Level_Complete;
     [Header("Explosion Shot Buff")]
     [SerializeField, Min(0f)] private float explosionShotRadius = 3.25f;
-    [SerializeField, Min(0)] private int explosionShotBasePercent = 90;
-    [SerializeField, Min(0)] private int explosionShotUpgradePercent = 35;
+    // [SerializeField, Min(0)] private int explosionShotBasePercent = 90;
+    // [SerializeField, Min(0)] private int explosionShotUpgradePercent = 35;
 
     [Header("Refs")]
     [SerializeField] private MapGenerator mapGenerator;
@@ -217,11 +217,12 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     private MilestoneOnMap _currentMilestone;
     private bool _hasMilestoneOverride;
     private Vector3 _milestoneWorldPosOverride;
+    private bool _milestoneOverrideFollowArmy = true;
 
     public Transform PlayerTransform => IsArmyMode && ActiveArmy != null ? ActiveArmy.BodyTransform : Turnable != null ? Turnable.Transform : null;
     public float ExplosionShotRadius => explosionShotRadius;
-    public int ExplosionShotBasePercent => Mathf.Max(0, explosionShotBasePercent);
-    public int ExplosionShotUpgradePercent => Mathf.Max(0, explosionShotUpgradePercent);
+    // public int ExplosionShotBasePercent => Mathf.Max(0, explosionShotBasePercent);
+    // public int ExplosionShotUpgradePercent => Mathf.Max(0, explosionShotUpgradePercent);
     public int ExplosionShotDamagePercent => Mathf.Max(0, _explosionShotDamagePercent);
     public bool IsExplosionShotUnlocked => _isExplosionShotUnlocked;
 
@@ -245,6 +246,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         gamePlayVariable?.ResetNewGame();
         gamePlayVariable?.ResetEvolutionVariable();
         GamePlay.CardSystem.BuffCardSystem.Instance?.Clear();
+        ApplyPlayableEraWeaponCraftConfig();
 
         // 1. Instantly set camera to FollowPlayer and Hide UI
         if (CameraManager.Instance != null)
@@ -405,6 +407,9 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     private IEnumerator CoPhase2_PrewarmAssets()
     {
+        RegisterCurrencyDropPools();
+        yield return StartCoroutine(DropCurrencyEffect.PrewarmRegisteredPoolsAsync(Mathf.Max(1, spawnItemsPerFrame)));
+
         // Prewarm Extra VFX
         foreach (var prefab in extraVfxPrefabs)
         {
@@ -427,6 +432,33 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         }
 
         yield return null;
+    }
+
+    private void RegisterCurrencyDropPools()
+    {
+        if (contentGenerator != null && contentGenerator.generatedObjects != null)
+        {
+            for (int i = 0; i < contentGenerator.generatedObjects.Count; i++)
+            {
+                var item = contentGenerator.generatedObjects[i];
+                if (item == null)
+                {
+                    continue;
+                }
+
+                var dropEffect = item.GetComponentInChildren<DropCurrencyEffect>(true);
+                if (dropEffect != null)
+                {
+                    dropEffect.RegisterSharedPool();
+                }
+            }
+        }
+
+        var currencyText = CurrencyAmountText.Instance;
+        if (currencyText != null)
+        {
+            currencyText.RegisterCoinDropPool();
+        }
     }
     public void RunUpgradeEffect()
     {
@@ -711,21 +743,45 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         }
     }
 
-    public void SetMilestoneOverridePosition(Vector3 worldPos)
+    public void SetMilestoneOverridePosition(Vector3 worldPos, bool followArmy = true)
     {
         _hasMilestoneOverride = true;
         _milestoneWorldPosOverride = worldPos;
+        _milestoneOverrideFollowArmy = followArmy;
     }
 
     private bool TryPlayMilestone()
     {
         if (_currentMilestone == null || contentGenerator == null) return false;
+
+        Transform followTarget = ActiveArmy != null ? ActiveArmy.BodyTransform : null;
+
         if (_hasMilestoneOverride)
         {
-            float positionOnMap = _milestoneWorldPosOverride.z - contentGenerator.Position.z;
-            contentGenerator.SetPositionOnMap(_currentMilestone.transform, positionOnMap);
+            _currentMilestone.SetWorldPosition(_milestoneWorldPosOverride);
+            if (_milestoneOverrideFollowArmy && followTarget != null)
+            {
+                _currentMilestone.FollowTarget(followTarget, zOnly: true);
+            }
+            else
+            {
+                _currentMilestone.StopFollow();
+            }
             _currentMilestone.PlayAnimOpen();
             _hasMilestoneOverride = false;
+            _milestoneOverrideFollowArmy = true;
+            return true;
+        }
+
+        Vector3 milestoneWorldPosition;
+        if (contentGenerator.TryGetFarthestFinishTowerWorldPosition(out milestoneWorldPosition))
+        {
+            _currentMilestone.SetWorldPosition(milestoneWorldPosition);
+            if (followTarget != null)
+            {
+                _currentMilestone.FollowTarget(followTarget, zOnly: true);
+            }
+            _currentMilestone.PlayAnimOpen();
             return true;
         }
 
@@ -740,6 +796,10 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         if (maxPos <= float.MinValue) return false;
 
         contentGenerator.SetPositionOnMap(_currentMilestone.transform, maxPos);
+        if (followTarget != null)
+        {
+            _currentMilestone.FollowTarget(followTarget, zOnly: true);
+        }
         _currentMilestone.PlayAnimOpen();
         return true;
     }
@@ -1068,6 +1128,22 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         }
     }
 
+    private void ApplyPlayableEraWeaponCraftConfig()
+    {
+        if (playableEra == null || playableEra.WeaponCraftConfig == null)
+        {
+            return;
+        }
+
+        var craftSystem = WeaponCraft.WeaponCraftSystem.Instance;
+        if (craftSystem == null)
+        {
+            return;
+        }
+
+        craftSystem.SetConfig(playableEra.WeaponCraftConfig, refreshVisuals: true);
+    }
+
     public void AddCapacityCoinToPool(int amount)
     {
         int safeAmount = Mathf.Max(0, amount);
@@ -1144,4 +1220,3 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     #endregion
 }
-

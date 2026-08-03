@@ -37,12 +37,15 @@ namespace GamePlay.CardSystem
         [SerializeField] private float revealDuration = 0.2f;
         [SerializeField] private float flyToDestDuration = 0.35f;
 
-        /// <summary>Danh sách các card đã thu thập (chỉ lưu config để truy vấn).</summary>
-        private readonly List<CardInfoData> _collectedCards = new List<CardInfoData>();
+        private RectTransform _targetCanvasRect;
+        private RectTransform _prefabRect;
+        private Camera _cachedWorldCamera;
+        private Camera _cachedUiCamera;
+        private int _collectedCardCount;
 
         public void Clear()
         {
-            _collectedCards.Clear();
+            _collectedCardCount = 0;
             if (cardSlots != null)
             {
                 for (int s = 0; s < cardSlots.Count; s++)
@@ -66,10 +69,29 @@ namespace GamePlay.CardSystem
                 return;
             }
             Instance = this;
+            CacheReferences();
 
             if (flyToCenterDuration > 0.18f) flyToCenterDuration = 0.15f;
             if (revealDuration > 0.18f) revealDuration = 0.15f;
             if (flyToDestDuration > 0.28f) flyToDestDuration = 0.25f;
+        }
+
+        private void CacheReferences()
+        {
+            if (targetCanvas != null && _targetCanvasRect == null)
+            {
+                _targetCanvasRect = targetCanvas.transform as RectTransform;
+            }
+
+            if (cardVisualPrefab != null && _prefabRect == null)
+            {
+                _prefabRect = cardVisualPrefab.transform as RectTransform;
+            }
+
+            if (targetCanvas != null && targetCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            {
+                _cachedUiCamera = targetCanvas.worldCamera;
+            }
         }
 
         public void PrewarmCards()
@@ -109,7 +131,7 @@ namespace GamePlay.CardSystem
                 CustomIcon = elementData?.BuffDef != null ? elementData.BuffDef.Icon : null,
             };
 
-            _collectedCards.Add(data);
+            CacheReferences();
 
             if (cardVisualPrefab == null || targetCanvas == null)
             {
@@ -117,7 +139,8 @@ namespace GamePlay.CardSystem
                 return;
             }
 
-            int slotIndex = _collectedCards.Count - 1;
+            int slotIndex = _collectedCardCount;
+            _collectedCardCount++;
             RectTransform targetSlot = (cardSlots != null && slotIndex < cardSlots.Count)
                 ? cardSlots[slotIndex]
                 : null;
@@ -138,8 +161,8 @@ namespace GamePlay.CardSystem
 
 
             float originalScale = 1f;
-            var rect = visual.GetComponent<RectTransform>();
-            var prefabRect = cardVisualPrefab.GetComponent<RectTransform>();
+            var rect = visual.RectTransform;
+            var prefabRect = _prefabRect;
             if (prefabRect != null && rect != null)
             {
                 rect.anchorMin = new Vector2(0.5f, 0.5f);
@@ -224,17 +247,12 @@ namespace GamePlay.CardSystem
 
         private Vector2 GetScreenCenterLocal()
         {
-            if (targetCanvas == null) return Vector2.zero;
+            if (targetCanvas == null || _targetCanvasRect == null) return Vector2.zero;
 
-            Camera mainCam = Camera.main;
-            Camera uiCam = targetCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : targetCanvas.worldCamera;
-            if (uiCam == null && targetCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
-            {
-                uiCam = mainCam;
-            }
+            Camera uiCam = GetUICamera();
 
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                targetCanvas.GetComponent<RectTransform>(),
+                _targetCanvasRect,
                 new Vector2(Screen.width * 0.5f, Screen.height * 0.5f),
                 uiCam,
                 out Vector2 localCenter
@@ -245,27 +263,53 @@ namespace GamePlay.CardSystem
 
         private Vector3 GetLocalPos(Vector3 worldPos)
         {
-            if (targetCanvas == null) return worldPos;
+            if (targetCanvas == null || _targetCanvasRect == null) return worldPos;
 
             // 1. Get screen point using the 3D main camera
-            Camera mainCam = Camera.main;
+            Camera mainCam = GetWorldCamera();
             Vector2 screenPoint = mainCam != null ? (Vector2)mainCam.WorldToScreenPoint(worldPos) : RectTransformUtility.WorldToScreenPoint(null, worldPos);
 
             // 2. Map screen point to UI using the UI camera
-            Camera uiCam = targetCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : targetCanvas.worldCamera;
-            if (uiCam == null && targetCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
-            {
-                uiCam = mainCam;
-            }
+            Camera uiCam = GetUICamera();
 
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                targetCanvas.GetComponent<RectTransform>(),
+                _targetCanvasRect,
                 screenPoint,
                 uiCam,
                 out Vector2 localPoint
             );
 
             return localPoint;
+        }
+
+        private Camera GetWorldCamera()
+        {
+            if (!IsCameraUsable(_cachedWorldCamera))
+            {
+                _cachedWorldCamera = Camera.main;
+            }
+
+            return _cachedWorldCamera;
+        }
+
+        private Camera GetUICamera()
+        {
+            if (targetCanvas == null || targetCanvas.renderMode == RenderMode.ScreenSpaceOverlay)
+            {
+                return null;
+            }
+
+            if (!IsCameraUsable(_cachedUiCamera))
+            {
+                _cachedUiCamera = targetCanvas.worldCamera != null ? targetCanvas.worldCamera : GetWorldCamera();
+            }
+
+            return _cachedUiCamera;
+        }
+
+        private static bool IsCameraUsable(Camera camera)
+        {
+            return camera != null && camera.enabled && camera.gameObject.activeInHierarchy;
         }
     }
 }

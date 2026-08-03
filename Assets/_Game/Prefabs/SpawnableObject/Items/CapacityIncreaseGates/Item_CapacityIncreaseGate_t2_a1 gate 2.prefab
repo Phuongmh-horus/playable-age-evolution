@@ -291,7 +291,7 @@ Transform:
   m_GameObject: {fileID: 436937087257774754}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -15}
+  m_LocalPosition: {x: 0, y: 0, z: -23}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2841,7 +2841,7 @@ MonoBehaviour:
   prepareExitTrigger: {fileID: 5992732863749818321}
   exitCameraTrigger: {fileID: 5868007290289174370}
   clearTrigger: {fileID: 968610337063440365}
-  lengthPerStep: 19
+  lengthPerStep: 17.5
   stepAnimationDuration: 0.2
   slowdownRatio: 0.9
   bulletTimeDuration: 1
@@ -2849,6 +2849,8 @@ MonoBehaviour:
   teleEnterGate: {fileID: 1565189796280998860}
   teleExitGate: {fileID: 3294615922570736667}
   cellCanvas: {fileID: 9076215818714254373}
+  teleFadeDuration: 1
+  teleLengthFadeMax: 3
   spendResolveDuration: 0.2
   spendUpdateInterval: 0.02
   sfxAmbience: {fileID: 4792242749611563122}
@@ -2916,7 +2918,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isDynamic: 0
-  customCullDistance: -1
+  customCullDistance: 180
   targetRenderers:
   - {fileID: 1063055164023854578}
   - {fileID: 3761000559952816890}

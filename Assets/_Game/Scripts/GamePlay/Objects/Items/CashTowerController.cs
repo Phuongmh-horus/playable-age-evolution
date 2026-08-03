@@ -64,13 +64,11 @@ namespace GamePlay.Items
         //private readonly List<Rigidbody> _moneyRB = new List<Rigidbody>(32);
         private readonly List<Collider> _moneyCol = new List<Collider>(32);
         private readonly List<Transform> _towerVisuals = new List<Transform>(32);
+        private readonly List<Vector3> _moneyDropPositions = new List<Vector3>(1);
         private DropCurrencyEffect _dropCurrencyEffect;
 
         private bool _deathHandled;
         private Vector3 _originalScale;
-        private float _scaleTimer = -1f;
-        private bool _isScalingUp;
-        private Vector3 _toScale;
 
         private int _lastShownCurrentHp = int.MinValue;
         private int _lastShownMaxHp = int.MinValue;
@@ -111,7 +109,6 @@ namespace GamePlay.Items
                     _moneyItems.Add(currency);
                     // _moneyRB.Add(t.GetComponent<Rigidbody>());
                     _moneyCol.Add(t.GetComponent<Collider>());
-                    t.gameObject.SetActive(false);
                     continue;
                 }
 
@@ -131,11 +128,6 @@ namespace GamePlay.Items
         {
             base.Initialize();
             EnsureCollisionRegistration();
-
-            if (_dropCurrencyEffect != null)
-            {
-                _dropCurrencyEffect.PrewarmSharedPool(20);
-            }
 
             if (healthComponent != null)
             {
@@ -260,8 +252,8 @@ namespace GamePlay.Items
 
         private void HandleDead()
         {
-            BreakTowerVisuals();
             DropMoneyItems();
+            BreakTowerVisuals();
 
             blockDebrisController?.TriggerDebrisEffect();
 
@@ -289,13 +281,41 @@ namespace GamePlay.Items
         {
             if (_dropCurrencyEffect != null)
             {
-                int count = _moneyItems.Count > 0 ? _moneyItems.Count : 15;
-                _dropCurrencyEffect.SpawnCurrency(transform.position, count);
+                _moneyDropPositions.Clear();
+
+                for (int i = 0; i < _moneyItems.Count; i++)
+                {
+                    var money = _moneyItems[i];
+                    if (money == null || !money.gameObject.activeInHierarchy)
+                    {
+                        continue;
+                    }
+
+                    _moneyDropPositions.Add(money.transform.position);
+                    break;
+                }
+
+                if (_moneyDropPositions.Count > 0)
+                {
+                    _dropCurrencyEffect.SpawnCurrencyFromPositions(_moneyDropPositions);
+                    return;
+                }
+
+                _dropCurrencyEffect.SpawnCurrency(transform.position, 1);
             }
         }
 
         private void BreakTowerVisuals()
         {
+            for (int i = 0; i < _moneyItems.Count; i++)
+            {
+                var money = _moneyItems[i];
+                if (money != null)
+                {
+                    money.gameObject.SetActive(false);
+                }
+            }
+
             for (int i = 0; i < _towerVisuals.Count; i++)
             {
                 var t = _towerVisuals[i];

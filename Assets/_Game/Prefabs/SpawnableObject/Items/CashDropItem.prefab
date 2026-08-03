@@ -49,6 +49,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _transform: {fileID: 5758147707504516460}
   _entityType: 0
+  ActiveFlags: 0
   damage: 0
   targetMask:
     serializedVersion: 2
@@ -57,16 +58,11 @@ MonoBehaviour:
   shapeType: 1
   colliderOffsets: {x: 0, y: 0, z: 0}
   colliderSize: {x: 1, y: 1, z: 1}
-  _components:
-  - {fileID: 7378730977685070325}
-  ActiveFlags: 0
   LeftOffset: 0
   RightOffset: 0
-  deathScaleEffect: {fileID: 0}
-  _tutElement: {fileID: 0}
   autoAddHitTextFlyEffectAtRuntime: 1
   Type: 3
-  Amount: 20
+  Amount: 10
   autoClaimOnGround: 1
   randomBonusRange: {x: 0, y: 0}
   claimDelayOnGround: 0.15

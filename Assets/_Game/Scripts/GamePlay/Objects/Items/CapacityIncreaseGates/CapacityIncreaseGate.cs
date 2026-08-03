@@ -41,6 +41,8 @@ namespace GamePlay.Items
         [SerializeField] private GameObject teleEnterGate;
         [SerializeField] private GameObject teleExitGate;
         [SerializeField] private GameObject cellCanvas;
+        [SerializeField] private float teleFadeDuration = 0.65f;
+        [SerializeField] private float teleLengthFadeMax = 2f;
 
         [Header("Visual Spend Settings")]
         [Tooltip("How long the logical spend resolution is expected to take before the visual replay begins.")]
@@ -64,17 +66,34 @@ namespace GamePlay.Items
         private static bool _hasConsumedForcedExplosionGate;
 
         private EffectComponent _gateEffectComponent;
+        private MapGenerator _mapGenerator;
         private Transform _elementsContainer;
         private Transform _playerTransform;
+        private Canvas _cellCanvasComponent;
         private Coroutine _visualSpendRoutine;
+        private WaitForSecondsRealtime _spendWait;
         private IncreaseElement _activeElement;
+        private ParticleSystem[] _teleEnterParticles;
+        private Renderer[] _teleEnterRenderers;
+        private ParticleSystem[] _teleExitParticles;
+        private Renderer[] _teleExitRenderers;
+        private TeleGateRendererState[] _teleEnterRendererStates;
+        private TeleGateRendererState[] _teleExitRendererStates;
+        private TMPro.TMP_Text[] _cachedTexts;
+        private MaterialPropertyBlock _textPropertyBlock;
+        private Tween _teleEnterFadeTween;
+        private Tween _teleExitFadeTween;
+        private bool _teleEnterHasFaded;
+        private bool _teleExitHasFaded;
 
         private int _beltUnitCount;
         private int _processedVisualGold;
         private int _plannedRoadExtensionCount;
+        private int _plannedSpendGold;
         private int _visualPhaseIndex;
 
         private bool _hasCollided;
+        private bool _hasSpendFlow;
         private bool _passedEnterTrigger;
         private bool _passedExitTrigger;
         private bool _coinFlyTriggered;
@@ -82,6 +101,7 @@ namespace GamePlay.Items
         private bool _prepareExitTriggered;
         private bool _passedClearTrigger;
         private bool _hasFinishedUpgrades;
+        private bool _uiBypassCameraFlow;
 
         private float _currentRoadLengthOffset;
         private float _initialPlayerElementOffsetZ;
@@ -112,6 +132,18 @@ namespace GamePlay.Items
             public int ResultLevel;
         }
 
+        private struct TeleGateRendererState
+        {
+            public Renderer Renderer;
+            public Material[] Materials;
+            public int[] ColorPropertyIds;
+            public Color[] BaseColors;
+            public bool HasColorProperty;
+            public int[] LengthFadePropertyIds;
+            public float[] BaseLengthFades;
+            public bool HasLengthFadeProperty;
+        }
+
 #if UNITY_EDITOR
         protected override void OnValidate()
         {
@@ -139,18 +171,28 @@ namespace GamePlay.Items
             _passedClearTrigger = false;
             _exitCameraTriggered = false;
             _hasFinishedUpgrades = false;
+            _uiBypassCameraFlow = false;
             _currentRoadLengthOffset = 0f;
             _processedVisualGold = 0;
             _plannedRoadExtensionCount = 0;
             _visualPhaseIndex = 0;
             _spendStartZ = 0f;
             _accumulatedGoldToSpend = 0f;
+            _plannedSpendGold = 0;
+            _hasSpendFlow = false;
             _visualSpendPlan.Clear();
             _visualSpendRoutine = null;
             _activeElement = null;
+            _spendWait = new WaitForSecondsRealtime(spendUpdateInterval);
+            _teleEnterHasFaded = false;
+            _teleExitHasFaded = false;
+            KillTeleFadeTweens();
+            CacheReferences();
+            RestoreTeleGateVisuals();
             if (cellCanvas != null)
             {
-                cellCanvas.SetActive(false);
+                if (!cellCanvas.activeSelf) cellCanvas.SetActive(true);
+                SetCellCanvasVisible(false);
             }
             _elementsContainer = (increaseElements != null && increaseElements.Count > 0 && increaseElements[0] != null)
                 ? increaseElements[0].transform.parent
@@ -197,7 +239,7 @@ namespace GamePlay.Items
 
             float playerZ = _playerTransform.position.z;
 
-            if (_passedEnterTrigger && !_passedExitTrigger && _elementsContainer != null)
+            if (_hasSpendFlow && _passedEnterTrigger && !_passedExitTrigger && _elementsContainer != null)
             {
                 Vector3 pos = _elementsContainer.position;
                 pos.z = playerZ - _initialPlayerElementOffsetZ;
@@ -208,12 +250,41 @@ namespace GamePlay.Items
             {
                 _coinFlyTriggered = true;
                 CameraManager.Instance.SetCameraStateByName(CameraFollow.CameraStateName.SpaceGate, CameraFollow.TransitionMode.Smooth);
-                StartCoinFlyAndFadeEnter();
+                FadeTeleGate(_teleEnterParticles, _teleEnterRenderers);
+                if (TryPrepareSpendFlow())
+                {
+                    StartCoinFlyAndFadeEnter();
+                }
+                else
+                {
+                    _uiBypassCameraFlow = true;
+                }
             }
 
             if (!_passedEnterTrigger && enterTrigger != null && playerZ >= enterTrigger.position.z)
             {
                 _passedEnterTrigger = true;
+                if (!_coinFlyTriggered)
+                {
+                    _coinFlyTriggered = true;
+                    CameraManager.Instance.SetCameraStateByName(CameraFollow.CameraStateName.SpaceGate, CameraFollow.TransitionMode.Smooth);
+                    FadeTeleGate(_teleEnterParticles, _teleEnterRenderers);
+                    if (TryPrepareSpendFlow())
+                    {
+                        StartCoinFlyAndFadeEnter();
+                    }
+                    else
+                    {
+                        _uiBypassCameraFlow = true;
+                    }
+                }
+
+                if (!_hasSpendFlow)
+                {
+                    StartUiBypassCameraFlow();
+                    return;
+                }
+
                 PlayGateSfx(sfxAmbience);
 
                 if (_gateEffectComponent != null)
@@ -230,12 +301,6 @@ namespace GamePlay.Items
                     }
                 }
 
-                if (!_coinFlyTriggered)
-                {
-                    _coinFlyTriggered = true;
-                    StartCoinFlyAndFadeEnter();
-                }
-
                 if (_elementsContainer != null)
                 {
                     _initialPlayerElementOffsetZ = playerZ - _elementsContainer.position.z;
@@ -244,10 +309,7 @@ namespace GamePlay.Items
                 GameplayManager.Instance.ActiveArmy?.SetIntroRun();
                 Time.timeScale = slowdownRatio;
                 _spendStartZ = enterTrigger != null ? enterTrigger.position.z : playerZ;
-                if (cellCanvas != null)
-                {
-                    cellCanvas.SetActive(true);
-                }
+                SetCellCanvasVisible(true);
 
                 if (_plannedRoadExtensionCount > 0)
                 {
@@ -260,19 +322,25 @@ namespace GamePlay.Items
             if (!_prepareExitTriggered && prepareExitTrigger != null && playerZ > prepareExitTrigger.position.z)
             {
                 _prepareExitTriggered = true;
-                FadeTeleGate(teleExitGate);
+                FadeTeleGate(_teleExitParticles, _teleExitRenderers);
             }
 
             if (!_passedExitTrigger && exitTrigger != null && playerZ >= exitTrigger.position.z)
             {
                 _passedExitTrigger = true;
+                if (!_prepareExitTriggered)
+                {
+                    _prepareExitTriggered = true;
+                    FadeTeleGate(_teleExitParticles, _teleExitRenderers);
+                }
                 TriggerExitRoutine();
             }
 
-            if (!_exitCameraTriggered && exitCameraTrigger != null && playerZ > exitCameraTrigger.position.z)
+            if ((_hasSpendFlow || _uiBypassCameraFlow) && !_exitCameraTriggered && exitCameraTrigger != null && playerZ > exitCameraTrigger.position.z)
             {
                 _exitCameraTriggered = true;
                 CameraManager.Instance.SetCameraStateByName(CameraFollow.CameraStateName.FollowPlayer, CameraFollow.TransitionMode.Smooth);
+                _uiBypassCameraFlow = false;
             }
 
             if (!_passedClearTrigger && clearTrigger != null && playerZ > clearTrigger.position.z)
@@ -282,45 +350,65 @@ namespace GamePlay.Items
             }
         }
 
-        private void FadeTeleGate(GameObject teleGate)
+        private void FadeTeleGate(ParticleSystem[] particleSystems, Renderer[] renderers)
         {
-            if (teleGate == null)
+            if (particleSystems == null && renderers == null)
             {
                 return;
             }
 
-            var particleSystems = teleGate.GetComponentsInChildren<ParticleSystem>(true);
-            foreach (var ps in particleSystems)
+            bool isEnterGate = ReferenceEquals(renderers, _teleEnterRenderers);
+            if (isEnterGate)
             {
-                if (ps != null)
+                if (_teleEnterHasFaded)
                 {
-                    ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+                    return;
+                }
+                _teleEnterHasFaded = true;
+            }
+            else
+            {
+                if (_teleExitHasFaded)
+                {
+                    return;
+                }
+                _teleExitHasFaded = true;
+            }
+
+            if (particleSystems != null)
+            {
+                for (int i = 0; i < particleSystems.Length; i++)
+                {
+                    var ps = particleSystems[i];
+                    if (ps != null)
+                    {
+                        ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+                    }
                 }
             }
 
-            var renderers = teleGate.GetComponentsInChildren<Renderer>();
-            foreach (var r in renderers)
+            if (renderers == null)
             {
-                if (r == null || r is ParticleSystemRenderer || r.material == null)
-                {
-                    continue;
-                }
-
-                if (r.material.HasProperty("_Color"))
-                {
-                    r.material.DOFade(0f, 0.5f);
-                }
-                else if (r.material.HasProperty("_TintColor"))
-                {
-                    Color c = r.material.GetColor("_TintColor");
-                    r.material.DOColor(new Color(c.r, c.g, c.b, 0f), "_TintColor", 0.5f);
-                }
-                else if (r.material.HasProperty("_BaseColor"))
-                {
-                    Color c = r.material.GetColor("_BaseColor");
-                    r.material.DOColor(new Color(c.r, c.g, c.b, 0f), "_BaseColor", 0.5f);
-                }
+                return;
             }
+
+            var states = ResolveTeleGateRendererStates(renderers);
+            if (states == null || states.Length == 0)
+            {
+                return;
+            }
+
+            ref Tween fadeTween = ref ResolveTeleGateFadeTween(renderers);
+            if (fadeTween != null && fadeTween.IsActive())
+            {
+                fadeTween.Kill();
+            }
+
+            ApplyTeleGateFade(states, 1f);
+            fadeTween = DOVirtual.Float(1f, 0f, teleFadeDuration, alpha =>
+            {
+                ApplyTeleGateFade(states, alpha);
+            }).SetEase(Ease.InOutSine).SetUpdate(false);
         }
 
         private void TriggerExitRoutine()
@@ -329,6 +417,17 @@ namespace GamePlay.Items
             Time.timeScale = 1f;
             CompleteVisualSpendPlan();
             FinishUpgrades();
+        }
+
+        private void StartUiBypassCameraFlow()
+        {
+            if (_uiBypassCameraFlow)
+            {
+                return;
+            }
+
+            _uiBypassCameraFlow = true;
+            CameraManager.Instance.SetCameraStateByName(CameraFollow.CameraStateName.SpaceGate, CameraFollow.TransitionMode.Smooth);
         }
 
         private void DestroySelfAndPreviousSegment()
@@ -354,7 +453,7 @@ namespace GamePlay.Items
                 seq.Join(exitTrigger.DOLocalMoveZ(exitTrigger.localPosition.z + totalLength, duration).SetEase(Ease.OutQuad));
             }
 
-            var mapGen = FindObjectOfType<MapGenerator>();
+            var mapGen = _mapGenerator;
             if (mapGen != null)
             {
                 var segments = mapGen.GetActiveSegments();
@@ -373,7 +472,7 @@ namespace GamePlay.Items
                     float pullbackOffset = 0f;
                     if (increaseElements != null && increaseElements.Count >= 3)
                     {
-                        pullbackOffset += 4.5f;
+                        pullbackOffset += 5f;
                     }
                     // else if (stepCount >= 5)
                     // {
@@ -419,15 +518,15 @@ namespace GamePlay.Items
 
         private void ApplyDepthToTexts()
         {
-            var texts = GetComponentsInChildren<TMPro.TMP_Text>(true);
+            var texts = _cachedTexts = GetComponentsInChildren<TMPro.TMP_Text>(true);
             if (texts == null || texts.Length == 0)
             {
                 return;
             }
 
-            MaterialPropertyBlock mbp = new MaterialPropertyBlock();
-            foreach (var t in texts)
+            for (int i = 0; i < texts.Length; i++)
             {
+                var t = texts[i];
                 if (t == null)
                 {
                     continue;
@@ -442,9 +541,14 @@ namespace GamePlay.Items
                     continue;
                 }
 
-                renderer.GetPropertyBlock(mbp);
-                mbp.SetInt("_ZTest", (int)UnityEngine.Rendering.CompareFunction.LessEqual);
-                renderer.SetPropertyBlock(mbp);
+                if (_textPropertyBlock == null)
+                {
+                    _textPropertyBlock = new MaterialPropertyBlock();
+                }
+
+                renderer.GetPropertyBlock(_textPropertyBlock);
+                _textPropertyBlock.SetInt("_ZTest", (int)UnityEngine.Rendering.CompareFunction.LessEqual);
+                renderer.SetPropertyBlock(_textPropertyBlock);
                 renderer.sortingOrder = 0;
 
                 var shared = renderer.sharedMaterial;
@@ -489,10 +593,7 @@ namespace GamePlay.Items
 
         private void StartCoinFlyAndFadeEnter()
         {
-            FadeTeleGate(teleEnterGate);
-
-            int gold = GameplayManager.Instance.GetCurrency(CurrencyType.Gold);
-            if (gold <= 0)
+            if (!_hasSpendFlow || _plannedSpendGold <= 0)
             {
                 return;
             }
@@ -503,7 +604,7 @@ namespace GamePlay.Items
                 Vector3 armyPos = GameplayManager.Instance?.ActiveArmy != null
                     ? GameplayManager.Instance.ActiveArmy.transform.position
                     : transform.position - Vector3.forward * 5f;
-                CurrencyAmountText.Instance.PlaySpendCoinsAnimation(target.position, armyPos, 10, 0.25f);
+                CurrencyAmountText.Instance.PlaySpendCoinsAnimation(target.position, armyPos, 15, 0.7f);
             }
 
             if (_gateEffectComponent != null)
@@ -525,37 +626,6 @@ namespace GamePlay.Items
                     }
                 }
             }
-
-            bool shouldForceExplosionShot = forceFirstGateExplosionShot && !_hasConsumedForcedExplosionGate;
-            if (shouldForceExplosionShot)
-            {
-                _hasConsumedForcedExplosionGate = true;
-            }
-
-            _activeElement = shouldForceExplosionShot ? GetEligibleExplosionShotElement(gold) : null;
-            if (_activeElement == null)
-            {
-                _activeElement = GetRandomEligibleElement(gold);
-            }
-
-            _upgradeByElementBuffer.Clear();
-            _startLevelByElementBuffer.Clear();
-            _exhaustedElementsBuffer.Clear();
-            _upgradeResolutionBuffer.Clear();
-            _visualSpendPlan.Clear();
-            _processedVisualGold = 0;
-            _visualPhaseIndex = 0;
-            _plannedRoadExtensionCount = 0;
-            _accumulatedGoldToSpend = 0f;
-            _hasFinishedUpgrades = false;
-
-            if (_activeElement == null)
-            {
-                return;
-            }
-
-            GameplayManager.Instance.TrySpendCurrency(CurrencyType.Gold, gold);
-            BuildSpendPlan(gold, _activeElement);
         }
 
         private void BuildSpendPlan(int totalGold, IncreaseElement startingElement)
@@ -649,6 +719,7 @@ namespace GamePlay.Items
             }
 
             _accumulatedGoldToSpend = cumulativeSpent;
+            _plannedSpendGold = cumulativeSpent;
             _activeElement = _visualSpendPlan.Count > 0 ? _visualSpendPlan[0].Element : null;
         }
 
@@ -693,7 +764,7 @@ namespace GamePlay.Items
             _visualPhaseIndex = 0;
             _activeElement = null;
 
-            if (increaseElements == null)
+            if (increaseElements == null || !_hasSpendFlow)
             {
                 return;
             }
@@ -720,7 +791,7 @@ namespace GamePlay.Items
             {
                 int targetSpent = GetTargetSpendByPlayerProgress(totalGold);
                 ApplyVisualPlanTo(targetSpent);
-                yield return new WaitForSecondsRealtime(spendUpdateInterval);
+                yield return _spendWait ??= new WaitForSecondsRealtime(spendUpdateInterval);
             }
 
             ApplyVisualPlanTo(totalGold);
@@ -865,10 +936,7 @@ namespace GamePlay.Items
                     bool isLast = (i == lastIndex);
                     Action onCardArrived = isLast ? (Action)(() =>
                     {
-                        if (cellCanvas != null)
-                        {
-                            cellCanvas.SetActive(false);
-                        }
+                        SetCellCanvasVisible(false);
                         StopGateLandEffect();
                     }) : null;
 
@@ -899,23 +967,82 @@ namespace GamePlay.Items
 
                 if (upgradedCount == 0 || BuffCardSystem.Instance == null)
                 {
-                    if (cellCanvas != null)
-                    {
-                        cellCanvas.SetActive(false);
-                    }
+                    SetCellCanvasVisible(false);
                     StopGateLandEffect();
                 }
             }
             else
             {
-                if (cellCanvas != null)
-                {
-                    cellCanvas.SetActive(false);
-                }
+                SetCellCanvasVisible(false);
                 StopGateLandEffect();
             }
 
             ClearBelts();
+        }
+
+        private bool TryPrepareSpendFlow()
+        {
+            if (_hasSpendFlow)
+            {
+                return true;
+            }
+
+            var gameplayManager = GameplayManager.Instance;
+            if (gameplayManager == null)
+            {
+                return false;
+            }
+
+            int gold = gameplayManager.GetCurrency(CurrencyType.Gold);
+            _upgradeByElementBuffer.Clear();
+            _startLevelByElementBuffer.Clear();
+            _exhaustedElementsBuffer.Clear();
+            _upgradeResolutionBuffer.Clear();
+            _visualSpendPlan.Clear();
+            _processedVisualGold = 0;
+            _visualPhaseIndex = 0;
+            _plannedRoadExtensionCount = 0;
+            _accumulatedGoldToSpend = 0f;
+            _plannedSpendGold = 0;
+            _hasFinishedUpgrades = false;
+            _activeElement = null;
+
+            if (gold <= 0)
+            {
+                return false;
+            }
+
+            bool shouldForceExplosionShot = forceFirstGateExplosionShot && !_hasConsumedForcedExplosionGate;
+            if (shouldForceExplosionShot)
+            {
+                _activeElement = GetEligibleExplosionShotElement(gold);
+            }
+
+            if (_activeElement == null)
+            {
+                _activeElement = GetRandomEligibleElement(gold);
+            }
+
+            if (_activeElement == null)
+            {
+                return false;
+            }
+
+            BuildSpendPlan(gold, _activeElement);
+            if (_plannedSpendGold <= 0 || _visualSpendPlan.Count == 0)
+            {
+                _activeElement = null;
+                return false;
+            }
+
+            if (shouldForceExplosionShot && IsExplosionShotElement(_activeElement))
+            {
+                _hasConsumedForcedExplosionGate = true;
+            }
+
+            gameplayManager.TrySpendCurrency(CurrencyType.Gold, _plannedSpendGold);
+            _hasSpendFlow = true;
+            return true;
         }
 
         private void StopGateLandEffect()
@@ -1072,10 +1199,38 @@ namespace GamePlay.Items
 
         private void OnDestroy()
         {
+            KillTeleFadeTweens();
             if (_visualSpendRoutine != null)
             {
                 StopCoroutine(_visualSpendRoutine);
                 _visualSpendRoutine = null;
+            }
+        }
+
+        private void CacheReferences()
+        {
+            if (_mapGenerator == null)
+            {
+                _mapGenerator = FindObjectOfType<MapGenerator>();
+            }
+
+            if (cellCanvas != null && _cellCanvasComponent == null)
+            {
+                _cellCanvasComponent = cellCanvas.GetComponent<Canvas>();
+            }
+
+            if (teleEnterGate != null && (_teleEnterParticles == null || _teleEnterRenderers == null))
+            {
+                _teleEnterParticles = teleEnterGate.GetComponentsInChildren<ParticleSystem>(true);
+                _teleEnterRenderers = teleEnterGate.GetComponentsInChildren<Renderer>(true);
+                _teleEnterRendererStates = BuildTeleGateRendererStates(_teleEnterRenderers);
+            }
+
+            if (teleExitGate != null && (_teleExitParticles == null || _teleExitRenderers == null))
+            {
+                _teleExitParticles = teleExitGate.GetComponentsInChildren<ParticleSystem>(true);
+                _teleExitRenderers = teleExitGate.GetComponentsInChildren<Renderer>(true);
+                _teleExitRendererStates = BuildTeleGateRendererStates(_teleExitRenderers);
             }
         }
 
@@ -1107,6 +1262,206 @@ namespace GamePlay.Items
             list.Add(belt);
             _beltUnitCount++;
             return slots[_beltUnitCount - 1];
+        }
+
+        private void SetCellCanvasVisible(bool visible)
+        {
+            if (cellCanvas == null) return;
+            var canvas = _cellCanvasComponent;
+            if (canvas != null)
+            {
+                if (!cellCanvas.activeSelf) cellCanvas.SetActive(true);
+                canvas.enabled = visible;
+            }
+            else
+            {
+                cellCanvas.SetActive(visible);
+            }
+        }
+
+        private void RestoreTeleGateVisuals()
+        {
+            if (_teleEnterRendererStates != null && _teleEnterRendererStates.Length > 0)
+            {
+                ApplyTeleGateFade(_teleEnterRendererStates, 1f);
+            }
+
+            if (_teleExitRendererStates != null && _teleExitRendererStates.Length > 0)
+            {
+                ApplyTeleGateFade(_teleExitRendererStates, 1f);
+            }
+        }
+
+        private TeleGateRendererState[] ResolveTeleGateRendererStates(Renderer[] renderers)
+        {
+            if (ReferenceEquals(renderers, _teleEnterRenderers))
+            {
+                if (_teleEnterRendererStates == null || _teleEnterRendererStates.Length == 0)
+                {
+                    _teleEnterRendererStates = BuildTeleGateRendererStates(_teleEnterRenderers);
+                }
+
+                return _teleEnterRendererStates;
+            }
+
+            if (ReferenceEquals(renderers, _teleExitRenderers))
+            {
+                if (_teleExitRendererStates == null || _teleExitRendererStates.Length == 0)
+                {
+                    _teleExitRendererStates = BuildTeleGateRendererStates(_teleExitRenderers);
+                }
+
+                return _teleExitRendererStates;
+            }
+
+            return BuildTeleGateRendererStates(renderers);
+        }
+
+        private ref Tween ResolveTeleGateFadeTween(Renderer[] renderers)
+        {
+            if (ReferenceEquals(renderers, _teleEnterRenderers))
+            {
+                return ref _teleEnterFadeTween;
+            }
+
+            return ref _teleExitFadeTween;
+        }
+
+        private TeleGateRendererState[] BuildTeleGateRendererStates(Renderer[] renderers)
+        {
+            if (renderers == null || renderers.Length == 0)
+            {
+                return new TeleGateRendererState[0];
+            }
+
+            var states = new TeleGateRendererState[renderers.Length];
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                var renderer = renderers[i];
+                var state = new TeleGateRendererState
+                {
+                    Renderer = renderer
+                };
+
+                if (renderer != null)
+                {
+                    Material[] materials = renderer.materials;
+                    if (materials != null && materials.Length > 0)
+                    {
+                        state.Materials = materials;
+                        state.ColorPropertyIds = new int[materials.Length];
+                        state.BaseColors = new Color[materials.Length];
+                        state.LengthFadePropertyIds = new int[materials.Length];
+                        state.BaseLengthFades = new float[materials.Length];
+
+                        for (int materialIndex = 0; materialIndex < materials.Length; materialIndex++)
+                        {
+                            Material material = materials[materialIndex];
+                            if (material == null)
+                            {
+                                continue;
+                            }
+
+                            int colorPropertyId = 0;
+                            if (material.HasProperty("_Color"))
+                            {
+                                colorPropertyId = Shader.PropertyToID("_Color");
+                            }
+                            else if (material.HasProperty("_TintColor"))
+                            {
+                                colorPropertyId = Shader.PropertyToID("_TintColor");
+                            }
+                            else if (material.HasProperty("_BaseColor"))
+                            {
+                                colorPropertyId = Shader.PropertyToID("_BaseColor");
+                            }
+
+                            if (colorPropertyId != 0)
+                            {
+                                state.ColorPropertyIds[materialIndex] = colorPropertyId;
+                                state.BaseColors[materialIndex] = material.GetColor(colorPropertyId);
+                                state.HasColorProperty = true;
+                            }
+
+                            if (material.HasProperty("_LengthFade"))
+                            {
+                                int lengthFadePropertyId = Shader.PropertyToID("_LengthFade");
+                                state.LengthFadePropertyIds[materialIndex] = lengthFadePropertyId;
+                                state.BaseLengthFades[materialIndex] = material.GetFloat(lengthFadePropertyId);
+                                state.HasLengthFadeProperty = true;
+                            }
+                        }
+                    }
+                }
+
+                states[i] = state;
+            }
+
+            return states;
+        }
+
+        private void ApplyTeleGateFade(TeleGateRendererState[] states, float alpha)
+        {
+            if (states == null || states.Length == 0)
+            {
+                return;
+            }
+
+            float clampedAlpha = Mathf.Clamp01(alpha);
+            for (int i = 0; i < states.Length; i++)
+            {
+                var state = states[i];
+                if (state.Materials == null || state.Materials.Length == 0)
+                {
+                    continue;
+                }
+
+                for (int materialIndex = 0; materialIndex < state.Materials.Length; materialIndex++)
+                {
+                    Material material = state.Materials[materialIndex];
+                    if (material == null)
+                    {
+                        continue;
+                    }
+
+                    if (state.HasColorProperty && state.ColorPropertyIds != null && materialIndex < state.ColorPropertyIds.Length)
+                    {
+                        int colorPropertyId = state.ColorPropertyIds[materialIndex];
+                        if (colorPropertyId != 0)
+                        {
+                            Color color = state.BaseColors[materialIndex];
+                            color.a *= clampedAlpha;
+                            material.SetColor(colorPropertyId, color);
+                        }
+                    }
+
+                    if (state.HasLengthFadeProperty && state.LengthFadePropertyIds != null && materialIndex < state.LengthFadePropertyIds.Length)
+                    {
+                        int lengthFadePropertyId = state.LengthFadePropertyIds[materialIndex];
+                        if (lengthFadePropertyId != 0)
+                        {
+                            float baseLengthFade = state.BaseLengthFades[materialIndex];
+                            float lengthFade = Mathf.Lerp(teleLengthFadeMax, baseLengthFade, clampedAlpha);
+                            material.SetFloat(lengthFadePropertyId, lengthFade);
+                        }
+                    }
+                }
+            }
+        }
+
+        private void KillTeleFadeTweens()
+        {
+            if (_teleEnterFadeTween != null && _teleEnterFadeTween.IsActive())
+            {
+                _teleEnterFadeTween.Kill();
+            }
+            _teleEnterFadeTween = null;
+
+            if (_teleExitFadeTween != null && _teleExitFadeTween.IsActive())
+            {
+                _teleExitFadeTween.Kill();
+            }
+            _teleExitFadeTween = null;
         }
     }
 }

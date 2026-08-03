@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c41ba36745491cd42ad4c4ad47beb1cb, type: 3}
+  m_Name: EraConfig_T1A4
+  m_EditorClassIdentifier: 
+  EraIndex: 8
+  EraName: ui_mainmenu_era8
+  BackgroundSprite: {fileID: 0}
+  CashOnStartEra: 170
+  MapData: {fileID: 11400000, guid: d897b24530875e64cb380399a1ba9023, type: 2}
+  Milestone: {fileID: -5449997642435284869, guid: 97c3b4b5644eb034da2747a11d57758e, type: 3}
+  Contents:
+  - {fileID: 11400000, guid: db19ff43515dee345988ab832babe539, type: 2}
+  - {fileID: 11400000, guid: e9104ead0f7d1614a997f47642575998, type: 2}
+  CharacterList: {fileID: 11400000, guid: e6a3d6e96d0ec8e41b257681bd5bf0a8, type: 2}
+  Turntable: {fileID: 0}
+  EvolutionConfig: {fileID: 11400000, guid: f25c59be482787249a7977240290f300, type: 2}
+  CharacterFactoryUpgradeConfig: {fileID: 0}
+  ItemConfig: {fileID: 0}
+  WeaponCraftConfig: {fileID: 11400000, guid: 409c72d43b3993546a0f85567e2a6bbc, type: 2}

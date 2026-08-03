@@ -16,6 +16,8 @@ namespace GamePlay.CardSystem
         [SerializeField] private Image iconImage;
 
         private RectTransform _rectTransform;
+        private Coroutine _playRoutine;
+        public RectTransform RectTransform => _rectTransform;
 
         private void Awake()
         {
@@ -46,7 +48,13 @@ namespace GamePlay.CardSystem
             float scaleAtCenter = 1f,
             Action onComplete = null)
         {
-            StartCoroutine(PlayAnimation(
+            if (_playRoutine != null)
+            {
+                StopCoroutine(_playRoutine);
+                _playRoutine = null;
+            }
+
+            _playRoutine = StartCoroutine(PlayAnimation(
                 data,
                 startScreenPos,
                 centerScreenPos,
@@ -112,6 +120,7 @@ namespace GamePlay.CardSystem
                 _rectTransform.localScale = Vector3.one * targetScale;
             }
 
+            _playRoutine = null;
             onComplete?.Invoke();
         }
 
@@ -172,6 +181,15 @@ namespace GamePlay.CardSystem
                     iconImage.sprite = icon;
                     iconImage.enabled = true;
                 }
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (_playRoutine != null)
+            {
+                StopCoroutine(_playRoutine);
+                _playRoutine = null;
             }
         }
 

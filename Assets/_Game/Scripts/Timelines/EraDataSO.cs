@@ -52,6 +52,10 @@ public class EraDataSO : ScriptableObject
     [Tooltip("Cấu hình dữ liệu của item theo Era")]
     public ItemDataSO ItemConfig;
 
+    [Header("Weapon Craft Configuration")]
+    [Tooltip("Cấu hình prefab/icon card weapon theo era.")]
+    public WeaponCraftConfigSO WeaponCraftConfig;
+
     private Dictionary<int, ContentDataSO> _contentCache;
 
     private void OnEnable()

@@ -24,6 +24,9 @@ namespace GamePlay.Items
 
         private StatModifierData _statData;
         private IncreaseElementData elementData;
+        private readonly CapacityIncreaseGateData _cachedGateStatData = new CapacityIncreaseGateData();
+        private readonly List<IncreaseElementData> _cachedElementDataList = new List<IncreaseElementData>(1);
+        private Coroutine _revealRoutine;
 
         public int GoldCost => elementData != null ? elementData.Cost : 0;
 
@@ -41,7 +44,7 @@ namespace GamePlay.Items
             }
 
             int nextCost = GetNextUpgradeCost();
-            return nextCost != int.MaxValue && gold > 0;
+            return nextCost != int.MaxValue && gold >= nextCost;
         }
 
         public int GetNextUpgradeCost()
@@ -154,13 +157,13 @@ namespace GamePlay.Items
             elementData = data;
             if (elementData == null) return;
 
-            _statData = new CapacityIncreaseGateData()
-            {
-                Type = elementData.Type,
-                Value = elementData.Value,
-
-                ElementDataList = new List<IncreaseElementData>() { elementData },
-            };
+            _cachedElementDataList.Clear();
+            _cachedElementDataList.Add(elementData);
+            _cachedGateStatData.Type = elementData.Type;
+            _cachedGateStatData.Value = elementData.Value;
+            _cachedGateStatData.UpgradeSteps = 0;
+            _cachedGateStatData.ElementDataList = _cachedElementDataList;
+            _statData = _cachedGateStatData;
 
             m_levelCard = data.StartLevel;
             RefreshCostLabel();
@@ -287,10 +290,16 @@ namespace GamePlay.Items
 
         public void PlayRevealAnimation(float duration, Action onComplete = null)
         {
+            if (_revealRoutine != null)
+            {
+                StopCoroutine(_revealRoutine);
+                _revealRoutine = null;
+            }
+
             _onRevealComplete = onComplete;
             _isRevealing = true;
             ApplyVisualState();
-            StartCoroutine(CoPlayRevealAnimation(duration));
+            _revealRoutine = StartCoroutine(CoPlayRevealAnimation(duration));
         }
 
         private System.Collections.IEnumerator CoPlayRevealAnimation(float duration)
@@ -342,6 +351,7 @@ namespace GamePlay.Items
 
             transform.localRotation = Quaternion.identity;
             _isRevealing = false;
+            _revealRoutine = null;
             ApplyVisualState();
             var callback = _onRevealComplete;
             _onRevealComplete = null;
@@ -350,7 +360,14 @@ namespace GamePlay.Items
 
         private void OnDisable()
         {
+            if (_revealRoutine != null)
+            {
+                StopCoroutine(_revealRoutine);
+                _revealRoutine = null;
+            }
+
             _isRevealing = false;
+            transform.localRotation = Quaternion.identity;
             var callback = _onRevealComplete;
             _onRevealComplete = null;
             callback?.Invoke();

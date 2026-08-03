@@ -130,6 +130,23 @@ namespace WeaponCraft
 
         public void Prewarm() => visualSystem?.PrewarmWeapons();
 
+        public void SetConfig(WeaponCraftConfigSO newConfig, bool refreshVisuals = true)
+        {
+            if (newConfig == null)
+            {
+                return;
+            }
+
+            config = newConfig;
+            EnsureVisualSystem();
+
+            if (refreshVisuals)
+            {
+                visualSystem?.PrewarmWeapons();
+                visualSystem?.SyncVisuals(_items);
+            }
+        }
+
         // ── Internal ──────────────────────────────────────────────────────────────
 
         private void Enqueue(WeaponItem item, Vector3 flyFrom)

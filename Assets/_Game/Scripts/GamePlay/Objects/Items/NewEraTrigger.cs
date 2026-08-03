@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GamePlay.Entities;
 using GamePlay.Items;
 using UnityEngine;
@@ -33,6 +33,7 @@ public class NewEraTrigger : ItemUnit
     [Header("End Game Settings")]
     [SerializeField] private AudioClipName hitByWheelSfx = AudioClipName.None;
     [SerializeField] private float endGameFallbackDelay = 0.6f;
+    [SerializeField] private float milestoneBeforeGateDistance = 11f;
 
     private bool _endGameTriggered;
     private Coroutine _fallbackRoutine;
@@ -49,6 +50,7 @@ public class NewEraTrigger : ItemUnit
             SoundManager.Instance.PlayOneShot(AudioClipName.SFX_Level_Complete); // Fallback default
 
         GameplayManager.Instance.PauseGame();
+        SetEndGameMilestonePosition();
 
         // Invoke event (e.g. tracking)
         // [FIX] Restore WaitForTrigger logic to avoid double EndGame calls if the event also triggers it (e.g. after Gate Open).
@@ -81,5 +83,20 @@ public class NewEraTrigger : ItemUnit
             OnEndGame();
         }
         _fallbackRoutine = null;
+    }
+
+    private void SetEndGameMilestonePosition()
+    {
+        if (GameplayManager.Instance == null)
+        {
+            return;
+        }
+
+        Vector3 gatePosition = transform.position;
+        Vector3 beforeGatePosition = gatePosition - transform.forward * Mathf.Max(0f, milestoneBeforeGateDistance);
+        beforeGatePosition.x = 0f;
+        beforeGatePosition.y = 0f;
+
+        GameplayManager.Instance.SetMilestoneOverridePosition(beforeGatePosition, followArmy: false);
     }
 }

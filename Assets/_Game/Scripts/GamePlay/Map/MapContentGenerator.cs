@@ -185,6 +185,38 @@ namespace GamePlay.Map
             trans.rotation = Quaternion.identity;
         }
 
+        public bool TryGetFarthestFinishTowerWorldPosition(out Vector3 worldPosition)
+        {
+            worldPosition = default;
+
+            if (generatedObjects == null || generatedObjects.Count == 0)
+            {
+                return false;
+            }
+
+            bool found = false;
+            float maxZ = float.MinValue;
+
+            for (int i = 0; i < generatedObjects.Count; i++)
+            {
+                var item = generatedObjects[i];
+                if (item == null || item.EntityType != EntityType.FinishTower)
+                {
+                    continue;
+                }
+
+                Vector3 candidate = item.transform.position;
+                if (!found || candidate.z > maxZ)
+                {
+                    found = true;
+                    maxZ = candidate.z;
+                    worldPosition = candidate;
+                }
+            }
+
+            return found;
+        }
+
         // [FIX] Use SafeSpawnMilestone to avoid pool registry exceptions
         public MilestoneOnMap SpawnMilestoneItem(MilestoneOnMap milestonePrefab)
         {

@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Pools;
 using DG.Tweening;
+using GamePlay.Effects;
 
 [DefaultExecutionOrder(100)]
 [DisallowMultipleComponent]
@@ -33,7 +34,10 @@ public class CurrencyAmountText : MonoBehaviour
     public static CurrencyAmountText Instance { get; private set; }
 
     private readonly List<Image> iconPool = new List<Image>(8);
+    private readonly List<Image> _iconBurstBuffer = new List<Image>(16);
     private int lastAmount = int.MinValue;
+    private Camera _cachedMainCamera;
+    private bool _coinDropPoolPrewarmed;
 
     private void Awake()
     {
@@ -59,6 +63,8 @@ public class CurrencyAmountText : MonoBehaviour
         {
             goldIcon = GetComponentInChildren<Image>(true);
         }
+
+        RegisterCoinDropPool();
     }
 
     private Tween _initializeTween;
@@ -69,10 +75,6 @@ public class CurrencyAmountText : MonoBehaviour
         _initializeTween = DOVirtual.DelayedCall(0.05f, () =>
         {
             if (this == null) return;
-            if (coinDropItemPrefab != null)
-            {
-                PoolSystem.Prewarm(coinDropItemPrefab, prewarmCount);
-            }
             Subscribe();
             RefreshFromManager();
             _initializeTween = null;
@@ -174,7 +176,7 @@ public class CurrencyAmountText : MonoBehaviour
         });
     }
 
-    public void PlaySpendCoinsAnimation(Vector3 targetWorldPosition, int count = 6, float duration = 0.45f, Action onComplete = null)
+    public void PlaySpendCoinsAnimation(Vector3 targetWorldPosition, int count = 10, float duration = 0.75f, Action onComplete = null)
     {
         Vector3 defaultStart = GameplayManager.Instance?.ActiveArmy != null
             ? GameplayManager.Instance.ActiveArmy.transform.position
@@ -182,7 +184,7 @@ public class CurrencyAmountText : MonoBehaviour
         PlaySpendCoinsAnimation(targetWorldPosition, defaultStart, count, duration, onComplete);
     }
 
-    public void PlaySpendCoinsAnimation(Vector3 targetWorldPosition, Vector3 startWorldPosition, int count = 10, float duration = 0.45f, Action onComplete = null)
+    public void PlaySpendCoinsAnimation(Vector3 targetWorldPosition, Vector3 startWorldPosition, int count = 15, float duration = 0.75f, Action onComplete = null)
     {
         AnimateSpend3DOrUI(targetWorldPosition, startWorldPosition, count, duration, onComplete);
     }
@@ -191,6 +193,7 @@ public class CurrencyAmountText : MonoBehaviour
     {
         if (coinDropItemPrefab != null && startWorldPosition != Vector3.zero)
         {
+            RegisterCoinDropPool();
             int burstCount = Mathf.Max(1, count);
             SoundManager.Instance?.PlayOneShot(AudioClipName.SFX_FlyCoin);
             GamePlay.Effects.CoinDropItemFlyEffect.SpawnAndFly(coinDropItemPrefab, startWorldPosition, () => targetWorldPosition, burstCount, duration, 2.0f, onComplete);
@@ -238,20 +241,20 @@ public class CurrencyAmountText : MonoBehaviour
 
         Vector2 startLocal = root.InverseTransformPoint(goldIcon.rectTransform.position);
         int burstCount = Mathf.Max(1, count);
-        var icons = new List<Image>(burstCount);
+        _iconBurstBuffer.Clear();
         for (int i = 0; i < burstCount; i++)
         {
             Image icon = GetOrCreateIcon(root);
             if (icon != null)
             {
-                icons.Add(icon);
+                _iconBurstBuffer.Add(icon);
             }
         }
 
-        if (icons.Count > 0)
+        if (_iconBurstBuffer.Count > 0)
         {
             SoundManager.Instance?.PlayOneShot(AudioClipName.SFX_FlyCoin);
-            AnimateIconsBurst(icons, startLocal, endLocal, duration, onComplete);
+            AnimateIconsBurst(_iconBurstBuffer, startLocal, endLocal, duration, onComplete);
         }
         else
         {
@@ -309,20 +312,20 @@ public class CurrencyAmountText : MonoBehaviour
 
         Vector2 endLocal = root.InverseTransformPoint(goldIcon.rectTransform.position);
         int burstCountUI = Mathf.Max(1, gainBurstCount);
-        var icons = new List<Image>(burstCountUI);
+        _iconBurstBuffer.Clear();
         for (int i = 0; i < burstCountUI; i++)
         {
             Image icon = GetOrCreateIcon(root);
             if (icon != null)
             {
-                icons.Add(icon);
+                _iconBurstBuffer.Add(icon);
             }
         }
 
-        if (icons.Count > 0)
+        if (_iconBurstBuffer.Count > 0)
         {
             SoundManager.Instance?.PlayOneShot(AudioClipName.SFX_FlyCoin);
-            AnimateIconsBurst(icons, startLocal, endLocal, gainBurstDuration, () => onComplete?.Invoke(newAmount));
+            AnimateIconsBurst(_iconBurstBuffer, startLocal, endLocal, gainBurstDuration, () => onComplete?.Invoke(newAmount));
         }
         else
         {
@@ -418,7 +421,17 @@ public class CurrencyAmountText : MonoBehaviour
 
     private Camera GetMainCamera()
     {
-        return Camera.main;
+        if (!IsCameraUsable(_cachedMainCamera))
+        {
+            _cachedMainCamera = Camera.main;
+        }
+
+        return _cachedMainCamera;
+    }
+
+    private static bool IsCameraUsable(Camera camera)
+    {
+        return camera != null && camera.enabled && camera.gameObject.activeInHierarchy;
     }
 
     private Image GetOrCreateIcon(RectTransform parent)
@@ -460,5 +473,16 @@ public class CurrencyAmountText : MonoBehaviour
         icon.gameObject.SetActive(false);
         iconPool.Add(icon);
         return icon;
+    }
+
+    public void RegisterCoinDropPool()
+    {
+        if (coinDropItemPrefab == null || _coinDropPoolPrewarmed || !Application.isPlaying)
+        {
+            return;
+        }
+
+        PoolSystem.Prewarm(coinDropItemPrefab, Mathf.Max(1, prewarmCount));
+        _coinDropPoolPrewarmed = true;
     }
 }

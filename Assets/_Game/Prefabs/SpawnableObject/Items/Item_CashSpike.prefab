@@ -528,7 +528,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2b6998e509a4b343817b7523df78995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currencyDropItemPrefab: {fileID: 5291765111413347149, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
+  currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   minCurrencyItems: 1
   maxCurrencyItems: 2
   CurrencyValue: {x: 10, y: 10}

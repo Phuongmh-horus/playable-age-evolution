@@ -66,10 +66,10 @@ namespace PlayerArmy
         private float _currentForwardSpeed;
         private float _targetX;
 
-        private readonly HashSet<int> _currentEnemyContactIds = new HashSet<int>();
-        private readonly HashSet<int> _previousEnemyContactIds = new HashSet<int>();
-        private readonly HashSet<int> _currentEnvironmentContactIds = new HashSet<int>();
-        private readonly HashSet<int> _previousEnvironmentContactIds = new HashSet<int>();
+        private HashSet<int> _currentEnemyContactIds = new HashSet<int>();
+        private HashSet<int> _previousEnemyContactIds = new HashSet<int>();
+        private HashSet<int> _currentEnvironmentContactIds = new HashSet<int>();
+        private HashSet<int> _previousEnvironmentContactIds = new HashSet<int>();
         private readonly Queue<CharacterUnit> _activeSpawnedUnits = new Queue<CharacterUnit>();
         private readonly Dictionary<int, float> _nextAttackTimes = new Dictionary<int, float>();
 
@@ -183,7 +183,7 @@ namespace PlayerArmy
                 int count = 10; // default to 10 for weapons/projectiles
                 if (prefab.GetComponent<CharacterUnit>() != null)
                 {
-                    count = 7; // prewarm 7 for character units
+                    count = 3; // prewarm 3 for character units
                 }
 
                 var poolable = prefab.GetComponent<IPoolable>();
@@ -1299,10 +1299,13 @@ namespace PlayerArmy
                 }
             }
 
-            _previousEnemyContactIds.Clear();
-            _previousEnemyContactIds.UnionWith(_currentEnemyContactIds);
-            _previousEnvironmentContactIds.Clear();
-            _previousEnvironmentContactIds.UnionWith(_currentEnvironmentContactIds);
+            var tmpEnemy = _previousEnemyContactIds;
+            _previousEnemyContactIds = _currentEnemyContactIds;
+            _currentEnemyContactIds = tmpEnemy;
+
+            var tmpEnv = _previousEnvironmentContactIds;
+            _previousEnvironmentContactIds = _currentEnvironmentContactIds;
+            _currentEnvironmentContactIds = tmpEnv;
         }
 
         private void UpdateCharacterAttacks()
@@ -1321,14 +1324,13 @@ namespace PlayerArmy
                     continue;
                 }
 
-                int id = unit.GetInstanceID();
-                if (!_nextAttackTimes.TryGetValue(id, out float nextAttackTime) || now < nextAttackTime)
+                if (now < unit.NextAttackTime)
                 {
                     continue;
                 }
 
                 TryPerformAttack(unit);
-                _nextAttackTimes[id] = now + Mathf.Max(0.05f, attackInterval);
+                unit.NextAttackTime = now + Mathf.Max(0.05f, attackInterval);
             }
         }
 
@@ -1678,6 +1680,7 @@ namespace PlayerArmy
 
         private void PruneInactiveSpawnedUnits()
         {
+            bool removedAny = false;
             for (int i = characterUnits.Count - 1; i >= 0; i--)
             {
                 var unit = characterUnits[i];
@@ -1688,15 +1691,19 @@ namespace PlayerArmy
 
                 UnregisterRuntimeUnit(unit, false);
                 characterUnits.RemoveAt(i);
+                removedAny = true;
             }
 
-            _activeSpawnedUnits.Clear();
-            for (int i = 0; i < characterUnits.Count; i++)
+            if (removedAny)
             {
-                var unit = characterUnits[i];
-                if (unit != null && unit.IsActive)
+                _activeSpawnedUnits.Clear();
+                for (int i = 0; i < characterUnits.Count; i++)
                 {
-                    _activeSpawnedUnits.Enqueue(unit);
+                    var unit = characterUnits[i];
+                    if (unit != null && unit.IsActive)
+                    {
+                        _activeSpawnedUnits.Enqueue(unit);
+                    }
                 }
             }
         }
@@ -1715,6 +1722,7 @@ namespace PlayerArmy
                 return;
             }
 
+            unit.NextAttackTime = nextAttackTime;
             _nextAttackTimes[unit.GetInstanceID()] = nextAttackTime;
         }
 
