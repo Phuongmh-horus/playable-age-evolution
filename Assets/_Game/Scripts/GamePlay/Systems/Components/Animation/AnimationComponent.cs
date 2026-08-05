@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using DG.Tweening;
 using System.Collections.Generic;
 using GamePlay.ComponentSystems;
@@ -165,6 +166,7 @@ namespace GamePlay.AnimationSystems
             DOVirtual.DelayedCall(waitForAction, () => { onComplete?.Invoke(); }, false).SetId(this);
         }
 
+        public void SetAnimator(Animator newAnimator) { animator = newAnimator; }
         public void UpdateMultiplierSpeed(float amount)
         {
             if (animator == null) return;
@@ -364,3 +366,4 @@ namespace GamePlay.AnimationSystems
         }
     }
 }
+

@@ -49,11 +49,26 @@ public class LunaUIManager : MonoBehaviour
     [SerializeField] private bool autoOpenStoreOnEndcard = true;
 
     private Vector2 _handBaseAnchoredPos;
+    private Coroutine _handRoutine;
+    private Coroutine _buttonPulseRoutine;
+    private Coroutine _textRoutine;
     private Vector3 _textBaseScale = Vector3.one;
     private bool _endGameSent;
     private Coroutine _endcardRoutine;
     private bool _useCtaOnlyPulse;
     private bool _tutorialPauseApplied;
+
+    private void OnEnable()
+    {
+        GameEventBus.OnGameEnd += HandleGameEnd;
+        GameEventBus.OnShowCTA += HandleShowCTA;
+    }
+
+    private void OnDisable()
+    {
+        GameEventBus.OnGameEnd -= HandleGameEnd;
+        GameEventBus.OnShowCTA -= HandleShowCTA;
+    }
 
     private void Awake()
     {
@@ -69,17 +84,10 @@ public class LunaUIManager : MonoBehaviour
             tutorialLayer.SetActive(false);
             tutorialTMPText = tutorialLayer.GetComponentInChildren<TMP_Text>(true);
         }
-
-        GameEventBus.OnGameEnd -= HandleGameEnd;
-        GameEventBus.OnGameEnd += HandleGameEnd;
-        GameEventBus.OnShowCTA -= HandleShowCTA;
-        GameEventBus.OnShowCTA += HandleShowCTA;
     }
 
     private void OnDestroy()
     {
-        GameEventBus.OnGameEnd -= HandleGameEnd;
-        GameEventBus.OnShowCTA -= HandleShowCTA;
         if (Instance == this) Instance = null;
     }
 
@@ -172,20 +180,18 @@ public class LunaUIManager : MonoBehaviour
 
     private void Update()
     {
-        if (tutorialLayer == null || !tutorialLayer.activeSelf)
+        if (tutorialLayer != null && tutorialLayer.activeSelf)
         {
-            return;
-        }
+            if (pauseOnTutorial && !_tutorialPauseApplied)
+            {
+                ForcePauseGame();
+                _tutorialPauseApplied = true;
+            }
 
-        if (pauseOnTutorial && !_tutorialPauseApplied)
-        {
-            ForcePauseGame();
-            _tutorialPauseApplied = true;
-        }
-
-        if (Input.GetMouseButtonDown(0) || Input.touchCount > 0)
-        {
-            StartGameplayFromTutorial();
+            if (Input.GetMouseButtonDown(0) || Input.touchCount > 0)
+            {
+                StartGameplayFromTutorial();
+            }
         }
     }
 

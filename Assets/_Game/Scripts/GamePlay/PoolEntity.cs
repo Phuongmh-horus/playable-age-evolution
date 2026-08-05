@@ -1,15 +1,20 @@
 using System.Collections.Generic;
 using GamePlay.AnimationSystems;
+using GamePlay.CollisionSystems;
 using GamePlay.CombatSystems;
 using GamePlay.ComponentSystems;
+using GamePlay.OscillationSystems;
 using Pools;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace GamePlay.Entities
 {
     public class PoolEntity : MonoBehaviour, IPoolable
     {
+        [FormerlySerializedAs("Transform")]
         [SerializeField] protected Transform _transform;
+        [FormerlySerializedAs("EntityType")]
         [SerializeField] protected EntityType _entityType;
         public EntityType EntityType => _entityType;
         // --------------------------------

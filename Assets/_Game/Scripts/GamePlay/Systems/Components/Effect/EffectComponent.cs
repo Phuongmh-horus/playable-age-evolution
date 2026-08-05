@@ -1,6 +1,8 @@
 using System;
+using System.Collections;
 using DG.Tweening;
 using System.Collections.Generic;
+using GamePlay.Effects;
 using UnityEngine;
 using Pools;
 
@@ -245,22 +247,13 @@ namespace GamePlay.ComponentSystems
             StopActiveLoopingSfx();
         }
 
-        public void StopAllAudio()
-        {
-            StopActiveLoopingSfx();
-            if (audioSource != null && audioSource.isPlaying)
-            {
-                audioSource.Stop();
-            }
-        }
-
         private void ExecuteEffect(EffectType effectType, EffectEntry entry, Vector3 position, Quaternion rotation, Transform parent)
         {
             PlayVfx(effectType, entry, position, rotation, parent);
 
             if (entry.SfxClip == null) return;
 
-            if (entry.LoopSfx && effectType != EffectType.Land)
+            if (entry.LoopSfx)
             {
                 var loopAudioSource = ResolveOrCreateAudioSource();
                 if (loopAudioSource == null)

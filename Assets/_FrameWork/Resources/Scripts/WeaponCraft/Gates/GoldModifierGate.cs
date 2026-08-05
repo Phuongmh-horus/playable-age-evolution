@@ -521,7 +521,7 @@ namespace WeaponCraft
 
             if (Pack.Hitable != null)
             {
-                GamePlay.CollisionSystems.CollisionSystem.Unregister(Pack.Hitable);
+                CollisionSystem.Unregister(Pack.Hitable);
             }
 
             float t = 0;
@@ -535,7 +535,6 @@ namespace WeaponCraft
             }
             transform.localScale = Vector3.zero;
 
-            //deathScaleEffect = null;
             DespawnInterval();
         }
     }

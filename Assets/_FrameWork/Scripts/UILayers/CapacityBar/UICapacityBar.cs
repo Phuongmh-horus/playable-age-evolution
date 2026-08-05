@@ -3,6 +3,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 using GamePlay.ComponentSystems;
 
 public class UICapacityBar : MonoBehaviour

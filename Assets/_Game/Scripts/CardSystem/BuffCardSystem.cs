@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using GamePlay.Data;
 using GamePlay.Items;
@@ -33,19 +32,16 @@ namespace GamePlay.CardSystem
         [SerializeField] private StatsUpgradeIcon statsUpgradeIcon;
 
         [Header("Animation Timing")]
-        [SerializeField] private float flyToCenterDuration = 0.2f;
-        [SerializeField] private float revealDuration = 0.2f;
-        [SerializeField] private float flyToDestDuration = 0.35f;
+        [SerializeField] private float flyToCenterDuration = 0.4f;
+        [SerializeField] private float revealDuration = 0.3f;
+        [SerializeField] private float flyToDestDuration = 0.5f;
 
-        private RectTransform _targetCanvasRect;
-        private RectTransform _prefabRect;
-        private Camera _cachedWorldCamera;
-        private Camera _cachedUiCamera;
-        private int _collectedCardCount;
+        /// <summary>Danh sách các card đã thu thập (chỉ lưu config để truy vấn).</summary>
+        private readonly List<CardInfoData> _collectedCards = new List<CardInfoData>();
 
         public void Clear()
         {
-            _collectedCardCount = 0;
+            _collectedCards.Clear();
             if (cardSlots != null)
             {
                 for (int s = 0; s < cardSlots.Count; s++)
@@ -69,29 +65,6 @@ namespace GamePlay.CardSystem
                 return;
             }
             Instance = this;
-            CacheReferences();
-
-            if (flyToCenterDuration > 0.18f) flyToCenterDuration = 0.15f;
-            if (revealDuration > 0.18f) revealDuration = 0.15f;
-            if (flyToDestDuration > 0.28f) flyToDestDuration = 0.25f;
-        }
-
-        private void CacheReferences()
-        {
-            if (targetCanvas != null && _targetCanvasRect == null)
-            {
-                _targetCanvasRect = targetCanvas.transform as RectTransform;
-            }
-
-            if (cardVisualPrefab != null && _prefabRect == null)
-            {
-                _prefabRect = cardVisualPrefab.transform as RectTransform;
-            }
-
-            if (targetCanvas != null && targetCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
-            {
-                _cachedUiCamera = targetCanvas.worldCamera;
-            }
         }
 
         public void PrewarmCards()
@@ -119,8 +92,7 @@ namespace GamePlay.CardSystem
             int levelCard,
             Transform sourceWorldTransform,
             int index = 0,
-            int total = 1,
-            Action onComplete = null)
+            int total = 1)
         {
             var data = new CardInfoData
             {
@@ -128,19 +100,13 @@ namespace GamePlay.CardSystem
                 LevelCard = levelCard,
                 SpriteCardTypeData = spriteCardTypeData,
                 StatsUpgradeIcon = statsUpgradeIcon,
-                CustomIcon = elementData?.BuffDef != null ? elementData.BuffDef.Icon : null,
             };
 
-            CacheReferences();
+            _collectedCards.Add(data);
 
-            if (cardVisualPrefab == null || targetCanvas == null)
-            {
-                onComplete?.Invoke();
-                return;
-            }
+            if (cardVisualPrefab == null || targetCanvas == null) return;
 
-            int slotIndex = _collectedCardCount;
-            _collectedCardCount++;
+            int slotIndex = _collectedCards.Count - 1;
             RectTransform targetSlot = (cardSlots != null && slotIndex < cardSlots.Count)
                 ? cardSlots[slotIndex]
                 : null;
@@ -161,8 +127,8 @@ namespace GamePlay.CardSystem
 
 
             float originalScale = 1f;
-            var rect = visual.RectTransform;
-            var prefabRect = _prefabRect;
+            var rect = visual.GetComponent<RectTransform>();
+            var prefabRect = cardVisualPrefab.GetComponent<RectTransform>();
             if (prefabRect != null && rect != null)
             {
                 rect.anchorMin = new Vector2(0.5f, 0.5f);
@@ -187,35 +153,135 @@ namespace GamePlay.CardSystem
                 flyToDestDuration,
                 targetSize: targetSlot != null ? targetSlot.rect.size : Vector2.zero,
                 targetSlot: targetSlot,
-                scaleAtCenter: scaleAtCenter,
-                onComplete: onComplete);
+                scaleAtCenter: scaleAtCenter);
         }
 
-        public void PlayCustomCollectAnimation(GameObject customPrefab, IncreaseElementData elementData, int levelCard, Transform sourceWorldTransform, int index = 0, int total = 1, Action onComplete = null)
+        public void PlayCustomCollectAnimation(GameObject customPrefab, IncreaseElementData elementData, int levelCard, Transform sourceWorldTransform, int index = 0, int total = 1)
         {
-            PlayCollectAnimation(elementData, levelCard, sourceWorldTransform, index, total, onComplete);
+            if (customPrefab == null || targetCanvas == null) return;
+
+            var data = new CardInfoData
+            {
+                Type = elementData.Type,
+                LevelCard = levelCard,
+                SpriteCardTypeData = spriteCardTypeData,
+                StatsUpgradeIcon = statsUpgradeIcon,
+            };
+            _collectedCards.Add(data);
+
+            int slotIndex = _collectedCards.Count - 1;
+            RectTransform targetSlot = (cardSlots != null && cardSlots.Count > 0)
+                ? cardSlots[Mathf.Min(slotIndex, cardSlots.Count - 1)]
+                : null;
+
+            float spacing = 300f;
+            float totalWidth = (total - 1) * spacing;
+            float offsetX = -totalWidth * 0.5f + index * spacing;
+            float offsetY = 220f;
+
+            Vector3 startLocalPos = GetLocalPos(sourceWorldTransform != null ? sourceWorldTransform.position : Vector3.zero);
+            Vector2 screenCenter = GetScreenCenterLocal();
+            Vector3 centerLocalPos = new Vector3(screenCenter.x + offsetX, screenCenter.y + offsetY, 0f);
+            Vector3 destLocalPos = centerLocalPos;
+
+            var visual = customPrefab.gameObject.Spawn();
+            visual.transform.SetParent(targetCanvas.transform, false);
+
+            var rect = visual.GetComponent<RectTransform>();
+            if (rect == null)
+            {
+                // BuffDef.VisualPrefab MUST have RectTransform pre-attached in Editor
+                Debug.LogWarning($"[BuffCardSystem] Custom prefab '{customPrefab.name}' missing RectTransform. Add it in Editor to avoid runtime GC.");
+                visual.SetActive(false);
+                return;
+            }
+
+            float originalScale = 1f;
+            var prefabRect = customPrefab.GetComponent<RectTransform>();
+            if (prefabRect != null && rect != null)
+            {
+                rect.anchorMin = new Vector2(0.5f, 0.5f);
+                rect.anchorMax = new Vector2(0.5f, 0.5f);
+                rect.pivot = new Vector2(0.5f, 0.5f);
+                rect.sizeDelta = prefabRect.sizeDelta;
+                rect.anchoredPosition = Vector2.zero;
+                rect.localRotation = Quaternion.identity;
+                rect.localScale = prefabRect.localScale;
+                originalScale = prefabRect.localScale.x;
+            }
+
+            Vector2 targetSize = targetSlot != null ? targetSlot.rect.size : Vector2.zero;
+            float scaleAtCenter = originalScale;
+
+            StartCoroutine(CoPlayCustomAnimation(rect, startLocalPos, centerLocalPos, destLocalPos, targetSize, targetSlot, scaleAtCenter));
         }
 
-        private Vector3 GetSlotLocalPos(RectTransform targetSlot, RectTransform parentRect)
+        private System.Collections.IEnumerator CoPlayCustomAnimation(RectTransform rect, Vector3 start, Vector3 center, Vector3 dest, Vector2 targetSize, RectTransform targetSlot, float scaleAtCenter)
         {
-            if (targetSlot == null || parentRect == null) return Vector3.zero;
-            Camera cam = null;
-            Canvas canvas = GetComponentInParent<Canvas>();
-            if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            rect.anchoredPosition = start;
+            rect.localScale = Vector3.one * scaleAtCenter;
+
+            // Phase A: Fly to center
+            yield return StartCoroutine(CoFlyTo(rect, start, center, flyToCenterDuration, scaleAtCenter, scaleAtCenter));
+
+            // Phase B: Reveal (No scaling per user request)
+            rect.localScale = Vector3.one * scaleAtCenter;
+
+            // Small delay before flying to destination
+            float elapsed = 0f;
+            while (elapsed < 0.5f)
             {
-                cam = canvas.worldCamera;
-                if (cam == null) cam = Camera.main;
+                elapsed += Time.deltaTime;
+                yield return null;
             }
-            Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(cam, targetSlot.position);
-            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                parentRect,
-                screenPoint,
-                cam,
-                out Vector2 localPoint))
+            rect.localScale = Vector3.one * scaleAtCenter;
+
+            // Phase C: Fly to dest
+            if (targetSlot != null)
             {
-                return localPoint;
+                rect.SetParent(targetSlot, true);
+                Vector3 startLocalPos = rect.localPosition;
+
+                float targetScale = 1f;
+                if (targetSize != Vector2.zero)
+                {
+                    targetScale = targetSize.x / Mathf.Max(rect.sizeDelta.x, 0.01f);
+                }
+
+                elapsed = 0f;
+                while (elapsed < flyToDestDuration)
+                {
+                    elapsed += Time.deltaTime;
+                    float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / flyToDestDuration));
+                    rect.localPosition = Vector3.Lerp(startLocalPos, Vector3.zero, t);
+                    rect.localScale = Vector3.one * Mathf.Lerp(scaleAtCenter, targetScale, t);
+                    yield return null;
+                }
+
+                rect.localPosition = Vector3.zero;
+                rect.localScale = Vector3.one * targetScale;
             }
-            return Vector3.zero;
+            else
+            {
+                float targetScale = 1f;
+                if (targetSize != Vector2.zero)
+                {
+                    targetScale = targetSize.x / Mathf.Max(rect.sizeDelta.x, 0.01f);
+                }
+
+                elapsed = 0f;
+                while (elapsed < flyToDestDuration)
+                {
+                    elapsed += Time.deltaTime;
+                    float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / flyToDestDuration));
+                    rect.anchoredPosition = Vector3.Lerp(center, dest, t);
+                    rect.localScale = Vector3.one * Mathf.Lerp(scaleAtCenter, targetScale, t);
+                    yield return null;
+                }
+
+                rect.anchoredPosition = dest;
+                rect.localScale = Vector3.one * targetScale;
+            }
         }
 
 
@@ -247,12 +313,17 @@ namespace GamePlay.CardSystem
 
         private Vector2 GetScreenCenterLocal()
         {
-            if (targetCanvas == null || _targetCanvasRect == null) return Vector2.zero;
+            if (targetCanvas == null) return Vector2.zero;
 
-            Camera uiCam = GetUICamera();
+            Camera mainCam = Camera.main;
+            Camera uiCam = targetCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : targetCanvas.worldCamera;
+            if (uiCam == null && targetCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            {
+                uiCam = mainCam;
+            }
 
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                _targetCanvasRect,
+                targetCanvas.GetComponent<RectTransform>(),
                 new Vector2(Screen.width * 0.5f, Screen.height * 0.5f),
                 uiCam,
                 out Vector2 localCenter
@@ -263,53 +334,27 @@ namespace GamePlay.CardSystem
 
         private Vector3 GetLocalPos(Vector3 worldPos)
         {
-            if (targetCanvas == null || _targetCanvasRect == null) return worldPos;
+            if (targetCanvas == null) return worldPos;
 
             // 1. Get screen point using the 3D main camera
-            Camera mainCam = GetWorldCamera();
+            Camera mainCam = Camera.main;
             Vector2 screenPoint = mainCam != null ? (Vector2)mainCam.WorldToScreenPoint(worldPos) : RectTransformUtility.WorldToScreenPoint(null, worldPos);
 
             // 2. Map screen point to UI using the UI camera
-            Camera uiCam = GetUICamera();
+            Camera uiCam = targetCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : targetCanvas.worldCamera;
+            if (uiCam == null && targetCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            {
+                uiCam = mainCam;
+            }
 
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                _targetCanvasRect,
+                targetCanvas.GetComponent<RectTransform>(),
                 screenPoint,
                 uiCam,
                 out Vector2 localPoint
             );
 
             return localPoint;
-        }
-
-        private Camera GetWorldCamera()
-        {
-            if (!IsCameraUsable(_cachedWorldCamera))
-            {
-                _cachedWorldCamera = Camera.main;
-            }
-
-            return _cachedWorldCamera;
-        }
-
-        private Camera GetUICamera()
-        {
-            if (targetCanvas == null || targetCanvas.renderMode == RenderMode.ScreenSpaceOverlay)
-            {
-                return null;
-            }
-
-            if (!IsCameraUsable(_cachedUiCamera))
-            {
-                _cachedUiCamera = targetCanvas.worldCamera != null ? targetCanvas.worldCamera : GetWorldCamera();
-            }
-
-            return _cachedUiCamera;
-        }
-
-        private static bool IsCameraUsable(Camera camera)
-        {
-            return camera != null && camera.enabled && camera.gameObject.activeInHierarchy;
         }
     }
 }

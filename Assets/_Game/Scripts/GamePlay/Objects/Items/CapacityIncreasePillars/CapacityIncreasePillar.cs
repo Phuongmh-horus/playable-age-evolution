@@ -406,7 +406,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         _scalePulseRoutine = StartCoroutine(CoScalePulse(currentScale));
     }
 
-    private System.Collections.IEnumerator CoScalePulse(Vector3 from)
+    private IEnumerator CoScalePulse(Vector3 from)
     {
         Vector3 to = _originalScale * scaleUp;
 
@@ -618,7 +618,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
 
         if (Pack.Hitable != null)
         {
-            GamePlay.CollisionSystems.CollisionSystem.Unregister(Pack.Hitable);
+            CollisionSystem.Unregister(Pack.Hitable);
         }
 
         float t = 0;
@@ -632,7 +632,6 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         }
         transform.localScale = Vector3.zero;
 
-        //deathScaleEffect = null;
         DespawnInterval();
     }
 }

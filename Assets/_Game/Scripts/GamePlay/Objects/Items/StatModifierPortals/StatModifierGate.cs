@@ -68,6 +68,7 @@ namespace GamePlay.Items
         private Coroutine _scalePulseRoutine;
         private Sequence _bendSequence;
         private TMP_Text[] _cachedTexts;
+        private bool _isCollectedByArmy;
 
         protected override void Awake()
         {
@@ -76,28 +77,12 @@ namespace GamePlay.Items
             _textDepthMpb = new MaterialPropertyBlock();
             _progressMpb = new MaterialPropertyBlock();
 
-            // Ensure EntityType is PowerGate at runtime (for collision masks)
+            // Ensure EntityType is MovingGate at runtime (for collision masks)
             if (_entityType == Entities.EntityType.None)
             {
-                _entityType = Entities.EntityType.PowerGate;
+                _entityType = Entities.EntityType.MovingGate;
             }
         }
-
-#if UNITY_EDITOR
-        protected override void OnValidate()
-        {
-            base.OnValidate();
-
-            // Auto-set EntityType for safety (FireRate/FireRange gates use PowerGate)
-            _entityType = Entities.EntityType.PowerGate;
-
-            if (gateRenderer == null)
-                Debug.LogWarning($"[StatModifierGate] Missing gateRenderer on {name}. Assign in Inspector.");
-
-            if (hpBar == null)
-                Debug.LogWarning($"[StatModifierGate] Missing hpBar on {name}. Assign in Inspector.");
-        }
-#endif
 
         private void SetupArmorParts()
         {
@@ -110,6 +95,7 @@ namespace GamePlay.Items
 
         public override void Initialize()
         {
+            _isCollectedByArmy = false;
             base.Initialize();
 
             _originalScale = transform.localScale;
@@ -174,7 +160,7 @@ namespace GamePlay.Items
         /// Must be called after every text change because TMP mesh regeneration
         /// resets material properties in Luna, causing text to sink behind the ground.
         /// </summary>
-        private void ApplyDepthToSingleText(TMPro.TMP_Text t)
+        private void ApplyDepthToSingleText(TMP_Text t)
         {
             if (t == null) return;
 
@@ -237,8 +223,55 @@ namespace GamePlay.Items
 
         protected override void HandleNonWheelCollision(IAttacker source)
         {
+            if (source != null && source.EntityType == Entities.EntityType.Character)
+            {
+                CollectByArmy();
+                return;
+            }
+
+            if (source != null && source.EntityType != Entities.EntityType.Character && source.EntityType != Entities.EntityType.Wheel)
+            {
+                if (Data.Type == StatType.Character)
+                {
+                    return; // FireSoldier ko nhan damage tu dan
+                }
+                if (Data.Armor <= 0)
+                {
+                    return; // Gate da vo giap ko nhan them damage tu dan
+                }
+            }
+
             base.HandleNonWheelCollision(source);
             PlayBend();
+        }
+
+        protected override void HandleHealthChange(int current, int max)
+        {
+            // Do not despawn when health reaches 0. Gates should only be collected by the Army.
+            // Armor damage is handled via AdjustStatModifierValue.
+        }
+
+        public void CollectByArmy()
+        {
+            if (_isCollectedByArmy)
+            {
+                return;
+            }
+
+            _isCollectedByArmy = true;
+
+            if (Data != null)
+            {
+                var copyData = new StatModifierGateData
+                {
+                    Type = Data.Type,
+                    Value = (Data.Type == StatType.FireRate || Data.Type == StatType.FireRange) ? Data.Value / 10 : Data.Value,
+                    Armor = Data.Armor
+                };
+                GameplayManager.Instance?.ChangeStatModifierData(copyData);
+            }
+
+            DespawnInterval();
         }
 
         private void PlayScalePulse()
@@ -320,6 +353,7 @@ namespace GamePlay.Items
 
         private void OnEnable()
         {
+            _isCollectedByArmy = false;
             transform.localScale = Vector3.one;
         }
 
@@ -338,16 +372,16 @@ namespace GamePlay.Items
 
             StopScalePulse();
             KillBendSequence();
-            
+
             if (Pack.Hitable != null)
             {
                 CollisionSystem.Unregister(Pack.Hitable);
             }
-            
+
             StartCoroutine(ScaleDownRoutine());
         }
 
-        private System.Collections.IEnumerator ScaleDownRoutine()
+        private IEnumerator ScaleDownRoutine()
         {
             float elapsed = 0f;
             float duration = 0.25f;

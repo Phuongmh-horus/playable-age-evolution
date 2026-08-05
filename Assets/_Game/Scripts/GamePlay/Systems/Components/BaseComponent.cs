@@ -30,9 +30,6 @@ namespace GamePlay.ComponentSystems
         {
             get
             {
-                if (this == null)
-                    return EntityType.None;
-
                 if (poolEntity == null)
                     poolEntity = GetComponentInParent<PoolEntity>();
 

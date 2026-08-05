@@ -13,6 +13,7 @@ namespace GamePlay.AnimationSystems
         None,
         Idle,
         Move,
+        Strafe,
         Rotate,
         Attack,
         Jump,

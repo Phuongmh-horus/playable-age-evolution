@@ -480,9 +480,9 @@ MonoBehaviour:
   - {fileID: 1302955942627671057}
   spriteCardTypeData: {fileID: 11400000, guid: b5b89f16d043f5e48a8e04abd868af51, type: 2}
   statsUpgradeIcon: {fileID: 11400000, guid: f71e83eb651079b4da9e0339907070f8, type: 2}
-  flyToCenterDuration: 0.2
-  revealDuration: 0.2
-  flyToDestDuration: 0.35
+  flyToCenterDuration: 0.4
+  revealDuration: 0.3
+  flyToDestDuration: 0.5
 --- !u!1 &7141563005917764352
 GameObject:
   m_ObjectHideFlags: 0

@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: body_MAT
-    second: {fileID: 2100000, guid: 0ad701f1c5090d24c890220b9d8353e2, type: 2}
+    second: {fileID: 2100000, guid: 11f280544c5822642a25592daf49f256, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -25,7 +25,7 @@ ModelImporter:
       name: lv5
     second: {fileID: 2100000, guid: 0e635d9477a424a499a13a1fee73fa35, type: 2}
   materials:
-    materialImportMode: 1
+    materialImportMode: 0
     materialName: 0
     materialSearch: 1
     materialLocation: 1

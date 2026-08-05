@@ -1,9 +1,12 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using GamePlay.AnimationSystems;
 using GamePlay.CombatSystems;
 using GamePlay.ComponentSystems;
 using GamePlay.Entities;
+using GamePlay.Effects;
+using GamePlay.Items;
 using GamePlay.Weapons;
 using DG.Tweening;
 using Pools;
@@ -35,19 +38,20 @@ namespace GamePlay.Characters
         [SerializeField, Min(0f)] private float obstacleAttackDespawnDelay = 0.5f;
         [SerializeField, Min(0f)] private float enemyAttackDespawnDelay = 0.5f;
 
+        [Header("Character Config (Playable Override)")]
+        [Tooltip("Nếu set, CharacterUnit sẽ dùng list này thay vì ConfigHolder era.")]
+                [SerializeField] private float moveSpeed = 15f;
+
         [Header("Hit Settings")]
         [SerializeField] private ShapeType hitShapeType = ShapeType.Cylinder;
         [SerializeField] private Vector3 hitColliderSize = new Vector3(0.6f, 1.2f, 0.6f);
 
         [SerializeField] public int Level = -1;
-        public float NextAttackTime;
 
         private GameObject _currentWeapon;
         private WeaponUnit _currentWeaponUnit;
         private Renderer[] _currentWeaponRenderers;
-        private CharacterListDataSO.CharacterEntry _characterData;
-        private CharacterListDataSO _resolvedCharacterList;
-        private bool _projectileTargetRegistered;
+                        private bool _projectileTargetRegistered;
         private bool _isCountedInRuntime;
         public event Action<IAttacker> OnHitComplete;
 
@@ -57,6 +61,7 @@ namespace GamePlay.Characters
 
         private bool _isCombatActive = false;
         public int AttackCounter = 0;
+        public float NextAttackTime { get; set; }
 
         [Header("Death VFX")]
         [SerializeField] private GameObject dieVfxPrefab;
@@ -179,37 +184,60 @@ namespace GamePlay.Characters
             _isCountedInRuntime = false;
         }
 
+        
+        private GameObject _instantiatedModel;
+        
+        public void ApplyVisualConfig(CharacterVisualConfigSO.CharacterVisualEntry config)
+        {
+            if (config == null) return;
+            
+            // Re-instantiate model if it changed
+            if (config.ModelPrefab != null)
+            {
+                if (_instantiatedModel != null)
+                {
+                    SafePoolRelease(_instantiatedModel);
+                }
+                
+                Transform root = EnsureBodyScalable();
+                _instantiatedModel = SafePoolGet(config.ModelPrefab);
+                if (_instantiatedModel != null)
+                {
+                    _instantiatedModel.transform.SetParent(root, false);
+                    _instantiatedModel.transform.localPosition = Vector3.zero;
+                    _instantiatedModel.transform.localRotation = Quaternion.identity;
+                    _instantiatedModel.transform.localScale = Vector3.one;
+                    
+                    var smr = _instantiatedModel.GetComponentInChildren<SkinnedMeshRenderer>();
+                    if (smr != null)
+                    {
+                        _mainRenderer = smr;
+                    }
+                    
+                    // Rebind animator if necessary (though it's usually on the root)
+                    var anim = _instantiatedModel.GetComponentInChildren<Animator>();
+                    if (anim != null && Pack.Animator != null && Pack.Animator is AnimationComponent animComp)
+                    {
+                        animComp.SetAnimator(anim);
+                    }
+                }
+            }
+        }
+
         public void Setup(int level, bool includeWeapon = true)
         {
-            if (Level == level)
-            {
-                if (_characterData == null)
-                    _characterData = GetCharacterData();
-
-                if (includeWeapon)
-                {
-                    if (_currentWeapon == null)
-                        SetupModel(includeWeapon: true);
-                }
-                else if (_currentWeapon != null)
-                {
-                    ReleaseCurrentWeapon();
-                }
-
-                return;
-            }
-
             Level = level;
-            _characterData = GetCharacterData();
             SetupComponents();
-            SetupModel(includeWeapon);
+            if (includeWeapon && _currentWeapon == null)
+            {
+                // Weapon is usually handled by PlayerArmySystem now
+            }
         }
 
         private void SetupComponents()
         {
-            if (_characterData == null) return;
             if ((ActiveFlags & CapabilityFlags.Attack) != 0)
-                Pack.Attacker.Setup(_characterData.UnitDamage);
+                Pack.Attacker.Setup(1); // Base damage, modified by ArmyUpgradeManager
         }
 
         private void SetupModel(bool includeWeapon = true)
@@ -306,42 +334,13 @@ namespace GamePlay.Characters
             effectComponent?.PlayEffect(EffectType.Attack, transform.position, transform.rotation);
         }
 
-        private CharacterListDataSO.CharacterEntry GetCharacterData()
-        {
-            var list = ResolveCharacterList();
-            if (list == null)
-            {
-                Debug.LogWarning($"CharacterUnit: No CharacterListDataSO (overrideCharacterList is null and ConfigHolder has no era). Object: {name}");
-                return null;
-            }
-
-            return list.GetCharacterByLevel(Level);
-        }
-
+        
         // -----------------------------------------------------------------------
         // [FIX] SetupWeapon — use SafePoolGet instead of PoolManager.Instance.Get
         // -----------------------------------------------------------------------
         private void SetupWeapon()
         {
-            ReleaseCurrentWeapon();
-
-            if (_characterData == null) return;
-            if (_characterData.WeaponPrefab == null) return;
-            if (weaponHolder == null) return;
-
-            _currentWeapon = SafePoolGet(_characterData.WeaponPrefab);
-
-            if (_currentWeapon == null) return;
-
-            _currentWeapon.transform.SetParent(weaponHolder, false);
-            _currentWeaponRenderers = _currentWeapon.GetComponentsInChildren<Renderer>(true);
-            _currentWeapon.TryGetComponent(out _currentWeaponUnit);
-            if (_currentWeaponUnit == null) _currentWeaponUnit = _currentWeapon.GetComponentInChildren<WeaponUnit>(true);
-
-            if (_currentWeaponUnit != null)
-            {
-                _currentWeaponUnit.SetDefault();
-            }
+            // Now managed by SetWeaponPrefabOverride
         }
 
         public void HideWeapon()
@@ -351,7 +350,7 @@ namespace GamePlay.Characters
 
         public void ShowWeapon()
         {
-            if (_currentWeapon == null && _characterData != null && _characterData.WeaponPrefab != null)
+            if (_currentWeapon == null)
             {
                 SetupWeapon();
             }
@@ -590,36 +589,7 @@ namespace GamePlay.Characters
             }, false).SetId(vfx);
         }
 
-        private CharacterListDataSO ResolveCharacterList()
-        {
-
-            if (_resolvedCharacterList != null)
-                return _resolvedCharacterList;
-
-            EraDataSO era = null;
-            if (ConfigHolder.Instance != null)
-            {
-                era = ConfigHolder.Instance.GetCurrentEraConfig();
-                if (era != null && era.CharacterList != null)
-                {
-                    _resolvedCharacterList = era.CharacterList;
-                    return _resolvedCharacterList;
-                }
-            }
-
-            if (GameplayManager.Instance != null)
-            {
-                era = GameplayManager.Instance.PlayableEra;
-                if (era != null && era.CharacterList != null)
-                {
-                    _resolvedCharacterList = era.CharacterList;
-                    return _resolvedCharacterList;
-                }
-            }
-
-            return null;
-        }
-
+        
 
         private bool CanSpawnDeathVfxThisFrame()
         {
@@ -666,9 +636,10 @@ namespace GamePlay.Characters
             return true;
         }
 
-        private static bool IsNonEnemyTarget(GamePlay.Entities.EntityType entityType)
+        private static bool IsNonEnemyTarget(EntityType entityType)
         {
             if (entityType == EntityType.Enemy ||
+                entityType == EntityType.Boss ||
                 entityType == EntityType.EnemyWeapon ||
                 entityType == EntityType.PlayerWeapon ||
                 entityType == EntityType.Character ||
@@ -827,3 +798,4 @@ namespace GamePlay.Characters
         }
     }
 }
+

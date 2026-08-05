@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using GamePlay.CombatSystems;
 using GamePlay.ComponentSystems;
 using GamePlay.Entities;
@@ -18,12 +19,23 @@ namespace GamePlay.Weapons
         protected override void Awake()
         {
             base.Awake();
+
+            if (_entityType == EntityType.None)
+            {
+                _entityType = EntityType.EnemyWeapon;
+            }
+
             BuildCapabilityPack();
         }
 
 
         public void Initialize()
         {
+            if (_entityType == EntityType.None)
+            {
+                _entityType = EntityType.EnemyWeapon;
+            }
+
             // Runtime safety: ensure pack is valid even if inspector list was empty.
             if (Pack.Mover == null || Pack.Attacker == null)
             {
@@ -71,7 +83,7 @@ namespace GamePlay.Weapons
             childrenRoot.localRotation = Quaternion.identity;
         }
 
-        public bool Launch(Vector3 startPoint, Vector3 direction, float distance, float duration, float arcHeight, float rotationSpeed, int damage, EnemyProjectileSystem.ProjectileSpinAxis spinAxis = EnemyProjectileSystem.ProjectileSpinAxis.X, EnemyProjectileSystem.ProjectileMotionMode motionMode = EnemyProjectileSystem.ProjectileMotionMode.Arc)
+        public bool Launch(Vector3 startPoint, Vector3 direction, float distance, float duration, float arcHeight, float rotationSpeed, int damage, EnemyProjectileSystem.ProjectileSpinAxis spinAxis = EnemyProjectileSystem.ProjectileSpinAxis.X, EnemyProjectileSystem.ProjectileMotionMode motionMode = EnemyProjectileSystem.ProjectileMotionMode.Arc, IAttacker thrower = null)
         {
             Initialize();
 
@@ -111,6 +123,7 @@ namespace GamePlay.Weapons
                 rotationSpeed,
                 Pack.Attacker,
                 Pack.Mover,
+                thrower,
                 spinAxis,
                 motionMode);
 
@@ -158,3 +171,5 @@ namespace GamePlay.Weapons
         }
     }
 }
+
+

@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using GamePlay.ComponentSystems;
 using GamePlay.Entities;
 using GamePlay.CollisionSystems; // [FIX] Added missing namespace
+using GamePlay.Effects;
+using PlayerArmy;
 using UnityEngine;
 using Pools;
 
@@ -21,7 +23,7 @@ namespace GamePlay.CombatSystems
         private Vector3 _lastExplosionVfxPosition;
 
         [Header("Player Binding (Optional)")]
-        [SerializeField] private GamePlay.Crushers.WheelUnit playerWheelRef;
+        [SerializeField] private Crushers.WheelUnit playerWheelRef;
         private static IHitable s_pendingPlayer;
 
         public static void RegisterPlayer(IHitable player)
@@ -84,13 +86,14 @@ namespace GamePlay.CombatSystems
             float rotationSpeed,
             IAttacker attacker,
             IMover mover,
+            IAttacker thrower = null,
             ProjectileSpinAxis spinAxis = ProjectileSpinAxis.X,
             ProjectileMotionMode motionMode = ProjectileMotionMode.Arc
         )
         {
             if (Instance == null) return;
             Instance.RegisterProjectileInternal(projectileTransform, startPoint, groundY, direction, distance,
-                duration, arcHeight, rotationSpeed, attacker, mover, spinAxis, motionMode);
+                duration, arcHeight, rotationSpeed, attacker, mover, thrower, spinAxis, motionMode);
         }
 
         private IHitable _playerHitable;
@@ -128,6 +131,7 @@ namespace GamePlay.CombatSystems
             public float WaitEndTime;
 
             public IAttacker Attacker;
+            public IAttacker Thrower;
             public IMover Mover;
 
             public float Radius;
@@ -200,7 +204,7 @@ namespace GamePlay.CombatSystems
         private void RegisterPlayerInternal(IHitable player)
         {
             _playerHitable = player;
-            if (player is GamePlay.Crushers.WheelUnit wheelUnit)
+            if (player is Crushers.WheelUnit wheelUnit)
             {
                 playerWheelRef = wheelUnit;
             }
@@ -254,6 +258,7 @@ namespace GamePlay.CombatSystems
             float rotationSpeed,
             IAttacker attacker,
             IMover mover,
+            IAttacker thrower,
             ProjectileSpinAxis spinAxis,
             ProjectileMotionMode motionMode
         )
@@ -306,7 +311,8 @@ namespace GamePlay.CombatSystems
                 State = ProjectileState.Active,
                 WaitEndTime = 0f,
                 Attacker = attacker,
-                Mover = mover,
+                  Thrower = thrower,
+                  Mover = mover,
                 Radius = radius,
                 PoolEntity = projectileTransform.GetComponent<PoolEntity>()
             };
@@ -447,7 +453,7 @@ namespace GamePlay.CombatSystems
                         if (CheckHitAlongSegment(previousPos, pos, p.Radius, target.Position, target.GetColliderData()))
                         {
                             p.Attacker.OnAttackSucceed(target);
-                            target.OnHit(p.Attacker);
+                            target.OnHit(p.Thrower != null ? p.Thrower : p.Attacker);
                             ApplyExplosionShotIfAvailable(p, target, pos, collisionSystem);
 
                             DisposeManaged(ref p);
@@ -485,7 +491,7 @@ namespace GamePlay.CombatSystems
                         if (CheckHitAlongSegment(previousPos, pos, p.Radius, targetPos, colData))
                         {
                             p.Attacker.OnAttackSucceed(target);
-                            target.OnHit(p.Attacker);
+                            target.OnHit(p.Thrower != null ? p.Thrower : p.Attacker);
                             ApplyExplosionShotIfAvailable(p, target, pos, collisionSystem);
 
                             DisposeManaged(ref p);
@@ -725,8 +731,7 @@ namespace GamePlay.CombatSystems
             for (int i = 0; i < count; i++)
             {
                 var target = collisionSystem.GetTargetBySortedIndex(i);
-                uint categoryBits = collisionSystem.GetMask(i);
-                if (!ShouldApplyAoeToTarget(target, primaryTarget, splashAttacker.TargetMask, categoryBits)) continue;
+                if (!ShouldApplyAoeToTarget(target, primaryTarget, splashAttacker.TargetMask)) continue;
                 if (_aoeAppliedTargets.Contains(target)) continue;
 
                 var targetTr = collisionSystem.GetTransform(i);
@@ -739,38 +744,13 @@ namespace GamePlay.CombatSystems
             splashAttacker.Dispose();
         }
 
-        private bool ShouldApplyAoeToTarget(IHitable target, IHitable primaryTarget, uint targetMask, uint categoryBits = 0)
+        private bool ShouldApplyAoeToTarget(IHitable target, IHitable primaryTarget, uint targetMask)
         {
             if (target == null || !target.IsActive) return false;
             if (ReferenceEquals(target, primaryTarget)) return false;
             if (ReferenceEquals(target, _playerHitable)) return false;
-
-            uint bit = categoryBits;
-            if (bit == 0)
-            {
-                bit = TryGetTargetCategoryBit(target);
-            }
-
-            return bit != 0 && (targetMask & bit) != 0;
-        }
-
-        private static uint TryGetTargetCategoryBit(IHitable target)
-        {
-            if (target == null) return 0;
-
-            if (target is Object unityObject && unityObject == null)
-            {
-                return 0;
-            }
-
-            try
-            {
-                return 1u << (int)target.EntityType;
-            }
-            catch (MissingReferenceException)
-            {
-                return 0;
-            }
+            uint bit = 1u << (int)target.EntityType;
+            return (targetMask & bit) != 0;
         }
 
         private static bool IsInsideRadius(Vector3 center, IHitable target, float radiusSqr, float radius, Vector3? overridePosition = null)
@@ -867,5 +847,6 @@ namespace GamePlay.CombatSystems
         // ExplosionShot / splash AOE feature removed for this playable branch.
     }
 }
+
 
 

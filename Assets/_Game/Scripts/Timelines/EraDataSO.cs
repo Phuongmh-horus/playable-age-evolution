@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using GamePlay.Characters;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -32,10 +33,9 @@ public class EraDataSO : ScriptableObject
 
     [Header("Characters Configuration")]
     [Tooltip("Danh sách characters có thể chơi trong era này")]
-    public CharacterListDataSO CharacterList;
+
 
     [Header("Turntable Configuration")]
-    [Tooltip("Bàn xoay của era")]
     public TurntableDataSO Turntable;
 
     [Header("Evolution Configuration")]
@@ -51,10 +51,6 @@ public class EraDataSO : ScriptableObject
     [Header("Income Configuration")]
     [Tooltip("Cấu hình dữ liệu của item theo Era")]
     public ItemDataSO ItemConfig;
-
-    [Header("Weapon Craft Configuration")]
-    [Tooltip("Cấu hình prefab/icon card weapon theo era.")]
-    public WeaponCraftConfigSO WeaponCraftConfig;
 
     private Dictionary<int, ContentDataSO> _contentCache;
 
@@ -119,4 +115,5 @@ public class EraDataSO : ScriptableObject
         return null;
     }
 }
+
 

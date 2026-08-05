@@ -1,4 +1,5 @@
 using System;
+using GamePlay.Entities;
 using UnityEngine;
 
 namespace GamePlay.ComponentSystems
@@ -77,8 +78,8 @@ namespace GamePlay.ComponentSystems
                 return new ColliderData
                 {
                     Type = ShapeType.Sphere,
-                    Size = new Vector3(r, centerOffsetY, r),  // [FIX] Z = r, not 0!
-                    Offset = colliderSize.x,
+                    Size = new Vector3(r, r, r),  // [FIX] Size should be half-extents
+                    Offset = centerOffsetY,
                     CategoryBits = bits
                 };
             }
@@ -94,8 +95,8 @@ namespace GamePlay.ComponentSystems
                 return new ColliderData
                 {
                     Type = ShapeType.Cylinder,
-                    Size = new Vector3(r, h, r),  // [FIX] Z = r, not 0!
-                    Offset = colliderSize.x,
+                    Size = new Vector3(r, h, r),  // [FIX] Extents
+                    Offset = h, // [FIX] Offset is usually half height
                     CategoryBits = bits
                 };
             }
@@ -134,9 +135,9 @@ namespace GamePlay.ComponentSystems
             UnityEditor.Handles.Label(
                 Position + Vector3.up * (colliderSize.y * 2f + 0.5f),
                 gameObject.name,
-                new UnityEngine.GUIStyle()
+                new GUIStyle()
                 {
-                    normal = new UnityEngine.GUIStyleState() { textColor = Color.yellow },
+                    normal = new GUIStyleState() { textColor = Color.yellow },
                     fontSize = 12,
                     fontStyle = FontStyle.Bold,
                     alignment = TextAnchor.MiddleCenter

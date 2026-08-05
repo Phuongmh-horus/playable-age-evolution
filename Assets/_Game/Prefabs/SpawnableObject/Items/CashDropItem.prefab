@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5786468854767797623}
@@ -62,7 +62,7 @@ MonoBehaviour:
   RightOffset: 0
   autoAddHitTextFlyEffectAtRuntime: 1
   Type: 3
-  Amount: 10
+  Amount: 20
   autoClaimOnGround: 1
   randomBonusRange: {x: 0, y: 0}
   claimDelayOnGround: 0.15
@@ -209,7 +209,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3ae368180d0dc2c42a9677957d257c1d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.36
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3ae368180d0dc2c42a9677957d257c1d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -253,6 +253,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -3605069316037518260, guid: 3ae368180d0dc2c42a9677957d257c1d, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3605069316037518260, guid: 3ae368180d0dc2c42a9677957d257c1d, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3605069316037518260, guid: 3ae368180d0dc2c42a9677957d257c1d, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3ae368180d0dc2c42a9677957d257c1d, type: 3}

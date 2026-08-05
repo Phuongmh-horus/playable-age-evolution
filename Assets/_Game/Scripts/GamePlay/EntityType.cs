@@ -9,6 +9,7 @@ namespace GamePlay.Entities
         Item = 3,
         Enemy = 4,
         EnemyWeapon = 5,
+        Boss = 26,
         ResourceTower = 6,
         PlayerWeapon = 7,  // Player projectiles/weapons
         CapacityFactory = 8,
@@ -18,9 +19,11 @@ namespace GamePlay.Entities
         Obstacle = 14,
         FinishTrigger = 16,
         FinishTower = 18,
+        TowerZone = 19,
         GateNewEra = 20,
+        MovingGate = 22,
 
-        
+
         All = 255
     }
 }

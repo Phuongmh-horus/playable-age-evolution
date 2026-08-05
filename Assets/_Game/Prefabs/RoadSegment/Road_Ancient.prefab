@@ -177,6 +177,7 @@ GameObject:
   - component: {fileID: 2110138428927445974}
   - component: {fileID: 6270227500346774414}
   - component: {fileID: 1991586234929078329}
+  - component: {fileID: 965243989005753354}
   m_Layer: 0
   m_Name: Road_Ancient
   m_TagString: Untagged
@@ -200,6 +201,8 @@ Transform:
   - {fileID: 7960514470420502770}
   - {fileID: 6516967837191730947}
   - {fileID: 890775456875765324}
+  - {fileID: 830842446828272425}
+  - {fileID: 6868499712169685608}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6270227500346774414
@@ -252,6 +255,33 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &965243989005753354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1601977000429784331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d80245b8b9d2634dac1d1a58b623c13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _transform: {fileID: 0}
+  _entityType: 0
+  ActiveFlags: 0
+  meshRenderer: {fileID: 1991586234929078329}
+  content: {fileID: 0}
+  finish: {fileID: 0}
+  totalSegment: {fileID: 0}
+  middlePoint: {fileID: 0}
+  autoUpdateOnValidate: 1
+  entryPoint: {fileID: 830842446828272425}
+  exitPoint: {fileID: 6868499712169685608}
+  contentLength: 300
+  finishLength: 50
+  conveyorMeshRenderer: {fileID: 0}
+  scrollSpeed: 4
 --- !u!1 &2362982614925576502
 GameObject:
   m_ObjectHideFlags: 0
@@ -282,6 +312,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4979008034901499580}
+  m_Father: {fileID: 2110138428927445974}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3530001987772246577
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6868499712169685608}
+  m_Layer: 0
+  m_Name: Exit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6868499712169685608
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3530001987772246577}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 350}
+  m_LocalScale: {x: 1, y: 1, z: 0.002}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
   m_Father: {fileID: 2110138428927445974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4119026105155487711
@@ -600,6 +661,37 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &7246271315340241148
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 830842446828272425}
+  m_Layer: 0
+  m_Name: Entry
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &830842446828272425
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7246271315340241148}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 0.002}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2110138428927445974}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8835600626757004158
 GameObject:
   m_ObjectHideFlags: 0

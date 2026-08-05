@@ -82,12 +82,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _transform: {fileID: 3361959927832847556}
   _entityType: 7
-  components:
-  - {fileID: 5597132513452181035}
+  ActiveFlags: 0
   childrenRoot: {fileID: 8779254667796355484}
   renderPosition: {x: 0, y: 0, z: 0}
   renderEulerAngle: {x: 0, y: -90, z: -90}
-  ActiveFlags: 0
 --- !u!114 &7514185764433527146
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178,8 +176,8 @@ MeshRenderer:
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
   m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1

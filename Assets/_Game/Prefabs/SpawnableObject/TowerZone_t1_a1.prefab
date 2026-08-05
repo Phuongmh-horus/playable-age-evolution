@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _transform: {fileID: 0}
-  _entityType: 0
+  _entityType: 19
   ActiveFlags: 0
   damage: 0
   targetMask:
@@ -59,6 +59,8 @@ MonoBehaviour:
   colliderSize: {x: 1, y: 1, z: 1}
   LeftOffset: 0
   RightOffset: 0
+  deathScaleEffect: {fileID: 0}
+  _tutElement: {fileID: 0}
   autoAddHitTextFlyEffectAtRuntime: 1
 --- !u!114 &6936227317367463253
 MonoBehaviour:
@@ -275,7 +277,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
       insertIndex: -1
       addedObject: {fileID: 459702316823287738}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6412778073114365505}
   m_SourcePrefab: {fileID: 100100000, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
 --- !u!23 &866877231340914579 stripped
 MeshRenderer:
@@ -287,6 +292,32 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
   m_PrefabInstance: {fileID: 2408076541257699211}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3290544779398542042 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}
+  m_PrefabInstance: {fileID: 2408076541257699211}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &6412778073114365505
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3290544779398542042}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 14.841228, y: 14.067074, z: 15.034191}
+  m_Center: {x: 0.0059781075, y: -7.007024, z: 0.00454998}
 --- !u!23 &8704537594932618033 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -2763083672794944326, guid: 0dd8e6d137887fa46b3c0a6670a5f768, type: 3}

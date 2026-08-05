@@ -130,23 +130,6 @@ namespace WeaponCraft
 
         public void Prewarm() => visualSystem?.PrewarmWeapons();
 
-        public void SetConfig(WeaponCraftConfigSO newConfig, bool refreshVisuals = true)
-        {
-            if (newConfig == null)
-            {
-                return;
-            }
-
-            config = newConfig;
-            EnsureVisualSystem();
-
-            if (refreshVisuals)
-            {
-                visualSystem?.PrewarmWeapons();
-                visualSystem?.SyncVisuals(_items);
-            }
-        }
-
         // ── Internal ──────────────────────────────────────────────────────────────
 
         private void Enqueue(WeaponItem item, Vector3 flyFrom)
@@ -207,6 +190,7 @@ namespace WeaponCraft
                     _items.Add(result);
                     _items.Sort(_comparer);
 
+                    // If top tier changed, record a milestone!
                     if (_items[0].Tier > currentTopTier)
                     {
                         currentTopTier = _items[0].Tier;
@@ -337,10 +321,7 @@ namespace WeaponCraft
                     if (config.TierVisuals[i] != null && config.TierVisuals[i].Tier > max)
                         max = config.TierVisuals[i].Tier;
 
-            var lookup = GameplayManager.Instance?.PlayableEra?.CharacterList?.GetCharacterLookup();
-            if (lookup != null)
-                foreach (var k in lookup.Keys)
-                    if (k > max) max = k;
+            
 
             return Mathf.Max(1, max);
         }

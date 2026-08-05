@@ -7,6 +7,7 @@ using GamePlay.Effects;
 using GamePlay.HealthSystems;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using DG.Tweening;
 
 namespace GamePlay.Managers
@@ -64,11 +65,13 @@ namespace GamePlay.Items
         //private readonly List<Rigidbody> _moneyRB = new List<Rigidbody>(32);
         private readonly List<Collider> _moneyCol = new List<Collider>(32);
         private readonly List<Transform> _towerVisuals = new List<Transform>(32);
-        private readonly List<Vector3> _moneyDropPositions = new List<Vector3>(1);
         private DropCurrencyEffect _dropCurrencyEffect;
 
         private bool _deathHandled;
         private Vector3 _originalScale;
+        private float _scaleTimer = -1f;
+        private bool _isScalingUp;
+        private Vector3 _toScale;
 
         private int _lastShownCurrentHp = int.MinValue;
         private int _lastShownMaxHp = int.MinValue;
@@ -252,8 +255,8 @@ namespace GamePlay.Items
 
         private void HandleDead()
         {
-            DropMoneyItems();
             BreakTowerVisuals();
+            DropMoneyItems();
 
             blockDebrisController?.TriggerDebrisEffect();
 
@@ -279,43 +282,51 @@ namespace GamePlay.Items
 
         private void DropMoneyItems()
         {
-            if (_dropCurrencyEffect != null)
+            int dropped = 0;
+
+            for (int i = 0; i < _moneyItems.Count; i++)
             {
-                _moneyDropPositions.Clear();
+                var currency = _moneyItems[i];
+                if (currency == null) continue;
 
-                for (int i = 0; i < _moneyItems.Count; i++)
-                {
-                    var money = _moneyItems[i];
-                    if (money == null || !money.gameObject.activeInHierarchy)
-                    {
-                        continue;
-                    }
+                var t = currency.transform;
+                var col = _moneyCol[i];
 
-                    _moneyDropPositions.Add(money.transform.position);
-                    break;
-                }
+                // OPTIMIZATION: Disable collider before activating object 
+                // to avoid expensive physics broadphase insertion and removal in the same frame.
+                if (col != null)
+                    col.enabled = false;
 
-                if (_moneyDropPositions.Count > 0)
-                {
-                    _dropCurrencyEffect.SpawnCurrencyFromPositions(_moneyDropPositions);
-                    return;
-                }
+                // OPTIMIZATION: Manually preserve world transform to avoid SetParent(null, true) overhead
+                Vector3 wPos = t.position;
+                Quaternion wRot = t.rotation;
+                Vector3 wScale = t.lossyScale;
 
-                _dropCurrencyEffect.SpawnCurrency(transform.position, 1);
+                t.SetParent(null, false);
+                t.SetPositionAndRotation(wPos, wRot);
+                t.localScale = wScale;
+
+                t.gameObject.SetActive(true);
+
+                currency.Initialize();
+                currency.SetAutoClaimOnGround(true);
+                currency.SetClaimType(CurrencyType.Cash);
+                currency.SetGroundY(moneyGroundY);
+
+                Vector3 dir = (wPos - transform.position).normalized;
+                if (dir == Vector3.zero) dir = Vector3.up;
+
+                currency.Initialize(dir * moneyDropImpulse, currency.Amount > 0 ? currency.Amount : 1f, true);
+
+                dropped++;
             }
+
+            if (dropped == 0 && _dropCurrencyEffect != null)
+                _dropCurrencyEffect.SpawnCurrency(transform.position);
         }
 
         private void BreakTowerVisuals()
         {
-            for (int i = 0; i < _moneyItems.Count; i++)
-            {
-                var money = _moneyItems[i];
-                if (money != null)
-                {
-                    money.gameObject.SetActive(false);
-                }
-            }
-
             for (int i = 0; i < _towerVisuals.Count; i++)
             {
                 var t = _towerVisuals[i];

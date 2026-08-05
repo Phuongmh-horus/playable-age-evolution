@@ -31,6 +31,7 @@ namespace GamePlay.Enemies
     public class EnemyManager : MonoSingleton<EnemyManager>
     {
         private readonly List<EnemyData> _enemies = new List<EnemyData>(64);
+        public int EnemyCount => _enemies.Count;
 
         [SerializeField] protected EnemyVariable enemyVariable;
 
@@ -128,6 +129,17 @@ namespace GamePlay.Enemies
                     ShiftEnemyTimers(pausedDuration);
                 }
                 _isGameplayPaused = false;
+
+                // [FIX] When transitioning from paused (pre-game) to active,
+                // switch all enemies from Idle to Move animation
+                for (int i = 0; i < _enemies.Count; i++)
+                {
+                    var e = _enemies[i];
+                    if (e != null && e.IsActive && e.Causer != null)
+                    {
+                        e.Causer.PlayAnimation(AnimationType.Move);
+                    }
+                }
             }
 
             int count = _enemies.Count;
@@ -287,6 +299,7 @@ namespace GamePlay.Enemies
             );
 
             enemy.Causer.ThrowWeapon();
+            enemy.Causer.PlayAnimation(AnimationType.Move); // [FIX] Return to move animation after attack
 
             enemy.CurrentWeapon = null;
             enemy.IsPreAttacking = false;

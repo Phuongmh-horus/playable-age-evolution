@@ -14,6 +14,5 @@ namespace GamePlay.CardSystem
         public int LevelCard;
         public SpriteCardTypeData SpriteCardTypeData;
         public StatsUpgradeIcon StatsUpgradeIcon;
-        public UnityEngine.Sprite CustomIcon;
     }
 }

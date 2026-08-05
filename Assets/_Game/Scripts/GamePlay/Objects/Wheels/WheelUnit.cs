@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using GamePlay.Entities;
+using GamePlay.Items;
 using GamePlay.Characters;
 using GamePlay.CollisionSystems; // FIX: Added
 using GamePlay.Inputs;
@@ -94,7 +95,7 @@ namespace GamePlay.Crushers
             CardType == CardType.Character || CardType == CardType.Solider;
     }
 
-    public class WheelUnit : PoolEntity, GamePlay.ComponentSystems.IHitable, GamePlay.ComponentSystems.IAttacker
+    public class WheelUnit : PoolEntity, IHitable, IAttacker
     {
         private static readonly int SlotBaseColorId = Shader.PropertyToID("_BaseColor");
         private static readonly int SlotColorId = Shader.PropertyToID("_Color");
@@ -110,10 +111,10 @@ namespace GamePlay.Crushers
         public event Action<WheelState> OnStateChanged = delegate { };
 
         // IHitable Implementation
-        public event Action<GamePlay.ComponentSystems.IAttacker> OnHitComplete;
+        public event Action<IAttacker> OnHitComplete;
 
         // IAttacker Implementation
-        public event Action<GamePlay.ComponentSystems.IHitable> OnAttackComplete;
+        public event Action<IHitable> OnAttackComplete;
         // Wheel is an interaction trigger, not a combat attacker. Characters/projectiles deal damage.
         public int Damage => 0;
         public Vector2 Size
@@ -140,6 +141,7 @@ namespace GamePlay.Crushers
         }
         public uint TargetMask => (uint)(1 << (int)EntityType.Item |
                                          1 << (int)EntityType.Enemy |
+                                         1 << (int)EntityType.Boss |
                                          1 << (int)EntityType.ResourceTower |
                                          1 << (int)EntityType.CapacityFactory |
                                          1 << (int)EntityType.CapacityGate |
@@ -148,7 +150,7 @@ namespace GamePlay.Crushers
                                          1 << (int)EntityType.FinishTower |
                                          1 << (int)EntityType.GateNewEra);
 
-        public void OnAttackSucceed(GamePlay.ComponentSystems.IHitable target)
+        public void OnAttackSucceed(IHitable target)
         {
             OnAttackComplete?.Invoke(target);
         }
@@ -225,11 +227,11 @@ namespace GamePlay.Crushers
             // Cleanup if needed
         }
 
-        public GamePlay.ComponentSystems.ColliderData GetColliderData()
+        public ColliderData GetColliderData()
         {
             // [FIX] Use Cylinder for better vertical coverage (catches high arcs)
             // Radius 1.2 (reasonable hit area), HalfHeight 2.0 (Total 4m height for arcing weapons)
-            return new GamePlay.ComponentSystems.ColliderData
+            return new ColliderData
             {
                 Type = ShapeType.Cylinder,
                 Size = new Vector3(1.2f, 2.0f, 1.2f),
@@ -238,7 +240,7 @@ namespace GamePlay.Crushers
             };
         }
 
-        public void OnHit(GamePlay.ComponentSystems.IAttacker source)
+        public void OnHit(IAttacker source)
         {
             // Take Damage Logic?
             // Usually Wheel has Health component or we just knockback
@@ -254,9 +256,9 @@ namespace GamePlay.Crushers
         public Transform unitSpawnPoint;
 
         [Header("Hit Settings")]
-        [SerializeField] private GamePlay.ComponentSystems.HitComponent hitComponent;
+        [SerializeField] private HitComponent hitComponent;
         [Header("Attack Settings")]
-        [SerializeField] private GamePlay.ComponentSystems.AttackComponent attackComponent;
+        [SerializeField] private AttackComponent attackComponent;
 
         [Header("Arrow - Anchor")]
         [SerializeField] protected Transform arrowModel;
@@ -266,7 +268,7 @@ namespace GamePlay.Crushers
         [SerializeField] private WheelVariable variable;
 
         [Header("Config Fallback")]
-        [SerializeField] private CharacterListDataSO overrideCharacterList;
+        [SerializeField] private GamePlay.Crushers.CardUnit overrideCardPrefab;
 
         [Header("Pre-baked Data")]
         public List<Transform> preBakedSlots = new List<Transform>();
@@ -333,7 +335,7 @@ namespace GamePlay.Crushers
         [SerializeField] private WheelState currentState = WheelState.Idle;
 
         // Public getters
-        public Transform Transform => transform;
+        public new Transform Transform => fullBody != null ? fullBody : transform;
         // [FIX] Use fullBody position since that's where the wheel actually moves (strafing)
         public Vector3 Position => fullBody != null ? fullBody.position : transform.position;
 
@@ -378,7 +380,7 @@ namespace GamePlay.Crushers
         private WaitForSeconds _cachedCardDelayWait;
 
         // Dependencies
-        private CharacterListDataSO _characterList;
+        private GamePlay.Crushers.CardUnit _cardPrefab;
 
         protected override void Awake()
         {
@@ -533,24 +535,7 @@ namespace GamePlay.Crushers
                 }
             }
 
-            if (_characterList == null)
-            {
-                // 1) Playable flow: GameplayManager provides EraDataSO directly (no DataManager/ConfigHolder).
-                if (GameplayManager.Instance != null && GameplayManager.Instance.PlayableEra != null)
-                {
-                    _characterList = GameplayManager.Instance.PlayableEra.CharacterList;
-                }
-
-                // 2) Full flow: resolve via ConfigHolder (if present)
-                if (_characterList == null && ConfigHolder.Instance != null)
-                {
-                    var era = ConfigHolder.Instance.GetCurrentEraConfig();
-                    if (era != null) _characterList = era.CharacterList;
-                }
-
-                // Fallback
-                if (_characterList == null) _characterList = overrideCharacterList;
-            }
+            if (_cardPrefab == null) { _cardPrefab = overrideCardPrefab; }
 
             if ((_slotsMap != null && _slotsMap.Length != TotalSlots) ||
                 (_visualSlotsMap != null && _visualSlotsMap.Length != TotalSlots))
@@ -682,7 +667,7 @@ namespace GamePlay.Crushers
                         Debug.DrawLine(myPos, tPos, Color.green, 1.0f);
 #endif
 
-                        if (target.EntityType == EntityType.Enemy)
+                        if (target.EntityType == EntityType.Enemy || target.EntityType == EntityType.Boss)
                         {
                             int enemyInstanceId = targetTr.GetInstanceID();
                             _currentEnemyContactIds.Add(enemyInstanceId);
@@ -832,7 +817,8 @@ namespace GamePlay.Crushers
                 // Avoid self-collision just in case
                 if (ReferenceEquals(hitable, this)) return;
 
-                if (hitable.EntityType == GamePlay.Entities.EntityType.Enemy)
+                if (hitable.EntityType == GamePlay.Entities.EntityType.Enemy ||
+                    hitable.EntityType == GamePlay.Entities.EntityType.Boss)
                 {
                     HandleCollisionWithEnemy();
                     hitable.OnHit(this); 
@@ -954,11 +940,7 @@ namespace GamePlay.Crushers
         {
             EnsureInitialized();
 
-            if (_characterList == null || variable == null)
-            {
-                Debug.LogError($"[WheelUnit] SpawnSingleCard Failed! _characterList={(_characterList != null)} variable={(variable != null)}");
-                return;
-            }
+            if (_cardPrefab == null || variable == null) { return; }
 
             int totalSlots = TotalSlots;
             int slotIdx = _cachedTotalCards % totalSlots;
@@ -982,25 +964,9 @@ namespace GamePlay.Crushers
             int level = Mathf.Max(1, runtimeCard.Level);
 
             // Spawn
-            var charData = _characterList.GetCharacterByLevel(level);
-            if (charData == null)
-            {
-                Debug.LogError($"[WheelUnit] SpawnSingleCard Failed! No CharacterEntry for level {level}");
-                return;
-            }
-
-            // Use CardPrefab from CharacterEntry or Global config? 
-            // Reference: _caceCharacterListDataSO.CardPrefab.Spawn
-            var cardPrefab = _characterList.CardPrefab;
-            if (cardPrefab == null)
-            {
-                Debug.LogError($"[WheelUnit] SpawnSingleCard Failed! CardPrefab is null in CharacterList {_characterList.name}");
-                return;
-            }
-
-            var cardIns = cardPrefab.Spawn(slotParent.position, slotParent.rotation, slotParent);
+            var cardIns = _cardPrefab.Spawn(slotParent.position, slotParent.rotation, slotParent);
             // cardIns is CardUnit
-            cardIns.Initialize(runtimeCard.CardType, runtimeCard.Id, level, charData.CardData.Material, charData.CardData.Sprite);
+            cardIns.Initialize(runtimeCard.CardType, runtimeCard.Id, level, null, null);
 
             // Position Logic
             Vector3 targetLocalPos = new Vector3(0, currentLayer * layerHeight, 0);
@@ -1149,6 +1115,22 @@ namespace GamePlay.Crushers
 
                 _cachedTotalCards = Mathf.Max(0, _cachedTotalCards - 1);
             }
+        }
+
+        public void KillCurrentUnitsByPercentage(float percent)
+        {
+            if (_cardsMap.Count == 0) return;
+
+            float normalizedPercent = Mathf.Clamp(percent, 0f, 100f) / 100f;
+            int removeCount = Mathf.CeilToInt(_cardsMap.Count * normalizedPercent);
+            RemoveCard(removeCount);
+        }
+
+        public void KillCurrentUnitsToRemainingCount(int remainingCount)
+        {
+            int targetRemaining = Mathf.Max(0, remainingCount);
+            int removeCount = Mathf.Max(0, _cardsMap.Count - targetRemaining);
+            RemoveCard(removeCount);
         }
 
         private void PlayCardRemoveAnimation(CardUnit card)
@@ -1353,12 +1335,6 @@ namespace GamePlay.Crushers
                 }
 
                 int level = slotCard.Level;
-                var characterData = _characterList.GetCharacterByLevel(level);
-                if (characterData == null)
-                {
-                    Debug.LogError($"[WheelUnit] No CharacterEntry for level {level}");
-                    continue;
-                }
 
                 float xOffset = startX + (i * unitSpace);
                 Vector3 pos = centerPos + rightDir * xOffset;
@@ -1368,18 +1344,21 @@ namespace GamePlay.Crushers
                     break;
                 }
 
-                // Spawn CharacterUnit from Pool
-                // Assumes CharacterPrefab is a PoolEntity or handling basic Instantiate
-                var unit = characterData.CharacterPrefab.Spawn(pos, spawnRotation);
+                // Spawn CharacterUnit from Pool via current ActiveArmy
+                var army = GameplayManager.Instance != null ? GameplayManager.Instance.ActiveArmy : null;
+                var charPrefab = army != null ? army.CharacterPrefab : null;
+                CharacterUnit unit = null;
+                if (charPrefab != null)
+                    unit = charPrefab.Spawn(pos, spawnRotation);
+
                 if (unit != null)
                 {
                     unit.Initialize(level);
                     _activeSpawnedUnits.Enqueue(unit);
-                    // Debug.Log($"[WheelUnit] Spawned Unit Level {level} at {pos}");
                 }
                 else
                 {
-                    Debug.LogError($"[WheelUnit] Failed to spawn unit. Prefab: {(characterData.CharacterPrefab != null ? characterData.CharacterPrefab.name : "NULL")}. Spawn returned null.");
+                    Debug.LogError($"[WheelUnit] Failed to spawn unit. Prefab: {(charPrefab != null ? charPrefab.name : "NULL")}. Spawn returned null.");
                 }
             }
         }
@@ -1486,7 +1465,7 @@ namespace GamePlay.Crushers
             _arrowKickRoutine = StartCoroutine(CoArrowKick());
         }
 
-        private System.Collections.IEnumerator CoArrowKick()
+        private IEnumerator CoArrowKick()
         {
             float startVal = _currentDeflection;
             float targetVal = Mathf.Clamp(startVal + arrowKickForce, -arrowMaxAngle, arrowMaxAngle);

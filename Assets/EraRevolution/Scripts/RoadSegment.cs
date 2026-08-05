@@ -51,13 +51,6 @@ namespace GamePlay.Roads
         public Transform ExitPoint => exitPoint;
         public Transform MiddlePoint => middlePoint;
 
-        [Header("Road Back")]
-        [Tooltip("Ẩn roadback của các segment phía trước để tránh che khuất các segment phía sau")]
-        [SerializeField] private GameObject roadBackObject;
-        public void ShowRoadBack() => roadBackObject.SetActive(true);
-
-        public void HideRoadBack() => roadBackObject.SetActive(false);
-
         public float Length => (entryPoint != null && exitPoint != null)
             ? Vector3.Distance(entryPoint.position, exitPoint.position)
             : (contentLength + finishLength);
@@ -108,10 +101,9 @@ namespace GamePlay.Roads
 
             // content scale Z
             var contentScale = content.localScale;
-            float targetContentScale = contentLength;
-            if (!Mathf.Approximately(contentScale.z, targetContentScale))
+            if (!Mathf.Approximately(contentScale.z, contentLength))
             {
-                contentScale.z = targetContentScale;
+                contentScale.z = contentLength;
                 content.localScale = contentScale;
                 changed = true;
             }
@@ -139,10 +131,9 @@ namespace GamePlay.Roads
             {
                 var totalScale = totalSegment.localScale;
                 float totalLen = contentLength + finishLength;
-                float targetTotalScale = totalLen;
-                if (!Mathf.Approximately(totalScale.z, targetTotalScale))
+                if (!Mathf.Approximately(totalScale.z, totalLen))
                 {
-                    totalScale.z = targetTotalScale;
+                    totalScale.z = totalLen;
                     totalSegment.localScale = totalScale;
                     changed = true;
                 }

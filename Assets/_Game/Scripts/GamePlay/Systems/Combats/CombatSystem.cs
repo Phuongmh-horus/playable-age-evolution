@@ -281,10 +281,11 @@ namespace GamePlay.CombatSystems
                 }
                 else
                 {
-                    // Fallback to Sphere Check for others
+                    // Fallback to Sphere Check for others (Ignore Y axis for 2D top-down feel)
                     float targetRadius = ApproxColliderRadius(col);
                     float r = attackerSize + targetRadius;
                     Vector3 d = targetTr.position - actorPos;
+                    d.y = 0f; // [FIX] Ignore Y height difference so thrown weapons hit grounded enemies
                     if (d.sqrMagnitude <= r * r)
                     {
                         isHit = true;

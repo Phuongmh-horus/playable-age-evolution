@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: WheelVariable
   m_EditorClassIdentifier: 
   ForwardSpeed: 5.8
-  XLimit: 4.5
+  XLimit: 12
   StrafeMultiplier: 0.2
   MoveSmoothness: 0.17
-  TurnDuration: 0.5
+  TurnDuration: 1.2
   TotalSlots: 8
   Radius: 1.55
   LayerHeight: 0.5
@@ -41,7 +41,7 @@ MonoBehaviour:
   BounceDuration: 0.3
   BounceSlideDist: 0.5
   DefaultForwardSpeed: 5.8
-  DefaultXLimit: 4.5
+  DefaultXLimit: 12
   DefaultStrafeMultiplier: 0.2
   DefaultMoveSmoothness: 0.17
   DefaultTurnDuration: 1.2

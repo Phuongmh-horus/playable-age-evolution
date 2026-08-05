@@ -24,9 +24,6 @@ namespace GamePlay.Items
 
         private StatModifierData _statData;
         private IncreaseElementData elementData;
-        private readonly CapacityIncreaseGateData _cachedGateStatData = new CapacityIncreaseGateData();
-        private readonly List<IncreaseElementData> _cachedElementDataList = new List<IncreaseElementData>(1);
-        private Coroutine _revealRoutine;
 
         public int GoldCost => elementData != null ? elementData.Cost : 0;
 
@@ -66,8 +63,7 @@ namespace GamePlay.Items
 
         public bool IsMaxLevel()
         {
-            if (elementData == null) return false;
-            return IsLevelMaxed(m_levelCard) || GetUpgradeCostForLevel(m_levelCard) == int.MaxValue;
+            return IsLevelMaxed(m_levelCard);
         }
 
         private bool IsLevelMaxed(int level)
@@ -92,19 +88,11 @@ namespace GamePlay.Items
             gradient?.Set(gradientColor.from, gradientColor.to);
         }
 
-        private bool _isRevealing;
-
-        private bool ShouldUseActiveGradientAndUnlock()
-        {
-            return _isActiveVisual || _isRevealing || m_levelCard > 0 || IsMaxLevel();
-        }
-
         private void ApplyVisualState()
         {
             if (bgGradientData != null)
             {
-                bool useActiveGradient = ShouldUseActiveGradientAndUnlock();
-                var targetGradient = useActiveGradient ? bgGradientData.Active : bgGradientData.Normal;
+                var targetGradient = _isActiveVisual ? bgGradientData.Active : bgGradientData.Normal;
                 SetGradient(targetGradient);
             }
 
@@ -127,18 +115,9 @@ namespace GamePlay.Items
         public void InitProgress(int maxGold)
         {
             if (slider == null) return;
-
-            if (maxGold == int.MaxValue || IsMaxLevel())
-            {
-                slider.minValue = 0f;
-                slider.maxValue = 1f;
-                slider.value = 1f;
-                return;
-            }
-
             slider.minValue = 0f;
-            slider.maxValue = Mathf.Max(1f, maxGold);
-            slider.value = 0f;
+            slider.maxValue = maxGold;
+            slider.value = maxGold;
         }
 
         public void RefreshByLevelCard()
@@ -157,20 +136,20 @@ namespace GamePlay.Items
             elementData = data;
             if (elementData == null) return;
 
-            _cachedElementDataList.Clear();
-            _cachedElementDataList.Add(elementData);
-            _cachedGateStatData.Type = elementData.Type;
-            _cachedGateStatData.Value = elementData.Value;
-            _cachedGateStatData.UpgradeSteps = 0;
-            _cachedGateStatData.ElementDataList = _cachedElementDataList;
-            _statData = _cachedGateStatData;
+            if (goldText != null)
+                goldText.text = data.Cost.ToString();
+
+            _statData = new CapacityIncreaseGateData()
+            {
+                Type = elementData.Type,
+                Value = elementData.Value,
+
+                ElementDataList = new List<IncreaseElementData>() { elementData },
+            };
 
             m_levelCard = data.StartLevel;
-            RefreshCostLabel();
             if (spriteCardTypeData != null && spriteCardTypeData.TryGetSprite(m_levelCard, out var spriteBackground))
                 iconBackground.sprite = spriteBackground.Unknown;
-            if (icon != null)
-                icon.enabled = false;
 
             ApplyVisualState();
         }
@@ -178,16 +157,7 @@ namespace GamePlay.Items
         public void UpdateProgress(int remainingGold)
         {
             if (slider != null)
-            {
-                if (IsMaxLevel())
-                {
-                    slider.value = slider.maxValue;
-                }
-                else
-                {
-                    slider.value = Mathf.Clamp(remainingGold, slider.minValue, slider.maxValue);
-                }
-            }
+                slider.value = remainingGold;
         }
 
         public void UpdateLevelCard(int level)
@@ -195,9 +165,31 @@ namespace GamePlay.Items
             if (m_levelCard >= level) return;
             m_levelCard = level;
 
-            if (icon != null)
+            // Hidden ngay tu dau nen khong can
+            // if (icon != null)
+            // {
+            //     icon.enabled = level >= 1;
+            //     if (level >= 1 && elementData != null && statsUpgradeIcon != null)
+            //     {
+            //         var sprite = statsUpgradeIcon.GetIcon(elementData.Type);
+            //         if (sprite != null)
+            //             icon.sprite = sprite;
+            //         else icon.enabled = false;
+            //     }
+            // }
+
+            if (icon != null && elementData != null && statsUpgradeIcon != null)
             {
-                icon.enabled = false;
+                var statIcon = statsUpgradeIcon.GetIcon(elementData.Type);
+                if (statIcon != null)
+                {
+                    icon.sprite = statIcon;
+                    icon.enabled = true;
+                }
+                else
+                {
+                    icon.enabled = false;
+                }
             }
 
             if (iconBackground != null)
@@ -207,13 +199,6 @@ namespace GamePlay.Items
                 else iconBackground.enabled = false;
             }
 
-            RefreshCostLabel();
-            if (IsMaxLevel() && slider != null)
-            {
-                slider.minValue = 0f;
-                slider.maxValue = 1f;
-                slider.value = 1f;
-            }
             ApplyVisualState();
         }
 
@@ -224,7 +209,7 @@ namespace GamePlay.Items
 
         private void RefreshLockVisual()
         {
-            bool isUnlocked = ShouldUseActiveGradientAndUnlock();
+            bool isUnlocked = m_levelCard > 0 || _isActiveVisual;
 
             if (LockImage != null)
             {
@@ -273,104 +258,6 @@ namespace GamePlay.Items
             }
 
             return null;
-        }
-
-        private void RefreshCostLabel()
-        {
-            if (goldText == null)
-            {
-                return;
-            }
-
-            int nextCost = GetNextUpgradeCost();
-            goldText.text = nextCost == int.MaxValue ? "MAX" : nextCost.ToString();
-        }
-
-        private Action _onRevealComplete;
-
-        public void PlayRevealAnimation(float duration, Action onComplete = null)
-        {
-            if (_revealRoutine != null)
-            {
-                StopCoroutine(_revealRoutine);
-                _revealRoutine = null;
-            }
-
-            _onRevealComplete = onComplete;
-            _isRevealing = true;
-            ApplyVisualState();
-            _revealRoutine = StartCoroutine(CoPlayRevealAnimation(duration));
-        }
-
-        private System.Collections.IEnumerator CoPlayRevealAnimation(float duration)
-        {
-            float halfDur = Mathf.Max(0.05f, duration * 0.5f);
-            float elapsed = 0f;
-
-            while (elapsed < halfDur)
-            {
-                elapsed += Time.deltaTime;
-                float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / halfDur));
-                transform.localRotation = Quaternion.Euler(0f, Mathf.Lerp(0f, 90f, t), 0f);
-                yield return null;
-            }
-
-            if (iconBackground != null && spriteCardTypeData != null)
-            {
-                if (spriteCardTypeData.TryGetSprite(m_levelCard, out var spriteCard))
-                    iconBackground.sprite = spriteCard.Normal;
-            }
-
-            if (icon != null)
-            {
-                Sprite iconSprite = null;
-                if (elementData != null && elementData.BuffDef != null && elementData.BuffDef.Icon != null)
-                {
-                    iconSprite = elementData.BuffDef.Icon;
-                }
-                else if (statsUpgradeIcon != null && elementData != null)
-                {
-                    iconSprite = statsUpgradeIcon.GetIcon(elementData.Type);
-                }
-
-                if (iconSprite != null)
-                {
-                    icon.sprite = iconSprite;
-                    icon.enabled = true;
-                }
-            }
-
-            elapsed = 0f;
-            while (elapsed < halfDur)
-            {
-                elapsed += Time.deltaTime;
-                float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / halfDur));
-                transform.localRotation = Quaternion.Euler(0f, Mathf.Lerp(90f, 0f, t), 0f);
-                yield return null;
-            }
-
-            transform.localRotation = Quaternion.identity;
-            _isRevealing = false;
-            _revealRoutine = null;
-            ApplyVisualState();
-            var callback = _onRevealComplete;
-            _onRevealComplete = null;
-            callback?.Invoke();
-        }
-
-        private void OnDisable()
-        {
-            if (_revealRoutine != null)
-            {
-                StopCoroutine(_revealRoutine);
-                _revealRoutine = null;
-            }
-
-            _isRevealing = false;
-            transform.localRotation = Quaternion.identity;
-            var callback = _onRevealComplete;
-            _onRevealComplete = null;
-            callback?.Invoke();
         }
     }
 }

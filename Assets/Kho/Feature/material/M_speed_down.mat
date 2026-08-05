@@ -12,13 +12,13 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - AMBIENT
   - FOG
-  - LUNA_OUTPUT_FIX
   - TRANSPARENCY_MASK
   - _LIGHTMAPUV_UV1
   m_InvalidKeywords:
+  - AMBIENT
   - ANIME_SOFT
+  - LUNA_OUTPUT_FIX
   - MATCAP_PERSPECTIVE
   - OUTLINE_PASS_DISABLED
   - SHADOWS_ENABLED
@@ -155,7 +155,7 @@ Material:
     - _AnimeThreshold1: 0.45
     - _AnimeThreshold2: 0.85
     - _BlendOp: 0
-    - _Brightness: 1
+    - _Brightness: 3
     - _BumpScale: 1
     - _CameraFadeEnd: 0
     - _CameraFadeStart: 0

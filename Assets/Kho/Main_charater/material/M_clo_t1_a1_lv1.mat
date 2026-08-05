@@ -101,7 +101,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: b1a882acbabf0614b8068b0478880eea, type: 3}
+        m_Texture: {fileID: 2800000, guid: 97be76683a15bb444a8170b4da34f274, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MatCapTex:
@@ -156,7 +156,7 @@ Material:
     - _AnimeThreshold1: 0.45
     - _AnimeThreshold2: 0.85
     - _BlendOp: 0
-    - _Brightness: 1.5
+    - _Brightness: 1.7
     - _BumpScale: 1
     - _CameraFadeEnd: 0
     - _CameraFadeStart: 0
@@ -177,7 +177,7 @@ Material:
     - _DiffuseBrightness: 1
     - _DiffuseContrast: 1
     - _DiffusePerPixel: 0
-    - _DiffuseWrap: 0.05
+    - _DiffuseWrap: 0
     - _DstBlend: 0
     - _EmissiveAnimated: 0
     - _EmissiveAnimationIntensity: 1
@@ -229,7 +229,7 @@ Material:
     - _OutlineComp: 6
     - _OutlineGroup: 1
     - _OutlinePass: 2
-    - _OutlineWidth: 0.015
+    - _OutlineWidth: 0.02
     - _OutlineWidthIndependent: 1
     - _OutlineZPos: 0
     - _Parallax: 0.02
@@ -263,7 +263,7 @@ Material:
     - _SpecularBrightness: 0.5
     - _SpecularHair: 0
     - _SpecularHighlights: 1
-    - _SpecularSmoothness: 18
+    - _SpecularSmoothness: 15
     - _SpecularUV: 0
     - _SrcBlend: 1
     - _TransparencyMaskAmount: 1
@@ -312,12 +312,12 @@ Material:
     - _LightmapColor: {r: 1, g: 1, b: 1, a: 1}
     - _MatCapColor: {r: 1, g: 1, b: 1, a: 1}
     - _MatCapRot: {r: 0, g: 0, b: 0, a: 0}
-    - _OutlineColor: {r: 0.11372546, g: 0.89411765, b: 0.16470584, a: 1}
+    - _OutlineColor: {r: 0.11372549, g: 0.89411765, b: 0.16470589, a: 1}
     - _ReflectionColor: {r: 1, g: 1, b: 1, a: 1}
     - _RimColor: {r: 1, g: 1, b: 1, a: 1}
     - _RimDirection: {r: 0, g: 0, b: 0, a: 0}
     - _ShadowColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
-    - _SpecularColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
     - _TwoHalfColorsColor1: {r: 1, g: 1, b: 1, a: 1}
     - _TwoHalfColorsColor2: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []

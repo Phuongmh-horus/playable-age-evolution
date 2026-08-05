@@ -20,7 +20,7 @@ ModelImporter:
       name: lambert3
     second: {fileID: 2100000, guid: 2df6cad2b23ec3a4e93110e35011c5ef, type: 2}
   materials:
-    materialImportMode: 0
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

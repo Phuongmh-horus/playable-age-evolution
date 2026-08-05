@@ -1,3 +1,5 @@
+using GamePlay.Entities;
+using GamePlay.Items;
 using UnityEngine;
 
 #if UNITY_EDITOR
@@ -6,47 +8,70 @@ using UnityEditor;
 
 namespace GamePlay.Map
 {
-    /// <summary>
-    /// Script Editor-only để lưu thông tin liên kết ItemUnit với ContentDataSO.
-    /// Cho phép cập nhật toạ độ và scale từ Scene lưu ngược lại file SO.
-    /// </summary>
-    [ExecuteInEditMode]
+    [ExecuteAlways]
+    [DisallowMultipleComponent]
     public class ContentDataLinker : MonoBehaviour
     {
-        [Header("SO Link")]
-        public ContentDataSO SourceDataSO;
-        [Tooltip("Chỉ số của Segment. Nếu là -1, tức là vật phẩm này thuộc danh sách Legacy (SpawnableObjects ngoài cùng).")]
-        public int SegmentIndex = -1;
-        [Tooltip("Chỉ số của ItemUnit trong danh sách của Segment (hoặc Legacy).")]
-        public int ItemIndex = -1;
-        
-        [Header("Original Settings")]
-        public float OriginalPositionOnMap;
-        public Vector3 OriginalScale;
+        [Header("Content Link")]
+        [SerializeField] private ContentDataSO sourceDataSO;
+        [SerializeField] private int itemIndex = -1;
+        [SerializeField] private ItemUnit originalPrefab;
+        [SerializeField] private EntityType objectType = EntityType.None;
 
-        public void Link(ContentDataSO so, int segmentIdx, int itemIdx, float pos, Vector3 scale)
+        [Header("Original Values")]
+        [SerializeField] private float originalPositionOnMap;
+        [SerializeField] private Vector3 originalPositionOffset;
+        [SerializeField] private Vector3 originalRotation;
+        [SerializeField] private Vector3 originalScale = Vector3.one;
+
+        public ContentDataSO SourceDataSO => sourceDataSO;
+        public int ItemIndex => itemIndex;
+        public ItemUnit OriginalPrefab => originalPrefab;
+        public EntityType ObjectType => objectType;
+        public float OriginalPositionOnMap => originalPositionOnMap;
+        public Vector3 OriginalPositionOffset => originalPositionOffset;
+        public Vector3 OriginalRotation => originalRotation;
+        public Vector3 OriginalScale => originalScale;
+
+        public void Link(ContentDataSO source, int index, SpawnableObject spawnable, ItemUnit item)
         {
-            SourceDataSO = so;
-            SegmentIndex = segmentIdx;
-            ItemIndex = itemIdx;
-            OriginalPositionOnMap = pos;
-            OriginalScale = scale;
+            sourceDataSO = source;
+            itemIndex = index;
+            originalPrefab = spawnable != null ? spawnable.Prefab : null;
+            objectType = item != null ? item.EntityType : EntityType.None;
+
+            if (spawnable != null)
+            {
+                originalPositionOnMap = spawnable.PositionOnMap;
+                originalPositionOffset = spawnable.PositionOffset;
+                originalRotation = spawnable.Rotation;
+                originalScale = spawnable.Scale;
+            }
+
+#if UNITY_EDITOR
+            EditorUtility.SetDirty(this);
+#endif
+        }
+
+        public void MarkDirty()
+        {
+#if UNITY_EDITOR
+            EditorUtility.SetDirty(this);
+#endif
         }
 
 #if UNITY_EDITOR
         private void OnDrawGizmosSelected()
         {
-            if (SourceDataSO != null)
+            if (sourceDataSO == null) return;
+
+            GUIStyle style = new GUIStyle
             {
-                string info = $"SO: {SourceDataSO.name}\n";
-                info += SegmentIndex >= 0 ? $"Segment: {SegmentIndex}\n" : "Legacy Content (Tower)\n";
-                info += $"Item Index: {ItemIndex}";
-                GUIStyle style = new GUIStyle();
-                style.normal.textColor = Color.yellow;
-                style.fontSize = 12;
-                style.fontStyle = FontStyle.Bold;
-                Handles.Label(transform.position + Vector3.up * 2f, info, style);
-            }
+                fontSize = 12,
+                fontStyle = FontStyle.Bold
+            };
+            style.normal.textColor = Color.yellow;
+            Handles.Label(transform.position + Vector3.up * 2f, $"SO: {sourceDataSO.name}\nItem: {itemIndex}\nType: {objectType}", style);
         }
 #endif
     }

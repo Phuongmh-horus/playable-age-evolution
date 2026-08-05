@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using GamePlay.Entities;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "NewContent", menuName = "Game Config/Content", order = 4)]
 public class ContentDataSO : ScriptableObject
@@ -16,36 +17,26 @@ public class ContentDataSO : ScriptableObject
     [TextArea(2, 4)]
     public string Description;
 
-    [System.Serializable]
-    public class SegmentData
-    {
-        public string SegmentName = "Main";
-        public float Length = 100f;
-        public float HeightOffset = 0f;
-        public float RoadLength = -1f;
-        public Color SegmentColor = new Color(0.7f, 0.85f, 1f, 0.25f);
-        public List<SpawnableObject> SpawnableObjects = new List<SpawnableObject>();
-    }
-
-    [Header("Segments")]
-    public List<SegmentData> Segments = new List<SegmentData>();
-
-    [Header("Legacy Content (Fallback)")]
-    [Tooltip("Dữ liệu cũ nếu chưa dùng Segments")]
+    [FormerlySerializedAs("Objects")]
+    [Header("Spawnable Objects")]
+    [Tooltip("Danh sách các object được sắp xếp từ đầu đến cuối map")]
     public List<SpawnableObject> SpawnableObjects = new List<SpawnableObject>();
+
+    [HideInInspector] public bool HasBoss;
+
+    public SpawnableObject GetBossObject()
+    {
+        return SpawnableObjects.Find(obj => obj != null &&
+                                            obj.Prefab != null &&
+                                            obj.Prefab.EntityType == EntityType.Boss);
+    }
 
     /// <summary>
     /// Lấy tất cả objects theo loại
     /// </summary>
     public List<SpawnableObject> GetObjectsByType(EntityType type)
     {
-        List<SpawnableObject> results = new List<SpawnableObject>();
-        foreach (var seg in Segments)
-        {
-            if (seg.SpawnableObjects != null)
-                results.AddRange(seg.SpawnableObjects.FindAll(obj => obj.Prefab != null && obj.Prefab.EntityType == type));
-        }
-        return results;
+        return SpawnableObjects.FindAll(obj => obj.Prefab.EntityType == type);
     }
 
     /// <summary>
@@ -53,13 +44,7 @@ public class ContentDataSO : ScriptableObject
     /// </summary>
     public SpawnableObject GetObjectAtPosition(float position, float tolerance = 1f)
     {
-        foreach (var seg in Segments)
-        {
-            if (seg.SpawnableObjects == null) continue;
-            var found = seg.SpawnableObjects.Find(obj => Mathf.Abs(obj.PositionOnMap - position) <= tolerance);
-            if (found != null) return found;
-        }
-        return null;
+        return SpawnableObjects.Find(obj => Mathf.Abs(obj.PositionOnMap - position) <= tolerance);
     }
 
     private void OnValidate()
@@ -71,6 +56,8 @@ public class ContentDataSO : ScriptableObject
         // SpawnableObjects.Sort((a, b) => a.PositionOnMap.CompareTo(b.PositionOnMap));
 
 #if UNITY_EDITOR
+        HasBoss = GetBossObject() != null;
+
         // Validate and fix shared property override references
         ValidatePropertyOverrideReferences();
 #endif
@@ -84,11 +71,7 @@ public class ContentDataSO : ScriptableObject
     [ContextMenu("Sort by Position")]
     public void SortByPosition()
     {
-        foreach (var seg in Segments)
-        {
-            if (seg.SpawnableObjects != null)
-                seg.SpawnableObjects.Sort((a, b) => a.PositionOnMap.CompareTo(b.PositionOnMap));
-        }
+        SpawnableObjects.Sort((a, b) => a.PositionOnMap.CompareTo(b.PositionOnMap));
         UnityEditor.EditorUtility.SetDirty(this);
     }
 #endif
@@ -99,26 +82,22 @@ public class ContentDataSO : ScriptableObject
     /// </summary>
     private void ValidatePropertyOverrideReferences()
     {
-        var seenReferences = new System.Collections.Generic.HashSet<ItemUnitPropertyOverride>();
+        var seenReferences = new HashSet<ItemUnitPropertyOverride>();
         bool foundShared = false;
 
-        foreach (var seg in Segments)
+        foreach (var obj in SpawnableObjects)
         {
-            if (seg.SpawnableObjects == null) continue;
-            foreach (var obj in seg.SpawnableObjects)
+            if (obj.propertyOverrides != null)
             {
-                if (obj.propertyOverrides != null)
+                foreach (var propertyOverride in obj.propertyOverrides)
                 {
-                    foreach (var propertyOverride in obj.propertyOverrides)
+                    if (propertyOverride != null)
                     {
-                        if (propertyOverride != null)
+                        if (!seenReferences.Add(propertyOverride))
                         {
-                            if (!seenReferences.Add(propertyOverride))
-                            {
-                                // Shared reference detected!
-                                foundShared = true;
-                                Debug.LogWarning($"[ContentDataSO] Shared property override reference detected! This can cause unexpected behavior.");
-                            }
+                            // Shared reference detected!
+                            foundShared = true;
+                            Debug.LogWarning($"[ContentDataSO] Shared property override reference detected! This can cause unexpected behavior.");
                         }
                     }
                 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using GamePlay.CollisionSystems;
 using GamePlay.ComponentSystems;
 using GamePlay.CombatSystems;
@@ -624,7 +625,7 @@ namespace WeaponCraft
 
             if (Pack.Hitable != null)
             {
-                GamePlay.CollisionSystems.CollisionSystem.Unregister(Pack.Hitable);
+                CollisionSystem.Unregister(Pack.Hitable);
             }
 
             float t = 0;
@@ -638,7 +639,6 @@ namespace WeaponCraft
             }
             transform.localScale = Vector3.zero;
 
-            //deathScaleEffect = null;
             DespawnInterval();
         }
     }

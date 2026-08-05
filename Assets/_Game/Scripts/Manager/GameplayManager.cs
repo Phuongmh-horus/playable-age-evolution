@@ -14,6 +14,7 @@ using GamePlay.Effects;
 using PlayerArmy;
 using Pools;
 using UnityEngine;
+using UnityEngine.Rendering;
 using System.Reflection;
 
 public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
@@ -26,7 +27,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     [SerializeField] private EraDataSO playableEra;
     public EraDataSO PlayableEra => playableEra;
     [SerializeField] private ContentDataSO playableContent;
-    [SerializeField] private ContentDataSO playableTowerZoneContent;
 
 #if UNITY_EDITOR
     [Header("Editor Auto Generate")]
@@ -37,7 +37,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     [SerializeField] private bool usePrebakedContentInPlayMode = true;
     private EraDataSO _lastEraEditor;
     private ContentDataSO _lastContentEditor;
-    private ContentDataSO _lastTowerZoneContentEditor;
     private bool _isGeneratingEditor;
     private bool _generateQueued;
 
@@ -48,8 +47,8 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     [SerializeField] private AudioClipName winEndcardSfx = AudioClipName.SFX_Level_Complete;
     [Header("Explosion Shot Buff")]
     [SerializeField, Min(0f)] private float explosionShotRadius = 3.25f;
-    // [SerializeField, Min(0)] private int explosionShotBasePercent = 90;
-    // [SerializeField, Min(0)] private int explosionShotUpgradePercent = 35;
+    [SerializeField, Min(0)] private int explosionShotBasePercent = 90;
+    [SerializeField, Min(0)] private int explosionShotUpgradePercent = 35;
 
     [Header("Refs")]
     [SerializeField] private MapGenerator mapGenerator;
@@ -63,7 +62,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     [Header("Player/Army (New System)")]
     [SerializeField] private PlayerArmySystem playerArmyPrefab;
     public PlayerArmySystem ActiveArmy { get; private set; }
-    private bool IsArmyMode => playerArmyPrefab != null;
+    private bool IsArmyMode => true;
 
     [Header("Gameplay Variables")]
     public GamePlayVariable gamePlayVariable;
@@ -115,9 +114,8 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
         bool eraChanged = playableEra != _lastEraEditor;
         bool contentChanged = playableContent != _lastContentEditor;
-        bool towerContentChanged = playableTowerZoneContent != _lastTowerZoneContentEditor;
 
-        if (regenerateOnEraChangeOnly && !eraChanged && !contentChanged && !towerContentChanged) return;
+        if (regenerateOnEraChangeOnly && !eraChanged && !contentChanged) return;
 
         // Defer generation to avoid DestroyImmediate during OnValidate.
         if (!_generateQueued)
@@ -141,12 +139,12 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
             if (autoGenerateMapInEditor && playableEra != null && playableEra.MapData != null && mapGenerator != null)
             {
-                mapGenerator.GenerateMap(playableEra.MapData, playableContent, playableTowerZoneContent);
+                mapGenerator.GenerateMap(playableEra.MapData);
             }
 
             if (autoGenerateContentInEditor && playableContent != null && contentGenerator != null)
             {
-                contentGenerator.GenerateContentData(playableContent, playableTowerZoneContent);
+                contentGenerator.GenerateContentData(playableContent, null);
             }
 
         }
@@ -155,7 +153,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             _isGeneratingEditor = false;
             _lastEraEditor = playableEra;
             _lastContentEditor = playableContent;
-            _lastTowerZoneContentEditor = playableTowerZoneContent;
         }
     }
 #endif
@@ -173,6 +170,32 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         // Important effects: every frame (game logic)
         // DeathScaleEffect.TickActiveEffects(dt);
         DebrisBlock.TickActiveBlocks(dt);
+
+        if (!IsGameStarted)
+        {
+            return;
+        }
+
+        PlayableWaveDefenseEntitySystem.Instance?.ManualUpdate();
+        CollisionSystem.Instance?.ManualUpdate();
+        CombatSystem.Instance?.ManualUpdate();
+
+        if (GamePlay.Characters.CharacterUnit.CharacterCount <= 0)
+        {
+            EndGame(false);
+            return;
+        }
+
+        if (PlayableWaveDefenseEntitySystem.Instance != null && PlayableWaveDefenseEntitySystem.Instance.EndGameWhenAllMovingEntitiesCleared)
+        {
+            // If there are no more moving entities to spawn/process AND all active enemies are dead
+            if (PlayableWaveDefenseEntitySystem.Instance.IsCompleted() &&
+                (GamePlay.Enemies.EnemyManager.Instance == null || GamePlay.Enemies.EnemyManager.Instance.EnemyCount == 0))
+            {
+                EndGame(true);
+                return;
+            }
+        }
     }
 
     public void AddCurrency(CurrencyType type, int amount, Vector3 worldPosition = default)
@@ -217,12 +240,11 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     private MilestoneOnMap _currentMilestone;
     private bool _hasMilestoneOverride;
     private Vector3 _milestoneWorldPosOverride;
-    private bool _milestoneOverrideFollowArmy = true;
 
-    public Transform PlayerTransform => IsArmyMode && ActiveArmy != null ? ActiveArmy.BodyTransform : Turnable != null ? Turnable.Transform : null;
+    public Transform PlayerTransform => ActiveArmy != null ? ActiveArmy.BodyTransform : null;
     public float ExplosionShotRadius => explosionShotRadius;
-    // public int ExplosionShotBasePercent => Mathf.Max(0, explosionShotBasePercent);
-    // public int ExplosionShotUpgradePercent => Mathf.Max(0, explosionShotUpgradePercent);
+    public int ExplosionShotBasePercent => Mathf.Max(0, explosionShotBasePercent);
+    public int ExplosionShotUpgradePercent => Mathf.Max(0, explosionShotUpgradePercent);
     public int ExplosionShotDamagePercent => Mathf.Max(0, _explosionShotDamagePercent);
     public bool IsExplosionShotUnlocked => _isExplosionShotUnlocked;
 
@@ -245,8 +267,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         DataManager.ResetToDefault();
         gamePlayVariable?.ResetNewGame();
         gamePlayVariable?.ResetEvolutionVariable();
-        GamePlay.CardSystem.BuffCardSystem.Instance?.Clear();
-        ApplyPlayableEraWeaponCraftConfig();
 
         // 1. Instantly set camera to FollowPlayer and Hide UI
         if (CameraManager.Instance != null)
@@ -267,9 +287,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
         // Phần 1: Map, Content, Player Army & Weapon Projectile
         yield return StartCoroutine(CoPhase1_MapContentAndArmy());
-
-        // Phần 2: Prewarm Asset (Extra VFX, Weapon Item, Buff Card, Sword Skill...)
-        yield return StartCoroutine(CoPhase2_PrewarmAssets());
 
         // ==============================================================================
 
@@ -323,22 +340,23 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
         if (shouldRegenerateMap && mapGenerator != null && playableEra != null)
         {
-            mapGenerator.GenerateMap(playableEra.MapData, playableContent, playableTowerZoneContent);
+            mapGenerator.GenerateMap(playableEra.MapData);
         }
 
         // Generate Content
         if (contentGenerator != null)
         {
+            contentGenerator.BindContentData(playableContent, null);
 #if UNITY_EDITOR
             if (Application.isEditor && !Application.isPlaying && autoGenerateContentInEditor)
             {
-                yield return StartCoroutine(contentGenerator.GenerateContentDataAsync(playableContent, playableTowerZoneContent, false, Mathf.Max(1, spawnItemsPerFrame)));
+                yield return StartCoroutine(contentGenerator.GenerateContentDataAsync(playableContent, null, false, Mathf.Max(1, spawnItemsPerFrame)));
             }
             else
             {
 #endif
                 if (contentGenerator.HasPrebakedContent()) contentGenerator.UsePrebakedContent(false);
-                else yield return StartCoroutine(contentGenerator.GenerateContentDataAsync(playableContent, playableTowerZoneContent, false, Mathf.Max(1, spawnItemsPerFrame)));
+                else yield return StartCoroutine(contentGenerator.GenerateContentDataAsync(playableContent, null, false, Mathf.Max(1, spawnItemsPerFrame)));
 #if UNITY_EDITOR
             }
 #endif
@@ -347,13 +365,12 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         // Spawn / Binding Army
         var playerSpawnRect = mapGenerator.GetSpawnPlayerTransform();
         Vector3 targetPos = playerSpawnRect.position + Vector3.forward * TurnableSpawnOffset;
-        Vector3 startPos = playerSpawnRect.position + Vector3.forward * 1f;
 
-        if (IsArmyMode)
+        if (playerArmyPrefab != null)
         {
             // Sử dụng object có sẵn trên scene
             ActiveArmy = playerArmyPrefab;
-            ActiveArmy.transform.position = startPos;
+            ActiveArmy.transform.position = targetPos;
             ActiveArmy.transform.rotation = Quaternion.identity;
 
             if (mapGenerator != null) mapGenerator.BindWheelTransform(ActiveArmy.BodyTransform);
@@ -364,7 +381,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             ActiveArmy.Initialize();
             var seedCards = (initialCards != null && initialCards.Count > 0)
                 ? initialCards
-                : BuildInitialWheelCardsFromRuntimeState();
+                : BuildInitialArmyCardsFromRuntimeState();
             ActiveArmy.AddCards(seedCards, CardSpawnEffectType.DropWithoutAction);
             ActiveArmy.SetActive();
         }
@@ -390,25 +407,11 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             yield return StartCoroutine(ActiveArmy.PrewarmArmyPrefabsAsync(Mathf.Max(1, spawnItemsPerFrame)));
         }
 
-        // Army Move Sequence
-        if (IsArmyMode && ActiveArmy != null)
+        if (ActiveArmy != null)
         {
-            ActiveArmy.SetIntroRun();
-            float speed = 25f;
-            while (Vector3.Distance(ActiveArmy.transform.position, targetPos) > 0.05f)
-            {
-                ActiveArmy.transform.position = Vector3.MoveTowards(ActiveArmy.transform.position, targetPos, speed * Time.deltaTime);
-                yield return null;
-            }
             ActiveArmy.transform.position = targetPos;
             ActiveArmy.SetIdle();
         }
-    }
-
-    private IEnumerator CoPhase2_PrewarmAssets()
-    {
-        RegisterCurrencyDropPools();
-        yield return StartCoroutine(DropCurrencyEffect.PrewarmRegisteredPoolsAsync(Mathf.Max(1, spawnItemsPerFrame)));
 
         // Prewarm Extra VFX
         foreach (var prefab in extraVfxPrefabs)
@@ -418,48 +421,8 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
                 yield return PoolSystem.PrewarmAsync(prefab.transform, 10, Mathf.Max(1, spawnItemsPerFrame));
             }
         }
-
-        // Prewarm Buff Cards
-        if (GamePlay.CardSystem.BuffCardSystem.Instance != null)
-        {
-            GamePlay.CardSystem.BuffCardSystem.Instance.PrewarmCards();
-        }
-
-        // Prewarm Weapon Craft (Sword Skill, Drops, v.v..)
-        if (WeaponCraft.WeaponCraftSystem.Instance != null)
-        {
-            WeaponCraft.WeaponCraftSystem.Instance.Prewarm();
-        }
-
-        yield return null;
     }
 
-    private void RegisterCurrencyDropPools()
-    {
-        if (contentGenerator != null && contentGenerator.generatedObjects != null)
-        {
-            for (int i = 0; i < contentGenerator.generatedObjects.Count; i++)
-            {
-                var item = contentGenerator.generatedObjects[i];
-                if (item == null)
-                {
-                    continue;
-                }
-
-                var dropEffect = item.GetComponentInChildren<DropCurrencyEffect>(true);
-                if (dropEffect != null)
-                {
-                    dropEffect.RegisterSharedPool();
-                }
-            }
-        }
-
-        var currencyText = CurrencyAmountText.Instance;
-        if (currencyText != null)
-        {
-            currencyText.RegisterCoinDropPool();
-        }
-    }
     public void RunUpgradeEffect()
     {
         if (ActiveArmy == null)
@@ -508,7 +471,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     #region Start/End Game (Playable)
 
-    public void StartGame()
+    public void StartGame(bool activeTurnable = false)
     {
         _hasOfferedExplosionShotThisRun = false;
         _isExplosionShotUnlocked = false;
@@ -551,6 +514,10 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         }
         CollisionSystem.RegisterBatch(_collisionHitablesBuffer, _collisionTransformsBuffer);
 
+        PlayableWaveDefenseEntitySystem
+            .EnsureInstance()
+            .RegisterFromGeneratedObjects(contentGenerator != null ? contentGenerator.generatedObjects : null, PlayerTransform);
+
         // Setup conveyor gates
         if (ConveyorManager.Instance != null && contentGenerator != null)
         {
@@ -562,7 +529,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         gamePlayVariable?.ResetWheelVariable();
         ResetCurrency(CurrencyType.Gold);
         ResetCurrency(CurrencyType.Cash);
-        GameEventBus.UpdateCapacityBar?.Invoke();
 
         //EnsureWeaponCraftStarterItem();
 
@@ -611,13 +577,13 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
         var seedCards = (initialCards != null && initialCards.Count > 0)
             ? initialCards
-            : BuildInitialWheelCardsFromRuntimeState();
+            : BuildInitialArmyCardsFromRuntimeState();
 
         ActiveArmy.AddCards(seedCards, CardSpawnEffectType.DropWithoutAction);
         OptimizeRenderHierarchy(ActiveArmy.transform);
     }
 
-    private List<CardSpawnRequestData> BuildInitialWheelCardsFromRuntimeState()
+    private List<CardSpawnRequestData> BuildInitialArmyCardsFromRuntimeState()
     {
         int cardCount = 1;
         int cardLevel = 1;
@@ -653,13 +619,11 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
         if (shouldWaitForTap)
         {
-            Turnable?.SetIdle();
             ActiveArmy?.SetIdle();
             IsGameStarted = false;
         }
         else
         {
-            Turnable?.SetActive();
             ActiveArmy?.SetActive();
             IsGameStarted = true;
         }
@@ -681,7 +645,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     public void EndGame(bool isWin)
     {
         IsGameStarted = false;
-        Turnable?.SetIdle();
         ActiveArmy?.SetIdle();
         EnemyProjectileSystem.ClearAllProjectiles();
 
@@ -743,45 +706,21 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         }
     }
 
-    public void SetMilestoneOverridePosition(Vector3 worldPos, bool followArmy = true)
+    public void SetMilestoneOverridePosition(Vector3 worldPos)
     {
         _hasMilestoneOverride = true;
         _milestoneWorldPosOverride = worldPos;
-        _milestoneOverrideFollowArmy = followArmy;
     }
 
     private bool TryPlayMilestone()
     {
         if (_currentMilestone == null || contentGenerator == null) return false;
-
-        Transform followTarget = ActiveArmy != null ? ActiveArmy.BodyTransform : null;
-
         if (_hasMilestoneOverride)
         {
-            _currentMilestone.SetWorldPosition(_milestoneWorldPosOverride);
-            if (_milestoneOverrideFollowArmy && followTarget != null)
-            {
-                _currentMilestone.FollowTarget(followTarget, zOnly: true);
-            }
-            else
-            {
-                _currentMilestone.StopFollow();
-            }
+            float positionOnMap = _milestoneWorldPosOverride.z - contentGenerator.Position.z;
+            contentGenerator.SetPositionOnMap(_currentMilestone.transform, positionOnMap);
             _currentMilestone.PlayAnimOpen();
             _hasMilestoneOverride = false;
-            _milestoneOverrideFollowArmy = true;
-            return true;
-        }
-
-        Vector3 milestoneWorldPosition;
-        if (contentGenerator.TryGetFarthestFinishTowerWorldPosition(out milestoneWorldPosition))
-        {
-            _currentMilestone.SetWorldPosition(milestoneWorldPosition);
-            if (followTarget != null)
-            {
-                _currentMilestone.FollowTarget(followTarget, zOnly: true);
-            }
-            _currentMilestone.PlayAnimOpen();
             return true;
         }
 
@@ -796,10 +735,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         if (maxPos <= float.MinValue) return false;
 
         contentGenerator.SetPositionOnMap(_currentMilestone.transform, maxPos);
-        if (followTarget != null)
-        {
-            _currentMilestone.FollowTarget(followTarget, zOnly: true);
-        }
         _currentMilestone.PlayAnimOpen();
         return true;
     }
@@ -868,14 +803,12 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     public void PauseGame()
     {
-        Turnable?.SetIdle();
         ActiveArmy?.SetIdle();
     }
 
     public void ContinueGame()
     {
         IsGameStarted = true;
-        Turnable?.SetActive();
         ActiveArmy?.SetActive();
     }
 
@@ -959,20 +892,32 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
                             Debug.LogWarning("[GameplayManager] Character upgrade gate resolved with no valid upgrade step.");
                         }
                     }
+                    else if (statModifierData is SoldierBallData soldierBallData)
+                    {
+                        ApplySoldierBallData(soldierBallData, CardSpawnEffectType.Drop);
+                    }
                     else
                     {
-                        Debug.LogWarning("[GameplayManager] Unknown StatModifierData type for Character: " + statModifierData.GetType().Name);
+                        AddCharacterCards(statModifierData.Value, -1, CardSpawnEffectType.Drop);
                     }
                     break;
                 }
 
             case StatType.CharacterLevel:
                 {
-                    int levelBonus = ResolveUpgradeSteps(statModifierData);
-
-                    if (levelBonus > 0 && ActiveArmy != null)
+                    if (statModifierData is SoldierBallData soldierBallData)
                     {
-                        ActiveArmy.UpgradeAllUnitsToLevel(levelBonus);
+                        ApplySoldierBallData(soldierBallData, CardSpawnEffectType.Drop);
+                    }
+                    else
+                    {
+                        int levelBonus = ResolveUpgradeSteps(statModifierData);
+                        if (levelBonus > 0 && ActiveArmy != null)
+                        {
+                            ActiveArmy.UpgradeAllUnitsToLevel(levelBonus);
+                            // [FIX] Play Upgrade effect on the army
+                            ActiveArmy.PlayEffect(GamePlay.ComponentSystems.EffectType.Upgrade);
+                        }
                     }
 
                     break;
@@ -1057,6 +1002,12 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             return Mathf.Max(0, gateData.UpgradeSteps);
         }
 
+        // Scale down FireRate/FireRange buff values
+        if (statModifierData.Type == StatType.FireRate || statModifierData.Type == StatType.FireRange)
+        {
+            return Mathf.Max(0, statModifierData.Value / 10);
+        }
+
         return Mathf.Max(0, statModifierData.Value);
     }
 
@@ -1081,10 +1032,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     private void AddCardsToPlayer(List<CardSpawnRequestData> cards, CardSpawnEffectType effect)
     {
-        if (IsArmyMode)
-            ActiveArmy?.AddCards(cards, effect);
-        else
-            Turnable?.AddCards(cards, effect);
+        ActiveArmy?.AddCards(cards, effect);
     }
 
     private void AddCharacterCardsFromGate(CapacityIncreaseGateData gateData, CardSpawnEffectType effect)
@@ -1114,6 +1062,64 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         AddCardsToPlayer(_singleRequestBuffer, effect);
     }
 
+    private void AddCharacterCards(int amount, int level, CardSpawnEffectType effect)
+    {
+        int safeAmount = Mathf.Max(0, amount);
+        if (safeAmount <= 0)
+        {
+            return;
+        }
+
+        _singleRequestBuffer.Clear();
+        _singleRequestBuffer.Add(new CardSpawnRequestData
+        {
+            Amount = safeAmount,
+            Level = level,
+            CardType = CardType.Character
+        });
+        AddCardsToPlayer(_singleRequestBuffer, effect);
+    }
+
+    private void ApplySoldierBallData(SoldierBallData soldierBallData, CardSpawnEffectType effect)
+    {
+        if (soldierBallData == null)
+        {
+            return;
+        }
+
+        if (soldierBallData.ChangeType == SoldierBallData.EChangeType.Increase)
+        {
+            int amount = Mathf.Max(0, soldierBallData.Value);
+            if (amount <= 0)
+            {
+                return;
+            }
+
+            int level = Mathf.Max(1, soldierBallData.Level);
+            _singleRequestBuffer.Clear();
+            _singleRequestBuffer.Add(new CardSpawnRequestData
+            {
+                Id = level,
+                Level = level,
+                Amount = amount,
+                CardType = CardType.Character
+            });
+            AddCardsToPlayer(_singleRequestBuffer, effect);
+            return;
+        }
+
+        if (soldierBallData.ChangeType == SoldierBallData.EChangeType.Upgrade)
+        {
+            int targetLevel = Mathf.Max(1, soldierBallData.Level);
+            if (ActiveArmy != null)
+            {
+                ActiveArmy.UpgradeAllUnitsToLevel(targetLevel);
+                // [FIX] Play Upgrade effect on the army, not on the SoldierBall prefab
+                ActiveArmy.PlayEffect(GamePlay.ComponentSystems.EffectType.Upgrade);
+            }
+        }
+    }
+
     private void EnsureWeaponCraftStarterItem()
     {
         var craftSystem = WeaponCraft.WeaponCraftSystem.Instance;
@@ -1126,22 +1132,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         {
             craftSystem.EnsureStarterItem();
         }
-    }
-
-    private void ApplyPlayableEraWeaponCraftConfig()
-    {
-        if (playableEra == null || playableEra.WeaponCraftConfig == null)
-        {
-            return;
-        }
-
-        var craftSystem = WeaponCraft.WeaponCraftSystem.Instance;
-        if (craftSystem == null)
-        {
-            return;
-        }
-
-        craftSystem.SetConfig(playableEra.WeaponCraftConfig, refreshVisuals: true);
     }
 
     public void AddCapacityCoinToPool(int amount)
@@ -1220,3 +1210,4 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     #endregion
 }
+

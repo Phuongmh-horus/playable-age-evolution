@@ -131,7 +131,7 @@ namespace GamePlay.ComponentSystems
                 AttackTargetPreset preset = AttackTargetPreset.Default;
                 if (ownerType == EntityType.Character)
                     preset = AttackTargetPreset.Character;
-                else if (ownerType == EntityType.Enemy)
+                else if (ownerType == EntityType.Enemy || ownerType == EntityType.Boss)
                     preset = AttackTargetPreset.Enemy;
                 else if (ownerType == EntityType.Wheel)
                     preset = AttackTargetPreset.Wheel;
@@ -160,6 +160,7 @@ namespace GamePlay.ComponentSystems
             {
                 case AttackTargetPreset.Character:
                     return (1u << (int)EntityType.Enemy) |
+                           (1u << (int)EntityType.Boss) |
                            (1u << (int)EntityType.ResourceTower) |
                            (1u << (int)EntityType.CapacityFactory) |
                            (1u << (int)EntityType.CapacityGate) |
@@ -173,12 +174,16 @@ namespace GamePlay.ComponentSystems
 
                 case AttackTargetPreset.PlayerProjectile:
                     return (1u << (int)EntityType.Enemy) |
+                           (1u << (int)EntityType.Boss) |
                            (1u << (int)EntityType.ResourceTower) |
                            (1u << (int)EntityType.CapacityFactory) |
                            (1u << (int)EntityType.CapacityGate) |
                            (1u << (int)EntityType.PowerGate) |
                            (1u << (int)EntityType.FinishTower) |
-                           (1u << (int)EntityType.GateNewEra);
+                           (1u << (int)EntityType.GateNewEra) |
+                           (1u << (int)EntityType.Item) |
+                           (1u << (int)EntityType.MovingGate) |
+                           (1u << (int)EntityType.Obstacle);
 
                 default:
                     return 0u;

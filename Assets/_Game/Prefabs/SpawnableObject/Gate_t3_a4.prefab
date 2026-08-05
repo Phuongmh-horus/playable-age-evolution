@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5595958327530874920}
   - component: {fileID: 8933072174407317390}
   - component: {fileID: -5623087069024168196}
+  - component: {fileID: -4744608542300891349}
   m_Layer: 0
   m_Name: Gate_t3_a4
   m_TagString: Untagged
@@ -149,6 +150,30 @@ MonoBehaviour:
     WaitForAction: 0.5
   audioSource: {fileID: 0}
   warnIfNoAudioRouteInEditor: 0
+--- !u!205 &-4744608542300891349
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5145062523385656456}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.6
+    fadeTransitionWidth: 0
+    renderers: []
+  - screenRelativeHeight: 0.3
+    fadeTransitionWidth: 0
+    renderers: []
+  - screenRelativeHeight: 0.1
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
 --- !u!1 &7892412962978503623
 GameObject:
   m_ObjectHideFlags: 0

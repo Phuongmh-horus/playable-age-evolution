@@ -13,8 +13,8 @@ namespace GamePlay.HealthSystems
     /// </summary>
     public class HealthComponent : MonoBehaviour, IComponent, IHealable
     {
-        [SerializeField] private int maxHealth = 10;
-        [SerializeField] private int currentHealth = 10;
+        [SerializeField] private int maxHealth = 15;
+        [SerializeField] private int currentHealth = 15;
         [SerializeField] private bool isImmortal = false;
 
         /// <summary>Gọi khi nhận damage (tham số: damage).</summary>

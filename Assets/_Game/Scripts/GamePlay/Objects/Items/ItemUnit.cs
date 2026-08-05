@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using GamePlay.AnimationSystems;
 using GamePlay.CollisionSystems;
 using GamePlay.CombatSystems;
 using GamePlay.ComponentSystems;
@@ -37,12 +39,6 @@ namespace GamePlay.Items
         public float LeftOffset;
         public float RightOffset;
 
-        // [Header("Death Scale Effect")]
-        // [SerializeField] public DeathScaleEffect deathScaleEffect;
-
-        // [Header("Tutorial Element")]
-        // [SerializeField] protected GamePlayTutElement _tutElement;
-
         [Header("Runtime Fallbacks")]
         [SerializeField] protected bool autoAddHitTextFlyEffectAtRuntime = true;
 
@@ -55,7 +51,7 @@ namespace GamePlay.Items
         public event Action<IAttacker> OnHitComplete;
         public bool IsActive => isActiveAndEnabled;
 
-        public GamePlay.ComponentSystems.ColliderData GetColliderData()
+        public ColliderData GetColliderData()
         {
             // [FIX] Apply Entity Scale AND Rotation to Collider Size (AABB)
             Vector3 worldScale = transform.lossyScale;
@@ -78,7 +74,7 @@ namespace GamePlay.Items
                Mathf.Abs(m.m20 * localHalfExtents.x) + Mathf.Abs(m.m21 * localHalfExtents.y) + Mathf.Abs(m.m22 * localHalfExtents.z)
             );
 
-            return new GamePlay.ComponentSystems.ColliderData
+            return new ColliderData
             {
                 Type = shapeType,
                 Size = worldHalfExtents,
@@ -220,8 +216,6 @@ namespace GamePlay.Items
         {
             InitComponent();
 
-            //if (_tutElement) _tutElement.Initialize();
-
             // FIX: Prevent infinite recursion if Pack.Hitable is 'this' (ItemUnit/Pillar)
             if ((ActiveFlags & CapabilityFlags.Hit) != 0 && Pack.Hitable != (object)this)
                 Pack.Hitable.Initialize();
@@ -289,7 +283,7 @@ namespace GamePlay.Items
             // Debounce only Wheel collisions to avoid duplicate trigger bugs.
             // For Character/Projectile hits, multiple attacks can land in the same frame
             // and must all be processed.
-            if (source.EntityType == GamePlay.Entities.EntityType.Wheel)
+            if (source.EntityType == EntityType.Wheel)
             {
                 if (_lastHitFrame == Time.frameCount && _lastAttacker == source)
                     return;
@@ -300,7 +294,7 @@ namespace GamePlay.Items
 
             // Debug.Log($"[ItemUnit] {gameObject.name} HandleHitComplete from {source.EntityType}");
 
-            if (source.EntityType == GamePlay.Entities.EntityType.Wheel)
+            if (source.EntityType == EntityType.Wheel)
             {
                 HandleWheelCollision();
             }
@@ -371,14 +365,7 @@ namespace GamePlay.Items
             if ((ActiveFlags & CapabilityFlags.Oscillate) != 0) Pack.Oscillator.Dispose();
             if ((ActiveFlags & CapabilityFlags.Effector) != 0) Pack.Effector.Dispose();
 
-            // if (deathScaleEffect != null)
-            // {
-            //     deathScaleEffect.PlayDeathEffect(onComplete: Despawn);
-            // }
-            // else
-            // {
             Despawn();
-            //}
         }
 
         #endregion

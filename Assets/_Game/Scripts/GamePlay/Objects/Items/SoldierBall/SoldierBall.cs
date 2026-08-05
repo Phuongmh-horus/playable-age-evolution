@@ -5,6 +5,7 @@ using GamePlay.Entities;
 using Pools;
 using TMPro;
 using UnityEngine;
+using GamePlay.ComponentSystems;
 
 namespace GamePlay.Items
 {
@@ -25,23 +26,9 @@ namespace GamePlay.Items
         [SerializeField] private SawRotate wheelRotate;
         public bool IsStopMove = true;
 
-        private CharacterListDataSO _characterListData;
+        [Header("Effects")]
+        [SerializeField] protected EffectComponent effectComponent;
         private readonly List<CharacterUnit> _beltUnits = new List<CharacterUnit>();
-
-        protected override void OnValidate()
-        {
-            base.OnValidate();
-
-            if (Data != null)
-            {
-                Data.Type = StatType.Character;
-            }
-
-            if (_entityType == GamePlay.Entities.EntityType.None || _entityType == GamePlay.Entities.EntityType.FinishTower)
-            {
-                _entityType = GamePlay.Entities.EntityType.Obstacle;
-            }
-        }
 
         protected void OnDisable()
         {
@@ -50,15 +37,17 @@ namespace GamePlay.Items
 
         public override void Initialize()
         {
-            if (_entityType == GamePlay.Entities.EntityType.None || _entityType == GamePlay.Entities.EntityType.FinishTower)
+            if (_entityType == EntityType.None)
             {
-                _entityType = GamePlay.Entities.EntityType.Obstacle;
+                _entityType = EntityType.FinishTower;
             }
 
             ClearBelts();
 
             if (Data != null && Data.ChangeType == SoldierBallData.EChangeType.Increase)
             {
+                IsStopMove = false; // [FIX] Cho phép item trôi về sau
+
                 if (upgradeShowObject != null)
                 {
                     upgradeShowObject.SetActive(false);
@@ -90,8 +79,16 @@ namespace GamePlay.Items
 
         protected override void HandleWheelCollision()
         {
-            // Match the source WaveDefense flow: SoldierBall is resolved by damage/health,
-            // not by direct wheel overlap.
+            if (Data != null && Data.ChangeType == SoldierBallData.EChangeType.Increase)
+            {
+                GameplayManager.Instance?.ChangeStatModifierData(Data);
+                if (effectComponent != null)
+                {
+                    effectComponent.PlayEffect(EffectType.Hit);
+                }
+                DespawnInterval();
+                OnBreak();
+            }
         }
 
         protected override void HandleHealthChange(int current, int max)
@@ -100,6 +97,13 @@ namespace GamePlay.Items
 
             if (current <= 0)
             {
+                if (Data != null && Data.ChangeType == SoldierBallData.EChangeType.Upgrade)
+                {
+                    if (effectComponent != null)
+                    {
+                        effectComponent.PlayEffect(EffectType.Break);
+                    }
+                }
                 GameplayManager.Instance?.ChangeStatModifierData(Data);
                 DespawnInterval();
                 OnBreak();
@@ -112,31 +116,8 @@ namespace GamePlay.Items
 
         private CharacterUnit GetCharacterUnitPrefab()
         {
-            if (_characterListData == null)
-            {
-                if (GameplayManager.Instance != null && GameplayManager.Instance.PlayableEra != null)
-                {
-                    _characterListData = GameplayManager.Instance.PlayableEra.CharacterList;
-                }
-
-                if (_characterListData == null && ConfigHolder.Instance != null)
-                {
-                    var eraConfig = ConfigHolder.Instance.GetCurrentEraConfig();
-                    _characterListData = eraConfig != null ? eraConfig.CharacterList : null;
-                }
-            }
-
-            if (_characterListData == null)
-            {
-#if UNITY_EDITOR
-                Debug.LogError("Character list data is null");
-#endif
-                return null;
-            }
-
-            int level = Mathf.Max(1, Data != null ? Data.Level : 1);
-            var characterData = _characterListData.GetCharacterByLevel(level);
-            return characterData != null ? characterData.CharacterPrefab : null;
+            var armySystem = FindObjectOfType<PlayerArmy.PlayerArmySystem>();
+            return armySystem != null ? armySystem.CharacterPrefab : null;
         }
 
         private void SpawnSoldier(CharacterUnit belt)
@@ -153,6 +134,8 @@ namespace GamePlay.Items
             int amount = Mathf.Max(0, Data.Value);
             float startX = -((amount - 1) * unitHorizontalSpace / 2f);
 
+            var charVisual = ArmyUpgradeManager.Instance != null ? ArmyUpgradeManager.Instance.GetCurrentCharacterVisual() : null;
+
             for (int i = 0; i < amount; i++)
             {
                 float xOffset = startX + i * unitHorizontalSpace;
@@ -161,6 +144,11 @@ namespace GamePlay.Items
                 CharacterUnit unit = belt.Spawn(pos, spawnRotation, slot);
                 unit.Transform.localScale = new Vector3(soldierScale, soldierScale, soldierScale);
                 unit.PlayAnimation(AnimationType.Idle);
+
+                if (charVisual != null)
+                {
+                    unit.ApplyVisualConfig(charVisual);
+                }
 
                 _beltUnits.Add(unit);
             }
@@ -202,3 +190,4 @@ namespace GamePlay.Items
         }
     }
 }
+
