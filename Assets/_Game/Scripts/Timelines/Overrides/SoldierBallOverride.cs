@@ -13,7 +13,8 @@ public class SoldierBallOverride : ItemUnitPropertyOverride
 
     public override void ApplyOverrides(ItemUnit itemUnit)
     {
-        if (itemUnit is not SoldierBall target || target.Data == null)
+        SoldierBall target = itemUnit as SoldierBall;
+        if (target == null || target.Data == null)
         {
             return;
         }

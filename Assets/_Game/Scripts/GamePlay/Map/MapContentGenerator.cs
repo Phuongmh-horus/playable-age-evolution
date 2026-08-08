@@ -417,7 +417,7 @@ namespace GamePlay.Map
         {
             return item != null &&
                    item.EntityType == EntityType.FinishTower &&
-                   item is not SoldierBall;
+                   !(item is SoldierBall);
         }
 
         private SpawnableObject GetSpawnableByCombinedIndex(int index, out ContentDataSO sourceData, out int sourceIndex)

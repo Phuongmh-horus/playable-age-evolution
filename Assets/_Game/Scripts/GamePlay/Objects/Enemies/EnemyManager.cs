@@ -109,6 +109,22 @@ namespace GamePlay.Enemies
             CompactInactiveEnemies();
         }
 
+        public void SetAllEnemiesIdle()
+        {
+            if (_enemies == null || _enemies.Count == 0) return;
+
+            for (int i = 0; i < _enemies.Count; i++)
+            {
+                var enemyData = _enemies[i];
+                if (enemyData == null || !enemyData.IsActive) continue;
+
+                var enemy = enemyData.Causer;
+                if (enemy == null || !enemy.isActiveAndEnabled) continue;
+
+                enemy.PlayAnimation(AnimationType.Idle);
+            }
+        }
+
         private void Update()
         {
             if (!GameplayManager.IsGameStarted)

@@ -9820,7 +9820,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &4841961516667018403
 Transform:
   m_ObjectHideFlags: 0
@@ -24505,8 +24505,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7165368295850616953}
   - {fileID: 4841961516667018403}
@@ -29398,26 +29398,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 5489509100550448236}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 39e1e7a4e8954b8eaaef014d66327de7, type: 3}
+  m_Script: {fileID: 11500000, guid: a390247ffba65da40bb17c6e0cff989d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Transform: {fileID: 3255214848279219501}
-  EntityType: 0
-  autoPlay: 1
-  autoDestroy: 1
-  waitForDestroy: 0.5
-  particleEffect: 1
   particles:
   - {fileID: 7092813291336630846}
   - {fileID: 6764321445443796220}
   - {fileID: 4428251820195971612}
-  - {fileID: 0}
-  - {fileID: 0}
   - {fileID: 3800297575161762203}
   - {fileID: 6516174846209464376}
   - {fileID: 1463899809570261383}
   - {fileID: 3360191025042156019}
-  targetPropertyName: _TintColor
+  targetPropertyName: _Color
 --- !u!1 &6850688108420051861
 GameObject:
   m_ObjectHideFlags: 0

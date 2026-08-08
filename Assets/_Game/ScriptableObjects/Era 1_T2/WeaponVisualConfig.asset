@@ -18,7 +18,7 @@ MonoBehaviour:
     FireRange: 30
     WeaponMesh: {fileID: 1796690730038784201, guid: ca43118ea9c9bfb408973f5da6269df9, type: 3}
     WeaponMaterial: {fileID: 2100000, guid: 615ff8929b50c8c43b98c5196976f767, type: 2}
-    ProjectilePrefabOverride: {fileID: 6706172149129167379, guid: 4ef0b5594cca6b44ebc2a66c188f553d, type: 3}
+    ProjectilePrefabOverride: {fileID: 0}
   - BaseDamage: 9
     ProjectileSpeed: 50
     FireRange: 30

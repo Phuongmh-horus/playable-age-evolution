@@ -1,19 +1,12 @@
 using System;
-
 using GamePlay.AnimationSystems;
-
 using GamePlay.CombatSystems;
-
 using GamePlay.Entities;
-
 using GamePlay.Items;
-
 using GamePlay.Weapons;
-
 using GamePlay.HealthSystems;
-
+using GamePlay.CollisionSystems;
 using GamePlay.ComponentSystems;
-
 using GamePlay.Effects;
 using DG.Tweening;
 using System.Collections.Generic;
@@ -75,7 +68,7 @@ namespace GamePlay.Enemies
 
         private bool _initialized; // [FIX] Prevent double initialization in Luna
 
-        private HealthComponent _healthComponent;
+        protected HealthComponent _healthComponent;
 
         private Vector3 _originalBarScale;
 
@@ -186,29 +179,24 @@ namespace GamePlay.Enemies
 
 
         public override void Initialize()
-
         {
-
             // [FIX] Prevent double initialization in Luna
-
             if (_initialized) return;
-
             _initialized = true;
 
-
-
             base.Initialize();
-            Pack.Animator?.PlayAnimation(AnimationType.Idle, 0f, null); // [FIX] Start with Idle, switch to Strafe on game start
+            Pack.Animator?.PlayAnimation(AnimationType.Idle, 0f, null); // [FIX] Start with Idle for enemies
 
-
+            // [FIX] Ensure Hit capability and register to CollisionSystem explicitly
+            ActiveFlags |= CapabilityFlags.Hit;
+            if (Pack.Hitable != null)
+            {
+                CollisionSystem.Register(Pack.Hitable, transform);
+            }
 
             // giữ nguyên logic register
-
             if (EnemyManager.Instance != null)
-
                 EnemyManager.Instance.RegisterEnemy(this);
-
-
 
             _healthComponent = Pack.Healable as HealthComponent;
             EnsureHitTextEffect(false);
@@ -218,31 +206,18 @@ namespace GamePlay.Enemies
             if (hitTextFlyEffect != null)
                 hitTextFlyEffect.enabled = true;
 
-
             if (hpBarRenderer != null)
-
             {
-
                 hpBarRenderer.gameObject.SetActive(true);
-
                 hpBarRenderer.enabled = true;
-
                 hpBarRenderer.sortingOrder = 50;
 
-
-
                 // Cache Scale FIRST
-
                 _originalBarScale = hpBarRenderer.transform.localScale;
 
-
-
                 // Initialize Visuals
-
                 if (_healthComponent != null)
-
                     UpdateImage(_healthComponent.CurrentHealth, _healthComponent.MaxHealth);
-
                 else
                     UpdateImage(defaultMaxHealth, defaultMaxHealth);
             }
@@ -310,6 +285,19 @@ namespace GamePlay.Enemies
             _isAttacked = true;
             PlayAnimation(AnimationType.Attack, waitAttackAnimation, () =>
             {
+                // [FIX] Melee attack: deal damage to player army directly
+                if (armySource is IHitable hitableArmy)
+                {
+                    hitableArmy.OnHit(this);
+                }
+                else if (GameplayManager.Instance != null && GameplayManager.Instance.ActiveArmy != null)
+                {
+                    var army = GameplayManager.Instance.ActiveArmy;
+                    if (army.Units.Count > 0)
+                    {
+                        army.Units[0].OnHit(this);
+                    }
+                }
                 DespawnInterval();
             });
         }

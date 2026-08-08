@@ -127,6 +127,7 @@ GameObject:
   - component: {fileID: 14421177807223746}
   - component: {fileID: 2639969954992272132}
   - component: {fileID: 4643667529607877604}
+  - component: {fileID: 2089237394575739299}
   m_Layer: 0
   m_Name: BossWeapon_1
   m_TagString: Untagged
@@ -166,6 +167,7 @@ MonoBehaviour:
   _entityType: 5
   ActiveFlags: 0
   childrenRoot: {fileID: 1829233852717538778}
+  visualModels: []
   renderPosition: {x: 0, y: 0, z: 0}
   renderEulerAngle: {x: 0, y: 0, z: 0}
 --- !u!114 &2639969954992272132
@@ -204,3 +206,19 @@ MonoBehaviour:
   targetMask: 1932
   isCustomCaster: 0
   casterTransform: {fileID: 0}
+--- !u!114 &2089237394575739299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6706172149129167379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4338e7afe378744c880d0f09cb4669e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isDynamic: 0
+  customCullDistance: -1
+  targetRenderers:
+  - {fileID: 7274051509717753692}

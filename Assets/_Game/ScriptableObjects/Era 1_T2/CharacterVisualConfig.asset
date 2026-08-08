@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Levels:
   - ModelPrefab: {fileID: 919132149155446097, guid: 6966e68d3fc33bd4c8a7d069c81855f6, type: 3}
-    MaterialOverride: {fileID: 2100000, guid: 11f280544c5822642a25592daf49f256, type: 2}
+    MaterialOverride: {fileID: 0}
   - ModelPrefab: {fileID: 919132149155446097, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
-    MaterialOverride: {fileID: 2100000, guid: 7e1ba37719086c14e874dab8ec94d737, type: 2}
+    MaterialOverride: {fileID: 0}
   - ModelPrefab: {fileID: 919132149155446097, guid: 7f1540d60b96ac74190e8b4205b9ebbb, type: 3}
-    MaterialOverride: {fileID: 2100000, guid: ad6d31b6b78388344903557f62b2727f, type: 2}
+    MaterialOverride: {fileID: 0}

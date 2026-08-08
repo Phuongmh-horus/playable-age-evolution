@@ -180,11 +180,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         CollisionSystem.Instance?.ManualUpdate();
         CombatSystem.Instance?.ManualUpdate();
 
-        if (GamePlay.Characters.CharacterUnit.CharacterCount <= 0)
-        {
-            EndGame(false);
-            return;
-        }
+
 
         if (PlayableWaveDefenseEntitySystem.Instance != null && PlayableWaveDefenseEntitySystem.Instance.EndGameWhenAllMovingEntitiesCleared)
         {
@@ -418,7 +414,9 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         {
             if (prefab != null)
             {
-                yield return PoolSystem.PrewarmAsync(prefab.transform, 10, Mathf.Max(1, spawnItemsPerFrame));
+                // [FIX] Reduce prewarm count for vfx_hero_upgrade to optimize performance
+                int prewarmCount = prefab.name.ToLower().Contains("upgrade") ? 2 : 10;
+                yield return PoolSystem.PrewarmAsync(prefab.transform, prewarmCount, Mathf.Max(1, spawnItemsPerFrame));
             }
         }
     }
@@ -430,7 +428,19 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             return;
         }
 
-        ActiveArmy.PlayEffect(EffectType.Upgrade, ActiveArmy.transform);
+        int unitCount = ActiveArmy.Units.Count;
+        float upgradeScale = GetUpgradeScale(unitCount);
+
+        ActiveArmy.PlayEffect(EffectType.Upgrade, ActiveArmy.transform, customScale: upgradeScale);
+    }
+
+    private float GetUpgradeScale(int unitCount)
+    {
+        if (unitCount <= 1) return 2f;
+        if (unitCount <= 7) return 4f;
+        if (unitCount <= 19) return 6f;
+        if (unitCount <= 37) return 8f;
+        return 10f;
     }
 
     public void RunUpgradeEffect(Transform anchor)
@@ -446,7 +456,10 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             return;
         }
 
-        ActiveArmy.PlayEffectAt(EffectType.Upgrade, anchor.position, anchor.rotation, anchor);
+        int unitCount = ActiveArmy.Units.Count;
+        float upgradeScale = GetUpgradeScale(unitCount);
+
+        ActiveArmy.PlayEffectAt(EffectType.Upgrade, anchor.position, anchor.rotation, anchor, customScale: upgradeScale);
     }
 
     public void RunUpgradeEffectAt(Vector3 position, Transform parent = null)
@@ -456,7 +469,10 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             return;
         }
 
-        ActiveArmy.PlayEffectAt(EffectType.Upgrade, position, Quaternion.identity, parent);
+        int unitCount = ActiveArmy.Units.Count;
+        float upgradeScale = GetUpgradeScale(unitCount);
+
+        ActiveArmy.PlayEffectAt(EffectType.Upgrade, position, Quaternion.identity, parent, customScale: upgradeScale);
     }
 
     // Stub removed to allow generic ChangeStatModifierData to handle EvolutionPoint logic.
@@ -646,6 +662,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     {
         IsGameStarted = false;
         ActiveArmy?.SetIdle();
+        EnemyManager.Instance?.SetAllEnemiesIdle();
         EnemyProjectileSystem.ClearAllProjectiles();
 
         if (isWin && ActiveArmy != null)

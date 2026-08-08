@@ -6,6 +6,7 @@ using Pools;
 using TMPro;
 using UnityEngine;
 using GamePlay.ComponentSystems;
+using DG.Tweening;
 
 namespace GamePlay.Items
 {
@@ -82,10 +83,11 @@ namespace GamePlay.Items
             if (Data != null && Data.ChangeType == SoldierBallData.EChangeType.Increase)
             {
                 GameplayManager.Instance?.ChangeStatModifierData(Data);
-                if (effectComponent != null)
-                {
-                    effectComponent.PlayEffect(EffectType.Hit);
-                }
+                // Not using it now, save for another scenario
+                // if (effectComponent != null)
+                // {
+                //     effectComponent.PlayEffect(EffectType.Break); 
+                // }
                 DespawnInterval();
                 OnBreak();
             }
@@ -95,14 +97,22 @@ namespace GamePlay.Items
         {
             UpdateHealthText(current);
 
+            // [FIX] Scale pulse effect on hit
+            if (current > 0 && current < max)
+            {
+                // Kill any existing tween on the transform to avoid conflicts
+                transform.DOKill();
+                transform.localScale = Vector3.one; // Reset to original scale before tweening
+                transform.DOPunchScale(Vector3.one * 0.2f, 0.2f, 10, 1f);
+                effectComponent?.PlayEffect(EffectType.Break, transform.position);
+            }
+
             if (current <= 0)
             {
                 if (Data != null && Data.ChangeType == SoldierBallData.EChangeType.Upgrade)
                 {
                     if (effectComponent != null)
-                    {
-                        effectComponent.PlayEffect(EffectType.Break);
-                    }
+                        effectComponent.PlayEffect(EffectType.Break, transform.position);
                 }
                 GameplayManager.Instance?.ChangeStatModifierData(Data);
                 DespawnInterval();
@@ -134,7 +144,7 @@ namespace GamePlay.Items
             int amount = Mathf.Max(0, Data.Value);
             float startX = -((amount - 1) * unitHorizontalSpace / 2f);
 
-            var charVisual = ArmyUpgradeManager.Instance != null ? ArmyUpgradeManager.Instance.GetCurrentCharacterVisual() : null;
+            int currentLevelIndex = ArmyUpgradeManager.Instance != null ? ArmyUpgradeManager.Instance.CurrentLevel : 0;
 
             for (int i = 0; i < amount; i++)
             {
@@ -145,10 +155,7 @@ namespace GamePlay.Items
                 unit.Transform.localScale = new Vector3(soldierScale, soldierScale, soldierScale);
                 unit.PlayAnimation(AnimationType.Idle);
 
-                if (charVisual != null)
-                {
-                    unit.ApplyVisualConfig(charVisual);
-                }
+                unit.ApplyVisualLevel(currentLevelIndex);
 
                 _beltUnits.Add(unit);
             }

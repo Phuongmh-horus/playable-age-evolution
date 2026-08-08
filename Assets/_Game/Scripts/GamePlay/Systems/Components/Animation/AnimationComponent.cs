@@ -22,6 +22,10 @@ namespace GamePlay.AnimationSystems
         }
 
         [Header("Animator")]
+        [SerializeField] private Animator[] _animators;
+
+
+        public Animator Animator => _animators != null && _animators.Length > 0 ? _animators[0] : null;
         [SerializeField] private Animator animator;
 
         [Header("Mappings")]
@@ -44,6 +48,7 @@ namespace GamePlay.AnimationSystems
 
         private bool _cacheBuilt;
         private bool _animatorSettingsApplied;
+        private AnimationType _currentAnimationType = AnimationType.Idle;
 
         private static readonly AnimationType[] s_animationTypes = (AnimationType[])Enum.GetValues(typeof(AnimationType));
         private static readonly Dictionary<int, string[]> s_controllerFallbackCache = new Dictionary<int, string[]>(16);
@@ -135,6 +140,8 @@ namespace GamePlay.AnimationSystems
 
         public void PlayAnimation(AnimationType animationType, float waitForAction = 0.5f, Action onComplete = null)
         {
+            _currentAnimationType = animationType;
+
             if (animator != null)
             {
                 int typeIndex = (int)animationType;
@@ -166,11 +173,30 @@ namespace GamePlay.AnimationSystems
             DOVirtual.DelayedCall(waitForAction, () => { onComplete?.Invoke(); }, false).SetId(this);
         }
 
-        public void SetAnimator(Animator newAnimator) { animator = newAnimator; }
+        public void SetAnimator(Animator newAnimator)
+        {
+            animator = newAnimator;
+            _animatorSettingsApplied = false;
+            if (animator != null)
+            {
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                _animatorSettingsApplied = true;
+            }
+
+            // Force replay of the current animation state on the new animator
+            _lastPlayedStateHash = 0;
+            PlayAnimation(_currentAnimationType, 0f, null);
+        }
         public void UpdateMultiplierSpeed(float amount)
         {
             if (animator == null) return;
             animator.SetFloat(HASH_MultiplierSpeed, amount);
+        }
+
+        public void SetFloat(string name, float value)
+        {
+            if (animator == null) return;
+            animator.SetFloat(name, value);
         }
 
         public float GetAnimationClipLength(AnimationType animationType)

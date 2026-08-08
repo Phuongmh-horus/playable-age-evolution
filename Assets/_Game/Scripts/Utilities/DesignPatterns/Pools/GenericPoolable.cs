@@ -6,6 +6,7 @@ namespace Pools
     /// Wrapper automatically added to GameObjects/Components spawned via PoolSystem
     /// that do not implement IPoolable themselves.
     /// </summary>
+    [UnityEngine.Scripting.Preserve]
     public class GenericPoolable : MonoBehaviour, IPoolable
     {
         public void New()

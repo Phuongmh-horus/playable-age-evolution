@@ -21,6 +21,10 @@ namespace GamePlay.Characters
 
         // [Header("Components References (Playable)")]
         // [SerializeField] private List<MonoBehaviour> components = new List<MonoBehaviour>();
+        
+        [Header("Models")]
+        [SerializeField] private GameObject[] visualModels;
+
         [Header("Weapons")]
         [SerializeField] protected Transform weaponHolder;
         [SerializeField] private Transform projectilePoint;
@@ -54,6 +58,9 @@ namespace GamePlay.Characters
                         private bool _projectileTargetRegistered;
         private bool _isCountedInRuntime;
         public event Action<IAttacker> OnHitComplete;
+        
+        // [FIX] Store the original assigned index in the honeycomb formation
+        public int ArmyIndex { get; set; } = -1;
 
         // jump properties
         private readonly IHitable[] _hitBuffer = new IHitable[5];
@@ -65,13 +72,16 @@ namespace GamePlay.Characters
 
         [Header("Death VFX")]
         [SerializeField] private GameObject dieVfxPrefab;
+        public GameObject DieVfxPrefab => dieVfxPrefab;
         [SerializeField] private Vector3 dieVfxOffset = Vector3.zero;
         [SerializeField] private float dieVfxLifetime = 1.2f;
         [SerializeField] private int maxDeathVfxPerFrame = 10;
         [SerializeField] private bool playDeathVfxOnAttackDespawn = false;
         [SerializeField] private Renderer _mainRenderer;
-        private static float s_lastDeathVfxTime = -999f;  // Time-based cooldown for death VFX
-        private const float DEATH_VFX_COOLDOWN = 0.1f;      // 0.1 second cooldown - max 1 VFX per second
+        private static float s_lastDeathVfxTime = -999f;
+        private const float DEATH_VFX_COOLDOWN = 0.02f;
+        private static int s_lastDeathVfxFrame = -1;
+        private static int s_deathVfxCountInFrame = 0;
         private static int s_lastAttackSfxFrame = -1;
         private static int s_attackSfxCountInFrame = 0;
         private static int s_lastAttackVfxFrame = -1;
@@ -187,40 +197,40 @@ namespace GamePlay.Characters
         
         private GameObject _instantiatedModel;
         
-        public void ApplyVisualConfig(CharacterVisualConfigSO.CharacterVisualEntry config)
+        public void ApplyVisualLevel(int levelIndex)
         {
-            if (config == null) return;
+            if (visualModels == null || visualModels.Length == 0) return;
             
-            // Re-instantiate model if it changed
-            if (config.ModelPrefab != null)
+            // Limit level index to avoid out of bounds
+            int safeIndex = Mathf.Clamp(levelIndex, 0, visualModels.Length - 1);
+
+            for (int i = 0; i < visualModels.Length; i++)
             {
-                if (_instantiatedModel != null)
+                if (visualModels[i] != null)
                 {
-                    SafePoolRelease(_instantiatedModel);
-                }
-                
-                Transform root = EnsureBodyScalable();
-                _instantiatedModel = SafePoolGet(config.ModelPrefab);
-                if (_instantiatedModel != null)
-                {
-                    _instantiatedModel.transform.SetParent(root, false);
-                    _instantiatedModel.transform.localPosition = Vector3.zero;
-                    _instantiatedModel.transform.localRotation = Quaternion.identity;
-                    _instantiatedModel.transform.localScale = Vector3.one;
+                    bool isActive = (i == safeIndex);
+                    visualModels[i].SetActive(isActive);
                     
-                    var smr = _instantiatedModel.GetComponentInChildren<SkinnedMeshRenderer>();
-                    if (smr != null)
+                    if (isActive)
                     {
-                        _mainRenderer = smr;
-                    }
-                    
-                    // Rebind animator if necessary (though it's usually on the root)
-                    var anim = _instantiatedModel.GetComponentInChildren<Animator>();
-                    if (anim != null && Pack.Animator != null && Pack.Animator is AnimationComponent animComp)
-                    {
-                        animComp.SetAnimator(anim);
+                        var smr = visualModels[i].GetComponentInChildren<SkinnedMeshRenderer>();
+                        if (smr != null)
+                        {
+                            _mainRenderer = smr;
+                        }
+                        
+                        var anim = visualModels[i].GetComponentInChildren<Animator>();
+                        if (anim != null && Pack.Animator != null && Pack.Animator is AnimationComponent animComp)
+                        {
+                            animComp.SetAnimator(anim);
+                        }
                     }
                 }
+            }
+            
+            if (_currentWeaponUnit != null)
+            {
+                _currentWeaponUnit.ApplyVisualLevel(levelIndex);
             }
         }
 
@@ -593,15 +603,25 @@ namespace GamePlay.Characters
 
         private bool CanSpawnDeathVfxThisFrame()
         {
-            // Time-based cooldown: only allow 1 VFX spawn per DEATH_VFX_COOLDOWN seconds
-            // If multiple characters die within 1 second, only the first one spawns VFX
+            bool isNewFrame = Time.frameCount != s_lastDeathVfxFrame;
+
+            if (isNewFrame)
+            {
+                s_lastDeathVfxFrame = Time.frameCount;
+                s_deathVfxCountInFrame = 0;
+            }
+
+            if (s_deathVfxCountInFrame >= maxDeathVfxPerFrame)
+                return false;
+
             float now = Time.time;
             float timeSinceLastVfx = now - s_lastDeathVfxTime;
 
-            if (timeSinceLastVfx < DEATH_VFX_COOLDOWN)
-                return false;  // Cooldown not finished yet
+            if (isNewFrame && timeSinceLastVfx < DEATH_VFX_COOLDOWN)
+                return false;
 
-            return true;  // Cooldown finished, allow spawn
+            s_deathVfxCountInFrame++;
+            return true;
         }
 
         private bool CanPlayAttackSfxThisFrame()

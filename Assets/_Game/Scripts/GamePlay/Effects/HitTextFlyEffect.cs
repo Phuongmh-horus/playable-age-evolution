@@ -138,6 +138,12 @@ public class HitTextFlyEffect : MonoBehaviour
     public void OnHit(int damage)
     {
         if (damage <= 0) return;
+        ShowCustomText(damage.ToString());
+    }
+
+    public void ShowCustomText(string text, Color? colorOverride = null)
+    {
+        if (string.IsNullOrEmpty(text)) return;
 
         if (LimitToOneTextPerFrame)
         {
@@ -163,12 +169,13 @@ public class HitTextFlyEffect : MonoBehaviour
         bool activated = controller.Initialize(
             healthTextPrefab,
             transform.position + new Vector3(0f, heightOffset, zOffset),
-            damage,
+            text,
             flyUpDistance,
             flyUpDuration,
             fallDownDistance,
             fallDuration,
-            horizontalOffset);
+            horizontalOffset,
+            colorOverride);
 
         if (activated)
         {
@@ -203,12 +210,13 @@ public class HitTextFlyEffect : MonoBehaviour
         public bool Initialize(
             TMP_Text prefab,
             Vector3 startPos,
-            int damage,
+            string textToShow,
             float flyUpDistance,
             float flyUpDuration,
             float fallDownDistance,
             float fallDuration,
-            float horizontalOffset)
+            float horizontalOffset,
+            Color? colorOverride = null)
         {
             ResetRuntimeState();
 
@@ -233,15 +241,19 @@ public class HitTextFlyEffect : MonoBehaviour
             }
 
             _textTransform.position = startPos;
-            _textInstance.text = damage.ToString();
+            _textInstance.text = textToShow;
             _isActive = true;
 
-            Color color = _textInstance.color;
-            color.a = 0f;
-            _textInstance.color = color;
+            Color baseColor = colorOverride ?? _textInstance.color;
+            baseColor.a = 0f;
+            _textInstance.color = baseColor;
+            // Also store base color for step updates
+            _baseColor = baseColor;
 
             return true;
         }
+
+        private Color _baseColor;
 
         public bool Step(float deltaTime)
         {
@@ -282,7 +294,7 @@ public class HitTextFlyEffect : MonoBehaviour
             position.z = _startPos.z;
             _textTransform.position = position;
 
-            Color color = _textInstance.color;
+            Color color = _baseColor;
             color.a = alpha;
             _textInstance.color = color;
 

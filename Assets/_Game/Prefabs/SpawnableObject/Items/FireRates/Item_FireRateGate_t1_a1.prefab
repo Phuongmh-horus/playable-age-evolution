@@ -28,8 +28,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000021855694, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.09, y: 1.8, z: 0.3}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.85, y: 0.85, z: 0.85}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 8840945376891204794}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -111,8 +111,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000021855694, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.09, y: 0.86, z: 0.3}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.85, y: 0.85, z: 0.85}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 8840945376891204794}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -276,8 +276,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.3, y: 1.3, z: 1.3}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4964336282665465825}
   - {fileID: 6281576130669581443}
@@ -386,6 +386,7 @@ MonoBehaviour:
     Type: 1
     Value: 500
     Armor: 1
+    Operation: 0
   valueText: {fileID: 4892081459288750140}
   hitComponent: {fileID: 4272238326697993223}
   gateRenderer: {fileID: 8983669800711727082}
@@ -396,11 +397,11 @@ MonoBehaviour:
   progressSprite: {fileID: 8866359385459697967}
   hpBar: {fileID: 4649965410134027742}
   throwForce: 3
-  throwHeight: 2
-  throwDuration: 0.5
+  throwHeight: 1.5
+  throwDuration: 1
   bounceHeight: 0.5
   bounceDuration: 0.3
-  hitByWheelSound: 6
+  hitByWheelSound: 10
   scaleUp: 1.08
   scaleUpDuration: 0.08
   scaleDownDuration: 0.15
@@ -456,9 +457,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   healthComponent: {fileID: 6198209910847522994}
-  healthTextPrefab: {fileID: 6512158636180351403, guid: 5efc501b0b4aa06408c9b9b97d9f516a, type: 3}
+  healthTextPrefab: {fileID: 6512158636180351403, guid: 403154514203eff40a6f4f86aa2a5250, type: 3}
   autoResolveHealthComponent: 1
-  defaultTextPrefabResourcePath: Prefabs/HitDamage
+  defaultTextPrefabResourcePath: Prefabs/HitDamage1
   flyUpDistance: 3
   flyUpDuration: 0.25
   fallDownDistance: 2.5
@@ -615,7 +616,7 @@ Transform:
   m_GameObject: {fileID: 4649965410134027742}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 5.5, z: -0.3}
+  m_LocalPosition: {x: 0, y: 6, z: -0.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -657,7 +658,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 3.5}
+  m_AnchoredPosition: {x: 0, y: 4.5}
   m_SizeDelta: {x: 10, y: 3}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &2230954020604021596
@@ -858,8 +859,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000021855694, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.09, y: 3.68, z: 0.3}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.85, y: 0.85, z: 0.85}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 8840945376891204794}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -975,8 +976,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000021855694, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.09, y: 2.77, z: 0.3}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.85, y: 0.85, z: 0.85}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 8840945376891204794}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1058,8 +1059,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.00000002075011, y: -0.0000000068632766, z: -0.31402695, w: 0.9494141}
   m_LocalPosition: {x: -0.03, y: 2.32, z: 0.03999999}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.85, y: 0.85, z: 0.85}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 8840945376891204794}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -36.604}
@@ -1418,6 +1419,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6462964950991887518, guid: ba131475e74a5f647a3419ef2638b33a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1750011381821515437, guid: ba131475e74a5f647a3419ef2638b33a, type: 3}
     - target: {fileID: 919132149155446097, guid: ba131475e74a5f647a3419ef2638b33a, type: 3}
       propertyPath: m_Name
       value: firerate_t1_a1
@@ -1505,6 +1510,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6462964950991887518, guid: ba131475e74a5f647a3419ef2638b33a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1750011381821515437, guid: ba131475e74a5f647a3419ef2638b33a, type: 3}
     - target: {fileID: 919132149155446097, guid: ba131475e74a5f647a3419ef2638b33a, type: 3}
       propertyPath: m_Name
       value: firerate_t1_a1_1

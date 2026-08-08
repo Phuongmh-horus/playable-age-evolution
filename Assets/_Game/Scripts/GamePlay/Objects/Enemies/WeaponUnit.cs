@@ -11,6 +11,9 @@ namespace GamePlay.Weapons
         // [Header("Components References (MonoBehaviours implementing IComponent)")]
         // [SerializeField] private List<MonoBehaviour> components = new List<MonoBehaviour>();
         [SerializeField] private Transform childrenRoot;
+        
+        [Header("Models")]
+        [SerializeField] private GameObject[] visualModels;
 
         [Header("childrenRoot Transform Cache")]
         [SerializeField] private Vector3 renderPosition;
@@ -168,6 +171,22 @@ namespace GamePlay.Weapons
 
             // Trả về Pool - Despawn() từ PoolEntity
             Despawn();
+        }
+
+        public void ApplyVisualLevel(int levelIndex)
+        {
+            if (visualModels == null || visualModels.Length == 0) return;
+            
+            // Limit level index to avoid out of bounds
+            int safeIndex = Mathf.Clamp(levelIndex, 0, visualModels.Length - 1);
+
+            for (int i = 0; i < visualModels.Length; i++)
+            {
+                if (visualModels[i] != null)
+                {
+                    visualModels[i].SetActive(i == safeIndex);
+                }
+            }
         }
     }
 }

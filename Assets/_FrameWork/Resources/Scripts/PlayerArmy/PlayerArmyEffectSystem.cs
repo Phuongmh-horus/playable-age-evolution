@@ -27,7 +27,7 @@ namespace PlayerArmy
             effectComponent?.Initialize();
         }
 
-        public void PlayEffect(EffectType effectType, Transform anchor = null, Action onComplete = null, float waitForAction = 0f)
+        public void PlayEffect(EffectType effectType, Transform anchor = null, Action onComplete = null, float waitForAction = 0f, float? customScale = null)
         {
             var component = ResolveEffectComponent();
             if (component == null || effectType == EffectType.None)
@@ -37,10 +37,10 @@ namespace PlayerArmy
             }
 
             Transform target = anchor != null ? anchor : transform;
-            component.PlayEffect(effectType, target.position, target.rotation, target, waitForAction, onComplete);
+            component.PlayEffect(effectType, target.position, target.rotation, target, waitForAction, onComplete, customScale);
         }
 
-        public void PlayEffectAt(EffectType effectType, Vector3 position, Quaternion rotation, Transform parent = null, Action onComplete = null, float waitForAction = 0f)
+        public void PlayEffectAt(EffectType effectType, Vector3 position, Quaternion rotation, Transform parent = null, Action onComplete = null, float waitForAction = 0f, float? customScale = null)
         {
             var component = ResolveEffectComponent();
             if (component == null || effectType == EffectType.None)

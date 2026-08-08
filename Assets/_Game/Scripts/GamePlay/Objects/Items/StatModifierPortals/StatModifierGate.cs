@@ -69,6 +69,7 @@ namespace GamePlay.Items
         private Sequence _bendSequence;
         private TMP_Text[] _cachedTexts;
         private bool _isCollectedByArmy;
+        private HitTextFlyEffect _flyTextEffect;
 
         protected override void Awake()
         {
@@ -82,6 +83,7 @@ namespace GamePlay.Items
             {
                 _entityType = Entities.EntityType.MovingGate;
             }
+            _flyTextEffect = GetComponent<HitTextFlyEffect>();
         }
 
         private void SetupArmorParts()
@@ -165,7 +167,14 @@ namespace GamePlay.Items
             if (t == null) return;
 
             // Force overlay to avoid Luna depth issues (text sinking into ground)
-            t.isOverlay = true;
+            try
+            {
+                if (t.fontSharedMaterial != null)
+                {
+                    t.isOverlay = true;
+                }
+            }
+            catch (System.Exception) { }
 
             var renderer = t.GetComponent<Renderer>();
             if (renderer == null) return;
@@ -179,7 +188,13 @@ namespace GamePlay.Items
 
             var shared = renderer.sharedMaterial;
             if (shared != null && shared.renderQueue != 4000)
-                shared.renderQueue = 4000;
+            {
+                try
+                {
+                    shared.renderQueue = 4000;
+                }
+                catch (System.Exception) { }
+            }
         }
 
         private void DisableOscillationIfSide()
@@ -216,9 +231,17 @@ namespace GamePlay.Items
         protected override void HandleWheelCollision()
         {
             base.HandleWheelCollision();
+
+            if (_flyTextEffect != null && Data != null)
+            {
+                _flyTextEffect.ShowCustomText("+" + Data.Value.ToString());
+            }
+
             PlayScalePulse();
             if (SoundManager.Instance != null)
                 SoundManager.Instance.PlayOneShot(hitByWheelSound);
+
+            Pack.Effector?.PlayEffect(EffectType.Land);
         }
 
         protected override void HandleNonWheelCollision(IAttacker source)
@@ -265,12 +288,18 @@ namespace GamePlay.Items
                 var copyData = new StatModifierGateData
                 {
                     Type = Data.Type,
-                    Value = (Data.Type == StatType.FireRate || Data.Type == StatType.FireRange) ? Data.Value / 10 : Data.Value,
+                    Value = (Data.Type == StatType.FireRate || Data.Type == StatType.FireRange) ? Data.Value / 20 : Data.Value,
                     Armor = Data.Armor
                 };
                 GameplayManager.Instance?.ChangeStatModifierData(copyData);
+
+                if (_flyTextEffect != null)
+                {
+                    _flyTextEffect.ShowCustomText("+" + Data.Value.ToString(), Color.green);
+                }
             }
 
+            Pack.Effector?.PlayEffect(EffectType.Land);
             DespawnInterval();
         }
 
@@ -296,7 +325,7 @@ namespace GamePlay.Items
             while (t < scaleUpDuration)
             {
                 t += Time.deltaTime;
-                float k = Mathf.Clamp01(t / Mathf.Max(0.0001f, scaleUpDuration));
+                float k = Mathf.Clamp01(t / Mathf.Max(0.001f, scaleUpDuration));
                 transform.localScale = Vector3.Lerp(from, to, k);
                 yield return null;
             }
@@ -305,7 +334,7 @@ namespace GamePlay.Items
             while (t < scaleDownDuration)
             {
                 t += Time.deltaTime;
-                float k = Mathf.Clamp01(t / Mathf.Max(0.0001f, scaleDownDuration));
+                float k = Mathf.Clamp01(t / Mathf.Max(0.001f, scaleDownDuration));
                 transform.localScale = Vector3.Lerp(to, _originalScale, k);
                 yield return null;
             }

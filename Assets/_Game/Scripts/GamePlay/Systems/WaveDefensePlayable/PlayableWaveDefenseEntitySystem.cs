@@ -270,7 +270,7 @@ public class PlayableWaveDefenseEntitySystem : MonoBehaviour
             return true;
         }
 
-        if (item.EntityType == EntityType.FinishTower && item is not SoldierBall)
+        if (item.EntityType == EntityType.FinishTower && !(item is SoldierBall))
         {
             return true;
         }

@@ -22,480 +22,509 @@ MonoBehaviour:
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269242
-    - rid: 5408492319562269243
-    overrideMaxHp: 0
+    - rid: 5408492383046730037
+    - rid: 5408492383046730038
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: -3187097488725319018, guid: a95342978fb67cd44a54a3d86e9152f1, type: 3}
     PositionOnMap: 22.049988
-    PositionOffset: {x: -10.72998, y: 0, z: 0}
+    PositionOffset: {x: -11.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269244
-    - rid: 5408492319562269245
+    - rid: 5408492383046730039
+    - rid: 5408492383046730040
     overrideMaxHp: 1
     maxHp: 100
   - Prefab: {fileID: 8995184625690896215, guid: 702627302d9e86f42a7dd2126e267d68, type: 3}
     PositionOnMap: 22.570007
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269246
+    - rid: 5408492383046730041
+    - rid: 5408492383046730042
+    overrideMaxHp: 1
+    maxHp: 10
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 27.590027
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730043
+    - rid: 5408492383046730044
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: -3187097488725319018, guid: ab7c3f0230c63b74c901775a93b29c35, type: 3}
     PositionOnMap: 30.609985
-    PositionOffset: {x: -10.299988, y: 0, z: 0}
+    PositionOffset: {x: -11.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269249
-    - rid: 5408492319562269250
+    - rid: 5408492383046730045
+    - rid: 5408492383046730046
     overrideMaxHp: 1
     maxHp: 500
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 32.53003
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730047
+    - rid: 5408492383046730048
+    overrideMaxHp: 1
+    maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: 07b8ae76b78d10649ab82293fdf95c1f, type: 3}
     PositionOnMap: 35.150024
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269252
-    - rid: 5408492319562269253
-    overrideMaxHp: 0
-    maxHp: 10
-  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
-    PositionOnMap: 27.590027
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
-    Rotation: {x: -0, y: 0, z: 0}
-    Scale: {x: 1, y: 1, z: 1}
-    propertyOverrides:
-    - rid: 5408492319562269248
-    overrideMaxHp: 0
-    maxHp: 10
-  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
-    PositionOnMap: 32.53003
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
-    Rotation: {x: -0, y: 0, z: 0}
-    Scale: {x: 1, y: 1, z: 1}
-    propertyOverrides:
-    - rid: 5408492319562269251
-    overrideMaxHp: 0
+    - rid: 5408492383046730049
+    - rid: 5408492383046730050
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 37.47998
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269254
-    overrideMaxHp: 0
+    - rid: 5408492383046730051
+    - rid: 5408492383046730052
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 42.5
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269255
-    overrideMaxHp: 0
+    - rid: 5408492383046730053
+    - rid: 5408492383046730054
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 47.440002
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269256
-    overrideMaxHp: 0
+    - rid: 5408492383046730055
+    - rid: 5408492383046730056
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 52.53003
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269257
-    overrideMaxHp: 0
+    - rid: 5408492383046730057
+    - rid: 5408492383046730058
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 57.549988
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269258
-    overrideMaxHp: 0
+    - rid: 5408492383046730059
+    - rid: 5408492383046730060
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 62.48999
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269259
-    overrideMaxHp: 0
+    - rid: 5408492383046730061
+    - rid: 5408492383046730062
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 67.44
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269260
-    overrideMaxHp: 0
+    - rid: 5408492383046730063
+    - rid: 5408492383046730064
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 72.46002
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269261
-    overrideMaxHp: 0
+    - rid: 5408492383046730065
+    - rid: 5408492383046730066
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 77.400024
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269262
-    overrideMaxHp: 0
+    - rid: 5408492383046730067
+    - rid: 5408492383046730068
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 82.859985
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269263
-    overrideMaxHp: 0
+    - rid: 5408492383046730069
+    - rid: 5408492383046730070
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 87.880005
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269264
-    overrideMaxHp: 0
+    - rid: 5408492383046730071
+    - rid: 5408492383046730072
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 92.82001
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269265
-    overrideMaxHp: 0
+    - rid: 5408492383046730073
+    - rid: 5408492383046730074
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 97.77002
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269266
-    overrideMaxHp: 0
+    - rid: 5408492383046730075
+    - rid: 5408492383046730076
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 102.78998
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269267
-    overrideMaxHp: 0
+    - rid: 5408492383046730077
+    - rid: 5408492383046730078
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 107.72998
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269268
-    overrideMaxHp: 0
+    - rid: 5408492383046730079
+    - rid: 5408492383046730080
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 112.82001
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269269
-    overrideMaxHp: 0
+    - rid: 5408492383046730081
+    - rid: 5408492383046730082
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 117.839966
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269270
-    overrideMaxHp: 0
+    - rid: 5408492383046730083
+    - rid: 5408492383046730084
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 122.78003
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269271
-    overrideMaxHp: 0
+    - rid: 5408492383046730085
+    - rid: 5408492383046730086
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 126.75
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269272
+    - rid: 5408492383046730087
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 127.72998
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269273
-    overrideMaxHp: 0
+    - rid: 5408492383046730088
+    - rid: 5408492383046730089
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 129.01001
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269274
+    - rid: 5408492383046730090
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 130.53003
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269275
+    - rid: 5408492383046730091
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 132.43
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269276
+    - rid: 5408492383046730092
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 132.43
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269277
+    - rid: 5408492383046730093
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 132.75
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269278
-    overrideMaxHp: 0
+    - rid: 5408492383046730094
+    - rid: 5408492383046730095
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 136.47998
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269279
+    - rid: 5408492383046730096
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 137.69
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269280
-    overrideMaxHp: 0
+    - rid: 5408492383046730097
+    - rid: 5408492383046730098
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 138.73999
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269281
+    - rid: 5408492383046730099
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 140.26001
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269282
+    - rid: 5408492383046730100
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 142.16003
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269283
+    - rid: 5408492383046730101
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 142.16003
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269284
+    - rid: 5408492383046730102
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 143.18
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269285
-    overrideMaxHp: 0
+    - rid: 5408492383046730103
+    - rid: 5408492383046730104
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 148
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269286
+    - rid: 5408492383046730105
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 150.26001
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269287
+    - rid: 5408492383046730106
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 151.78003
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269288
+    - rid: 5408492383046730107
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 153.68
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269289
+    - rid: 5408492383046730108
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 153.68
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269290
+    - rid: 5408492383046730109
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 155.68
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269291
-    overrideMaxHp: 0
+    - rid: 5408492383046730110
+    - rid: 5408492383046730111
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 158.71002
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269292
+    - rid: 5408492383046730112
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 160.56995
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269293
-    overrideMaxHp: 0
+    - rid: 5408492383046730113
+    - rid: 5408492383046730114
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 160.96997
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269294
+    - rid: 5408492383046730115
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 162.48999
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269295
+    - rid: 5408492383046730116
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 164.39001
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269296
+    - rid: 5408492383046730117
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 164.39001
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269297
+    - rid: 5408492383046730118
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 165.56995
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269298
-    overrideMaxHp: 0
+    - rid: 5408492383046730119
+    - rid: 5408492383046730120
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 170.58997
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269299
-    overrideMaxHp: 0
+    - rid: 5408492383046730121
+    - rid: 5408492383046730122
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7295300047386825524, guid: 33cef77327d995041ad5a1d03d446f92, type: 3}
     PositionOnMap: 174.04999
@@ -503,1097 +532,1135 @@ MonoBehaviour:
     Rotation: {x: 0, y: 180, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269300
+    - rid: 5408492383046730123
     overrideMaxHp: 1
-    maxHp: 500
+    maxHp: 200
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 175.62
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269301
-    overrideMaxHp: 0
+    - rid: 5408492383046730124
+    - rid: 5408492383046730125
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 179.98001
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269302
+    - rid: 5408492383046730126
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 180.62
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269303
-    overrideMaxHp: 0
+    - rid: 5408492383046730127
+    - rid: 5408492383046730128
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 182.24002
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269304
+    - rid: 5408492383046730129
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 183.76001
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269305
+    - rid: 5408492383046730130
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 185.63998
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269306
-    overrideMaxHp: 0
+    - rid: 5408492383046730131
+    - rid: 5408492383046730132
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 185.66
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269307
+    - rid: 5408492383046730133
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 185.66
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269308
+    - rid: 5408492383046730134
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 190.52997
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269309
-    overrideMaxHp: 0
+    - rid: 5408492383046730135
+    - rid: 5408492383046730136
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 190.69
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269310
+    - rid: 5408492383046730137
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 192.95001
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269311
+    - rid: 5408492383046730138
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 194.47
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269312
+    - rid: 5408492383046730139
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 195.52997
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269313
-    overrideMaxHp: 0
+    - rid: 5408492383046730140
+    - rid: 5408492383046730141
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 196.37
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269314
+    - rid: 5408492383046730142
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 196.37
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269315
+    - rid: 5408492383046730143
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 200.54999
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269316
-    overrideMaxHp: 0
+    - rid: 5408492383046730144
+    - rid: 5408492383046730145
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 201.75
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269317
+    - rid: 5408492383046730146
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 204.01001
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269318
+    - rid: 5408492383046730147
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 205.53003
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269319
+    - rid: 5408492383046730148
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 205.94998
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269320
-    overrideMaxHp: 0
+    - rid: 5408492383046730149
+    - rid: 5408492383046730150
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 207.43
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269321
+    - rid: 5408492383046730151
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 207.43
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269322
+    - rid: 5408492383046730152
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 210.94998
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269323
-    overrideMaxHp: 0
+    - rid: 5408492383046730153
+    - rid: 5408492383046730154
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 213.09003
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269324
+    - rid: 5408492383046730155
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 215.35004
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269325
+    - rid: 5408492383046730156
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 215.96997
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269326
-    overrideMaxHp: 0
+    - rid: 5408492383046730157
+    - rid: 5408492383046730158
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 216.87
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269327
+    - rid: 5408492383046730159
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 218.77002
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269328
+    - rid: 5408492383046730160
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 218.77002
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269329
+    - rid: 5408492383046730161
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 220.85999
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269330
-    overrideMaxHp: 0
+    - rid: 5408492383046730162
+    - rid: 5408492383046730163
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 224.14001
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269331
+    - rid: 5408492383046730164
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 225.85999
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269332
-    overrideMaxHp: 0
+    - rid: 5408492383046730165
+    - rid: 5408492383046730166
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 226.40002
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269333
+    - rid: 5408492383046730167
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 227.92001
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269334
+    - rid: 5408492383046730168
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 229.82
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269335
+    - rid: 5408492383046730169
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 229.82
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269336
+    - rid: 5408492383046730170
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 230.87997
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269337
-    overrideMaxHp: 0
+    - rid: 5408492383046730171
+    - rid: 5408492383046730172
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 235.28998
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269338
+    - rid: 5408492383046730173
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 235.90997
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269339
-    overrideMaxHp: 0
+    - rid: 5408492383046730174
+    - rid: 5408492383046730175
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 237.54999
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269340
+    - rid: 5408492383046730176
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 239.07
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269341
+    - rid: 5408492383046730177
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 240.90997
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269342
-    overrideMaxHp: 0
+    - rid: 5408492383046730178
+    - rid: 5408492383046730179
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 240.96997
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269343
+    - rid: 5408492383046730180
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 240.96997
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269344
+    - rid: 5408492383046730181
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 245.93
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269345
-    overrideMaxHp: 0
+    - rid: 5408492383046730182
+    - rid: 5408492383046730183
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 246.96002
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269346
+    - rid: 5408492383046730184
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 249.22003
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269347
+    - rid: 5408492383046730185
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 250.73999
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269348
+    - rid: 5408492383046730186
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 250.81998
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269349
-    overrideMaxHp: 0
+    - rid: 5408492383046730187
+    - rid: 5408492383046730188
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 252.64001
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269350
+    - rid: 5408492383046730189
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 252.64001
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269351
+    - rid: 5408492383046730190
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 255.81998
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269352
-    overrideMaxHp: 0
+    - rid: 5408492383046730191
+    - rid: 5408492383046730192
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 258.62
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269353
+    - rid: 5408492383046730193
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 260.84
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269354
-    overrideMaxHp: 0
+    - rid: 5408492383046730194
+    - rid: 5408492383046730195
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 260.88
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269355
+    - rid: 5408492383046730196
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 262.40002
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269356
+    - rid: 5408492383046730197
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 264.3
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269357
+    - rid: 5408492383046730198
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 264.3
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269358
+    - rid: 5408492383046730199
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 265.51
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269359
-    overrideMaxHp: 0
+    - rid: 5408492383046730200
+    - rid: 5408492383046730201
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 270.51
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269360
-    overrideMaxHp: 0
+    - rid: 5408492383046730202
+    - rid: 5408492383046730203
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 271.39
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269361
+    - rid: 5408492383046730204
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 273.65002
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269362
+    - rid: 5408492383046730205
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 275.17
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269363
+    - rid: 5408492383046730206
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 275.53
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269364
-    overrideMaxHp: 0
+    - rid: 5408492383046730207
+    - rid: 5408492383046730208
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 277.07
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269365
+    - rid: 5408492383046730209
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 277.07
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269366
+    - rid: 5408492383046730210
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 280.42
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269367
-    overrideMaxHp: 0
+    - rid: 5408492383046730211
+    - rid: 5408492383046730212
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 283.5
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269368
+    - rid: 5408492383046730213
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 285.42
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269369
-    overrideMaxHp: 0
+    - rid: 5408492383046730214
+    - rid: 5408492383046730215
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 285.76
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269370
+    - rid: 5408492383046730216
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 287.28
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269371
+    - rid: 5408492383046730217
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 289.18
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269372
+    - rid: 5408492383046730218
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 289.18
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269373
+    - rid: 5408492383046730219
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 290.44
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269374
-    overrideMaxHp: 0
+    - rid: 5408492383046730220
+    - rid: 5408492383046730221
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 293.82
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269375
+    - rid: 5408492383046730222
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 296.08002
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269376
+    - rid: 5408492383046730223
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 297.6
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269377
+    - rid: 5408492383046730224
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 299.5
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269378
+    - rid: 5408492383046730225
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 299.5
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269379
+    - rid: 5408492383046730226
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 304.41
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269380
+    - rid: 5408492383046730227
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 305.25
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269381
-    overrideMaxHp: 0
+    - rid: 5408492383046730228
+    - rid: 5408492383046730229
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 306.67
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269382
+    - rid: 5408492383046730230
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 308.19
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269383
+    - rid: 5408492383046730231
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 310.09
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269384
+    - rid: 5408492383046730232
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 310.09
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269385
+    - rid: 5408492383046730233
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 310.25
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269386
-    overrideMaxHp: 0
+    - rid: 5408492383046730234
+    - rid: 5408492383046730235
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 313.9
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269387
+    - rid: 5408492383046730236
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 315.27
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269388
-    overrideMaxHp: 0
+    - rid: 5408492383046730237
+    - rid: 5408492383046730238
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 316.16
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269389
+    - rid: 5408492383046730239
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 319.02002
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269390
+    - rid: 5408492383046730240
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 320.16
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269391
-    overrideMaxHp: 0
+    - rid: 5408492383046730241
+    - rid: 5408492383046730242
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 321.28003
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269392
+    - rid: 5408492383046730243
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 322.80002
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269393
+    - rid: 5408492383046730244
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 324.7
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269394
+    - rid: 5408492383046730245
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 324.7
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269395
+    - rid: 5408492383046730246
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 325.16
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269396
-    overrideMaxHp: 0
+    - rid: 5408492383046730247
+    - rid: 5408492383046730248
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 328.51
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269397
+    - rid: 5408492383046730249
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 330.18
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269398
-    overrideMaxHp: 0
+    - rid: 5408492383046730250
+    - rid: 5408492383046730251
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 330.18
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269399
-    overrideMaxHp: 0
+    - rid: 5408492383046730252
+    - rid: 5408492383046730253
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 330.77002
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269400
+    - rid: 5408492383046730254
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 333.49002
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269401
+    - rid: 5408492383046730255
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 335.58
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269402
-    overrideMaxHp: 0
+    - rid: 5408492383046730256
+    - rid: 5408492383046730257
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 335.75003
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269403
+    - rid: 5408492383046730258
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 337.27002
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269404
+    - rid: 5408492383046730259
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 339.17
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269405
+    - rid: 5408492383046730260
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 339.17
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269406
+    - rid: 5408492383046730261
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 340.58
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269407
-    overrideMaxHp: 0
+    - rid: 5408492383046730262
+    - rid: 5408492383046730263
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 342.98
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269408
+    - rid: 5408492383046730264
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 345.24002
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269409
+    - rid: 5408492383046730265
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 345.6
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269410
-    overrideMaxHp: 0
+    - rid: 5408492383046730266
+    - rid: 5408492383046730267
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 349.09
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269411
+    - rid: 5408492383046730268
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 350.49002
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269412
-    overrideMaxHp: 0
+    - rid: 5408492383046730269
+    - rid: 5408492383046730270
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 351.35
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269413
+    - rid: 5408492383046730271
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 352.87
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269414
+    - rid: 5408492383046730272
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 354.77
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269415
+    - rid: 5408492383046730273
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 354.77
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269416
+    - rid: 5408492383046730274
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 355.49002
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269417
-    overrideMaxHp: 0
+    - rid: 5408492383046730275
+    - rid: 5408492383046730276
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 358.58
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269418
+    - rid: 5408492383046730277
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 360.51
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269419
-    overrideMaxHp: 0
+    - rid: 5408492383046730278
+    - rid: 5408492383046730279
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 360.84
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269420
+    - rid: 5408492383046730280
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 365.54
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269421
-    overrideMaxHp: 0
+    - rid: 5408492383046730281
+    - rid: 5408492383046730282
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7295300047386825524, guid: 9fc514b5786813d4fbd1a22ade78ec98, type: 3}
     PositionOnMap: 368.6
@@ -1601,226 +1668,377 @@ MonoBehaviour:
     Rotation: {x: 0, y: 180, z: 0}
     Scale: {x: 1.4999999, y: 1.4999999, z: 1.4999999}
     propertyOverrides:
-    - rid: 5408492319562269422
+    - rid: 5408492383046730283
     overrideMaxHp: 1
     maxHp: 4500
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 370.54
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269423
-    overrideMaxHp: 0
+    - rid: 5408492383046730284
+    - rid: 5408492383046730285
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 373.43002
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269424
+    - rid: 5408492383046730286
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 375.56
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269425
-    overrideMaxHp: 0
+    - rid: 5408492383046730287
+    - rid: 5408492383046730288
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 375.69003
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269426
+    - rid: 5408492383046730289
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 377.21002
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269427
+    - rid: 5408492383046730290
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 379.11002
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269428
+    - rid: 5408492383046730291
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 379.11002
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269429
+    - rid: 5408492383046730292
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 380.44998
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269430
-    overrideMaxHp: 0
+    - rid: 5408492383046730293
+    - rid: 5408492383046730294
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 382.92
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269431
+    - rid: 5408492383046730295
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 385.18002
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269432
+    - rid: 5408492383046730296
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 385.44998
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269433
-    overrideMaxHp: 0
+    - rid: 5408492383046730297
+    - rid: 5408492383046730298
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 388.78
     PositionOffset: {x: -0.72998047, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269434
+    - rid: 5408492383046730299
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 390.47
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269435
-    overrideMaxHp: 0
+    - rid: 5408492383046730300
+    - rid: 5408492383046730301
+    overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 391.04
     PositionOffset: {x: 3.8499756, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269436
+    - rid: 5408492383046730302
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 392.56
     PositionOffset: {x: -2.9500122, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269437
+    - rid: 5408492383046730303
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 394.46
     PositionOffset: {x: 0.25, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269438
+    - rid: 5408492383046730304
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
     PositionOnMap: 394.46
     PositionOffset: {x: 3, y: 0, z: 0}
     Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269439
+    - rid: 5408492383046730305
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 395.9
-    PositionOffset: {x: 10.72998, y: 0, z: 0}
+    PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269440
-    overrideMaxHp: 0
-    maxHp: 10
-  - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
-    PositionOnMap: 398.27
-    PositionOffset: {x: -0.72998047, y: 0, z: 0}
-    Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
-    propertyOverrides:
-    - rid: 5408492319562269441
+    - rid: 5408492383046730306
+    - rid: 5408492383046730307
     overrideMaxHp: 1
     maxHp: 10
-  - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
-    PositionOnMap: 400.53
-    PositionOffset: {x: 3.8499756, y: 0, z: 0}
-    Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 401.5
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269442
+    - rid: 5408492383046730308
+    - rid: 5408492383046730309
     overrideMaxHp: 1
     maxHp: 10
-  - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
-    PositionOnMap: 404.52002
-    PositionOffset: {x: -0.72998047, y: 0, z: 0}
-    Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 407
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269443
+    - rid: 5408492383046730310
+    - rid: 5408492383046730311
     overrideMaxHp: 1
     maxHp: 10
-  - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
-    PositionOnMap: 406.78003
-    PositionOffset: {x: 3.8499756, y: 0, z: 0}
-    Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 412.5
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269444
+    - rid: 5408492383046730312
+    - rid: 5408492383046730313
     overrideMaxHp: 1
     maxHp: 10
-  - Prefab: {fileID: 7662387699070818353, guid: b176056b49dbde940a74be7abfc0b0fd, type: 3}
-    PositionOnMap: 408.30002
-    PositionOffset: {x: -2.9500122, y: 0, z: 0}
-    Rotation: {x: 0, y: 180, z: 0}
-    Scale: {x: 0.8, y: 0.8, z: 0.8}
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 418
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
     propertyOverrides:
-    - rid: 5408492319562269445
+    - rid: 5408492383046730314
+    - rid: 5408492383046730315
+    overrideMaxHp: 1
+    maxHp: 10
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 423.5
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730316
+    - rid: 5408492383046730317
+    overrideMaxHp: 1
+    maxHp: 10
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 429
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730318
+    - rid: 5408492383046730319
+    overrideMaxHp: 1
+    maxHp: 10
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 434.5
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730320
+    - rid: 5408492383046730321
+    overrideMaxHp: 1
+    maxHp: 10
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 440
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730322
+    - rid: 5408492383046730323
+    overrideMaxHp: 1
+    maxHp: 10
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 445.5
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730324
+    - rid: 5408492383046730325
+    overrideMaxHp: 1
+    maxHp: 10
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 451
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730326
+    - rid: 5408492383046730327
+    overrideMaxHp: 1
+    maxHp: 10
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 456.5
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730328
+    - rid: 5408492383046730329
+    overrideMaxHp: 1
+    maxHp: 10
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 462
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730330
+    - rid: 5408492383046730331
+    overrideMaxHp: 1
+    maxHp: 10
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 467.5
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730332
+    - rid: 5408492383046730333
+    overrideMaxHp: 1
+    maxHp: 10
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 473
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730334
+    - rid: 5408492383046730335
+    overrideMaxHp: 1
+    maxHp: 10
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 478.5
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730336
+    - rid: 5408492383046730337
+    overrideMaxHp: 1
+    maxHp: 10
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 484
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730338
+    - rid: 5408492383046730339
+    overrideMaxHp: 1
+    maxHp: 10
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 489.5
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730340
+    - rid: 5408492383046730341
+    overrideMaxHp: 1
+    maxHp: 10
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 495
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730342
+    - rid: 5408492383046730343
+    overrideMaxHp: 1
+    maxHp: 10
+  - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
+    PositionOnMap: 500
+    PositionOffset: {x: 12.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492383046730344
+    - rid: 5408492383046730345
     overrideMaxHp: 1
     maxHp: 10
   HasBoss: 1
   references:
     version: 2
     RefIds:
-    - rid: 5408492319562269242
+    - rid: 5408492383046730037
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269243
+    - rid: 5408492383046730038
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1828,12 +2046,12 @@ MonoBehaviour:
         Armor: 2
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269244
+    - rid: 5408492383046730039
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 100
-    - rid: 5408492319562269245
+    - rid: 5408492383046730040
       type: {class: SoldierBallOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1842,12 +2060,26 @@ MonoBehaviour:
         Level: 1
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269246
+    - rid: 5408492383046730041
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269248
+    - rid: 5408492383046730042
+      type: {class: SoldierBallOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        ChangeType: 0
+        Value: 0
+        Level: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730043
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730044
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1855,12 +2087,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269249
+    - rid: 5408492383046730045
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 500
-    - rid: 5408492319562269250
+    - rid: 5408492383046730046
       type: {class: SoldierBallOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1869,7 +2101,12 @@ MonoBehaviour:
         Level: 1
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269251
+    - rid: 5408492383046730047
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730048
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1877,12 +2114,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269252
+    - rid: 5408492383046730049
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269253
+    - rid: 5408492383046730050
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1890,7 +2127,12 @@ MonoBehaviour:
         Armor: 2
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269254
+    - rid: 5408492383046730051
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730052
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1898,7 +2140,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269255
+    - rid: 5408492383046730053
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730054
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1906,7 +2153,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269256
+    - rid: 5408492383046730055
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730056
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1914,7 +2166,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269257
+    - rid: 5408492383046730057
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730058
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1922,7 +2179,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269258
+    - rid: 5408492383046730059
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730060
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1930,7 +2192,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269259
+    - rid: 5408492383046730061
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730062
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1938,7 +2205,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269260
+    - rid: 5408492383046730063
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730064
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1946,7 +2218,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269261
+    - rid: 5408492383046730065
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730066
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1954,7 +2231,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269262
+    - rid: 5408492383046730067
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730068
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1962,7 +2244,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269263
+    - rid: 5408492383046730069
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730070
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1970,7 +2257,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269264
+    - rid: 5408492383046730071
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730072
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1978,7 +2270,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269265
+    - rid: 5408492383046730073
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730074
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1986,7 +2283,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269266
+    - rid: 5408492383046730075
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730076
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -1994,7 +2296,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269267
+    - rid: 5408492383046730077
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730078
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2002,7 +2309,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269268
+    - rid: 5408492383046730079
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730080
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2010,7 +2322,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269269
+    - rid: 5408492383046730081
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730082
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2018,7 +2335,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269270
+    - rid: 5408492383046730083
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730084
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2026,7 +2348,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269271
+    - rid: 5408492383046730085
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730086
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2034,12 +2361,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269272
+    - rid: 5408492383046730087
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269273
+    - rid: 5408492383046730088
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730089
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2047,27 +2379,32 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269274
+    - rid: 5408492383046730090
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730091
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269275
+    - rid: 5408492383046730092
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269276
+    - rid: 5408492383046730093
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269277
+    - rid: 5408492383046730094
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269278
+    - rid: 5408492383046730095
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2075,12 +2412,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269279
+    - rid: 5408492383046730096
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269280
+    - rid: 5408492383046730097
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730098
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2088,27 +2430,32 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269281
+    - rid: 5408492383046730099
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730100
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269282
+    - rid: 5408492383046730101
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269283
+    - rid: 5408492383046730102
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269284
+    - rid: 5408492383046730103
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269285
+    - rid: 5408492383046730104
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2116,32 +2463,37 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269286
+    - rid: 5408492383046730105
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269287
+    - rid: 5408492383046730106
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269288
+    - rid: 5408492383046730107
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269289
+    - rid: 5408492383046730108
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269290
+    - rid: 5408492383046730109
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269291
+    - rid: 5408492383046730110
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730111
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2149,12 +2501,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269292
+    - rid: 5408492383046730112
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730113
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269293
+    - rid: 5408492383046730114
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2162,27 +2519,32 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269294
+    - rid: 5408492383046730115
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269295
+    - rid: 5408492383046730116
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269296
+    - rid: 5408492383046730117
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269297
+    - rid: 5408492383046730118
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269298
+    - rid: 5408492383046730119
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730120
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2190,7 +2552,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269299
+    - rid: 5408492383046730121
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730122
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2198,12 +2565,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269300
+    - rid: 5408492383046730123
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 500
-    - rid: 5408492319562269301
+        maxHp: 200
+    - rid: 5408492383046730124
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730125
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2211,12 +2583,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269302
+    - rid: 5408492383046730126
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730127
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269303
+    - rid: 5408492383046730128
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2224,17 +2601,22 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269304
+    - rid: 5408492383046730129
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269305
+    - rid: 5408492383046730130
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269306
+    - rid: 5408492383046730131
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730132
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2242,17 +2624,22 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269307
+    - rid: 5408492383046730133
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730134
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269308
+    - rid: 5408492383046730135
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269309
+    - rid: 5408492383046730136
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2260,22 +2647,27 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269310
+    - rid: 5408492383046730137
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269311
+    - rid: 5408492383046730138
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269312
+    - rid: 5408492383046730139
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269313
+    - rid: 5408492383046730140
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730141
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2283,17 +2675,22 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269314
+    - rid: 5408492383046730142
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730143
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269315
+    - rid: 5408492383046730144
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269316
+    - rid: 5408492383046730145
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2301,22 +2698,27 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269317
+    - rid: 5408492383046730146
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269318
+    - rid: 5408492383046730147
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269319
+    - rid: 5408492383046730148
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269320
+    - rid: 5408492383046730149
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730150
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2324,17 +2726,22 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269321
+    - rid: 5408492383046730151
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730152
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269322
+    - rid: 5408492383046730153
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269323
+    - rid: 5408492383046730154
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2342,17 +2749,22 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269324
+    - rid: 5408492383046730155
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269325
+    - rid: 5408492383046730156
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269326
+    - rid: 5408492383046730157
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730158
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2360,22 +2772,27 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269327
+    - rid: 5408492383046730159
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730160
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269328
+    - rid: 5408492383046730161
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269329
+    - rid: 5408492383046730162
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269330
+    - rid: 5408492383046730163
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2383,12 +2800,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269331
+    - rid: 5408492383046730164
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269332
+    - rid: 5408492383046730165
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730166
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2396,27 +2818,32 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269333
+    - rid: 5408492383046730167
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730168
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269334
+    - rid: 5408492383046730169
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269335
+    - rid: 5408492383046730170
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269336
+    - rid: 5408492383046730171
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269337
+    - rid: 5408492383046730172
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2424,12 +2851,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269338
+    - rid: 5408492383046730173
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269339
+    - rid: 5408492383046730174
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730175
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2437,17 +2869,22 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269340
+    - rid: 5408492383046730176
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730177
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269341
+    - rid: 5408492383046730178
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269342
+    - rid: 5408492383046730179
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2455,17 +2892,22 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269343
+    - rid: 5408492383046730180
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269344
+    - rid: 5408492383046730181
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269345
+    - rid: 5408492383046730182
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730183
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2473,22 +2915,27 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269346
+    - rid: 5408492383046730184
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730185
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269347
+    - rid: 5408492383046730186
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269348
+    - rid: 5408492383046730187
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269349
+    - rid: 5408492383046730188
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2496,17 +2943,22 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269350
+    - rid: 5408492383046730189
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269351
+    - rid: 5408492383046730190
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269352
+    - rid: 5408492383046730191
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730192
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2514,12 +2966,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269353
+    - rid: 5408492383046730193
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730194
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269354
+    - rid: 5408492383046730195
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2527,27 +2984,32 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269355
+    - rid: 5408492383046730196
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269356
+    - rid: 5408492383046730197
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269357
+    - rid: 5408492383046730198
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269358
+    - rid: 5408492383046730199
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269359
+    - rid: 5408492383046730200
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730201
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2555,7 +3017,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269360
+    - rid: 5408492383046730202
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730203
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2563,22 +3030,27 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269361
+    - rid: 5408492383046730204
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269362
+    - rid: 5408492383046730205
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269363
+    - rid: 5408492383046730206
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269364
+    - rid: 5408492383046730207
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730208
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2586,17 +3058,22 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269365
+    - rid: 5408492383046730209
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730210
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269366
+    - rid: 5408492383046730211
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269367
+    - rid: 5408492383046730212
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2604,12 +3081,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269368
+    - rid: 5408492383046730213
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269369
+    - rid: 5408492383046730214
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730215
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2617,27 +3099,32 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269370
+    - rid: 5408492383046730216
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730217
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269371
+    - rid: 5408492383046730218
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269372
+    - rid: 5408492383046730219
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269373
+    - rid: 5408492383046730220
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269374
+    - rid: 5408492383046730221
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2645,37 +3132,42 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269375
+    - rid: 5408492383046730222
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269376
+    - rid: 5408492383046730223
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269377
+    - rid: 5408492383046730224
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269378
+    - rid: 5408492383046730225
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269379
+    - rid: 5408492383046730226
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269380
+    - rid: 5408492383046730227
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269381
+    - rid: 5408492383046730228
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730229
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2683,27 +3175,32 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269382
+    - rid: 5408492383046730230
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730231
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269383
+    - rid: 5408492383046730232
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269384
+    - rid: 5408492383046730233
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269385
+    - rid: 5408492383046730234
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269386
+    - rid: 5408492383046730235
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2711,12 +3208,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269387
+    - rid: 5408492383046730236
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269388
+    - rid: 5408492383046730237
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730238
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2724,17 +3226,22 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269389
+    - rid: 5408492383046730239
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730240
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269390
+    - rid: 5408492383046730241
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269391
+    - rid: 5408492383046730242
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2742,27 +3249,32 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269392
+    - rid: 5408492383046730243
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269393
+    - rid: 5408492383046730244
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269394
+    - rid: 5408492383046730245
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269395
+    - rid: 5408492383046730246
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269396
+    - rid: 5408492383046730247
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730248
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2770,12 +3282,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269397
+    - rid: 5408492383046730249
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730250
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269398
+    - rid: 5408492383046730251
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2783,7 +3300,12 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269399
+    - rid: 5408492383046730252
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730253
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2791,17 +3313,22 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269400
+    - rid: 5408492383046730254
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730255
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269401
+    - rid: 5408492383046730256
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269402
+    - rid: 5408492383046730257
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2809,27 +3336,32 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269403
+    - rid: 5408492383046730258
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269404
+    - rid: 5408492383046730259
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269405
+    - rid: 5408492383046730260
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269406
+    - rid: 5408492383046730261
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269407
+    - rid: 5408492383046730262
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730263
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2837,17 +3369,22 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269408
+    - rid: 5408492383046730264
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730265
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269409
+    - rid: 5408492383046730266
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269410
+    - rid: 5408492383046730267
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2855,12 +3392,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269411
+    - rid: 5408492383046730268
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269412
+    - rid: 5408492383046730269
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730270
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2868,27 +3410,32 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269413
+    - rid: 5408492383046730271
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730272
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269414
+    - rid: 5408492383046730273
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269415
+    - rid: 5408492383046730274
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269416
+    - rid: 5408492383046730275
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269417
+    - rid: 5408492383046730276
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2896,12 +3443,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269418
+    - rid: 5408492383046730277
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269419
+    - rid: 5408492383046730278
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730279
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2909,12 +3461,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269420
+    - rid: 5408492383046730280
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730281
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269421
+    - rid: 5408492383046730282
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2922,12 +3479,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269422
+    - rid: 5408492383046730283
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 4500
-    - rid: 5408492319562269423
+    - rid: 5408492383046730284
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730285
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2935,12 +3497,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269424
+    - rid: 5408492383046730286
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269425
+    - rid: 5408492383046730287
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730288
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2948,27 +3515,32 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269426
+    - rid: 5408492383046730289
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269427
+    - rid: 5408492383046730290
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269428
+    - rid: 5408492383046730291
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269429
+    - rid: 5408492383046730292
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269430
+    - rid: 5408492383046730293
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730294
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2976,17 +3548,22 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269431
+    - rid: 5408492383046730295
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269432
+    - rid: 5408492383046730296
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269433
+    - rid: 5408492383046730297
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730298
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -2994,12 +3571,17 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269434
+    - rid: 5408492383046730299
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269435
+    - rid: 5408492383046730300
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730301
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -3007,27 +3589,32 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269436
+    - rid: 5408492383046730302
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269437
+    - rid: 5408492383046730303
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269438
+    - rid: 5408492383046730304
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269439
+    - rid: 5408492383046730305
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269440
+    - rid: 5408492383046730306
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730307
       type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideValue: 1
@@ -3035,28 +3622,250 @@ MonoBehaviour:
         Armor: 0
         LeftOffset: 0
         RightOffset: 0
-    - rid: 5408492319562269441
+    - rid: 5408492383046730308
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269442
+    - rid: 5408492383046730309
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730310
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269443
+    - rid: 5408492383046730311
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730312
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269444
+    - rid: 5408492383046730313
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730314
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
-    - rid: 5408492319562269445
+    - rid: 5408492383046730315
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730316
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
         maxHp: 10
+    - rid: 5408492383046730317
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730318
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730319
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730320
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730321
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730322
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730323
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730324
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730325
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730326
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730327
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730328
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730329
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730330
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730331
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730332
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730333
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730334
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730335
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730336
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730337
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730338
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730339
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730340
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730341
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730342
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730343
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0
+    - rid: 5408492383046730344
+      type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideMaxHp: 1
+        maxHp: 10
+    - rid: 5408492383046730345
+      type: {class: FireGateOverride, ns: , asm: Assembly-CSharp}
+      data:
+        overrideValue: 1
+        Value: 1
+        Armor: 0
+        LeftOffset: 0
+        RightOffset: 0

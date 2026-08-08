@@ -12,13 +12,18 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
+  - DIFFUSE
+  - FOG
+  - _LIGHTMAPUV_UV1
+  - _METALLICGLOSSMAP
+  - _NORMALMAP
+  m_InvalidKeywords:
   - AMBIENT
   - ANIME_SOFT
   - BASE_CONTRAST
   - BASE_SATURATION
-  - DIFFUSE
-  - FOG
   - MATCAP_PERSPECTIVE
+  - OUTLINE_ENABLED
   - OUTLINE_PASS_DISABLED
   - SHADOWS_ENABLED
   - _DETAILBLEND_MULTIPLY
@@ -30,7 +35,6 @@ Material:
   - _LAYER2UV_UV1
   - _LAYER3BLEND_ALPHA_BLEND
   - _LAYER3UV_UV1
-  - _LIGHTMAPUV_UV1
   - _MATCAPBLEND_MULTIPLY
   - _NORMALUV2_UV1
   - _NORMALUV_UV1
@@ -39,10 +43,6 @@ Material:
   - _SHADOWOVERLAYANIMATION_SCROLL
   - _SPECULARUV_UV1
   - _TWOHALFCOLORSMODE_REPLACE
-  m_InvalidKeywords:
-  - OUTLINE_ENABLED
-  - _METALLICGLOSSMAP
-  - _NORMALMAP
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -103,7 +103,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 58e65acd64d8e2b4b8417e7853674562, type: 3}
+        m_Texture: {fileID: 2800000, guid: c42e0c3a19ead3c409969c487b1a2ea7, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MatCapTex:
@@ -158,11 +158,11 @@ Material:
     - _AnimeThreshold1: 0.45
     - _AnimeThreshold2: 0.85
     - _BlendOp: 0
-    - _Brightness: 1.2
+    - _Brightness: 2.5
     - _BumpScale: 1
     - _CameraFadeEnd: 0
     - _CameraFadeStart: 0
-    - _Contrast: 2
+    - _Contrast: 1
     - _Cull: 2
     - _Cutoff: 0.5
     - _Cutout: 0
@@ -256,7 +256,7 @@ Material:
     - _RimBlend: 1
     - _RimContrast: 5
     - _RimInverse: 0
-    - _Saturation: 2
+    - _Saturation: 1.314
     - _ShadowOverlayAnimation: 0
     - _ShadowOverlayBrightness: 1
     - _ShadowOverlaySpeedU: 0.1
@@ -309,7 +309,7 @@ Material:
     - _AnimeColor1: {r: 1, g: 1, b: 1, a: 1}
     - _AnimeColor2: {r: 1.35, g: 1.35, b: 1.35, a: 1}
     - _AnimeColor3: {r: 2, g: 2, b: 2, a: 1}
-    - _Color: {r: 0.9063317, g: 0.9063317, b: 0.9063317, a: 1}
+    - _Color: {r: 1, g: 0.48956728, b: 0, a: 1}
     - _Color1: {r: 0, g: 0, b: 1, a: 1}
     - _Color2: {r: 0, g: 1, b: 1, a: 1}
     - _Color3: {r: 0, g: 1, b: 0, a: 1}

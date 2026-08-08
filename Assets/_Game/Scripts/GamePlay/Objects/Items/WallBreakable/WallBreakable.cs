@@ -1,6 +1,7 @@
 using GamePlay.AnimationSystems;
 using GamePlay.CombatSystems;
 using GamePlay.Entities;
+using GamePlay.Effects;
 using GamePlay.Items;
 using UnityEngine;
 
@@ -31,18 +32,6 @@ namespace GamePlay.Items
         public float MovingGateBlockHalfWidth => movingGateBlockHalfWidth;
         public float MovingGateStopDistance => movingGateStopDistance;
 
-#if UNITY_EDITOR
-        protected override void OnValidate()
-        {
-            base.OnValidate();
-
-            if (_entityType == EntityType.None || _entityType == EntityType.FinishTower)
-            {
-                _entityType = EntityType.Obstacle;
-            }
-        }
-#endif
-
         public override void Initialize()
         {
             if (_entityType == EntityType.None || _entityType == EntityType.FinishTower)
@@ -57,7 +46,7 @@ namespace GamePlay.Items
 
         protected override void HandleHealthChange(int current, int max)
         {
-            UpdateHealthText(current);
+            base.HandleHealthChange(current, max);
 
             if (current <= 0)
             {
@@ -97,6 +86,11 @@ namespace GamePlay.Items
             isBreaking = false;
             base.OnBreak();
             breakableConfig?.ApplyBonus();
+
+            if (SoundManager.Instance != null)
+            {
+                SoundManager.Instance.PlayOneShot(AudioClipName.SFX_CharacterAttack);
+            }
 
             if (isUserBreakObject)
             {

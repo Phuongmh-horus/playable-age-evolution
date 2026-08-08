@@ -327,7 +327,8 @@ namespace GamePlay.Map
 
         private void CaptureFireGateOverride(ItemUnit item, SpawnableObject spawnable)
         {
-            if (item is not StatModifierGate gate || gate.Data == null) return;
+            StatModifierGate gate = item as StatModifierGate;
+            if (gate == null || gate.Data == null) return;
 
             ReplaceOverride(spawnable.propertyOverrides, new FireGateOverride
             {
@@ -341,7 +342,8 @@ namespace GamePlay.Map
 
         private void CaptureSoldierBallOverride(ItemUnit item, SpawnableObject spawnable)
         {
-            if (item is not SoldierBall soldierBall || soldierBall.Data == null) return;
+            SoldierBall soldierBall = item as SoldierBall;
+            if (soldierBall == null || soldierBall.Data == null) return;
 
             ReplaceOverride(spawnable.propertyOverrides, new SoldierBallOverride
             {

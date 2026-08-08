@@ -20,10 +20,10 @@ public class GamePlayVariable : ScriptableObject
 
     [Header("Tuning (Playable)")]
     [Tooltip("Mỗi điểm FireRate sẽ giảm Duration của Character MoveVariable (duration càng thấp = fire rate càng cao).")]
-    [SerializeField] private float fireRateDurationStep = 0.05f;
+    [SerializeField] private float fireRateDurationStep = 0.001f;
 
     [Tooltip("Giới hạn thấp nhất cho Duration để tránh về 0.")]
-    [SerializeField] private float minFireRateDuration = 0.1f;
+    [SerializeField] private float minFireRateDuration = 1f;
 
     [Tooltip("Mỗi điểm FireRange sẽ cộng vào MaxDistance của Character MoveVariable.")]
     [SerializeField] private float fireRangeDistanceStep = 1f;
@@ -64,7 +64,7 @@ public class GamePlayVariable : ScriptableObject
 
     public void ResetEvolutionVariable()
     {
-        if (EvolutionVariable != null) 
+        if (EvolutionVariable != null)
         {
             EvolutionVariable.ResetValues();
             SyncCapacityDataToPlayerState();

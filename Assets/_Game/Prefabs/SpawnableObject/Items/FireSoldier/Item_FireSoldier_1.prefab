@@ -210,7 +210,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 85749a4b0ccba5e4eb3c4f1d5f2f06c4, type: 2}
+  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -254,8 +254,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Soldier
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 2100000, guid: 85749a4b0ccba5e4eb3c4f1d5f2f06c4, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -335,10 +335,11 @@ GameObject:
   - component: {fileID: 4507396324829435445}
   - component: {fileID: 3360367997036094387}
   - component: {fileID: 7612487940696613836}
+  - component: {fileID: 8642035831445312969}
   - component: {fileID: -4877352769531665167}
   - component: {fileID: 6339603737489692449}
-  - component: {fileID: 6542728037589330933}
   - component: {fileID: 316372287896735164}
+  - component: {fileID: 5434848554141557515}
   m_Layer: 0
   m_Name: Item_FireSoldier_1
   m_TagString: Untagged
@@ -392,6 +393,7 @@ MonoBehaviour:
     Type: 4
     Value: 1
     Armor: 0
+    Operation: 0
   valueText: {fileID: 4924048394309986732}
   hitComponent: {fileID: 7612487940696613836}
   gateRenderer: {fileID: 481225401967869322}
@@ -406,7 +408,7 @@ MonoBehaviour:
   throwDuration: 0.5
   bounceHeight: 0.5
   bounceDuration: 0.3
-  hitByWheelSound: 7
+  hitByWheelSound: 19
   scaleUp: 1.08
   scaleUpDuration: 0.08
   scaleDownDuration: 0.15
@@ -434,6 +436,21 @@ MonoBehaviour:
   isActive: 1
   isCustomCaster: 0
   hitTransform: {fileID: 0}
+--- !u!114 &8642035831445312969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5673493373336310411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a392e452bed495b8987bcb6ab3686d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 10
+  currentHealth: 10
+  isImmortal: 1
 --- !u!114 &-4877352769531665167
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -446,17 +463,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c59eda737b5baeb409ca60466c9b31e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  healthComponent: {fileID: 0}
-  healthTextPrefab: {fileID: 6512158636180351403, guid: 5efc501b0b4aa06408c9b9b97d9f516a, type: 3}
+  healthComponent: {fileID: 8642035831445312969}
+  healthTextPrefab: {fileID: 6512158636180351403, guid: 403154514203eff40a6f4f86aa2a5250, type: 3}
   autoResolveHealthComponent: 1
-  defaultTextPrefabResourcePath: Prefabs/HitDamage
+  defaultTextPrefabResourcePath: Prefabs/HitDamage1
   flyUpDistance: 3
   flyUpDuration: 0.25
   fallDownDistance: 2.5
   fallDuration: 0.5
-  horizontalRandomRange: 0
-  heightOffset: 2
-  zOffset: 0
+  horizontalRandomRange: 2
+  heightOffset: 3
+  zOffset: -2
   prewarmPoolCount: 12
 --- !u!114 &6339603737489692449
 MonoBehaviour:
@@ -473,39 +490,15 @@ MonoBehaviour:
   CacheTransform: {fileID: 4507396324829435445}
   poolEntity: {fileID: 3360367997036094387}
   effects:
-  - Type: 14
+  - Type: 8
     VfxPrefab: {fileID: 0}
-    ParentToTarget: 1
+    ParentToTarget: 0
     SfxClip: {fileID: 8300000, guid: 9091e30ab02c322468d630ec56e3ce3b, type: 3}
     LoopSfx: 0
     SfxVolume: 1
     WaitForAction: 0.5
   audioSource: {fileID: 0}
   warnIfNoAudioRouteInEditor: 0
---- !u!114 &6542728037589330933
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5673493373336310411}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c59eda737b5baeb409ca60466c9b31e4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  healthComponent: {fileID: 0}
-  healthTextPrefab: {fileID: 6512158636180351403, guid: 5efc501b0b4aa06408c9b9b97d9f516a, type: 3}
-  autoResolveHealthComponent: 1
-  defaultTextPrefabResourcePath: Prefabs/HitDamage
-  flyUpDistance: 3
-  flyUpDuration: 0.25
-  fallDownDistance: 2.5
-  fallDuration: 0.5
-  horizontalRandomRange: 0
-  heightOffset: 2
-  zOffset: 0
-  prewarmPoolCount: 12
 --- !u!114 &316372287896735164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -522,6 +515,26 @@ MonoBehaviour:
   parameterName: Drop
   waitTime: 0.35
   waitDropTime: 0.35
+--- !u!114 &5434848554141557515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5673493373336310411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4338e7afe378744c880d0f09cb4669e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isDynamic: 0
+  customCullDistance: -1
+  targetRenderers:
+  - {fileID: 3869106041976896764}
+  - {fileID: 481225401967869322}
+  - {fileID: 6666760291074299203}
+  - {fileID: 8332779389696577091}
+  - {fileID: 5312066563229958007}
 --- !u!1 &7016322267275254508
 GameObject:
   m_ObjectHideFlags: 0
@@ -926,7 +939,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4d9afc9ca7e1ddd4faf75b66a724fc68, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.21
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4d9afc9ca7e1ddd4faf75b66a724fc68, type: 3}
       propertyPath: m_LocalRotation.w
@@ -987,12 +1000,17 @@ PrefabInstance:
     - target: {fileID: 4720875032762061529, guid: 4d9afc9ca7e1ddd4faf75b66a724fc68, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: -8754239189293852355, guid: 4d9afc9ca7e1ddd4faf75b66a724fc68, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4d9afc9ca7e1ddd4faf75b66a724fc68, type: 3}
+--- !u!23 &3869106041976896764 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -3172516988344942489, guid: 4d9afc9ca7e1ddd4faf75b66a724fc68, type: 3}
+  m_PrefabInstance: {fileID: 7370466149124242587}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7044648604810222448 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4d9afc9ca7e1ddd4faf75b66a724fc68, type: 3}

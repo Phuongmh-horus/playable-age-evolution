@@ -14,6 +14,8 @@ public enum AudioClipName
     None = 0,
 
     SFX_CharacterAttack,
+    SFX_EnemyAttack,
+    SFX_EnemyDie,
     SFX_CharacterDie,
     SFX_ButtonClick,
     SFX_ButtonClose,

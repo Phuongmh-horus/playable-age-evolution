@@ -40,7 +40,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3920306023689908888}
-  m_Mesh: {fileID: -7675693414394528192, guid: b65f06e7b04e60946a43851b616ec77d, type: 3}
+  m_Mesh: {fileID: -7675693414394528192, guid: fcd6bd0432fd3644096b777eb6d2f943, type: 3}
 --- !u!23 &4348424568930846238
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -49,19 +49,19 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3920306023689908888}
   m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
   m_MotionVectors: 1
-  m_LightProbeUsage: 0
-  m_ReflectionProbeUsage: 0
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d9d977188e306094e87e45c265258cfd, type: 2}
+  - {fileID: 2100000, guid: 041c32f17a0f84e468882eeeb6b2d64b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -127,6 +127,7 @@ GameObject:
   - component: {fileID: 14421177807223746}
   - component: {fileID: 2639969954992272132}
   - component: {fileID: 4643667529607877604}
+  - component: {fileID: 8928171451258600596}
   m_Layer: 0
   m_Name: EnemyWeapon_t1_a1_v1
   m_TagString: Untagged
@@ -166,6 +167,7 @@ MonoBehaviour:
   _entityType: 5
   ActiveFlags: 0
   childrenRoot: {fileID: 5026725933491028705}
+  visualModels: []
   renderPosition: {x: 0, y: 0, z: 0}
   renderEulerAngle: {x: 0, y: 0, z: 0}
 --- !u!114 &2639969954992272132
@@ -204,3 +206,19 @@ MonoBehaviour:
   targetMask: 1932
   isCustomCaster: 0
   casterTransform: {fileID: 0}
+--- !u!114 &8928171451258600596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6706172149129167379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4338e7afe378744c880d0f09cb4669e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isDynamic: 0
+  customCullDistance: -1
+  targetRenderers:
+  - {fileID: 4348424568930846238}

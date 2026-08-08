@@ -138,9 +138,16 @@ namespace GamePlay.HealthSystems
             OnHealthChange?.Invoke(currentHealth, maxHealth);
         }
 
+        private float _lastDamageTime = -1f;
+        private const float DAMAGE_COOLDOWN = 0.1f;
+
         private void ApplyDamageInternal(int amount, bool notifyDamageEvent)
         {
             if (amount <= 0 || IsDead) return;
+
+            // [FIX] I-frames for projectiles hitting simultaneously
+            if (Time.time - _lastDamageTime < DAMAGE_COOLDOWN) return;
+            _lastDamageTime = Time.time;
 
             if (notifyDamageEvent)
             {
