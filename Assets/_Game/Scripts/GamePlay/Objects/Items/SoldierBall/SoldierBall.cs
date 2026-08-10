@@ -104,7 +104,7 @@ namespace GamePlay.Items
                 transform.DOKill();
                 transform.localScale = Vector3.one; // Reset to original scale before tweening
                 transform.DOPunchScale(Vector3.one * 0.2f, 0.2f, 10, 1f);
-                effectComponent?.PlayEffect(EffectType.Break, transform.position);
+                effectComponent?.PlayEffect(EffectType.Break, transform.position + Vector3.up * 1.5f + Vector3.forward * -1.5f);
             }
 
             if (current <= 0)
@@ -112,7 +112,7 @@ namespace GamePlay.Items
                 if (Data != null && Data.ChangeType == SoldierBallData.EChangeType.Upgrade)
                 {
                     if (effectComponent != null)
-                        effectComponent.PlayEffect(EffectType.Break, transform.position);
+                        effectComponent.PlayEffect(EffectType.Break, transform.position + Vector3.up * 1.5f + Vector3.forward * -1.5f);
                 }
                 GameplayManager.Instance?.ChangeStatModifierData(Data);
                 DespawnInterval();

@@ -21,6 +21,6 @@ MonoBehaviour:
   Contents:
   - {fileID: 11400000, guid: 7b05894d45c1d7e4eae16b2ff3a8050f, type: 2}
   Turntable: {fileID: 0}
-  EvolutionConfig: {fileID: 0}
+  EvolutionConfig: {fileID: 11400000, guid: 2aecc8a88bb487143b2a694172a24939, type: 2}
   CharacterFactoryUpgradeConfig: {fileID: 0}
   ItemConfig: {fileID: 0}

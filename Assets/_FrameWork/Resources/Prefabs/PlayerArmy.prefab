@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 16920303580411128}
   - component: {fileID: 4191607503265218018}
   - component: {fileID: 5783931141563337667}
-  - component: {fileID: 4490179298086185866}
+  - component: {fileID: 8098951233318415425}
   m_Layer: 0
   m_Name: PlayerArmy
   m_TagString: Untagged
@@ -81,8 +81,10 @@ MonoBehaviour:
   meleeAttackSize: {x: 1.4, y: 2.2}
   rangedAttackSize: {x: 1.8, y: 6}
   attackOriginOffset: 0.9
+  _baseAttackDamage: 5
+  damageBonusPerUpgrade: 5
+  _baseProjectileDamage: 5
   attackInterval: 1
-  attackDamage: 1
   projectileDistance: 25
   projectileDuration: 3
   projectileRotationSpeed: -600
@@ -104,8 +106,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 393888a420d4451a8138f30d6da8da52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sensitivity: 0.1
---- !u!114 &4490179298086185866
+  sensitivity: 0.2
+--- !u!114 &8098951233318415425
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -118,7 +120,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterVisualConfig: {fileID: 11400000, guid: ad3f070d7dc844946808fe6fae3ddf3c, type: 2}
-  weaponVisualConfig: {fileID: 11400000, guid: 4ba34eaf274f372489de8e45640f7efb, type: 2}
   startLevelIndex: 0
 --- !u!1001 &1668683624097713309
 PrefabInstance:

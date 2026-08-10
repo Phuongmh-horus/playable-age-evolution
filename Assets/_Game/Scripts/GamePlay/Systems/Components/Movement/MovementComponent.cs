@@ -10,12 +10,13 @@ namespace GamePlay.ComponentSystems
         public event Action OnMovementComplete = NoMovementComplete;
 
         [Header("Config")]
-        [SerializeField] protected MoveVariable moveVariable;
+        [SerializeField] private float maxDistance = 30f;
+        [SerializeField] private float duration = 1.2f;
 
         // --- IMoveable Implementation ---
         public Vector3 MoveDirection => CacheTransform.forward;
-        public float MaxDistance => moveVariable.MaxDistance;
-        public float Duration => moveVariable.Duration;
+        public float MaxDistance => maxDistance;
+        public float Duration => duration;
 
         public override void Initialize()
         {

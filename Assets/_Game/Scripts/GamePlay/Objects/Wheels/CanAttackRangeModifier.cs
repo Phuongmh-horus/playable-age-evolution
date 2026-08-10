@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class CanAttackRangeModifier : MonoBehaviour
 {
-    [SerializeField] private WheelVariable wheelVariable;
     [SerializeField] private Vector2 bonusConfig;
 
     public void ApplyBonus()
@@ -13,10 +12,6 @@ public class CanAttackRangeModifier : MonoBehaviour
             return;
         }
 
-        if (GameplayManager.Instance != null && GameplayManager.Instance.gamePlayVariable != null)
-        {
-            GameplayManager.Instance.gamePlayVariable.ChangeFireRangeVariable(bonusPoint);
-            GameplayManager.Instance.ActiveArmy?.ApplyFireRangeModifier(bonusPoint);
-        }
+        GameplayManager.Instance?.ActiveArmy?.ApplyFireRangeModifier(bonusPoint);
     }
 }

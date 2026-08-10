@@ -222,7 +222,16 @@ public class HitTextFlyEffect : MonoBehaviour
 
 
 
-            _textInstance = prefab.Spawn();
+            _textInstance = null;
+            try
+            {
+                _textInstance = prefab.Spawn();
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogWarning($"[HitTextFlyEffect] Failed to spawn prefab: {e.Message}");
+            }
+            
             if (_textInstance == null) return false;
 
             _textTransform = _textInstance.transform;
@@ -244,7 +253,7 @@ public class HitTextFlyEffect : MonoBehaviour
             _textInstance.text = textToShow;
             _isActive = true;
 
-            Color baseColor = colorOverride ?? _textInstance.color;
+            Color baseColor = colorOverride ?? prefab.color;
             baseColor.a = 0f;
             _textInstance.color = baseColor;
             // Also store base color for step updates

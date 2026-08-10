@@ -94,28 +94,26 @@ namespace GamePlay.Items
         private void CacheAll()
         {
             _moneyItems.Clear();
-            // _moneyRB.Clear();
             _moneyCol.Clear();
             _towerVisuals.Clear();
 
-            var all = GetComponentsInChildren<Transform>(true);
+            var moneyItemsArray = GetComponentsInChildren<CurrencyDropItem>(true);
+            for (int i = 0; i < moneyItemsArray.Length; i++)
+            {
+                var currency = moneyItemsArray[i];
+                if (currency != null)
+                {
+                    _moneyItems.Add(currency);
+                    _moneyCol.Add(currency.GetComponent<Collider>());
+                }
+            }
 
+            var all = GetComponentsInChildren<Transform>(true);
             for (int i = 0; i < all.Length; i++)
             {
                 var t = all[i];
                 if (t == null) continue;
 
-                // Cache money
-                var currency = t.GetComponent<CurrencyDropItem>();
-                if (currency != null)
-                {
-                    _moneyItems.Add(currency);
-                    // _moneyRB.Add(t.GetComponent<Rigidbody>());
-                    _moneyCol.Add(t.GetComponent<Collider>());
-                    continue;
-                }
-
-                // Cache tower visuals
                 string n = t.name;
                 if (n.StartsWith("finish_tower", StringComparison.Ordinal) ||
                     n.StartsWith("tower_m", StringComparison.Ordinal))
@@ -134,11 +132,14 @@ namespace GamePlay.Items
 
             if (healthComponent != null)
             {
-                Pack.Healable = healthComponent;
-                ActiveFlags |= CapabilityFlags.Heal;
-                Pack.Healable.Initialize();
-                RegisterEvents(false);
-                RegisterEvents(true);
+                if (!ReferenceEquals(Pack.Healable, healthComponent))
+                {
+                    Pack.Healable = healthComponent;
+                    ActiveFlags |= CapabilityFlags.Heal;
+                    Pack.Healable.Initialize();
+                    RegisterEvents(false);
+                    RegisterEvents(true);
+                }
             }
 
             _deathHandled = false;
@@ -154,6 +155,9 @@ namespace GamePlay.Items
             }
 
             _originalScale = transform.localScale;
+            
+            // Sync UI text right away to fix 1-frame delayed update issues
+            HandleHealthChanged(healthComponent != null ? healthComponent.CurrentHealth : 0, healthComponent != null ? healthComponent.MaxHealth : 0);
         }
 
         private void OnEnable()
@@ -268,16 +272,19 @@ namespace GamePlay.Items
         private void EnsureCollisionRegistration()
         {
             if (_hitComponent == null) return;
-            _hitComponent.Initialize();
-
-            if (Pack.Hitable != null && !ReferenceEquals(Pack.Hitable, _hitComponent))
+            
+            if (!ReferenceEquals(Pack.Hitable, _hitComponent))
             {
-                CollisionSystem.Unregister(Pack.Hitable);
-            }
+                _hitComponent.Initialize();
+                if (Pack.Hitable != null)
+                {
+                    CollisionSystem.Unregister(Pack.Hitable);
+                }
 
-            Pack.Hitable = _hitComponent;
-            ActiveFlags |= CapabilityFlags.Hit;
-            CollisionSystem.Register(_hitComponent, transform);
+                Pack.Hitable = _hitComponent;
+                ActiveFlags |= CapabilityFlags.Hit;
+                CollisionSystem.Register(_hitComponent, transform);
+            }
         }
 
         private void DropMoneyItems()

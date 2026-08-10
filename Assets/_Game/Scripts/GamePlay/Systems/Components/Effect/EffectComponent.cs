@@ -159,8 +159,7 @@ namespace GamePlay.ComponentSystems
             Quaternion rotation = default,
             Transform parent = null,
             float waitForAction = 0.5f,
-            Action onComplete = null,
-            float? customScale = null)
+            Action onComplete = null)
         {
             try
             {
@@ -187,7 +186,7 @@ namespace GamePlay.ComponentSystems
                 EffectEntry entry = hasEntry ? _runtime[typeIndex] : null;
                 if (hasEntry)
                 {
-                    ExecuteEffect(effectType, entry, position, rotation, parent, customScale);
+                    ExecuteEffect(effectType, entry, position, rotation, parent);
 
                     if (waitForAction <= 0f)
                         waitForAction = entry.WaitForAction;
@@ -229,7 +228,15 @@ namespace GamePlay.ComponentSystems
             }
             catch
             {
-                return Instantiate(prefab);
+                try
+                {
+                    return Instantiate(prefab);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning($"[EffectComponent] SafePoolGet failed for prefab: {e.Message}");
+                    return null;
+                }
             }
         }
 
@@ -248,9 +255,9 @@ namespace GamePlay.ComponentSystems
             StopActiveLoopingSfx();
         }
 
-        private void ExecuteEffect(EffectType effectType, EffectEntry entry, Vector3 position, Quaternion rotation, Transform parent, float? customScale = null)
+        private void ExecuteEffect(EffectType effectType, EffectEntry entry, Vector3 position, Quaternion rotation, Transform parent)
         {
-            PlayVfx(effectType, entry, position, rotation, parent, customScale);
+            PlayVfx(effectType, entry, position, rotation, parent);
 
             if (entry.SfxClip == null) return;
 
@@ -284,7 +291,7 @@ namespace GamePlay.ComponentSystems
             SoundManager.Instance?.PlayOneShot(entry.SfxClip, sfxVolume);
         }
 
-        private void PlayVfx(EffectType effectType, EffectEntry entry, Vector3 position, Quaternion rotation, Transform parent, float? customScale = null)
+        private void PlayVfx(EffectType effectType, EffectEntry entry, Vector3 position, Quaternion rotation, Transform parent)
         {
             if (entry == null || entry.VfxPrefab == null)
             {
@@ -304,16 +311,6 @@ namespace GamePlay.ComponentSystems
                 vfx.transform.SetParent(targetParent, false);
                 vfx.transform.position = position;
                 vfx.transform.rotation = rotation;
-                
-                if (customScale.HasValue)
-                {
-                    vfx.transform.localScale = new Vector3(customScale.Value, customScale.Value, customScale.Value);
-                }
-                else
-                {
-                    vfx.transform.localScale = entry.VfxPrefab.transform.localScale;
-                }
-                
                 vfx.SetActive(true);
 
                 var particles = GetCachedParticleSystems(vfx);

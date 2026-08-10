@@ -55,11 +55,26 @@ namespace GamePlay.ComponentSystems
             OnHitComplete?.Invoke(source);
         }
 
+        private ColliderData _cachedColliderData;
+        private Vector3 _lastLossyScale;
+        private Quaternion _lastRot;
+        private bool _isInitializedCache = false;
+
         public ColliderData GetColliderData()
         {
-            uint bits = 1u << (ushort)EntityType;
             Vector3 worldScale = transform.lossyScale;
             Quaternion rot = transform.rotation;
+
+            if (_isInitializedCache && _lastLossyScale == worldScale && _lastRot == rot)
+            {
+                return _cachedColliderData;
+            }
+
+            _lastLossyScale = worldScale;
+            _lastRot = rot;
+            _isInitializedCache = true;
+
+            uint bits = 1u << (ushort)EntityType;
 
             // Step 1: Calculate Local Scaled Extents (Half Size)
             Vector3 localHalfExtents = Vector3.zero;
@@ -75,13 +90,14 @@ namespace GamePlay.ComponentSystems
                 float centerOffsetY = colliderSize.y * Mathf.Abs(worldScale.y);
 
                 // [FIX] Size.z MUST be radius (r) for AABB checks to work!
-                return new ColliderData
+                _cachedColliderData = new ColliderData
                 {
                     Type = ShapeType.Sphere,
                     Size = new Vector3(r, r, r),  // [FIX] Size should be half-extents
                     Offset = centerOffsetY,
                     CategoryBits = bits
                 };
+                return _cachedColliderData;
             }
             else if (shapeType == ShapeType.Cylinder)
             {
@@ -92,13 +108,14 @@ namespace GamePlay.ComponentSystems
 
                 // [FIX] Size.z MUST be radius (r) for AABB checks to work!
                 // Cylinder is circular on XZ plane, so extentX = extentZ = radius
-                return new ColliderData
+                _cachedColliderData = new ColliderData
                 {
                     Type = ShapeType.Cylinder,
                     Size = new Vector3(r, h, r),  // [FIX] Extents
                     Offset = h, // [FIX] Offset is usually half height
                     CategoryBits = bits
                 };
+                return _cachedColliderData;
             }
             else // BOX
             {
@@ -120,13 +137,14 @@ namespace GamePlay.ComponentSystems
                 Mathf.Abs(m.m20 * localHalfExtents.x) + Mathf.Abs(m.m21 * localHalfExtents.y) + Mathf.Abs(m.m22 * localHalfExtents.z)
             );
 
-            return new ColliderData
+            _cachedColliderData = new ColliderData
             {
                 Type = ShapeType.Box,
                 Size = worldHalfExtents,
                 Offset = colliderSize.z,
                 CategoryBits = bits
             };
+            return _cachedColliderData;
         }
 
 #if UNITY_EDITOR

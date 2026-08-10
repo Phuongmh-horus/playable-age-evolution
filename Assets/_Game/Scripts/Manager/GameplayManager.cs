@@ -43,7 +43,10 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 #endif
     [SerializeField] private bool disableEndGameCameraSwitch = true;
     [SerializeField] private bool useCtaOnlyEndgameMode = false;
+    [SerializeField] private bool useWeaponCraft = true;
     [SerializeField] private List<CardSpawnRequestData> initialCards; // Configurable via Inspectornerator;
+
+    [Header("End Game Audio")]
     [SerializeField] private AudioClipName winEndcardSfx = AudioClipName.SFX_Level_Complete;
     [Header("Explosion Shot Buff")]
     [SerializeField, Min(0f)] private float explosionShotRadius = 3.25f;
@@ -64,9 +67,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     public PlayerArmySystem ActiveArmy { get; private set; }
     private bool IsArmyMode => true;
 
-    [Header("Gameplay Variables")]
-    public GamePlayVariable gamePlayVariable;
-
     [Header("Startup Performance")]
     [SerializeField] private int initItemsPerFrame = 5; // Reduced to prevent lag spikes
     [SerializeField] private int spawnItemsPerFrame = 10;
@@ -83,6 +83,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     [SerializeField] private float milestoneEndcardDelay = 1.0f;
 
     public static bool IsGameStarted;
+    private const float MoveSpeedStep = 0.5f;
     private bool _endGameSfxPlayed;
     private WeaponCraft.WeaponItem _mainWeapon;
 
@@ -168,7 +169,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         CurrencyDropItem.TickActiveDrops(dt);
 
         // Important effects: every frame (game logic)
-        // DeathScaleEffect.TickActiveEffects(dt);
         DebrisBlock.TickActiveBlocks(dt);
 
         if (!IsGameStarted)
@@ -176,16 +176,17 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             return;
         }
 
-        PlayableWaveDefenseEntitySystem.Instance?.ManualUpdate();
-        CollisionSystem.Instance?.ManualUpdate();
-        CombatSystem.Instance?.ManualUpdate();
+        var waveSys = PlayableWaveDefenseEntitySystem.Instance;
+        var colSys = CollisionSystem.Instance;
+        var combatSys = CombatSystem.Instance;
 
+        if (waveSys != null) waveSys.ManualUpdate();
+        if (colSys != null) colSys.ManualUpdate();
+        if (combatSys != null) combatSys.ManualUpdate();
 
-
-        if (PlayableWaveDefenseEntitySystem.Instance != null && PlayableWaveDefenseEntitySystem.Instance.EndGameWhenAllMovingEntitiesCleared)
+        if (waveSys != null && waveSys.EndGameWhenAllMovingEntitiesCleared)
         {
-            // If there are no more moving entities to spawn/process AND all active enemies are dead
-            if (PlayableWaveDefenseEntitySystem.Instance.IsCompleted() &&
+            if (waveSys.IsCompleted() &&
                 (GamePlay.Enemies.EnemyManager.Instance == null || GamePlay.Enemies.EnemyManager.Instance.EnemyCount == 0))
             {
                 EndGame(true);
@@ -261,8 +262,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     {
         ClearRuntimeTickCaches();
         DataManager.ResetToDefault();
-        gamePlayVariable?.ResetNewGame();
-        gamePlayVariable?.ResetEvolutionVariable();
 
         // 1. Instantly set camera to FollowPlayer and Hide UI
         if (CameraManager.Instance != null)
@@ -388,11 +387,27 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         // Initialize Content Items
         if (contentGenerator != null && contentGenerator.generatedObjects != null)
         {
+            HashSet<GameObject> prewarmedVfx = new HashSet<GameObject>();
             int batchSize = Mathf.Max(1, initItemsPerFrame);
             for (int i = 0; i < contentGenerator.generatedObjects.Count; i++)
             {
                 var item = contentGenerator.generatedObjects[i];
-                if (item != null) item.Initialize();
+                if (item != null)
+                {
+                    item.Initialize();
+
+                    if (item is EnemyUnit enemyUnit && enemyUnit.DieVfxPrefab != null)
+                    {
+                        // Ensure it's actually a prefab (not a scene object) to avoid Luna ItemNotFoundException
+                        if (!enemyUnit.DieVfxPrefab.scene.IsValid())
+                        {
+                            if (prewarmedVfx.Add(enemyUnit.DieVfxPrefab))
+                            {
+                                yield return PoolSystem.PrewarmAsync(enemyUnit.DieVfxPrefab.transform, 20, batchSize);
+                            }
+                        }
+                    }
+                }
                 if ((i + 1) % batchSize == 0) yield return null;
             }
         }
@@ -415,7 +430,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             if (prefab != null)
             {
                 // [FIX] Reduce prewarm count for vfx_hero_upgrade to optimize performance
-                int prewarmCount = prefab.name.ToLower().Contains("upgrade") ? 2 : 10;
+                int prewarmCount = prefab.name.ToLower().Contains("upgrade") ? 2 : 20;
                 yield return PoolSystem.PrewarmAsync(prefab.transform, prewarmCount, Mathf.Max(1, spawnItemsPerFrame));
             }
         }
@@ -428,19 +443,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             return;
         }
 
-        int unitCount = ActiveArmy.Units.Count;
-        float upgradeScale = GetUpgradeScale(unitCount);
-
-        ActiveArmy.PlayEffect(EffectType.Upgrade, ActiveArmy.transform, customScale: upgradeScale);
-    }
-
-    private float GetUpgradeScale(int unitCount)
-    {
-        if (unitCount <= 1) return 2f;
-        if (unitCount <= 7) return 4f;
-        if (unitCount <= 19) return 6f;
-        if (unitCount <= 37) return 8f;
-        return 10f;
+        ActiveArmy.PlayEffect(EffectType.Upgrade, ActiveArmy.transform);
     }
 
     public void RunUpgradeEffect(Transform anchor)
@@ -456,10 +459,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             return;
         }
 
-        int unitCount = ActiveArmy.Units.Count;
-        float upgradeScale = GetUpgradeScale(unitCount);
-
-        ActiveArmy.PlayEffectAt(EffectType.Upgrade, anchor.position, anchor.rotation, anchor, customScale: upgradeScale);
+        ActiveArmy.PlayEffectAt(EffectType.Upgrade, anchor.position, anchor.rotation, anchor);
     }
 
     public void RunUpgradeEffectAt(Vector3 position, Transform parent = null)
@@ -469,10 +469,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             return;
         }
 
-        int unitCount = ActiveArmy.Units.Count;
-        float upgradeScale = GetUpgradeScale(unitCount);
-
-        ActiveArmy.PlayEffectAt(EffectType.Upgrade, position, Quaternion.identity, parent, customScale: upgradeScale);
+        ActiveArmy.PlayEffectAt(EffectType.Upgrade, position, Quaternion.identity, parent);
     }
 
     // Stub removed to allow generic ChangeStatModifierData to handle EvolutionPoint logic.
@@ -495,8 +492,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         _appliedPrimaryBuffTypes.Clear();
         AcquiredSwordSkills.Clear();
         ActiveSamuraiBuffs.Clear();
-        gamePlayVariable?.ResetNewGame();
-        gamePlayVariable?.ResetEvolutionVariable();
         StartCoin = 0;
         StartCoinPending = 0;
 
@@ -540,9 +535,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             ConveyorManager.Instance.SetGatePositions(contentGenerator.generatedObjects);
         }
 
-        // Reset wheel/character variables
-        gamePlayVariable?.ResetCharacterVariable();
-        gamePlayVariable?.ResetWheelVariable();
         ResetCurrency(CurrencyType.Gold);
         ResetCurrency(CurrencyType.Cash);
 
@@ -667,7 +659,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
         if (isWin && ActiveArmy != null)
         {
-            ActiveArmy.PlayAnimationForAllUnits(AnimationType.ConveyorJump, 0f);
+            ActiveArmy.PlayAnimationForAllUnits(AnimationType.ConveyorJump, 0f, 0);
         }
 
         if (useCtaOnlyEndgameMode && isWin)
@@ -855,7 +847,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             case StatType.FireRate:
                 {
                     int upgradeSteps = ResolveUpgradeSteps(statModifierData);
-                    gamePlayVariable.ChangeFireRateVariable(upgradeSteps);
                     if (ActiveArmy != null)
                     {
                         ActiveArmy.ApplyFireRateModifier(upgradeSteps);
@@ -866,7 +857,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             case StatType.FireRange:
                 {
                     int upgradeSteps = ResolveUpgradeSteps(statModifierData);
-                    gamePlayVariable.ChangeFireRangeVariable(upgradeSteps);
                     if (ActiveArmy != null)
                     {
                         ActiveArmy.ApplyFireRangeModifier(upgradeSteps);
@@ -942,13 +932,16 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
             case StatType.MoveSpeed:
                 {
-                    gamePlayVariable.ChangeMoveSpeedVariable(statModifierData.Value);
+                    if (Turnable != null)
+                    {
+                        Turnable.AddForwardSpeed(statModifierData.Value * MoveSpeedStep);
+                    }
                     break;
                 }
 
             case StatType.EvolutionPoint:
                 {
-                    gamePlayVariable.ChangeEvolutionPointVariable(statModifierData.Value);
+                    DataManager.AddCapacityProgress(Mathf.Max(0, statModifierData.Value));
                     break;
                 }
 
@@ -1033,7 +1026,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         if (statType is StatType.None) return;
 
         if (statType == StatType.MoveSpeed)
-            gamePlayVariable.ResetWheelVariable_MoveSpeed();
+            Turnable?.ResetForwardSpeed();
     }
 
     /// <summary>
@@ -1139,6 +1132,8 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     private void EnsureWeaponCraftStarterItem()
     {
+        if (!useWeaponCraft) return;
+
         var craftSystem = WeaponCraft.WeaponCraftSystem.Instance;
         if (craftSystem == null)
         {
@@ -1173,9 +1168,9 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     {
         int safeBase = Mathf.Max(0, baseReward);
         int capacity = 1;
-        if (gamePlayVariable != null && gamePlayVariable.EvolutionVariable != null)
+        if (DataManager.PlayerData?.CapacityData != null)
         {
-            capacity = Mathf.Max(1, gamePlayVariable.EvolutionVariable.Capacity);
+            capacity = Mathf.Max(1, DataManager.PlayerData.CapacityData.Capacity);
         }
 
         return safeBase + capacity;

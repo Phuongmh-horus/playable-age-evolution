@@ -331,6 +331,29 @@ namespace GamePlay.Crushers
         public float UnitHorizontalSpace => useCustomSettings ? customUnitHorizontalSpace : (variable != null ? variable.UnitHorizontalSpace : 0.8f);
         public float XLimit => useCustomSettings ? customXLimit : (variable != null ? variable.XLimit : 4f);
 
+        public void AddForwardSpeed(float delta)
+        {
+            if (Mathf.Approximately(delta, 0f)) return;
+
+            if (useCustomSettings)
+            {
+                customForwardSpeed = Mathf.Max(0f, customForwardSpeed + delta);
+            }
+            else if (variable != null)
+            {
+                variable.ForwardSpeed = Mathf.Max(0f, variable.ForwardSpeed + delta);
+            }
+        }
+
+        public void ResetForwardSpeed()
+        {
+            if (useCustomSettings) return;
+            if (variable != null)
+            {
+                variable.ForwardSpeed = variable.DefaultForwardSpeed;
+            }
+        }
+
         // State
         [SerializeField] private WheelState currentState = WheelState.Idle;
 
@@ -520,19 +543,9 @@ namespace GamePlay.Crushers
 
         private void EnsureInitialized()
         {
-            // In Luna/playable builds, the scene may NOT contain ConfigHolder.
-            // Prefer resolving from GameplayManager (playableEra / gamePlayVariable), then fall back to ConfigHolder.
             if (variable == null)
             {
-                if (GameplayManager.Instance != null && GameplayManager.Instance.gamePlayVariable != null)
-                {
-                    variable = GameplayManager.Instance.gamePlayVariable.WheelVariable;
-                }
-
-                if (variable == null && ConfigHolder.Instance != null && ConfigHolder.Instance.GamePlayVariable != null)
-                {
-                    variable = ConfigHolder.Instance.GamePlayVariable.WheelVariable;
-                }
+                Debug.LogWarning("[WheelUnit] variable is not assigned in the inspector!");
             }
 
             if (_cardPrefab == null) { _cardPrefab = overrideCardPrefab; }
@@ -1568,23 +1581,27 @@ namespace GamePlay.Crushers
             if (_slotOutlineMpb == null) _slotOutlineMpb = new MaterialPropertyBlock();
             var state = GetSlotOutlineVisualState(renderer);
 
-            renderer.GetPropertyBlock(_slotOutlineMpb);
-
-            if (state.ColorPropertyId != -1)
+            try
             {
-                Color targetColor = enable
-                    ? Color.Lerp(state.BaseColor, new Color(0.85f, 1f, 1f, state.BaseColor.a), 0.75f)
-                    : Color.Lerp(state.BaseColor, Color.black, 0.55f);
-                targetColor.a = state.BaseColor.a;
-                _slotOutlineMpb.SetColor(state.ColorPropertyId, targetColor);
-            }
+                renderer.GetPropertyBlock(_slotOutlineMpb);
 
-            if (state.HasEmission)
-            {
-                _slotOutlineMpb.SetColor(SlotEmissionColorId, enable ? new Color(0.65f, 1f, 1f) * 3f : Color.black);
-            }
+                if (state.ColorPropertyId != -1)
+                {
+                    Color targetColor = enable
+                        ? Color.Lerp(state.BaseColor, new Color(0.85f, 1f, 1f, state.BaseColor.a), 0.75f)
+                        : Color.Lerp(state.BaseColor, Color.black, 0.55f);
+                    targetColor.a = state.BaseColor.a;
+                    _slotOutlineMpb.SetColor(state.ColorPropertyId, targetColor);
+                }
 
-            renderer.SetPropertyBlock(_slotOutlineMpb);
+                if (state.HasEmission)
+                {
+                    _slotOutlineMpb.SetColor(SlotEmissionColorId, enable ? new Color(0.65f, 1f, 1f) * 3f : Color.black);
+                }
+
+                renderer.SetPropertyBlock(_slotOutlineMpb);
+            }
+            catch { }
         }
 
         private SlotOutlineVisualState GetSlotOutlineVisualState(MeshRenderer renderer)

@@ -189,22 +189,22 @@ namespace PlayerArmy
         {
             int batchSize = Mathf.Max(1, maxPerFrame);
 
-            if (characterPrefab != null)
+            if (characterPrefab != null && !characterPrefab.gameObject.scene.IsValid())
             {
-                yield return PoolSystem.PrewarmAsync(characterPrefab, 55, batchSize);
+                yield return PoolSystem.PrewarmAsync(characterPrefab, 60, batchSize);
 
                 var characterUnit = characterPrefab.GetComponent<CharacterUnit>();
                 if (characterUnit != null && characterUnit.DieVfxPrefab != null)
                 {
                     var dieVfxTransform = characterUnit.DieVfxPrefab.transform;
-                    if (dieVfxTransform != null)
+                    if (dieVfxTransform != null && !characterUnit.DieVfxPrefab.scene.IsValid())
                     {
                         yield return PoolSystem.PrewarmAsync(dieVfxTransform, 20, batchSize);
                     }
                 }
             }
 
-            if (weaponProjectilePrefab != null)
+            if (weaponProjectilePrefab != null && !weaponProjectilePrefab.gameObject.scene.IsValid())
             {
                 yield return PoolSystem.PrewarmAsync(weaponProjectilePrefab, 110, batchSize);
             }
@@ -321,27 +321,25 @@ namespace PlayerArmy
 
         private void Update()
         {
-            for (int i = _pendingSwordSkills.Count - 1; i >= 0; i--)
+            if (_pendingSwordSkills.Count > 0)
             {
-                var skill = _pendingSwordSkills[i];
-                skill.RemainingDelay -= Time.deltaTime;
-                if (skill.RemainingDelay <= 0f)
+                for (int i = _pendingSwordSkills.Count - 1; i >= 0; i--)
                 {
-                    LaunchSwordSkill(skill.WeaponPrefab, skill.SamuraiConfig, skill.Unit, skill.StartPoint, skill.Forward, skill.Rotation, skill.Distance, skill.Damage);
-                    _pendingSwordSkills.RemoveAt(i);
-                }
-                else
-                {
-                    _pendingSwordSkills[i] = skill;
+                    var skill = _pendingSwordSkills[i];
+                    skill.RemainingDelay -= Time.deltaTime;
+                    if (skill.RemainingDelay <= 0f)
+                    {
+                        LaunchSwordSkill(skill.WeaponPrefab, skill.SamuraiConfig, skill.Unit, skill.StartPoint, skill.Forward, skill.Rotation, skill.Distance, skill.Damage);
+                        _pendingSwordSkills.RemoveAt(i);
+                    }
+                    else
+                    {
+                        _pendingSwordSkills[i] = skill;
+                    }
                 }
             }
 
-            if (currentState == PlayerArmyState.Idle)
-            {
-                return;
-            }
-
-            if (!GameplayManager.IsGameStarted)
+            if (currentState == PlayerArmyState.Idle || !GameplayManager.IsGameStarted)
             {
                 return;
             }
@@ -577,14 +575,14 @@ namespace PlayerArmy
             return nextAttackTime;
         }
 
-        public void PlayEffect(EffectType effectType, Transform anchor = null, Action onComplete = null, float waitForAction = 0f, float? customScale = null)
+        public void PlayEffect(EffectType effectType, Transform anchor = null, Action onComplete = null, float waitForAction = 0f)
         {
-            effectSystem?.PlayEffect(effectType, anchor != null ? anchor : GetBodyRoot(), onComplete, waitForAction, customScale);
+            effectSystem?.PlayEffect(effectType, anchor != null ? anchor : GetBodyRoot(), onComplete, waitForAction);
         }
 
-        public void PlayEffectAt(EffectType effectType, Vector3 position, Quaternion rotation, Transform parent = null, Action onComplete = null, float waitForAction = 0f, float? customScale = null)
+        public void PlayEffectAt(EffectType effectType, Vector3 position, Quaternion rotation, Transform parent = null, Action onComplete = null, float waitForAction = 0f)
         {
-            effectSystem?.PlayEffectAt(effectType, position, rotation, parent != null ? parent : GetBodyRoot(), onComplete, waitForAction, customScale);
+            effectSystem?.PlayEffectAt(effectType, position, rotation, parent != null ? parent : GetBodyRoot(), onComplete, waitForAction);
         }
 
         public void OnAttackSucceed(IHitable target)
@@ -646,7 +644,7 @@ namespace PlayerArmy
             {
                 if (unit != null && unit.IsActive)
                 {
-                    unit.PlayAnimation(AnimationType.Idle, 0f, null);
+                    unit.PlayAnimation(AnimationType.Idle, 0f, null, 0);
                 }
             }
         }
@@ -663,23 +661,10 @@ namespace PlayerArmy
                     if (characterUnits[i] != null)
                     {
                         characterUnits[i].ShowWeapon();
-                        characterUnits[i].PlayAnimation(AnimationType.Strafe, 0f, null); // [FIX] Switch to Strafe when game starts
+                        characterUnits[i].PlayAnimation(AnimationType.Strafe, 0f, null, 0); // [FIX] Switch to Strafe when game starts
+                        characterUnits[i].PlayAnimation(AnimationType.Attack, 0f, null, 1); // Play Attack on layer 1
                         _nextAttackTimes[characterUnits[i].GetInstanceID()] = Time.time; //+ Mathf.Max(0.05f, attackInterval);
                     }
-                }
-            }
-        }
-
-        public void SetIntroRun()
-        {
-            currentState = PlayerArmyState.IntroRun;
-            ClearPendingProjectileAttacks();
-            ClearContactState();
-            foreach (var unit in characterUnits)
-            {
-                if (unit != null)
-                {
-                    unit.PlayAnimation(AnimationType.Strafe, 0f, null);
                 }
             }
         }
@@ -828,7 +813,7 @@ namespace PlayerArmy
             return level;
         }
 
-        public void PlayAnimationForAllUnits(AnimationType animationType, float waitForAction = 0f)
+        public void PlayAnimationForAllUnits(AnimationType animationType, float waitForAction = 0f, int layer = 0)
         {
             _unitSnapshotBuffer.Clear();
             _unitSnapshotBuffer.AddRange(characterUnits);
@@ -841,7 +826,7 @@ namespace PlayerArmy
                     continue;
                 }
 
-                unit.PlayAnimation(animationType, waitForAction, null);
+                unit.PlayAnimation(animationType, waitForAction, null, layer);
             }
         }
 
@@ -1069,11 +1054,11 @@ namespace PlayerArmy
             float effectiveSmoothness = Mathf.Clamp01(baseSmoothness * Mathf.Max(1f, strafeFollowMultiplier) * (dt * 60f));
             float newX = Mathf.Lerp(localPos.x, tempTargetX, effectiveSmoothness);
             root.localPosition = new Vector3(newX, localPos.y, localPos.z);
-            
+
             float lateralVelocity = (dt > 0f) ? (newX - localPos.x) / dt : 0f;
             float targetStrafeBlend = Mathf.Clamp(lateralVelocity * 0.25f, -1f, 1f);
             _currentStrafeBlend = Mathf.Lerp(_currentStrafeBlend, targetStrafeBlend, dt * 15f);
-            
+
             _targetX = tempTargetX;
 
             for (int i = 0; i < characterUnits.Count; i++)
@@ -1245,7 +1230,7 @@ namespace PlayerArmy
                 return false;
             }
 
-            unit.PlayAnimation(AnimationType.Attack, 0f, null);
+            unit.PlayAnimation(AnimationType.Attack, 0f, null, 1);
 
             int effectiveDamage = ResolveEffectiveAttackDamage();
             var attackSource = GetUnitAttackSource();
@@ -1275,7 +1260,7 @@ namespace PlayerArmy
             }
 
             unit.ShowWeapon();
-            unit.PlayAnimation(AnimationType.Attack, 0.4f, null);
+            unit.PlayAnimation(AnimationType.Attack, 0.4f, null, 1);
 
             _pendingProjectileAttacks.Add(new PendingProjectileAttack
             {
@@ -1542,7 +1527,11 @@ namespace PlayerArmy
             {
                 if (GameplayManager.IsGameStarted) unit.ShowWeapon(); else unit.HideWeapon();
             }
-            unit.PlayAnimation(playMoveAnimation ? AnimationType.Strafe : AnimationType.Idle, 0f, null);
+            unit.PlayAnimation(playMoveAnimation ? AnimationType.Strafe : AnimationType.Idle, 0f, null, 0);
+            if (playMoveAnimation)
+            {
+                unit.PlayAnimation(AnimationType.Attack, 0f, null, 1);
+            }
 
             RegisterRuntimeUnit(unit);
             SetNextAttackTime(unit, nextAttackTime ?? (Time.time + attackInterval));

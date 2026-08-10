@@ -327,6 +327,9 @@ namespace WeaponCraft
             float fillAmount = Mathf.Lerp(progressMinFill, progressMaxFill, Mathf.Clamp01(healthPercent));
 
             UpdateCollectVirual();
+
+            if (progressSprite.sharedMaterials == null || progressSprite.sharedMaterials.Length == 0) return;
+
             if (_progressMpb == null) _progressMpb = new MaterialPropertyBlock();
             progressSprite.GetPropertyBlock(_progressMpb);
             _progressMpb.SetFloat(FillAmountProp, fillAmount);

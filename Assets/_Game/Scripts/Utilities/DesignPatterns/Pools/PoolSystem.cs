@@ -174,7 +174,15 @@ namespace Pools
 
         private static void PrewarmOne(Pool pool)
         {
-            var go = Object.Instantiate(pool.PrefabComponent.gameObject, pool.Root);
+            GameObject go = null;
+            try 
+            {
+                go = Object.Instantiate(pool.PrefabComponent.gameObject, pool.Root);
+            } 
+            catch { return; }
+
+            if (go == null) return;
+
             var instance = go.GetComponent<IPoolable>();
             if (instance == null) instance = go.AddComponent<GenericPoolable>();
             go.SetActive(false);

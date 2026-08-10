@@ -12,8 +12,7 @@ namespace GamePlay.ComponentSystems
             Quaternion rotation = default,
             Transform parent = null,
             float waitForAction = 0.5f,
-            Action onComplete = null,
-            float? customScale = null);
+            Action onComplete = null);
 
         void StopEffect(EffectType effectType);
     }

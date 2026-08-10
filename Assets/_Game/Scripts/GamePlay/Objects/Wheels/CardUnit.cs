@@ -1,4 +1,4 @@
-﻿using GamePlay.Entities;
+using GamePlay.Entities;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -181,23 +181,28 @@ namespace GamePlay.Crushers
             if (meshRenderer == null) return;
 
             if (_mpb == null) _mpb = new MaterialPropertyBlock();
-            meshRenderer.GetPropertyBlock(_mpb);
-
-            if (_meshColorPropertyId != -1)
+            
+            try
             {
-                Color target = enable
-                    ? Color.Lerp(_defaultMeshColor, new Color(1f, 0.92f, 0.25f, _defaultMeshColor.a), 0.75f)
-                    : _defaultMeshColor;
-                target.a = _defaultMeshColor.a;
-                _mpb.SetColor(_meshColorPropertyId, target);
-            }
+                meshRenderer.GetPropertyBlock(_mpb);
 
-            if (_hasEmissionProperty)
-            {
-                _mpb.SetColor(EmissionColorId, enable ? new Color(0.9f, 0.8f, 0.15f) * 2.5f : Color.black);
-            }
+                if (_meshColorPropertyId != -1)
+                {
+                    Color target = enable
+                        ? Color.Lerp(_defaultMeshColor, new Color(1f, 0.92f, 0.25f, _defaultMeshColor.a), 0.75f)
+                        : _defaultMeshColor;
+                    target.a = _defaultMeshColor.a;
+                    _mpb.SetColor(_meshColorPropertyId, target);
+                }
 
-            meshRenderer.SetPropertyBlock(_mpb);
+                if (_hasEmissionProperty)
+                {
+                    _mpb.SetColor(EmissionColorId, enable ? new Color(0.9f, 0.8f, 0.15f) * 2.5f : Color.black);
+                }
+
+                meshRenderer.SetPropertyBlock(_mpb);
+            }
+            catch { }
         }
     }
 

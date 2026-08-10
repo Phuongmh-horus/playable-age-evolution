@@ -674,9 +674,25 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 895685223307445812, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 895685223307445812, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
       propertyPath: m_Name
       value: clo_t1_a1_lv3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1696334946178772097, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1696334946178772097, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5866666021909216657, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}

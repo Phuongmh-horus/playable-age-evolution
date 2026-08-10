@@ -21,12 +21,13 @@ namespace GamePlay.Characters
 
         // [Header("Components References (Playable)")]
         // [SerializeField] private List<MonoBehaviour> components = new List<MonoBehaviour>();
-        
+
         [Header("Models")]
         [SerializeField] private GameObject[] visualModels;
 
         [Header("Weapons")]
-        [SerializeField] protected Transform weaponHolder;
+        [SerializeField] protected Transform[] weaponHolders;
+        [HideInInspector] protected Transform weaponHolder;
         [SerializeField] private Transform projectilePoint;
         [SerializeField] private Transform bodyscalable;
 
@@ -42,10 +43,6 @@ namespace GamePlay.Characters
         [SerializeField, Min(0f)] private float obstacleAttackDespawnDelay = 0.5f;
         [SerializeField, Min(0f)] private float enemyAttackDespawnDelay = 0.5f;
 
-        [Header("Character Config (Playable Override)")]
-        [Tooltip("Nếu set, CharacterUnit sẽ dùng list này thay vì ConfigHolder era.")]
-                [SerializeField] private float moveSpeed = 15f;
-
         [Header("Hit Settings")]
         [SerializeField] private ShapeType hitShapeType = ShapeType.Cylinder;
         [SerializeField] private Vector3 hitColliderSize = new Vector3(0.6f, 1.2f, 0.6f);
@@ -55,10 +52,10 @@ namespace GamePlay.Characters
         private GameObject _currentWeapon;
         private WeaponUnit _currentWeaponUnit;
         private Renderer[] _currentWeaponRenderers;
-                        private bool _projectileTargetRegistered;
+        private bool _projectileTargetRegistered;
         private bool _isCountedInRuntime;
         public event Action<IAttacker> OnHitComplete;
-        
+
         // [FIX] Store the original assigned index in the honeycomb formation
         public int ArmyIndex { get; set; } = -1;
 
@@ -75,7 +72,7 @@ namespace GamePlay.Characters
         public GameObject DieVfxPrefab => dieVfxPrefab;
         [SerializeField] private Vector3 dieVfxOffset = Vector3.zero;
         [SerializeField] private float dieVfxLifetime = 1.2f;
-        [SerializeField] private int maxDeathVfxPerFrame = 10;
+        [SerializeField] private int maxDeathVfxPerFrame = 20;
         [SerializeField] private bool playDeathVfxOnAttackDespawn = false;
         [SerializeField] private Renderer _mainRenderer;
         private static float s_lastDeathVfxTime = -999f;
@@ -101,7 +98,15 @@ namespace GamePlay.Characters
             }
             catch
             {
-                return Instantiate(prefab);
+                try
+                {
+                    return Instantiate(prefab);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning($"[CharacterUnit] SafePoolGet failed for prefab: {e.Message}");
+                    return null;
+                }
             }
         }
 
@@ -109,11 +114,17 @@ namespace GamePlay.Characters
         {
             if (obj == null) return;
 
+            try
             {
-                try { obj.SetActive(false); return; } catch { }
+                obj.Despawn();
             }
-            Destroy(obj);
+            catch
+            {
+                Destroy(obj);
+            }
         }
+
+        private string _originalWeaponHolderName;
 
         protected override void Awake()
         {
@@ -121,6 +132,11 @@ namespace GamePlay.Characters
 
             BuildCapabilityPack();
             Level = -1;
+
+            if (weaponHolder != null)
+            {
+                _originalWeaponHolderName = weaponHolder.name;
+            }
 
             EnsureProjectilePoint();
             EnsureBodyScalable();
@@ -171,7 +187,7 @@ namespace GamePlay.Characters
             if ((ActiveFlags & CapabilityFlags.Animator) != 0)
             {
                 Pack.Animator.Initialize();
-                Pack.Animator.PlayAnimation(AnimationType.Idle, 0f, null);
+                Pack.Animator.PlayAnimation(AnimationType.Idle, 0f, null, 0);
             }
 
             HideWeapon();
@@ -194,15 +210,14 @@ namespace GamePlay.Characters
             _isCountedInRuntime = false;
         }
 
-        
-        private GameObject _instantiatedModel;
-        
         public void ApplyVisualLevel(int levelIndex)
         {
             if (visualModels == null || visualModels.Length == 0) return;
-            
+
             // Limit level index to avoid out of bounds
             int safeIndex = Mathf.Clamp(levelIndex, 0, visualModels.Length - 1);
+
+            Transform oldHolder = weaponHolder;
 
             for (int i = 0; i < visualModels.Length; i++)
             {
@@ -210,7 +225,7 @@ namespace GamePlay.Characters
                 {
                     bool isActive = (i == safeIndex);
                     visualModels[i].SetActive(isActive);
-                    
+
                     if (isActive)
                     {
                         var smr = visualModels[i].GetComponentInChildren<SkinnedMeshRenderer>();
@@ -218,16 +233,28 @@ namespace GamePlay.Characters
                         {
                             _mainRenderer = smr;
                         }
-                        
-                        var anim = visualModels[i].GetComponentInChildren<Animator>();
-                        if (anim != null && Pack.Animator != null && Pack.Animator is AnimationComponent animComp)
+
+                        if (Pack.Animator != null && Pack.Animator is AnimationComponent animComp)
                         {
-                            animComp.SetAnimator(anim);
+                            animComp.SetAnimatorLevel(i);
+                        }
+
+                        if (weaponHolders != null && i >= 0 && i < weaponHolders.Length && weaponHolders[i] != null)
+                        {
+                            weaponHolder = weaponHolders[i];
+
+                            if (_currentWeapon != null)
+                            {
+                                _currentWeapon.transform.SetParent(weaponHolder, false);
+                                _currentWeapon.transform.localPosition = Vector3.zero;
+                                _currentWeapon.transform.localRotation = Quaternion.identity;
+                                _currentWeapon.transform.localScale = Vector3.one;
+                            }
                         }
                     }
                 }
             }
-            
+
             if (_currentWeaponUnit != null)
             {
                 _currentWeaponUnit.ApplyVisualLevel(levelIndex);
@@ -307,14 +334,14 @@ namespace GamePlay.Characters
                     effectComponent.PlayEffect(EffectType.Attack);
 
                 float despawnDelay = ResolveAttackDespawnDelay(obstacleAttackDespawnDelay);
-                Pack.Animator?.PlayAnimation(AnimationType.Attack, 0f, null);
+                Pack.Animator?.PlayAnimation(AnimationType.Attack, 0f, null, 1);
                 ScheduleAttackDespawn(despawnDelay, playDeathVfxOnAttackDespawn);
                 return;
             }
 
             if (effectComponent != null) effectComponent.PlayEffect(EffectType.Attack);
 
-            Pack.Animator?.PlayAnimation(AnimationType.Attack, 0f, null);
+            Pack.Animator?.PlayAnimation(AnimationType.Attack, 0f, null, 1);
             ScheduleAttackDespawn(ResolveAttackDespawnDelay(enemyAttackDespawnDelay), dieVfxPrefab != null);
         }
 
@@ -334,9 +361,10 @@ namespace GamePlay.Characters
             }
         }
 
-        public void PlayAnimation(AnimationType animationType, float waitForAction = 0.5f, Action onComplete = null)
+        public void PlayAnimation(AnimationType animationType, float waitForAction = 0.5f, Action onComplete = null, int layer = 0)
         {
-            Pack.Animator?.PlayAnimation(animationType, waitForAction, onComplete);
+            if (Pack.Animator != null)
+                Pack.Animator.PlayAnimation(animationType, waitForAction, onComplete, layer);
         }
 
         public void PlayAttackEffect()
@@ -344,7 +372,7 @@ namespace GamePlay.Characters
             effectComponent?.PlayEffect(EffectType.Attack, transform.position, transform.rotation);
         }
 
-        
+
         // -----------------------------------------------------------------------
         // [FIX] SetupWeapon — use SafePoolGet instead of PoolManager.Instance.Get
         // -----------------------------------------------------------------------
@@ -368,13 +396,27 @@ namespace GamePlay.Characters
             SetWeaponVisible(true);
         }
 
+        public Transform ActiveWeaponHolder
+        {
+            get
+            {
+                if (weaponHolder != null) return weaponHolder;
+                if (weaponHolders == null || weaponHolders.Length == 0) return null;
+                int idx = Mathf.Clamp(Level >= 0 ? Level : 0, 0, weaponHolders.Length - 1);
+                return weaponHolders[idx];
+            }
+        }
+
         public void SetWeaponPrefabOverride(GameObject prefab)
         {
-
-            for (int i = weaponHolder.childCount - 1; i >= 0; i--)
+            var holder = ActiveWeaponHolder;
+            if (holder != null)
             {
-                var child = weaponHolder.GetChild(i);
-                SafePoolRelease(child.gameObject);
+                for (int i = holder.childCount - 1; i >= 0; i--)
+                {
+                    var child = holder.GetChild(i);
+                    SafePoolRelease(child.gameObject);
+                }
             }
 
             _currentWeapon = null;
@@ -393,7 +435,10 @@ namespace GamePlay.Characters
             }
 
             var weaponTransform = _currentWeapon.transform;
-            weaponTransform.SetParent(weaponHolder, false);
+            if (holder != null)
+            {
+                weaponTransform.SetParent(holder, false);
+            }
             weaponTransform.localPosition = Vector3.zero;
             weaponTransform.localRotation = Quaternion.identity;
             weaponTransform.localScale = Vector3.one;
@@ -595,11 +640,11 @@ namespace GamePlay.Characters
 
             DOVirtual.DelayedCall(Mathf.Max(0.05f, dieVfxLifetime), () =>
             {
-                if (vfx != null) vfx.SetActive(false);
+                if (vfx != null) SafePoolRelease(vfx);
             }, false).SetId(vfx);
         }
 
-        
+
 
         private bool CanSpawnDeathVfxThisFrame()
         {
@@ -801,17 +846,27 @@ namespace GamePlay.Characters
         {
             if (root == null || string.IsNullOrEmpty(contains)) return null;
 
-            var stack = new Stack<Transform>();
-            stack.Push(root);
+            if (root.name.Contains(contains)) return root;
 
-            while (stack.Count > 0)
+            for (int i = 0; i < root.childCount; i++)
             {
-                var t = stack.Pop();
-                if (t != null && t.name != null && t.name.IndexOf(contains, StringComparison.OrdinalIgnoreCase) >= 0)
-                    return t;
+                var match = FindChildByNameContains(root.GetChild(i), contains);
+                if (match != null) return match;
+            }
 
-                for (int i = 0; i < t.childCount; i++)
-                    stack.Push(t.GetChild(i));
+            return null;
+        }
+
+        private static Transform FindChildRecursive(Transform root, string exactName)
+        {
+            if (root == null || string.IsNullOrEmpty(exactName)) return null;
+
+            if (root.name == exactName) return root;
+
+            for (int i = 0; i < root.childCount; i++)
+            {
+                var match = FindChildRecursive(root.GetChild(i), exactName);
+                if (match != null) return match;
             }
 
             return null;

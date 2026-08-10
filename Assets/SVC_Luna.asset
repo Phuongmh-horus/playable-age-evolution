@@ -1315,7 +1315,7 @@ MonoBehaviour:
     - LIGHTPROBE_SH
   _includedShaderVariants: []
   _excludedShaderVariants: []
-  version: 824
+  version: 1864
   _shaderParsedShaders:
   - ParsedSubShaders:
     - Index: 0
@@ -3283,6 +3283,47 @@ MonoBehaviour:
       keywords:
       - DIRECTIONAL
       - LIGHTPROBE_SH
+  - ParsedSubShaders:
+    - Index: 0
+      Passes:
+      - Shader: {fileID: 4800000, guid: d541ab37bc1dd0741a581e2fa688b36f, type: 3}
+        ShaderVariants: []
+        DefinedKeywords: []
+        KeywordGroups: []
+        KeywordsMinimalCardinality: 0
+        ContainsInvalidVariant: 0
+        VariantStructures: []
+        CompilationErrors: []
+        HasDepthReader: 0
+        Id: 0
+        SubShaderIndex: 0
+        SerializedObjectId: 0
+        Tags:
+        - Key: IGNOREPROJECTOR
+          Value: true
+        - Key: QUEUE
+          Value: Transparent
+        - Key: RenderType
+          Value: Transparent
+        UsePass:
+          shader: 
+          pass: 
+        GrabPassTextureName: 
+        PlatformMask: -1
+      Shader: {fileID: 4800000, guid: d541ab37bc1dd0741a581e2fa688b36f, type: 3}
+      Tags:
+      - Key: IGNOREPROJECTOR
+        Value: true
+      - Key: QUEUE
+        Value: Transparent
+      - Key: RenderType
+        Value: Transparent
+    Shader: {fileID: 4800000, guid: d541ab37bc1dd0741a581e2fa688b36f, type: 3}
+    ShaderPath: Assets/_Game/Plugins/JMO Assets/Cartoon FX Remaster/CFXR Assets/Shaders/Thrust.shader
+    ShaderDefinedKeywords: []
+    fallbackShader: {fileID: 0}
+    CompilationErrors: []
+    Variants: []
   - ParsedSubShaders:
     - Index: 0
       Passes:
@@ -18030,13 +18071,6 @@ MonoBehaviour:
       keywords:
       - UNITY_UI_ALPHACLIP
       - UNITY_UI_CLIP_RECT
-  - ParsedSubShaders: []
-    Shader: {fileID: 10760, guid: 0000000000000000f000000000000000, type: 0}
-    ShaderPath: Resources/unity_builtin_extra
-    ShaderDefinedKeywords: []
-    fallbackShader: {fileID: 10770, guid: 0000000000000000f000000000000000, type: 0}
-    CompilationErrors: []
-    Variants: []
   - ParsedSubShaders:
     - Index: 0
       Passes:
@@ -18187,7 +18221,7 @@ MonoBehaviour:
       upToDate: 0
       keywords: []
   _modifiedShaders: []
-  invalidShaders: 0
+  invalidShaders: 1
   _sceneLightData:
     PointLightCount: 0
     SpotLightCount: 0

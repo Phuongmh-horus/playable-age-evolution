@@ -178,22 +178,7 @@ public class LunaUIManager : MonoBehaviour
         onComplete?.Invoke();
     }
 
-    private void Update()
-    {
-        if (tutorialLayer != null && tutorialLayer.activeSelf)
-        {
-            if (pauseOnTutorial && !_tutorialPauseApplied)
-            {
-                ForcePauseGame();
-                _tutorialPauseApplied = true;
-            }
-
-            if (Input.GetMouseButtonDown(0) || Input.touchCount > 0)
-            {
-                StartGameplayFromTutorial();
-            }
-        }
-    }
+    private Coroutine _tutorialInputRoutine;
 
     public void ShowTutorial(bool show)
     {
@@ -204,11 +189,39 @@ public class LunaUIManager : MonoBehaviour
         {
             StartHandAnimation();
             StartTextPulse();
+            
+            if (_tutorialInputRoutine != null) StopCoroutine(_tutorialInputRoutine);
+            _tutorialInputRoutine = StartCoroutine(CoTutorialInput());
         }
         else
         {
             StopHandAnimation();
             StopTextPulse();
+            
+            if (_tutorialInputRoutine != null)
+            {
+                StopCoroutine(_tutorialInputRoutine);
+                _tutorialInputRoutine = null;
+            }
+        }
+    }
+
+    private IEnumerator CoTutorialInput()
+    {
+        while (tutorialLayer != null && tutorialLayer.activeSelf)
+        {
+            if (pauseOnTutorial && !_tutorialPauseApplied)
+            {
+                ForcePauseGame();
+                _tutorialPauseApplied = true;
+            }
+
+            if (Input.GetMouseButtonDown(0) || Input.touchCount > 0)
+            {
+                StartGameplayFromTutorial();
+                yield break;
+            }
+            yield return null;
         }
     }
 

@@ -23,9 +23,8 @@ namespace GamePlay.AnimationSystems
 
         [Header("Animator")]
         [SerializeField] private Animator[] _animators;
+        public Animator Animator => animator != null ? animator : (_animators != null && _animators.Length > 0 ? _animators[0] : null);
 
-
-        public Animator Animator => _animators != null && _animators.Length > 0 ? _animators[0] : null;
         [SerializeField] private Animator animator;
 
         [Header("Mappings")]
@@ -43,20 +42,15 @@ namespace GamePlay.AnimationSystems
 
 
 
-        private int _lastPlayedStateHash;
-        private int _lastPlayedFrame = -1;
-
         private bool _cacheBuilt;
         private bool _animatorSettingsApplied;
-        private AnimationType _currentAnimationType = AnimationType.Idle;
+        private AnimationType[] _currentAnimationTypes = new AnimationType[4] { AnimationType.Idle, AnimationType.Idle, AnimationType.Idle, AnimationType.Idle };
 
         private static readonly AnimationType[] s_animationTypes = (AnimationType[])Enum.GetValues(typeof(AnimationType));
         private static readonly Dictionary<int, string[]> s_controllerFallbackCache = new Dictionary<int, string[]>(16);
         private static readonly Dictionary<int, int[]> s_controllerStateHashCache = new Dictionary<int, int[]>(16);
         private static readonly Dictionary<int, float[]> s_controllerClipLengthCache = new Dictionary<int, float[]>(16);
         private static readonly HashSet<int> s_controllerWarmedUp = new HashSet<int>();
-
-        private static readonly int HASH_MultiplierSpeed = Animator.StringToHash("AnimMultiplierSpeed");
 
         protected override void Awake()
         {
@@ -125,12 +119,6 @@ namespace GamePlay.AnimationSystems
             // Playable Fix: Ensure Animator is assigned in Inspector
             if (animator == null) ValidateAnimator();
 
-            if (animator != null && !_animatorSettingsApplied)
-            {
-                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-                _animatorSettingsApplied = true;
-            }
-
             WarmupControllerFallbackCache();
             UpdateMultiplierSpeed(1f);
             PlayAnimation(initialAnimationType, 0f);
@@ -138,9 +126,10 @@ namespace GamePlay.AnimationSystems
 
 
 
-        public void PlayAnimation(AnimationType animationType, float waitForAction = 0.5f, Action onComplete = null)
+        public void PlayAnimation(AnimationType animationType, float waitForAction = 0.5f, Action onComplete = null, int layer = 0)
         {
-            _currentAnimationType = animationType;
+            if (layer >= 0 && layer < _currentAnimationTypes.Length)
+                _currentAnimationTypes[layer] = animationType;
 
             if (animator != null)
             {
@@ -157,7 +146,7 @@ namespace GamePlay.AnimationSystems
                     stateHash = GetOrCreateStateHash(animationType, targetState);
                 }
 
-                PlayStateIfNeeded(stateHash);
+                PlayStateIfNeeded(stateHash, layer);
             }
 
             if (onComplete == null)
@@ -173,24 +162,38 @@ namespace GamePlay.AnimationSystems
             DOVirtual.DelayedCall(waitForAction, () => { onComplete?.Invoke(); }, false).SetId(this);
         }
 
+        public void SetAnimatorLevel(int levelIndex)
+        {
+            if (_animators != null && levelIndex >= 0 && levelIndex < _animators.Length && _animators[levelIndex] != null)
+            {
+                SetAnimator(_animators[levelIndex]);
+            }
+        }
+
         public void SetAnimator(Animator newAnimator)
         {
             animator = newAnimator;
+            if (_animators == null || _animators.Length == 0)
+                _animators = new Animator[1];
+            _animators[0] = newAnimator;
+            
             _animatorSettingsApplied = false;
-            if (animator != null)
-            {
-                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-                _animatorSettingsApplied = true;
-            }
 
-            // Force replay of the current animation state on the new animator
-            _lastPlayedStateHash = 0;
-            PlayAnimation(_currentAnimationType, 0f, null);
+            // Force replay of the current animation states on the new animator
+            Array.Clear(_lastPlayedStateHashes, 0, _lastPlayedStateHashes.Length);
+            Array.Clear(_lastPlayedFrames, 0, _lastPlayedFrames.Length);
+            for (int i = 0; i < _currentAnimationTypes.Length; i++)
+            {
+                if (_currentAnimationTypes[i] != AnimationType.None && _currentAnimationTypes[i] != AnimationType.Idle || i == 0)
+                {
+                    PlayAnimation(_currentAnimationTypes[i], 0f, null, i);
+                }
+            }
         }
         public void UpdateMultiplierSpeed(float amount)
         {
             if (animator == null) return;
-            animator.SetFloat(HASH_MultiplierSpeed, amount);
+            animator.speed = amount;
         }
 
         public void SetFloat(string name, float value)
@@ -223,16 +226,44 @@ namespace GamePlay.AnimationSystems
 
 
 
-        private void PlayStateIfNeeded(int stateHash)
+        // Cache per layer
+        private int[] _lastPlayedStateHashes = new int[4];
+        private int[] _lastPlayedFrames = new int[4];
+
+        private void PlayStateIfNeeded(int stateHash, int layer = 0)
         {
             int frame = Time.frameCount;
-            if (_lastPlayedFrame == frame && _lastPlayedStateHash == stateHash)
-                return;
+            if (layer >= 0 && layer < _lastPlayedStateHashes.Length)
+            {
+                if (_lastPlayedFrames[layer] == frame && _lastPlayedStateHashes[layer] == stateHash)
+                    return;
+            }
 
-            animator.Play(stateHash, 0, 0f);
+            // If we are already in the state, don't force normalizedTime to 0f (which restarts it abruptly)
+            if (animator.GetCurrentAnimatorStateInfo(layer).shortNameHash == stateHash)
+            {
+                // Just keep playing, maybe crossfade to ensure it's active
+                // Or do nothing if it's already the target state and not transitioning away
+            }
+            else
+            {
+#if UNITY_LUNA
+                // Luna has issues with CrossFade and immediate Update(0f) cancelling transitions
+                animator.Play(stateHash, layer, 0f);
+#else
+                animator.CrossFadeInFixedTime(stateHash, 0.1f, layer);
+#endif
+            }
+
+#if !UNITY_LUNA
             animator.Update(0f); // Force immediate evaluation to prevent T-pose or sliding on the first frame
-            _lastPlayedStateHash = stateHash;
-            _lastPlayedFrame = frame;
+#endif
+
+            if (layer >= 0 && layer < _lastPlayedStateHashes.Length)
+            {
+                _lastPlayedStateHashes[layer] = stateHash;
+                _lastPlayedFrames[layer] = frame;
+            }
         }
 
         private string ResolveFallbackStateName(AnimationType animationType)

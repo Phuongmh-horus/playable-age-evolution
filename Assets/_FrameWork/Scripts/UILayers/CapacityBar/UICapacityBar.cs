@@ -51,12 +51,11 @@ public class UICapacityBar : MonoBehaviour
     private int _pendingVfxStartPoints = -1;
     private int _pendingVfxEndPoints = -1;
     private int _pendingVfxMaxPoints;
-    private bool _warnedMissingGamePlay;
+    private bool _warnedMissingCapacityData;
     private bool _warnedMissingEraConfig;
     private bool _warnedMissingEvolutionConfig;
     private bool _warnedInvalidPointsRequired;
     private bool _warnedMissingVfxSprite;
-    private GamePlayVariable _cachedGamePlayVariable;
     private EraDataSO _cachedEraConfig;
     private readonly System.Collections.Generic.Stack<Image> _vfxImagePool = new System.Collections.Generic.Stack<Image>(16);
     private readonly System.Collections.Generic.Dictionary<float, WaitForSeconds> _waitCache = new System.Collections.Generic.Dictionary<float, WaitForSeconds>(8);
@@ -89,7 +88,6 @@ public class UICapacityBar : MonoBehaviour
         _isFirstSetup = true;
         if (enableVfx)
             EnsureVfxSpriteLoaded();
-        SyncFromPlayerData();
         UpdateData();
     }
 
@@ -101,36 +99,16 @@ public class UICapacityBar : MonoBehaviour
         if (Time.unscaledTime - _lastFallbackPollTime < FALLBACK_POLL_INTERVAL) return;
         _lastFallbackPollTime = Time.unscaledTime;
 
-        var gamePlayConfig = ResolveGamePlayVariable();
-        var evolutionVariable = gamePlayConfig?.EvolutionVariable;
-        if (evolutionVariable == null) return;
+        var capacityData = GetCapacityData();
+        if (capacityData == null) return;
 
-        int capacity = evolutionVariable.Capacity;
-        int progress = evolutionVariable.ProgressPoint;
+        int capacity = capacityData.Capacity;
+        int progress = capacityData.Progress;
         if (capacity == _lastObservedCapacity && progress == _lastObservedProgress) return;
 
         _lastObservedCapacity = capacity;
         _lastObservedProgress = progress;
         UpdateDataThrottled();
-    }
-
-    private void SyncFromPlayerData()
-    {
-        var gamePlayVariable = ResolveGamePlayVariable();
-        if (gamePlayVariable == null) return;
-
-        var evolutionVariable = gamePlayVariable.EvolutionVariable;
-
-        // Only sync from DataManager when using ConfigHolder-backed variables.
-        if (evolutionVariable != null &&
-            ConfigHolder.Instance != null &&
-            ConfigHolder.Instance.GamePlayVariable == gamePlayVariable &&
-            DataManager.PlayerData != null &&
-            DataManager.PlayerData.CapacityData != null)
-        {
-            evolutionVariable.Capacity = DataManager.PlayerData.CapacityData.Capacity;
-            evolutionVariable.ProgressPoint = DataManager.PlayerData.CapacityData.Progress;
-        }
     }
 
     private void UpdateDataThrottled()
@@ -160,16 +138,15 @@ public class UICapacityBar : MonoBehaviour
 
     public void UpdateData()
     {
-        var gamePlayConfig = ResolveGamePlayVariable();
-        var evolutionVariable = gamePlayConfig?.EvolutionVariable;
         var currentEraConfig = ResolveEraConfig();
+        var capacityData = GetCapacityData();
 
-        if (gamePlayConfig == null || evolutionVariable == null)
+        if (capacityData == null)
         {
-            if (!_warnedMissingGamePlay)
+            if (!_warnedMissingCapacityData)
             {
-                Debug.LogWarning("[UICapacityBar] Missing GamePlayVariable/EvolutionVariable. Capacity bar won't update.");
-                _warnedMissingGamePlay = true;
+                Debug.LogWarning("[UICapacityBar] Missing CapacityData. Capacity bar won't update.");
+                _warnedMissingCapacityData = true;
             }
             return;
         }
@@ -196,10 +173,10 @@ public class UICapacityBar : MonoBehaviour
             return;
         }
 
-        if (evolutionConfig && evolutionVariable)
+        if (evolutionConfig && capacityData != null)
         {
-            int currentPoints = evolutionVariable.ProgressPoint;
-            int currentCapacity = evolutionVariable.Capacity;
+            int currentPoints = capacityData.Progress;
+            int currentCapacity = capacityData.Capacity;
             int maxLevel = evolutionConfig.GetMaxLevel();
             if (currentCapacity >= maxLevel)
             {
@@ -296,24 +273,10 @@ public class UICapacityBar : MonoBehaviour
         return upgradeEffectComponent;
     }
 
-    private GamePlayVariable ResolveGamePlayVariable()
+    private CapacityData GetCapacityData()
     {
-        if (_cachedGamePlayVariable != null)
-            return _cachedGamePlayVariable;
-
-        if (GameplayManager.Instance != null && GameplayManager.Instance.gamePlayVariable != null)
-        {
-            _cachedGamePlayVariable = GameplayManager.Instance.gamePlayVariable;
-            return _cachedGamePlayVariable;
-        }
-
-        if (ConfigHolder.Instance != null)
-        {
-            _cachedGamePlayVariable = ConfigHolder.Instance.GamePlayVariable;
-            return _cachedGamePlayVariable;
-        }
-
-        return null;
+        if (DataManager.PlayerData == null) return null;
+        return DataManager.PlayerData.CapacityData;
     }
 
     private EraDataSO ResolveEraConfig()
@@ -324,12 +287,6 @@ public class UICapacityBar : MonoBehaviour
         if (GameplayManager.Instance != null && GameplayManager.Instance.PlayableEra != null)
         {
             _cachedEraConfig = GameplayManager.Instance.PlayableEra;
-            return _cachedEraConfig;
-        }
-
-        if (ConfigHolder.Instance != null)
-        {
-            _cachedEraConfig = ConfigHolder.Instance.GetCurrentEraConfig();
             return _cachedEraConfig;
         }
 

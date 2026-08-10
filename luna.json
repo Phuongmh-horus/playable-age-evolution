@@ -161,24 +161,37 @@
                 "Stubs/AppsFlyer",
                 "Stubs/IronSource",
                 "Stubs/Vungle",
-                "Stubs/MoreMountains.NiceVibrations"
+                "Stubs/MoreMountains.NiceVibrations",
+                "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset",
+                "Assets/_FrameWork/Resources/Prefabs/WeaponItem/weapon_spriteatlas.spriteatlas",
+                "Assets/AnimationBaker/UnityAnimations/Body_base/Body_base_60_runner_anim_walk.anim",
+                "Assets/_FrameWork/Sprites/Sprite Atlas.spriteatlas"
             ],
             "includes": [
+                "Assets/AnimationBaker/UnityAnimations/Body_base/Body_base_60_CasualRunner_anim_idle.anim",
+                "Assets/AnimationBaker/UnityAnimations/Body_base/Body_base_60_CasualRunner_anim_jump.anim",
+                "Assets/AnimationBaker/UnityAnimations/Body_base/Body_base_60_runner_anim_victory.anim",
+                "Assets/AnimationBaker/UnityAnimations/Body_base/Body_base_60_runner_anim_walk_atk.anim",
+                "Assets/AnimationBaker/UnityAnimations/Body_base/Body_base_60_runner_anim_walk_sideL.anim",
+                "Assets/AnimationBaker/UnityAnimations/Body_base/Body_base_60_runner_anim_walk_sideR_v1.anim",
                 "Assets/Kho/Main_charater/material/enermy/M_body_enemy.mat",
                 "Assets/Kho/Main_charater/material/enermy/M_clo_enemy.mat",
                 "Assets/Kho/Main_charater/material/enermy/M_clo_enemy_t1.mat",
                 "Assets/Kho/Main_charater/mesh/enermy/clo_enemy_v1.fbx",
                 "Assets/Kho/Main_charater/mesh/enermy/vk_enemy.fbx",
+                "Assets/Kho/Main_charater/mesh/Body_base.fbx",
                 "Assets/Kho/Main_charater/texture/T_clo_enemy.png",
                 "Assets/Kho/New_mode/material/M_clo_enemy_mode1.mat",
                 "Assets/Kho/New_mode/mesh/clo_enemy_mode1.fbx",
                 "Assets/Kho/New_mode/mesh/vk_enemy_mode1.fbx",
                 "Assets/Resources/DOTweenSettings.asset",
                 "Assets/TextMesh Pro/Resources/TMP Settings.asset",
-                "Assets/_FrameWork/Resources/Prefabs/HitDamage 1.prefab",
                 "Assets/_FrameWork/Resources/Prefabs/HitDamage.prefab",
+                "Assets/_Game/Arts/TEMPORARIES/Voxel Arsenal/Materials/Gradients/Additive/VoxelVerticalGlowAdditive.mat",
                 "Assets/_Game/Arts/Vfx/Prefab/VFX_Enemy_Die.prefab",
-                "Assets/_Game/Prefabs/SpawnableObject/Enemies/Enemy_t1_a1_v1.prefab"
+                "Assets/_Game/Prefabs/SpawnableObject/Enemies/Enemy_t1_a1_v1.prefab",
+                "Assets/_Game/Shaders/SpriteHorizontalFill_Left.mat",
+                "Assets/_FrameWork/Resources/Prefabs/HitDamage 1.prefab"
             ]
         },
         "scenes": [
@@ -833,10 +846,6 @@
             },
             {
                 "name": "GamePlay.Crushers.CardSpawnEffectType",
-                "excluded": false
-            },
-            {
-                "name": "GamePlay.Enemies.EnemyVariable",
                 "excluded": false
             },
             {
@@ -8505,7 +8514,7 @@
             },
             {
                 "name": "DG.Tweening.Core.TweenManager.CapacityIncreaseMode",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "DG.Tweening.Core.VisualManagerPreset",
@@ -8772,10 +8781,6 @@
                 "excluded": false
             },
             {
-                "name": "ItemConfigSO",
-                "excluded": false
-            },
-            {
                 "name": "ItemDataSO",
                 "excluded": true
             },
@@ -8810,6 +8815,10 @@
             {
                 "name": "IAmAnEmptyScriptJustToMakeCodelessProjectsCompileProperty",
                 "excluded": true
+            },
+            {
+                "name": "GamePlay.Enemies.EnemyData",
+                "excluded": false
             }
         ],
         "unusedMethods": [
@@ -16113,7 +16122,7 @@
                     },
                     {
                         "name": "GetInvalidScene",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetSceneIndex",
@@ -18523,7 +18532,7 @@
                     },
                     {
                         "name": "sharedMaterials#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "sharedMaterials#set",
@@ -23340,32 +23349,6 @@
                 ]
             },
             {
-                "className": "ConfigHolder",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "inherits",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetCurrentEraConfig",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetCurrentEvolutionConfig",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetCurrentItemConfig",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetEraName",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
                 "className": "GamePlay.CombatSystems.EnemyProjectileSystem",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -23536,15 +23519,7 @@
                         "excluded": false
                     },
                     {
-                        "name": "ReleaseWeapon",
-                        "excluded": false
-                    },
-                    {
                         "name": "EnemyCount#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EnsureInitialized",
                         "excluded": false
                     },
                     {
@@ -23562,22 +23537,6 @@
                     {
                         "name": "Update",
                         "excluded": false
-                    },
-                    {
-                        "name": "ShiftEnemyTimers",
-                        "excluded": false
-                    },
-                    {
-                        "name": "RefillWeapon",
-                        "excluded": false
-                    },
-                    {
-                        "name": "StartAttackSequence",
-                        "excluded": true
-                    },
-                    {
-                        "name": "FireWeapon",
-                        "excluded": true
                     },
                     {
                         "name": "CompactInactiveEnemies",
@@ -24837,7 +24796,7 @@
                     },
                     {
                         "name": "shortNameHash#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "IsName",
@@ -28703,7 +28662,7 @@
                     },
                     {
                         "name": "speed#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "angularVelocity#get",
@@ -28959,7 +28918,7 @@
                     },
                     {
                         "name": "GetCurrentAnimatorStateInfo",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetLayerWeight",
@@ -29139,7 +29098,7 @@
                     },
                     {
                         "name": "CrossFadeInFixedTime$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "CrossFadeInFixedTime",
@@ -29147,7 +29106,7 @@
                     },
                     {
                         "name": "CrossFadeInFixedTime$3",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetIKHintPosition",
@@ -30141,7 +30100,7 @@
                     },
                     {
                         "name": "rootRaycaster#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnDisable",
@@ -33763,7 +33722,7 @@
                     },
                     {
                         "name": "Complete",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Flip",
@@ -33839,7 +33798,7 @@
                     },
                     {
                         "name": "IncreaseCapacities",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ManageOnRewindCallbackWhenAlreadyRewinded",
@@ -35735,7 +35694,7 @@
                     },
                     {
                         "name": "OnPointerClick",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -35819,24 +35778,6 @@
                     },
                     {
                         "name": "CanNextLevel",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "EvolutionVariable",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResetValues",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnDisable",
                         "excluded": true
                     }
                 ]
@@ -35966,16 +35907,6 @@
                     {
                         "name": "FlyTo",
                         "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "GamePlay.Characters.CharacterVariable",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "ResetValues",
-                        "excluded": false
                     }
                 ]
             },
@@ -36194,16 +36125,6 @@
                 ]
             },
             {
-                "className": "GamePlay.ComponentSystems.AttackVariable",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
                 "className": "GamePlay.ComponentSystems.ColliderData",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -36240,24 +36161,6 @@
                     {
                         "name": "init",
                         "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "GamePlay.ComponentSystems.MoveVariable",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResetValues",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnDisable",
-                        "excluded": true
                     }
                 ]
             },
@@ -36394,16 +36297,6 @@
                     {
                         "name": "RegisterActiveBlock",
                         "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "GamePlay.Enemies.EnemyData",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "HasWeapon#get",
-                        "excluded": false
                     }
                 ]
             },
@@ -36946,72 +36839,6 @@
                 ]
             },
             {
-                "className": "GamePlayVariable",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResetNewGame",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResetCharacterVariable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResetWheelVariable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResetEvolutionVariable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ChangeEvolutionPointVariable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResolveEvolutionConfig",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SyncCapacityDataToPlayerState",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TryResolveItemConfig",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TryResolveItemDataOnly",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResetWheelVariable_MoveSpeed",
-                        "excluded": true
-                    },
-                    {
-                        "name": "ChangeFireRateVariable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ChangeFireRangeVariable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ChangeMoveSpeedVariable",
-                        "excluded": true
-                    },
-                    {
-                        "name": "ChangeCapacityVariable",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
                 "className": "HitTextFlyEffect",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -37200,10 +37027,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "Update",
-                        "excluded": false
-                    },
-                    {
                         "name": "ShowTutorial",
                         "excluded": false
                     },
@@ -37306,6 +37129,10 @@
                     {
                         "name": "ShowCtaOnlyEndgame",
                         "excluded": true
+                    },
+                    {
+                        "name": "CoTutorialInput",
+                        "excluded": false
                     }
                 ]
             },
@@ -37646,10 +37473,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "SyncFromPlayerData",
-                        "excluded": false
-                    },
-                    {
                         "name": "UpdateDataThrottled",
                         "excluded": false
                     },
@@ -37667,10 +37490,6 @@
                     },
                     {
                         "name": "ResolveUpgradeEffectComponent",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ResolveGamePlayVariable",
                         "excluded": false
                     },
                     {
@@ -37719,6 +37538,10 @@
                     },
                     {
                         "name": "EnsureVfxSpriteLoaded",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetCapacityData",
                         "excluded": true
                     }
                 ]
@@ -38386,6 +38209,10 @@
                     {
                         "name": "ComputeAnimationClipLength",
                         "excluded": true
+                    },
+                    {
+                        "name": "SetAnimatorLevel",
+                        "excluded": false
                     }
                 ]
             },
@@ -38591,7 +38418,7 @@
                     },
                     {
                         "name": "Free",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "RegisterProjectileTarget",
@@ -38599,6 +38426,14 @@
                     },
                     {
                         "name": "TryAddTarget",
+                        "excluded": true
+                    },
+                    {
+                        "name": "FindChildRecursive",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ActiveWeaponHolder#get",
                         "excluded": true
                     }
                 ]
@@ -39260,10 +39095,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "SetIntroRun",
-                        "excluded": false
-                    },
-                    {
                         "name": "ClearPendingProjectileAttacks",
                         "excluded": false
                     },
@@ -39485,11 +39316,11 @@
                     },
                     {
                         "name": "KillCurrentUnitsByPercentage",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "KillCurrentUnitsToRemainingCount",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ApplyLevelUpgrade",
@@ -41651,7 +41482,7 @@
                 "instanceMethods": [
                     {
                         "name": "ctor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "$ctor1",
@@ -41675,7 +41506,7 @@
                 "instanceMethods": [
                     {
                         "name": "Mapping#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Mask#get",
@@ -42164,20 +41995,6 @@
                 ]
             },
             {
-                "className": "ConditionRaiser",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "WaitTime#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Raise",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
                 "className": "ArmyUpgradeManager",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -42321,7 +42138,7 @@
                     },
                     {
                         "name": "Unregister",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "RegisterMovingGateBlocker",
@@ -42360,28 +42177,6 @@
                     {
                         "name": "SetRotating",
                         "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "AnimatorParameterRaiser",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "WaitTime#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "WaitDropTime#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Raise",
-                        "excluded": true
                     }
                 ]
             },
@@ -42443,7 +42238,7 @@
                     },
                     {
                         "name": "HandleKillHero",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "UpdateImage",
@@ -42468,6 +42263,10 @@
                     {
                         "name": "EnsureHitTextEffect",
                         "excluded": false
+                    },
+                    {
+                        "name": "DieVfxPrefab#get",
+                        "excluded": false
                     }
                 ]
             },
@@ -42485,7 +42284,7 @@
                     },
                     {
                         "name": "DespawnInterval",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "HandleBossDamaged",
@@ -42501,7 +42300,7 @@
                     },
                     {
                         "name": "HandlePlayerArmyMeleeContact",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "HandleHealthChange",
@@ -42509,7 +42308,7 @@
                     },
                     {
                         "name": "DespawnAfterWheelCollision",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -43309,6 +43108,126 @@
                         "script": "",
                         "ext": "",
                         "name": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Map/mode1/Fire1.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_Game/Resources/Sprites/Mob Era_Icon.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/New_mode/texture/T_clo_enemy_mode1.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/ThanhTN/textures/DefaultMaterial_AO.jpg"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_enemy.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantQuality",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_PlayableAds/Assets/Image/Lose_Panel.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Assets/texture/T_road_sup.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a1_lv11.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a1_lv9.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a1_lv1.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Main_charater/texture/T_clo_t1_a1_lv5.tga"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "jpeg",
+                        "compression": "quantSize",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/Kho/Assets/texture/T_road1.png"
                     }
                 ]
             },
@@ -43362,6 +43281,46 @@
                         "script": "",
                         "ext": "",
                         "name": "Assets/_Game/Sounds/SFX_TowerDestroy.ogg"
+                    },
+                    {
+                        "channels": 1,
+                        "startTime": "00:00.000",
+                        "endTime": "00:00.000",
+                        "lengthInSeconds": 0.0,
+                        "bitrate": 64,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_Game/Sounds/SFX_Ingame_Hero_Upgrade.ogg"
+                    },
+                    {
+                        "channels": 1,
+                        "startTime": "00:00.000",
+                        "endTime": "00:00.000",
+                        "lengthInSeconds": 0.0,
+                        "bitrate": 64,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_Game/Sounds/SFX_Punch_Attack.ogg"
+                    },
+                    {
+                        "channels": 1,
+                        "startTime": "00:00.000",
+                        "endTime": "00:00.000",
+                        "lengthInSeconds": 0.0,
+                        "bitrate": 64,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_Game/Sounds/SFX_Impact_1.ogg"
+                    },
+                    {
+                        "channels": 1,
+                        "startTime": "00:00.000",
+                        "endTime": "00:20.037",
+                        "lengthInSeconds": 20.03700065612793,
+                        "bitrate": 64,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_Game/Sounds/bgm.ogg"
                     }
                 ]
             },
@@ -43390,6 +43349,55 @@
                         "simplificationPercentage": 35,
                         "linkCloseVertices": true,
                         "name": "Assets/Kho/Feature/mesh/pillar.fbx"
+                    },
+                    {
+                        "halfPrecision": true,
+                        "useSimplification": false,
+                        "simplificationPercentage": 30,
+                        "linkCloseVertices": true,
+                        "name": "Assets/Kho/Main_charater/mesh/clo_t1_a1_lv1.fbx"
+                    },
+                    {
+                        "halfPrecision": true,
+                        "useSimplification": true,
+                        "simplificationPercentage": 70,
+                        "linkCloseVertices": true,
+                        "name": "Assets/Kho/New_mode/mesh/firerate2_mode1.fbx"
+                    },
+                    {
+                        "halfPrecision": true,
+                        "useSimplification": false,
+                        "simplificationPercentage": 20,
+                        "linkCloseVertices": true,
+                        "name": "Assets/ThanhTN/StylizedStoneWall.fbx"
+                    },
+                    {
+                        "halfPrecision": true,
+                        "useSimplification": false,
+                        "simplificationPercentage": 50,
+                        "linkCloseVertices": true,
+                        "name": "Assets/Kho/Main_charater/mesh/clo_t1_a1_lv5.fbx"
+                    },
+                    {
+                        "halfPrecision": true,
+                        "useSimplification": false,
+                        "simplificationPercentage": 30,
+                        "linkCloseVertices": true,
+                        "name": "Assets/Kho/New_mode/mesh/clo_enemy_mode1.fbx"
+                    },
+                    {
+                        "halfPrecision": true,
+                        "useSimplification": false,
+                        "simplificationPercentage": 30,
+                        "linkCloseVertices": true,
+                        "name": "Assets/Kho/Map/mode1/assets_mode1.fbx"
+                    },
+                    {
+                        "halfPrecision": true,
+                        "useSimplification": true,
+                        "simplificationPercentage": 70,
+                        "linkCloseVertices": true,
+                        "name": "Assets/Kho/Main_charater/mesh/Body_base.fbx"
                     }
                 ]
             },

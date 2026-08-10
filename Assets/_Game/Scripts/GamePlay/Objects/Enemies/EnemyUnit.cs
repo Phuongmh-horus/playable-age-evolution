@@ -47,6 +47,7 @@ namespace GamePlay.Enemies
         [Header("Death VFX")]
 
         [SerializeField] private GameObject dieVfxPrefab;
+        public GameObject DieVfxPrefab => dieVfxPrefab;
 
         [SerializeField] private Vector3 dieVfxOffset = Vector3.zero;
 
@@ -60,7 +61,8 @@ namespace GamePlay.Enemies
 
         private static int s_deathVfxCountInFrame = 0;
 
-
+        private static int s_lastDieSfxFrame = -1;
+        private static int s_dieSfxCountInFrame = 0;
 
         private WeaponUnit _currentWeapon;
 
@@ -185,7 +187,7 @@ namespace GamePlay.Enemies
             _initialized = true;
 
             base.Initialize();
-            Pack.Animator?.PlayAnimation(AnimationType.Idle, 0f, null); // [FIX] Start with Idle for enemies
+            Pack.Animator?.PlayAnimation(AnimationType.Idle, 0f, null, 0); // [FIX] Start with Idle for enemies
 
             // [FIX] Ensure Hit capability and register to CollisionSystem explicitly
             ActiveFlags |= CapabilityFlags.Hit;
@@ -299,15 +301,14 @@ namespace GamePlay.Enemies
                     }
                 }
                 DespawnInterval();
-            });
+            }, 0);
         }
 
 
-        public void PlayAnimation(AnimationType animationType, float waitForAction = 0.5f, Action onComplete = null)
-
+        public void PlayAnimation(AnimationType animationType, float waitForAction = 0.5f, Action onComplete = null, int layer = 0)
         {
-
-            Pack.Animator?.PlayAnimation(animationType, waitForAction, onComplete);
+            if (Pack.Animator != null)
+                Pack.Animator.PlayAnimation(animationType, waitForAction, onComplete, layer);
 
         }
 
@@ -343,13 +344,22 @@ namespace GamePlay.Enemies
             // [FIX] Spawn VFX ONLY on death (Health <= 0)
 
             if (current <= 0)
-
             {
-
                 // Debug.Log($"[EnemyUnit] Health <= 0. Triggering PlayDeathVfx on {name}");
-
                 PlayDeathVfx();
 
+                // Play SFX limit to 3 times per frame
+                if (Time.frameCount != s_lastDieSfxFrame)
+                {
+                    s_lastDieSfxFrame = Time.frameCount;
+                    s_dieSfxCountInFrame = 0;
+                }
+
+                if (s_dieSfxCountInFrame < 3 && SoundManager.Instance != null)
+                {
+                    s_dieSfxCountInFrame++;
+                    SoundManager.Instance.PlayOneShot(AudioClipName.SFX_EnemyDie);
+                }
             }
 
 
@@ -501,11 +511,8 @@ namespace GamePlay.Enemies
 
 
             DOVirtual.DelayedCall(Mathf.Max(0.05f, dieVfxLifetime), () =>
-
             {
-
-                if (vfx != null) vfx.SetActive(false);
-
+                if (vfx != null) vfx.Despawn();
             }, false).SetId(vfx);
 
         }

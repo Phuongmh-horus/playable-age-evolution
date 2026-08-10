@@ -174,15 +174,22 @@ namespace GamePlay.Items
                     t.isOverlay = true;
                 }
             }
-            catch (System.Exception) { }
+            catch { }
 
             var renderer = t.GetComponent<Renderer>();
-            if (renderer == null) return;
+            if (renderer == null || renderer.sharedMaterials == null || renderer.sharedMaterials.Length == 0) return;
 
             if (_textDepthMpb == null) _textDepthMpb = new MaterialPropertyBlock();
-            renderer.GetPropertyBlock(_textDepthMpb);
-            _textDepthMpb.SetInt("_ZTest", (int)UnityEngine.Rendering.CompareFunction.Always);
-            renderer.SetPropertyBlock(_textDepthMpb);
+            
+            try
+            {
+#if !LUNA_WEBGL
+                renderer.GetPropertyBlock(_textDepthMpb);
+#endif
+                _textDepthMpb.SetInt("_ZTest", (int)UnityEngine.Rendering.CompareFunction.Always);
+                renderer.SetPropertyBlock(_textDepthMpb);
+            }
+            catch { }
 
             renderer.sortingOrder = 1000;
 
@@ -193,7 +200,7 @@ namespace GamePlay.Items
                 {
                     shared.renderQueue = 4000;
                 }
-                catch (System.Exception) { }
+                catch { }
             }
         }
 
@@ -234,7 +241,7 @@ namespace GamePlay.Items
 
             if (_flyTextEffect != null && Data != null)
             {
-                _flyTextEffect.ShowCustomText("+" + Data.Value.ToString());
+                _flyTextEffect.ShowCustomText("+" + Data.Value.ToString(), Color.yellow);
             }
 
             PlayScalePulse();
@@ -483,20 +490,24 @@ namespace GamePlay.Items
             seq.Append(part.DOJump(landPos, throwHeight, 1, throwDuration).SetEase(Ease.Linear));
             seq.Join(part.DORotateQuaternion(landRot, throwDuration).SetEase(Ease.Linear));
             seq.Append(part.DOJump(finalRestPos, bounceHeight, 1, bounceDuration).SetEase(Ease.OutQuad));
+            seq.OnComplete(() => part.gameObject.SetActive(false));
             seq.SetId(part);
         }
 
         private void UpdateGateColor()
         {
-            if (gateRenderer == null) return;
+            if (gateRenderer == null || gateRenderer.sharedMaterials == null || gateRenderer.sharedMaterials.Length == 0) return;
 
             if (_propBlock == null) _propBlock = new MaterialPropertyBlock();
-            gateRenderer.GetPropertyBlock(_propBlock);
-
-            Color targetColor = Data.Value > 0 ? increaseColor : decreaseColor;
-            _propBlock.SetColor("_Color", targetColor);
-
-            gateRenderer.SetPropertyBlock(_propBlock);
+            
+            try
+            {
+                gateRenderer.GetPropertyBlock(_propBlock);
+                Color targetColor = Data.Value > 0 ? increaseColor : decreaseColor;
+                _propBlock.SetColor("_Color", targetColor);
+                gateRenderer.SetPropertyBlock(_propBlock);
+            }
+            catch { }
         }
 
         private void UpdateArmor()
@@ -566,10 +577,17 @@ namespace GamePlay.Items
             float max = 0.792f;
             float fillAmount = Mathf.Lerp(min, max, armorPercent);
 
+            if (progressSprite.sharedMaterials == null || progressSprite.sharedMaterials.Length == 0) return;
+
             if (_progressMpb == null) _progressMpb = new MaterialPropertyBlock();
-            progressSprite.GetPropertyBlock(_progressMpb);
-            _progressMpb.SetFloat(FillAmountProp, fillAmount);
-            progressSprite.SetPropertyBlock(_progressMpb);
+            
+            try
+            {
+                progressSprite.GetPropertyBlock(_progressMpb);
+                _progressMpb.SetFloat(FillAmountProp, fillAmount);
+                progressSprite.SetPropertyBlock(_progressMpb);
+            }
+            catch { }
         }
 
 

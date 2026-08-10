@@ -62,10 +62,16 @@ namespace GamePlay.Effects
         {
             if (meshRenderer == null) return;
 
-            if (_propBlock == null) _propBlock = new MaterialPropertyBlock();
-            meshRenderer.GetPropertyBlock(_propBlock);
-            _propBlock.SetColor(ColorProp, color);
-            meshRenderer.SetPropertyBlock(_propBlock);
+            if (_propBlock == null)
+                _propBlock = new MaterialPropertyBlock();
+
+            try
+            {
+                meshRenderer.GetPropertyBlock(_propBlock);
+                _propBlock.SetColor("_Color", color);
+                meshRenderer.SetPropertyBlock(_propBlock);
+            }
+            catch { }
         }
 
         public void Initialize(Vector3 initialVelocity, float lifetime)

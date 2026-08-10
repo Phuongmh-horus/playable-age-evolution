@@ -182,9 +182,13 @@ namespace GamePlay.Items
                 var renderer = t.GetComponent<Renderer>();
                 if (renderer != null)
                 {
-                    renderer.GetPropertyBlock(mbp);
-                    mbp.SetInt("_ZTest", (int)UnityEngine.Rendering.CompareFunction.LessEqual);
-                    renderer.SetPropertyBlock(mbp);
+                    try
+                    {
+                        renderer.GetPropertyBlock(mbp);
+                        mbp.SetInt("_ZTest", (int)UnityEngine.Rendering.CompareFunction.LessEqual);
+                        renderer.SetPropertyBlock(mbp);
+                    }
+                    catch { }
                     renderer.sortingOrder = 0;
 
                     var shared = renderer.sharedMaterial;

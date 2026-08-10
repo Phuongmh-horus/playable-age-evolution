@@ -221,7 +221,10 @@ MonoBehaviour:
   - Type: 5
     StateName: Attack
     CrossFadeTime: 0.1
-  defaultCrossFadeTime: 0.08
+  - Type: 1
+    StateName: Idle
+    CrossFadeTime: 0.1
+  defaultCrossFadeTime: 0.1
   initialAnimationType: 1
   priorityAnimationTypes: 0205
 --- !u!114 &3036404202336357057
@@ -294,7 +297,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4338e7afe378744c880d0f09cb4669e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isDynamic: 0
+  isDynamic: 1
   customCullDistance: -1
   targetRenderers:
   - {fileID: 2069747382540472077}
@@ -613,6 +616,14 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 6151b05395aa7de489d8d971fd179506, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 8387c18f4e93d3842b619a1208c2fdaa, type: 3}
+      propertyPath: m_CullingMode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 8387c18f4e93d3842b619a1208c2fdaa, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5942453728675451856, guid: 8387c18f4e93d3842b619a1208c2fdaa, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

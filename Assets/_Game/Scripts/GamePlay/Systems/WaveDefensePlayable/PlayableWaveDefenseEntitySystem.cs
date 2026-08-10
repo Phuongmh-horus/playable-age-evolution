@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using GamePlay.Entities;
 using GamePlay.Items;
+using Pools;
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -137,7 +138,9 @@ public class PlayableWaveDefenseEntitySystem : MonoBehaviour
 
             if (currentPos.z < playerZ + despawnZOffset)
             {
+                var go = entry.Item.gameObject;
                 RemoveAtSwapBack(i);
+                go.Despawn();
             }
         }
 
