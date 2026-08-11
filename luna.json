@@ -2,7 +2,7 @@
     "version": "7.0.0",
     "projectId": "63ccf8777b0e90446b06eab6c8eae0c6",
     "applicationID": 39501,
-    "creativeName": "TE_T3A4_thua",
+    "creativeName": "ME_wavedefense_thua",
     "pgServer": "EU",
     "window": {
         "‐⁏": true
@@ -23541,6 +23541,10 @@
                     {
                         "name": "CompactInactiveEnemies",
                         "excluded": false
+                    },
+                    {
+                        "name": "SyncGameplayState",
+                        "excluded": false
                     }
                 ]
             },
@@ -23954,6 +23958,14 @@
                     },
                     {
                         "name": "ApplySoldierBallData",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ExecuteLoseEndFlow",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayEndGameSfx",
                         "excluded": false
                     }
                 ]
@@ -28726,7 +28738,7 @@
                     },
                     {
                         "name": "cullingMode#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "feetPivotActive#get",
@@ -36893,6 +36905,14 @@
                     {
                         "name": "ShowCustomText",
                         "excluded": false
+                    },
+                    {
+                        "name": "ShowDefaultText",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowText",
+                        "excluded": false
                     }
                 ]
             },
@@ -37988,6 +38008,14 @@
                     },
                     {
                         "name": "ApplyCulling",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CacheAnimatorModes",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EnsureTargetsCached",
                         "excluded": false
                     }
                 ]
@@ -39361,6 +39389,10 @@
                     {
                         "name": "GetUnitAttackSource",
                         "excluded": true
+                    },
+                    {
+                        "name": "TryTriggerLoseWhenArmyEmpty",
+                        "excluded": false
                     }
                 ]
             },

@@ -48,6 +48,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     [Header("End Game Audio")]
     [SerializeField] private AudioClipName winEndcardSfx = AudioClipName.SFX_Level_Complete;
+    [SerializeField] private AudioClipName loseEndcardSfx = AudioClipName.SFX_CharacterDie;
     [Header("Explosion Shot Buff")]
     [SerializeField, Min(0f)] private float explosionShotRadius = 3.25f;
     [SerializeField, Min(0)] private int explosionShotBasePercent = 90;
@@ -486,6 +487,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     public void StartGame(bool activeTurnable = false)
     {
+        _endGameSfxPlayed = false;
         _hasOfferedExplosionShotThisRun = false;
         _isExplosionShotUnlocked = false;
         _explosionShotDamagePercent = 0;
@@ -634,6 +636,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         {
             ActiveArmy?.SetActive();
             IsGameStarted = true;
+            EnemyManager.Instance?.SyncGameplayState(true);
         }
 
         _startGameRoutine = null;
@@ -711,7 +714,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         }
         else
         {
-            GameEventBus.OnGameEnd?.Invoke(false);
+            ExecuteLoseEndFlow();
         }
     }
 
@@ -784,17 +787,26 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     private void ExecuteWinEndFlow()
     {
-        if (!_endGameSfxPlayed && SoundManager.Instance != null)
-        {
-            var sfx = winEndcardSfx != AudioClipName.None ? winEndcardSfx : AudioClipName.SFX_Level_Complete;
-            if (sfx != AudioClipName.None)
-            {
-                SoundManager.Instance.PlayOneShot(sfx);
-            }
-            _endGameSfxPlayed = true;
-        }
+        PlayEndGameSfx(winEndcardSfx != AudioClipName.None ? winEndcardSfx : AudioClipName.SFX_Level_Complete);
         GameEventBus.OnGameEnd?.Invoke(true);
         GameEventBus.OnShowCTA?.Invoke();
+    }
+
+    private void ExecuteLoseEndFlow()
+    {
+        PlayEndGameSfx(loseEndcardSfx != AudioClipName.None ? loseEndcardSfx : AudioClipName.SFX_CharacterDie);
+        GameEventBus.OnGameEnd?.Invoke(false);
+    }
+
+    private void PlayEndGameSfx(AudioClipName clipName)
+    {
+        if (_endGameSfxPlayed || SoundManager.Instance == null || clipName == AudioClipName.None)
+        {
+            return;
+        }
+
+        SoundManager.Instance.PlayOneShot(clipName);
+        _endGameSfxPlayed = true;
     }
 
     /// <summary>
@@ -813,12 +825,14 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     public void PauseGame()
     {
         ActiveArmy?.SetIdle();
+        EnemyManager.Instance?.SyncGameplayState(false);
     }
 
     public void ContinueGame()
     {
         IsGameStarted = true;
         ActiveArmy?.SetActive();
+        EnemyManager.Instance?.SyncGameplayState(true);
     }
 
     #endregion

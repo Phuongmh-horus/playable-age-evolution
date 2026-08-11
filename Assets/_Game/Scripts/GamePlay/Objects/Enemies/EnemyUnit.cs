@@ -348,14 +348,14 @@ namespace GamePlay.Enemies
                 // Debug.Log($"[EnemyUnit] Health <= 0. Triggering PlayDeathVfx on {name}");
                 PlayDeathVfx();
 
-                // Play SFX limit to 3 times per frame
+                // Play SFX limit to 1 time per frame
                 if (Time.frameCount != s_lastDieSfxFrame)
                 {
                     s_lastDieSfxFrame = Time.frameCount;
                     s_dieSfxCountInFrame = 0;
                 }
 
-                if (s_dieSfxCountInFrame < 3 && SoundManager.Instance != null)
+                if (s_dieSfxCountInFrame < 1 && SoundManager.Instance != null)
                 {
                     s_dieSfxCountInFrame++;
                     SoundManager.Instance.PlayOneShot(AudioClipName.SFX_EnemyDie);

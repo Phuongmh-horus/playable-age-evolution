@@ -371,8 +371,8 @@ namespace GamePlay.Crushers
         private int _cachedTotalCards = 0;
         private List<CardSpawnRequestData> _queuedRequests = new List<CardSpawnRequestData>();
         private readonly List<CardSpawnRequestData> _singleCardRequestBuffer = new List<CardSpawnRequestData>(1);
-        private readonly HashSet<int> _currentEnemyContactIds = new HashSet<int>();
-        private readonly HashSet<int> _previousEnemyContactIds = new HashSet<int>();
+        private HashSet<int> _currentEnemyContactIds = new HashSet<int>();
+        private HashSet<int> _previousEnemyContactIds = new HashSet<int>();
         private int _lastEnemyHitFrame = -1;
         private bool _wheelEventsRegistered;
         private bool _outlineSlotsUseFallbackTint;
@@ -714,8 +714,9 @@ namespace GamePlay.Crushers
                     }
                 }
 
-                _previousEnemyContactIds.Clear();
-                _previousEnemyContactIds.UnionWith(_currentEnemyContactIds);
+                var tempEnemyContacts = _previousEnemyContactIds;
+                _previousEnemyContactIds = _currentEnemyContactIds;
+                _currentEnemyContactIds = tempEnemyContacts;
             }
             else
             {

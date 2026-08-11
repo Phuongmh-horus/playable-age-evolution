@@ -140,7 +140,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5477520551314806768}
@@ -448,7 +448,7 @@ MonoBehaviour:
   dieVfxOffset: {x: 0, y: 5, z: 0}
   dieVfxLifetime: 1.2
   maxDeathVfxPerFrame: 10
-  playDeathVfxOnAttackDespawn: 0
+  playDeathVfxOnAttackDespawn: 1
   _mainRenderer: {fileID: 3487968517068435834}
 --- !u!114 &9026976409138068484
 MonoBehaviour:
@@ -764,6 +764,10 @@ PrefabInstance:
       propertyPath: m_ReceiveShadows
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 895685223307445812, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
+      propertyPath: m_ReflectionProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
       propertyPath: m_Name
       value: clo_t1_a1_lv3
@@ -826,6 +830,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1696334946178772097, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1696334946178772097, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1696334946178772097, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
@@ -1336,6 +1344,10 @@ PrefabInstance:
       propertyPath: m_ReceiveShadows
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -9042224874401654341, guid: 7f1540d60b96ac74190e8b4205b9ebbb, type: 3}
+      propertyPath: m_ReflectionProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7f1540d60b96ac74190e8b4205b9ebbb, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.9999999
@@ -1394,6 +1406,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8054395275237210684, guid: 7f1540d60b96ac74190e8b4205b9ebbb, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8054395275237210684, guid: 7f1540d60b96ac74190e8b4205b9ebbb, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7789873103983947237, guid: 7f1540d60b96ac74190e8b4205b9ebbb, type: 3}

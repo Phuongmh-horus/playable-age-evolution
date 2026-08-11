@@ -211,6 +211,14 @@ PrefabInstance:
       propertyPath: priorityAnimationTypes.Array.data[0]
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 814853064181511618, guid: 84048d40d6e22a542880a79087b52656, type: 3}
+      propertyPath: m_ReflectionProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1200908423532830583, guid: 84048d40d6e22a542880a79087b52656, type: 3}
+      propertyPath: m_ReflectionProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1937712493475958154, guid: 84048d40d6e22a542880a79087b52656, type: 3}
       propertyPath: m_WarningMessage
       value: 
@@ -253,6 +261,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5299987870976810247, guid: 84048d40d6e22a542880a79087b52656, type: 3}
+      propertyPath: m_ReflectionProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6572947215571206520, guid: 84048d40d6e22a542880a79087b52656, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7133771577144448769, guid: 84048d40d6e22a542880a79087b52656, type: 3}

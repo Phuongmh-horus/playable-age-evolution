@@ -15,7 +15,7 @@ MonoBehaviour:
   soundDataList:
   - Name: 1
     Clip: {fileID: 8300000, guid: 3c0689bc9fdce8643bbb7ff9de0e456f, type: 3}
-    VolumeDefault: 1
+    VolumeDefault: 0.7
   - Name: 9
     Clip: {fileID: 8300000, guid: f6f14781ba9f3f84da6fa808b1f33f64, type: 3}
     VolumeDefault: 1
@@ -27,16 +27,19 @@ MonoBehaviour:
     VolumeDefault: 1
   - Name: 19
     Clip: {fileID: 8300000, guid: 9091e30ab02c322468d630ec56e3ce3b, type: 3}
-    VolumeDefault: 1
+    VolumeDefault: 0.7
   - Name: 8
     Clip: {fileID: 8300000, guid: 8722649368b212547a32989ae027ecd5, type: 3}
-    VolumeDefault: 1
+    VolumeDefault: 0.8
   - Name: 2
     Clip: {fileID: 8300000, guid: 7edadfcc3d824cf4ab9b975d83a843b7, type: 3}
     VolumeDefault: 1
   - Name: 13
-    Clip: {fileID: 8300000, guid: 5d162e67eca962849a7ebc8f5b14e9cf, type: 3}
+    Clip: {fileID: 8300000, guid: 5c233c835f2b600448f978ba5237fa66, type: 3}
     VolumeDefault: 1
   - Name: 3
     Clip: {fileID: 8300000, guid: dec430151e9f1c4418bc903ca060b4c0, type: 3}
+    VolumeDefault: 0.7
+  - Name: 4
+    Clip: {fileID: 8300000, guid: 5d162e67eca962849a7ebc8f5b14e9cf, type: 3}
     VolumeDefault: 1

@@ -646,23 +646,19 @@ namespace GamePlay.Characters
 
 
 
+        public static bool IsBossMassKill = false;
+
         private bool CanSpawnDeathVfxThisFrame()
         {
-            bool isNewFrame = Time.frameCount != s_lastDeathVfxFrame;
-
-            if (isNewFrame)
+            if (Time.frameCount != s_lastDeathVfxFrame)
             {
                 s_lastDeathVfxFrame = Time.frameCount;
                 s_deathVfxCountInFrame = 0;
             }
 
-            if (s_deathVfxCountInFrame >= maxDeathVfxPerFrame)
-                return false;
+            int limit = IsBossMassKill ? 10 : 1;
 
-            float now = Time.time;
-            float timeSinceLastVfx = now - s_lastDeathVfxTime;
-
-            if (isNewFrame && timeSinceLastVfx < DEATH_VFX_COOLDOWN)
+            if (s_deathVfxCountInFrame >= limit)
                 return false;
 
             s_deathVfxCountInFrame++;

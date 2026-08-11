@@ -21,7 +21,8 @@ namespace GamePlay.Enemies
         public int EnemyCount => _enemies.Count;
 
         private EnemyData _currentEnemy;
-        private bool _isGameplayPaused;
+        private bool _isGameplayPaused = true;
+        private bool _needsCleanup;
         private readonly List<AttackComponent> _attackComponentsBuffer = new List<AttackComponent>(8);
 
         protected override void Awake()
@@ -38,6 +39,7 @@ namespace GamePlay.Enemies
             {
                 if (_enemies[i] == null || _enemies[i].Causer != causer) continue;
                 _enemies[i].IsActive = true;
+                causer.PlayAnimation(_isGameplayPaused ? AnimationType.Idle : AnimationType.Move);
                 return;
             }
 
@@ -48,7 +50,7 @@ namespace GamePlay.Enemies
             };
 
             _enemies.Add(data);
-            if (!enabled) enabled = true;
+            causer.PlayAnimation(_isGameplayPaused ? AnimationType.Idle : AnimationType.Move);
         }
 
         public void UnregisterEnemy(EnemyUnit causer)
@@ -59,15 +61,17 @@ namespace GamePlay.Enemies
                 if (enemy == null || enemy.Causer != causer) continue;
 
                 enemy.IsActive = false;
+                _needsCleanup = true;
                 break;
             }
 
-            CompactInactiveEnemies();
+            if (!enabled) enabled = true;
         }
 
         public void SetAllEnemiesIdle()
         {
             if (_enemies == null || _enemies.Count == 0) return;
+            _isGameplayPaused = true;
 
             for (int i = 0; i < _enemies.Count; i++)
             {
@@ -81,65 +85,36 @@ namespace GamePlay.Enemies
             }
         }
 
-        private void Update()
+        public void SyncGameplayState(bool gameplayStarted)
         {
-            if (!GameplayManager.IsGameStarted)
+            bool shouldPause = !gameplayStarted;
+            if (_isGameplayPaused == shouldPause)
             {
-                if (!_isGameplayPaused)
-                {
-                    _isGameplayPaused = true;
-                }
                 return;
             }
 
-            if (_isGameplayPaused)
+            _isGameplayPaused = shouldPause;
+            var targetAnimation = _isGameplayPaused ? AnimationType.Idle : AnimationType.Move;
+
+            for (int i = 0; i < _enemies.Count; i++)
             {
-                _isGameplayPaused = false;
-
-                // When transitioning from paused (pre-game) to active,
-                // switch all enemies from Idle to Move animation
-                for (int i = 0; i < _enemies.Count; i++)
-                {
-                    var e = _enemies[i];
-                    if (e != null && e.IsActive && e.Causer != null)
-                    {
-                        e.Causer.PlayAnimation(AnimationType.Move);
-                    }
-                }
+                var enemy = _enemies[i];
+                if (enemy == null || !enemy.IsActive || enemy.Causer == null) continue;
+                enemy.Causer.PlayAnimation(targetAnimation);
             }
+        }
 
-            int count = _enemies.Count;
-            if (count == 0) return;
-
-            bool needsCompact = false;
-
-            for (int i = 0; i < count; i++)
-            {
-                _currentEnemy = _enemies[i];
-
-                if (_currentEnemy == null || !_currentEnemy.IsActive)
-                {
-                    needsCompact = true;
-                    continue;
-                }
-
-                if (_currentEnemy.Causer == null)
-                {
-                    _currentEnemy.IsActive = false;
-                    needsCompact = true;
-                    continue;
-                }
-            }
-
-            if (needsCompact)
-            {
-                CompactInactiveEnemies();
-            }
-
-            if (_enemies.Count == 0)
+        private void Update()
+        {
+            if (!_needsCleanup)
             {
                 enabled = false;
+                return;
             }
+
+            CompactInactiveEnemies();
+            _needsCleanup = false;
+            enabled = false;
         }
 
         public void UnregisterAllEnemies()
@@ -152,6 +127,7 @@ namespace GamePlay.Enemies
             }
 
             _enemies.Clear();
+            _needsCleanup = false;
             enabled = false;
         }
 

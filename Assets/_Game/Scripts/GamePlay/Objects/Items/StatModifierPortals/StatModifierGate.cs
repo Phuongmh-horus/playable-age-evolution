@@ -180,7 +180,7 @@ namespace GamePlay.Items
             if (renderer == null || renderer.sharedMaterials == null || renderer.sharedMaterials.Length == 0) return;
 
             if (_textDepthMpb == null) _textDepthMpb = new MaterialPropertyBlock();
-            
+
             try
             {
 #if !LUNA_WEBGL
@@ -300,10 +300,6 @@ namespace GamePlay.Items
                 };
                 GameplayManager.Instance?.ChangeStatModifierData(copyData);
 
-                if (_flyTextEffect != null)
-                {
-                    _flyTextEffect.ShowCustomText("+" + Data.Value.ToString(), Color.green);
-                }
             }
 
             Pack.Effector?.PlayEffect(EffectType.Land);
@@ -499,7 +495,7 @@ namespace GamePlay.Items
             if (gateRenderer == null || gateRenderer.sharedMaterials == null || gateRenderer.sharedMaterials.Length == 0) return;
 
             if (_propBlock == null) _propBlock = new MaterialPropertyBlock();
-            
+
             try
             {
                 gateRenderer.GetPropertyBlock(_propBlock);
@@ -580,7 +576,7 @@ namespace GamePlay.Items
             if (progressSprite.sharedMaterials == null || progressSprite.sharedMaterials.Length == 0) return;
 
             if (_progressMpb == null) _progressMpb = new MaterialPropertyBlock();
-            
+
             try
             {
                 progressSprite.GetPropertyBlock(_progressMpb);

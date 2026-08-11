@@ -48,6 +48,8 @@ public class CameraManager : MonoBehaviour
             cameraFollow.SetPlayerTransform(_pendingPlayerTransform);
             _pendingPlayerTransform = null;
         }
+
+        enabled = autoTransitionAfterPreview;
     }
 
     private void Update()
@@ -148,7 +150,11 @@ public class CameraManager : MonoBehaviour
     private void CheckTrackPreviewCompletion()
     {
         if (!autoTransitionAfterPreview)
+        {
+            if (enabled)
+                enabled = false;
             return;
+        }
 
         if (cameraFollow == null)
             return;
@@ -158,6 +164,7 @@ public class CameraManager : MonoBehaviour
             OnTrackPreviewComplete?.Invoke();
             SetCameraStateByName(stateAfterTrackPreview, CameraFollow.TransitionMode.Smooth);
             autoTransitionAfterPreview = false;
+            enabled = false;
         }
     }
 
@@ -165,6 +172,7 @@ public class CameraManager : MonoBehaviour
     {
         autoTransitionAfterPreview = true;
         stateAfterTrackPreview = targetStateName;
+        enabled = true;
     }
     #endregion
 

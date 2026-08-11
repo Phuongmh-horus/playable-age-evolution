@@ -620,15 +620,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -682,6 +682,10 @@ PrefabInstance:
       propertyPath: m_ReceiveShadows
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 895685223307445812, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
+      propertyPath: m_ReflectionProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
       propertyPath: m_Name
       value: clo_t1_a1_lv3
@@ -692,6 +696,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1696334946178772097, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1696334946178772097, guid: ed7b5ec907e24d84194d5b3720c6e25d, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
@@ -862,6 +870,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2faa00aaee73fc4599442ba810eeee8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isRotating: 1
+  isRotating: 0
   rotateSpeed: 200
   rotateAxis: {x: -1, y: 0, z: 0}

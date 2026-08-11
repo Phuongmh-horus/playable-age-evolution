@@ -568,7 +568,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f2f2189be4a0b64cbb41a23b30bf2c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  wheelVariable: {fileID: 11400000, guid: e1d8e41256aa0f640923bb3e6fcbfc09, type: 2}
   bonusConfig: {x: 1, y: 1}
 --- !u!1001 &5292538793133632314
 PrefabInstance:
@@ -688,6 +687,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: de7b088abd775c540b5ecd09964b5a84, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: de7b088abd775c540b5ecd09964b5a84, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: de7b088abd775c540b5ecd09964b5a84, type: 3}

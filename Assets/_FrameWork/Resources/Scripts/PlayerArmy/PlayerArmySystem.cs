@@ -206,7 +206,7 @@ namespace PlayerArmy
 
             if (weaponProjectilePrefab != null && !weaponProjectilePrefab.gameObject.scene.IsValid())
             {
-                yield return PoolSystem.PrewarmAsync(weaponProjectilePrefab, 110, batchSize);
+                yield return PoolSystem.PrewarmAsync(weaponProjectilePrefab, 150, batchSize);
             }
         }
 
@@ -393,13 +393,8 @@ namespace PlayerArmy
         {
             if (unit == null || !characterUnits.Contains(unit)) return false;
             characterUnits.Remove(unit);
-
-            if (characterUnits.Count <= 0 && GameplayManager.IsGameStarted)
-            {
-                GameplayManager.Instance.EndGame(false);
-            }
-
             UnregisterRuntimeUnit(unit, deactivate);
+            TryTriggerLoseWhenArmyEmpty();
             return true;
         }
 
@@ -870,15 +865,24 @@ namespace PlayerArmy
 
             int toKill = characterUnits.Count - remainingCount;
             int killed = 0;
-            // Kill from the end of the list (outer units)
-            for (int i = characterUnits.Count - 1; i >= 0 && killed < toKill; i--)
+
+            GamePlay.Characters.CharacterUnit.IsBossMassKill = true;
+            try
             {
-                var unit = characterUnits[i];
-                if (unit != null && unit.IsActive)
+                // Kill from the end of the list (outer units)
+                for (int i = characterUnits.Count - 1; i >= 0 && killed < toKill; i--)
                 {
-                    unit.OnHit(null); // Just kill it
-                    killed++;
+                    var unit = characterUnits[i];
+                    if (unit != null && unit.IsActive)
+                    {
+                        unit.OnHit(null); // Just kill it
+                        killed++;
+                    }
                 }
+            }
+            finally
+            {
+                GamePlay.Characters.CharacterUnit.IsBossMassKill = false;
             }
         }
 
@@ -1602,10 +1606,25 @@ namespace PlayerArmy
                     }
                 }
 
-                if (characterUnits.Count <= 0 && GameplayManager.IsGameStarted)
-                {
-                    GameplayManager.Instance.EndGame(false);
-                }
+                TryTriggerLoseWhenArmyEmpty();
+            }
+        }
+
+        private void TryTriggerLoseWhenArmyEmpty()
+        {
+            if (!GameplayManager.IsGameStarted)
+            {
+                return;
+            }
+
+            if (CountActiveUnits() > 0)
+            {
+                return;
+            }
+
+            if (GameplayManager.Instance != null)
+            {
+                GameplayManager.Instance.EndGame(false);
             }
         }
 

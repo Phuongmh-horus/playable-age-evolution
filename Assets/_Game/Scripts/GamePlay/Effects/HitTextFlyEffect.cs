@@ -18,6 +18,9 @@ public class HitTextFlyEffect : MonoBehaviour
     [SerializeField] private float horizontalRandomRange = 0f;
     [SerializeField] private float heightOffset = 2f;
     [SerializeField] private float zOffset = 0f;
+    [Header("Custom Text Override")]
+    private float customTextScaleMultiplier = 1.3f;
+    private float customTextHeightOffsetMultiplier = 1.5f;
     [SerializeField, Min(0)] private int prewarmPoolCount = 12;
 
     private static readonly Stack<HitTextController> controllerPool = new Stack<HitTextController>();
@@ -138,10 +141,25 @@ public class HitTextFlyEffect : MonoBehaviour
     public void OnHit(int damage)
     {
         if (damage <= 0) return;
-        ShowCustomText(damage.ToString());
+        ShowDefaultText(damage.ToString());
     }
 
     public void ShowCustomText(string text, Color? colorOverride = null)
+    {
+        ShowText(
+            text,
+            heightOffset * customTextHeightOffsetMultiplier,
+            horizontalRandomRange,
+            customTextScaleMultiplier,
+            colorOverride);
+    }
+
+    private void ShowDefaultText(string text, Color? colorOverride = null)
+    {
+        ShowText(text, heightOffset, horizontalRandomRange, 1f, colorOverride);
+    }
+
+    private void ShowText(string text, float spawnHeightOffset, float horizontalRange, float scaleMultiplier, Color? colorOverride = null)
     {
         if (string.IsNullOrEmpty(text)) return;
 
@@ -162,19 +180,20 @@ public class HitTextFlyEffect : MonoBehaviour
             ? controllerPool.Pop()
             : new HitTextController(controllerPool);
 
-        float horizontalOffset = horizontalRandomRange > 0f
-            ? Random.Range(-horizontalRandomRange, horizontalRandomRange)
+        float horizontalOffset = horizontalRange > 0f
+            ? Random.Range(-horizontalRange, horizontalRange)
             : 0f;
 
         bool activated = controller.Initialize(
             healthTextPrefab,
-            transform.position + new Vector3(0f, heightOffset, zOffset),
+            transform.position + new Vector3(0f, spawnHeightOffset, zOffset),
             text,
             flyUpDistance,
             flyUpDuration,
             fallDownDistance,
             fallDuration,
             horizontalOffset,
+            scaleMultiplier,
             colorOverride);
 
         if (activated)
@@ -216,6 +235,7 @@ public class HitTextFlyEffect : MonoBehaviour
             float fallDownDistance,
             float fallDuration,
             float horizontalOffset,
+            float scaleMultiplier,
             Color? colorOverride = null)
         {
             ResetRuntimeState();
@@ -231,7 +251,7 @@ public class HitTextFlyEffect : MonoBehaviour
             {
                 Debug.LogWarning($"[HitTextFlyEffect] Failed to spawn prefab: {e.Message}");
             }
-            
+
             if (_textInstance == null) return false;
 
             _textTransform = _textInstance.transform;
@@ -250,6 +270,7 @@ public class HitTextFlyEffect : MonoBehaviour
             }
 
             _textTransform.position = startPos;
+            _textTransform.localScale = prefab.transform.localScale * Mathf.Max(0.01f, scaleMultiplier);
             _textInstance.text = textToShow;
             _isActive = true;
 

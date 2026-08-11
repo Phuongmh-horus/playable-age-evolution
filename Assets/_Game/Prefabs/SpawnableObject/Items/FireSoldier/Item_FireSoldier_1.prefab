@@ -533,7 +533,7 @@ MonoBehaviour:
   flyUpDuration: 0.3
   fallDownDistance: 2.5
   fallDuration: 0.5
-  horizontalRandomRange: 3
+  horizontalRandomRange: 2
   heightOffset: 5
   zOffset: -2
   prewarmPoolCount: 12
@@ -581,6 +581,7 @@ MonoBehaviour:
   - {fileID: 6666760291074299203}
   - {fileID: 8332779389696577091}
   - {fileID: 5312066563229958007}
+  targetAnimators: []
 --- !u!1 &7016322267275254508
 GameObject:
   m_ObjectHideFlags: 0
