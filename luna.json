@@ -165,7 +165,9 @@
                 "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset",
                 "Assets/_FrameWork/Resources/Prefabs/WeaponItem/weapon_spriteatlas.spriteatlas",
                 "Assets/AnimationBaker/UnityAnimations/Body_base/Body_base_60_runner_anim_walk.anim",
-                "Assets/_FrameWork/Sprites/Sprite Atlas.spriteatlas"
+                "Assets/_FrameWork/Sprites/Sprite Atlas.spriteatlas",
+                "Assets/AnimationBaker/UnityAnimations/Body_base/Body_base_60_runner_anim_victory.anim",
+                "Assets/AnimationBaker/UnityAnimations/Body_base/Body_base_60_CasualRunner_anim_jump.anim"
             ],
             "includes": [
                 "Assets/AnimationBaker/UnityAnimations/Body_base/Body_base_60_CasualRunner_anim_idle.anim",
@@ -43260,6 +43262,16 @@
                         "script": "",
                         "ext": "",
                         "name": "Assets/Kho/Assets/texture/T_road1.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantQuality",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_Game/Resources/Sprites/Button_Play now.png"
                     }
                 ]
             },

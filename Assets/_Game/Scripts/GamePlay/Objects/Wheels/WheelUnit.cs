@@ -371,6 +371,7 @@ namespace GamePlay.Crushers
         private int _cachedTotalCards = 0;
         private List<CardSpawnRequestData> _queuedRequests = new List<CardSpawnRequestData>();
         private readonly List<CardSpawnRequestData> _singleCardRequestBuffer = new List<CardSpawnRequestData>(1);
+        private readonly List<WheelCardRuntimeData> _rebuildCardsBuffer = new List<WheelCardRuntimeData>(32);
         private HashSet<int> _currentEnemyContactIds = new HashSet<int>();
         private HashSet<int> _previousEnemyContactIds = new HashSet<int>();
         private int _lastEnemyHitFrame = -1;
@@ -516,21 +517,23 @@ namespace GamePlay.Crushers
             if (_runtimeCards == null || _runtimeCards.Count == 0) return;
 
             int safeLevel = Mathf.Max(1, newCharacterLevel);
-            var snapshot = new List<WheelCardRuntimeData>(_runtimeCards.Count);
+            _rebuildCardsBuffer.Clear();
             for (int i = 0; i < _runtimeCards.Count; i++)
             {
                 var card = _runtimeCards[i];
                 if (card.IsCharacter)
                     card.Level = safeLevel;
-                snapshot.Add(card);
+                _rebuildCardsBuffer.Add(card);
             }
 
             ClearCardsOnly();
 
-            for (int i = 0; i < snapshot.Count; i++)
+            for (int i = 0; i < _rebuildCardsBuffer.Count; i++)
             {
-                SpawnSingleCard(snapshot[i], CardSpawnEffectType.None);
+                SpawnSingleCard(_rebuildCardsBuffer[i], CardSpawnEffectType.None);
             }
+
+            _rebuildCardsBuffer.Clear();
         }
 
         private bool TryGetPlayerWheelData(out WheelData wheelData)

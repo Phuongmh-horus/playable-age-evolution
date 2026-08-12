@@ -494,9 +494,11 @@ namespace GamePlay.Characters
             }
 
             var weapon = _currentWeapon;
-            var weaponUnit = weapon.GetComponent<WeaponUnit>() != null
-                ? weapon.GetComponent<WeaponUnit>()
-                : weapon.GetComponentInChildren<WeaponUnit>(true);
+            var weaponUnit = weapon.GetComponent<WeaponUnit>();
+            if (weaponUnit == null)
+            {
+                weaponUnit = weapon.GetComponentInChildren<WeaponUnit>(true);
+            }
             if (weaponUnit == null)
             {
                 return null;

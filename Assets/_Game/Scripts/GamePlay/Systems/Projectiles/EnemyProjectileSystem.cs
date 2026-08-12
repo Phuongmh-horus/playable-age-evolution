@@ -5,23 +5,11 @@ using GamePlay.CollisionSystems; // [FIX] Added missing namespace
 using GamePlay.Effects;
 using PlayerArmy;
 using UnityEngine;
-using Pools;
 
 namespace GamePlay.CombatSystems
 {
     public class EnemyProjectileSystem : MonoSingleton<EnemyProjectileSystem>
     {
-        [Header("Explosion Shot (AOE)")]
-        [SerializeField] private GameObject explosionShotVfxPrefab;
-        [SerializeField] private string explosionShotVfxResourcesPath = "VFX_Optimizing/AGE_VFX_Explosion_shot";
-        [SerializeField] private float explosionShotVfxLifetime = 1.2f;
-        [SerializeField, Min(0f)] private float explosionShotVfxHitCooldown = 0.08f;
-        private GameObject _cachedExplosionVfxPrefab;
-        private bool _didTryLoadExplosionVfxFromResources;
-        private readonly Dictionary<int, float> _lastExplosionVfxByTarget = new Dictionary<int, float>(64);
-        private float _lastExplosionVfxTime;
-        private Vector3 _lastExplosionVfxPosition;
-
         [Header("Player Binding (Optional)")]
         [SerializeField] private Crushers.WheelUnit playerWheelRef;
         private static IHitable s_pendingPlayer;
@@ -194,10 +182,9 @@ namespace GamePlay.CombatSystems
 
         private void Start()
         {
-            var prefab = ResolveExplosionShotVfxPrefab();
-            if (prefab != null)
+            if (_projectiles.Count == 0)
             {
-                PoolSystem.Prewarm(prefab.transform, 5);
+                enabled = false;
             }
         }
 
@@ -234,6 +221,7 @@ namespace GamePlay.CombatSystems
         {
             if (_projectiles.Count == 0)
             {
+                enabled = false;
                 return;
             }
 
@@ -245,6 +233,7 @@ namespace GamePlay.CombatSystems
             }
 
             _projectiles.Clear();
+            enabled = false;
         }
 
         private void RegisterProjectileInternal(
@@ -264,6 +253,11 @@ namespace GamePlay.CombatSystems
         )
         {
             if (projectileTransform == null) return;
+
+            if (!enabled)
+            {
+                enabled = true;
+            }
 
             projectileTransform.parent = null;
 
@@ -322,7 +316,11 @@ namespace GamePlay.CombatSystems
 
         private void Update()
         {
-            if (_projectiles.Count == 0) return;
+            if (_projectiles.Count == 0)
+            {
+                enabled = false;
+                return;
+            }
 
             if (!GameplayManager.IsGameStarted)
             {
@@ -763,88 +761,6 @@ namespace GamePlay.CombatSystems
             return delta.sqrMagnitude <= Mathf.Max(radiusSqr, effectiveRadius * effectiveRadius);
         }
 
-        private bool ShouldSpawnExplosionShotVfx(IHitable primaryTarget, Vector3 hitPosition)
-        {
-            if (primaryTarget != null)
-            {
-                if (primaryTarget.EntityType == EntityType.CapacityGate ||
-                    primaryTarget.EntityType == EntityType.GateNewEra)
-                {
-                    return false;
-                }
-
-                int targetId = (primaryTarget as Object) != null
-                    ? (primaryTarget as Object).GetInstanceID()
-                    : primaryTarget.GetHashCode();
-                float now = Time.time;
-                if (_lastExplosionVfxByTarget.TryGetValue(targetId, out float lastTime))
-                {
-                    if (now - lastTime < explosionShotVfxHitCooldown)
-                        return false;
-                }
-
-                _lastExplosionVfxByTarget[targetId] = now;
-                return true;
-            }
-
-            // Fallback for null target: avoid duplicate bursts at same position in a tiny window.
-            float elapsed = Time.time - _lastExplosionVfxTime;
-            if (elapsed < explosionShotVfxHitCooldown && (hitPosition - _lastExplosionVfxPosition).sqrMagnitude < 0.04f)
-            {
-                return false;
-            }
-
-            _lastExplosionVfxTime = Time.time;
-            _lastExplosionVfxPosition = hitPosition;
-            return true;
-        }
-
-        private void SpawnExplosionShotVfx(Vector3 worldPosition)
-        {
-            var prefab = ResolveExplosionShotVfxPrefab();
-            if (prefab == null) return;
-
-            GameObject vfx = prefab.Spawn();
-            if (vfx == null) { Debug.LogWarning("[EnemyProjectileSystem] Pool exhausted or missing for: " + prefab.name); return; }
-
-            vfx.transform.SetPositionAndRotation(worldPosition + transform.up * 2f, Quaternion.identity);
-            vfx.SetActive(true);
-            EnsureExplosionVfxPlayback(vfx);
-        }
-
-        private GameObject ResolveExplosionShotVfxPrefab()
-        {
-            if (explosionShotVfxPrefab != null) return explosionShotVfxPrefab;
-            if (_cachedExplosionVfxPrefab != null) return _cachedExplosionVfxPrefab;
-            if (_didTryLoadExplosionVfxFromResources) return null;
-
-            _didTryLoadExplosionVfxFromResources = true;
-            if (!string.IsNullOrEmpty(explosionShotVfxResourcesPath))
-            {
-                _cachedExplosionVfxPrefab = Resources.Load<GameObject>(explosionShotVfxResourcesPath);
-            }
-
-            return _cachedExplosionVfxPrefab;
-        }
-
-        private void EnsureExplosionVfxPlayback(GameObject vfx)
-        {
-            if (vfx == null) return;
-            int id = vfx.GetInstanceID();
-
-            StartCoroutine(CoDespawnVfx(vfx, explosionShotVfxLifetime));
-        }
-
-        private System.Collections.IEnumerator CoDespawnVfx(GameObject vfx, float delay)
-        {
-            yield return new WaitForSeconds(delay);
-            if (vfx != null)
-            {
-                vfx.Despawn();
-            }
-        }
-
-        // ExplosionShot / splash AOE feature removed for this playable branch.
     }
 }
 

@@ -10,6 +10,7 @@ public class CullingSystem : MonoBehaviour
 
     private CullingState _state;
     private Transform _cachedTarget;
+    private readonly HashSet<CullingObject> _registeredObjects = new HashSet<CullingObject>();
 
     private void Awake()
     {
@@ -32,6 +33,8 @@ public class CullingSystem : MonoBehaviour
             {
                 InitializeGrid();
             }
+
+            UpdateExecutionState();
         }
         else if (Instance != this)
         {
@@ -49,10 +52,21 @@ public class CullingSystem : MonoBehaviour
 
     private void Update()
     {
-        if (config == null || _state == null || _state.cells.Count == 0) return;
+        if (config == null || _state == null || _state.cells.Count == 0)
+        {
+            enabled = false;
+            return;
+        }
+
+        if (_registeredObjects.Count == 0)
+        {
+            enabled = false;
+            return;
+        }
 
         _state.frameCounter++;
-        if (_state.frameCounter % config.FrameInterval == 0)
+        int frameInterval = Mathf.Max(1, config.FrameInterval);
+        if (_state.frameCounter % frameInterval == 0)
         {
             PerformCullingCheck();
         }
@@ -100,6 +114,11 @@ public class CullingSystem : MonoBehaviour
     public void Register(CullingObject obj)
     {
         if (_state == null || obj == null) return;
+        if (!_registeredObjects.Add(obj))
+        {
+            UpdateExecutionState();
+            return;
+        }
 
         // If cells are not initialized yet, try to initialize
         if (_state.cells.Count == 0 && config != null)
@@ -107,7 +126,11 @@ public class CullingSystem : MonoBehaviour
             InitializeGrid();
         }
 
-        if (_state.cells.Count == 0) return;
+        if (_state.cells.Count == 0)
+        {
+            UpdateExecutionState();
+            return;
+        }
 
         CullingCell cell = GetCellFromPosition(obj.transform.position);
         if (cell != null)
@@ -138,6 +161,7 @@ public class CullingSystem : MonoBehaviour
         Vector3 diff = obj.transform.position - targetPos;
         float distSqr = diff.x * diff.x + diff.z * diff.z;
         obj.SetCulled(distSqr > cullDistance * cullDistance);
+        UpdateExecutionState();
     }
 
     /// <summary>
@@ -146,6 +170,8 @@ public class CullingSystem : MonoBehaviour
     public void Unregister(CullingObject obj)
     {
         if (_state == null || obj == null) return;
+
+        _registeredObjects.Remove(obj);
 
         if (obj.CurrentCell != null)
         {
@@ -159,6 +185,8 @@ public class CullingSystem : MonoBehaviour
         {
             _state.dynamicObjects.Remove(obj);
         }
+
+        UpdateExecutionState();
     }
 
     public void AddDynamicObject(CullingObject obj)
@@ -337,6 +365,14 @@ public class CullingSystem : MonoBehaviour
         // }
 
         return Vector3.zero;
+    }
+
+    private void UpdateExecutionState()
+    {
+        enabled = config != null &&
+                  _state != null &&
+                  _state.cells.Count > 0 &&
+                  _registeredObjects.Count > 0;
     }
 
 #if UNITY_EDITOR

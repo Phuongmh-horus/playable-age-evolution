@@ -202,6 +202,12 @@ namespace GamePlay.AnimationSystems
             animator.SetFloat(name, value);
         }
 
+        public void SetFloat(int hash, float value)
+        {
+            if (animator == null) return;
+            animator.SetFloat(hash, value);
+        }
+
         public float GetAnimationClipLength(AnimationType animationType)
         {
             var controller = animator != null ? animator.runtimeAnimatorController : null;

@@ -378,9 +378,6 @@ MonoBehaviour:
   - Type: 1
     StateName: Idle
     CrossFadeTime: 0.08
-  - Type: 8
-    StateName: Victory
-    CrossFadeTime: 0.08
   - Type: 3
     StateName: Strafe
     CrossFadeTime: 0.08
@@ -1094,7 +1091,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: 75f90da650170854abba8fd5d6c91d16, type: 2}
     - target: {fileID: 5866666021909216657, guid: f0772f5dcba689149966ddaef375aff2, type: 3}
       propertyPath: m_CullingMode
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: f0772f5dcba689149966ddaef375aff2, type: 3}
       propertyPath: m_WarningMessage
@@ -1926,7 +1923,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: 75f90da650170854abba8fd5d6c91d16, type: 2}
     - target: {fileID: 5866666021909216657, guid: f0772f5dcba689149966ddaef375aff2, type: 3}
       propertyPath: m_CullingMode
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: f0772f5dcba689149966ddaef375aff2, type: 3}
       propertyPath: m_WarningMessage
@@ -2750,7 +2747,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: 75f90da650170854abba8fd5d6c91d16, type: 2}
     - target: {fileID: 5866666021909216657, guid: f0772f5dcba689149966ddaef375aff2, type: 3}
       propertyPath: m_CullingMode
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: f0772f5dcba689149966ddaef375aff2, type: 3}
       propertyPath: m_WarningMessage

@@ -23,6 +23,8 @@ namespace PlayerArmy
     [DisallowMultipleComponent]
     public class PlayerArmySystem : MonoBehaviour, IAttacker
     {
+        private static readonly int StrafeBlendAnimatorHash = Animator.StringToHash("Strafe Blend");
+
         [Header("Movement")]
         [SerializeField] private Transform bodyRoot;
         [SerializeField] private float fallbackForwardSpeed = 6f;
@@ -34,7 +36,9 @@ namespace PlayerArmy
         [SerializeField] private float collisionCheckRangeZ = 25f;
         [SerializeField] private Vector2 collisionSize = new Vector2(3f, 3f);
 
+        private const float StrafeBlendUpdateThreshold = 0.01f;
         private float _currentStrafeBlend = 0f;
+        private float _lastAppliedStrafeBlend = float.NaN;
 
         [Header("Spawn")]
         [SerializeField] private CharacterUnit characterPrefab;
@@ -112,6 +116,7 @@ namespace PlayerArmy
         };
 
         private readonly HashSet<int> _finishTowerHitIdsThisFrame = new HashSet<int>();
+        private readonly List<CharacterUnit> _finishTowerHitUnitsBuffer = new List<CharacterUnit>(32);
         private int _finishTowerLastHitFrame = -1;
 
         private readonly Dictionary<string, int> _samuraiAttackCounters = new Dictionary<string, int>();
@@ -1065,12 +1070,20 @@ namespace PlayerArmy
 
             _targetX = tempTargetX;
 
+            if (!float.IsNaN(_lastAppliedStrafeBlend) &&
+                Mathf.Abs(_currentStrafeBlend - _lastAppliedStrafeBlend) < StrafeBlendUpdateThreshold)
+            {
+                return;
+            }
+
+            _lastAppliedStrafeBlend = _currentStrafeBlend;
+
             for (int i = 0; i < characterUnits.Count; i++)
             {
                 var unit = characterUnits[i];
                 if (unit != null && unit.IsActive && unit.Pack.Animator is AnimationComponent animComp)
                 {
-                    animComp.SetFloat("Strafe Blend", _currentStrafeBlend);
+                    animComp.SetFloat(StrafeBlendAnimatorHash, _currentStrafeBlend);
                 }
             }
         }
@@ -1744,7 +1757,7 @@ namespace PlayerArmy
             }
 
             float unitRadius = 0.6f; // Dựa trên unitSpacing / 2 
-            List<CharacterUnit> hitUnits = new List<CharacterUnit>();
+            _finishTowerHitUnitsBuffer.Clear();
 
             for (int i = 0; i < characterUnits.Count; i++)
             {
@@ -1757,21 +1770,21 @@ namespace PlayerArmy
 
                 if (distX <= (tHalfX + unitRadius) && distZ <= (tHalfZ + unitRadius))
                 {
-                    hitUnits.Add(unit);
+                    _finishTowerHitUnitsBuffer.Add(unit);
                 }
             }
 
-            if (hitUnits.Count == 0)
+            if (_finishTowerHitUnitsBuffer.Count == 0)
             {
                 return; // Army bounding box chạm nhưng không có unit nào thực sự chạm
             }
 
             // Nếu số unit đang active <= số unit va chạm => giữ lại 1 unit
-            int unitsToKill = Mathf.Min(hitUnits.Count, activeCount - 1);
+            int unitsToKill = Mathf.Min(_finishTowerHitUnitsBuffer.Count, activeCount - 1);
 
             for (int i = 0; i < unitsToKill; i++)
             {
-                hitUnits[i].RecycleImmediate(true);
+                _finishTowerHitUnitsBuffer[i].RecycleImmediate(true);
             }
 
             // Đảm bảo tháp nhận sát thương / sự kiện va chạm từ army
