@@ -178,7 +178,7 @@ MonoBehaviour:
   size: {x: 1, y: 1}
   shapeType: 1
   colliderOffsets: {x: 0, y: 1, z: 0}
-  colliderSize: {x: 2, y: 4, z: 1}
+  colliderSize: {x: 3, y: 5, z: 1}
   LeftOffset: 0
   RightOffset: 0
   autoAddHitTextFlyEffectAtRuntime: 1
@@ -242,7 +242,7 @@ MonoBehaviour:
   CacheTransform: {fileID: 6524933506058905331}
   poolEntity: {fileID: 7295300047386825524}
   shapeType: 2
-  colliderSize: {x: 2, y: 5, z: 1}
+  colliderSize: {x: 3, y: 5, z: 1}
   isActive: 0
   isCustomCaster: 0
   hitTransform: {fileID: 0}

@@ -1,0 +1,22 @@
+ManifestFileVersion: 0
+CRC: 3274062870
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 814891f5c675cfffa10bae28749b238f
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 5ad585dd02dfb5016c0dad519eab8f49
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 814891f5c675cfffa10bae28749b238f
+HashAppended: 0
+ClassTypes:
+- Class: 49
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ThirdParty/Animation-Instancing/Assets/AnimationTexture/Dude_low_instancing.bytes
+- Assets/ThirdParty/Animation-Instancing/Assets/AnimationTexture/Unity_Model_instancing.bytes
+- Assets/AnimationTexture/Enemy_t1_a1_v1.bytes
+Dependencies: []

@@ -128,6 +128,7 @@ GameObject:
   - component: {fileID: 2639969954992272132}
   - component: {fileID: 4643667529607877604}
   - component: {fileID: 2089237394575739299}
+  - component: {fileID: 4732391577607275789}
   m_Layer: 0
   m_Name: BossWeapon_1
   m_TagString: Untagged
@@ -184,7 +185,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CacheTransform: {fileID: 3361959927832847556}
   poolEntity: {fileID: 14421177807223746}
-  moveVariable: {fileID: 11400000, guid: 8c27311aba1e0784a81ad580dac268a8, type: 2}
+  maxDistance: 30
+  duration: 1.2
 --- !u!114 &4643667529607877604
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222,3 +224,24 @@ MonoBehaviour:
   customCullDistance: -1
   targetRenderers:
   - {fileID: 7274051509717753692}
+  targetAnimators: []
+--- !u!114 &4732391577607275789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6706172149129167379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f47bf4169ec5dd4cbf530cf6929eeab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prototype: {fileID: 6706172149129167379}
+  animationData: {fileID: 0}
+  playSpeed: 1
+  DefaultAnimIndex: 0
+  shadowCastingMode: 0
+  receiveShadow: 0
+  applyRootMotion: 0
+  bonePerVertex: 4

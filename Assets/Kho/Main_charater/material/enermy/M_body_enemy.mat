@@ -25,6 +25,7 @@ Material:
   - SPECULAR
   - _DETAILBLEND_MULTIPLY
   - _DETAILUV_UV1
+  - _ENABLESHADOW_ON
   - _HEIGHTCOLORSBLEND_ALPHA_BLEND
   - _LAYER1BLEND_ALPHA_BLEND
   - _LAYER1UV_UV1
@@ -182,11 +183,13 @@ Material:
     - _EmissiveAnimationIntensity: 1
     - _EmissiveAnimationMin: 0
     - _EmissiveAnimationSpeed: 1
+    - _EnableShadow: 1
     - _Flat: 0
     - _Fog: 1
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
+    - _Grayscale: 0
     - _HeightColors: 0
     - _HeightColorsAlpha: 1
     - _HeightColorsBlend: 0
@@ -250,11 +253,13 @@ Material:
     - _RimContrast: 5
     - _RimInverse: 0
     - _Saturation: 1
+    - _ShadowHeight: 0
     - _ShadowOverlayAnimation: 0
     - _ShadowOverlayBrightness: 1
     - _ShadowOverlaySpeedU: 0.1
     - _ShadowOverlaySpeedV: 0.03
     - _ShadowOverlaySwayAmount: 0.01
+    - _ShadowRota: 0
     - _ShadowsEnabled: 1
     - _SmoothnessTextureChannel: 0
     - _SourceBlend: 1
@@ -308,6 +313,7 @@ Material:
     - _Layer1Color: {r: 1, g: 1, b: 1, a: 1}
     - _Layer2Color: {r: 1, g: 1, b: 1, a: 1}
     - _Layer3Color: {r: 1, g: 1, b: 1, a: 1}
+    - _LightDirection: {r: 0.15, g: 0.7, b: 0.3, a: 0.3}
     - _LightmapColor: {r: 1, g: 1, b: 1, a: 1}
     - _MatCapColor: {r: 1, g: 1, b: 1, a: 1}
     - _MatCapRot: {r: 0, g: 0, b: 0, a: 0}
