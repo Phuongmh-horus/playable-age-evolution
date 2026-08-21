@@ -13,6 +13,12 @@ namespace GamePlay.Items
     public class StatModifierGate : StatModifierItem<StatModifierGateData>
     {
         private static readonly int FillAmountProp = Shader.PropertyToID("_FillAmount");
+        private const int GateRenderQueue = 3100;
+        private const int GateTextRenderQueue = 3101;
+        private const string GateShaderName = "Playable/Gate Glow Instanced";
+
+        private static Material _sharedGateMaterial;
+        private static Material _sharedGateTextMaterial;
 
         [Header("Display Settings")]
         [SerializeField] protected TextMeshPro valueText;
@@ -23,7 +29,6 @@ namespace GamePlay.Items
         [SerializeField] protected Color increaseColor = Color.cyan;
         [SerializeField] protected Color decreaseColor = Color.red;
         private MaterialPropertyBlock _propBlock;
-        private MaterialPropertyBlock _textDepthMpb;
         private MaterialPropertyBlock _progressMpb;
 
         [Header("Armor Visual Settings")]
@@ -67,16 +72,36 @@ namespace GamePlay.Items
         private Quaternion _baseRotation;
         private Coroutine _scalePulseRoutine;
         private Sequence _bendSequence;
-        private TMP_Text[] _cachedTexts;
         private bool _isCollectedByArmy;
         private HitTextFlyEffect _flyTextEffect;
+        private float _nextBendFeedbackTime;
+        private float _nextScalePulseTime;
+        private float _nextAudioTime;
+
+        private static void PreparePropertyBlock(Renderer renderer, MaterialPropertyBlock block)
+        {
+            if (block == null) return;
+
+            if (renderer != null && renderer.sharedMaterial != null)
+            {
+                try
+                {
+                    renderer.GetPropertyBlock(block);
+                }
+                catch { block.Clear(); }
+            }
+            else
+            {
+                block.Clear();
+            }
+        }
 
         protected override void Awake()
         {
             base.Awake();
             SetupArmorParts();
-            _textDepthMpb = new MaterialPropertyBlock();
             _progressMpb = new MaterialPropertyBlock();
+            ConfigureRenderGrouping();
 
             // Ensure EntityType is MovingGate at runtime (for collision masks)
             if (_entityType == Entities.EntityType.None)
@@ -84,6 +109,55 @@ namespace GamePlay.Items
                 _entityType = Entities.EntityType.MovingGate;
             }
             _flyTextEffect = GetComponent<HitTextFlyEffect>();
+        }
+
+        private void ConfigureRenderGrouping()
+        {
+            if (gateRenderer != null && gateRenderer.sharedMaterial != null)
+            {
+                if (_sharedGateMaterial == null)
+                {
+                    var gateShader = Shader.Find(GateShaderName);
+                    if (gateShader != null)
+                    {
+                        _sharedGateMaterial = new Material(gateRenderer.sharedMaterial)
+                        {
+                            name = "GateGlowInstanced (Shared Runtime)",
+                            shader = gateShader,
+                            renderQueue = GateRenderQueue,
+                            enableInstancing = true,
+                            hideFlags = HideFlags.DontSave
+                        };
+                    }
+                }
+
+                if (_sharedGateMaterial != null)
+                    gateRenderer.sharedMaterial = _sharedGateMaterial;
+            }
+
+            var texts = GetComponentsInChildren<TMP_Text>(true);
+            for (int i = 0; i < texts.Length; i++)
+            {
+                var text = texts[i];
+                if (text == null || text.fontSharedMaterial == null) continue;
+
+                if (_sharedGateTextMaterial == null)
+                {
+                    _sharedGateTextMaterial = new Material(text.fontSharedMaterial)
+                    {
+                        name = "GateCounterText (Shared Runtime)",
+                        renderQueue = GateTextRenderQueue,
+                        hideFlags = HideFlags.DontSave
+                    };
+                }
+
+                text.isOverlay = false;
+                text.fontSharedMaterial = _sharedGateTextMaterial;
+
+                var textRenderer = text.GetComponent<Renderer>();
+                if (textRenderer != null)
+                    textRenderer.sortingOrder = 0;
+            }
         }
 
         private void SetupArmorParts()
@@ -95,6 +169,9 @@ namespace GamePlay.Items
                 _armorParts.Add(child);
         }
 
+        private string _cachedPlusValueString;
+        private float _nextFlyTextTime;
+
         public override void Initialize()
         {
             _isCollectedByArmy = false;
@@ -102,6 +179,7 @@ namespace GamePlay.Items
 
             _originalScale = transform.localScale;
             _baseRotation = transform.localRotation;
+            CacheValueString();
 
             // Ensure HitComponent is the registered IHitable for accurate collisions.
             var hitComp = hitComponent;
@@ -139,87 +217,28 @@ namespace GamePlay.Items
             UpdateImage();
 
             DisableOscillationIfSide();
-
-            // [FIX] Robust Luna Z-Sorting Fix (Delayed)
-            DOVirtual.DelayedCall(0.01f, FixTextDepthNow, false);
-        }
-
-        private void FixTextDepthNow()
-        {
-            CacheTextsIfNeeded();
-            if (_cachedTexts == null || _cachedTexts.Length == 0) return;
-
-            foreach (var t in _cachedTexts)
-            {
-                if (t == null) continue;
-                t.ForceMeshUpdate();
-                ApplyDepthToSingleText(t);
-            }
-        }
-
-        /// <summary>
-        /// [FIX] Luna/WebGL: Force correct depth rendering on a TMP_Text component.
-        /// Must be called after every text change because TMP mesh regeneration
-        /// resets material properties in Luna, causing text to sink behind the ground.
-        /// </summary>
-        private void ApplyDepthToSingleText(TMP_Text t)
-        {
-            if (t == null) return;
-
-            // Force overlay to avoid Luna depth issues (text sinking into ground)
-            try
-            {
-                if (t.fontSharedMaterial != null)
-                {
-                    t.isOverlay = true;
-                }
-            }
-            catch { }
-
-            var renderer = t.GetComponent<Renderer>();
-            if (renderer == null || renderer.sharedMaterials == null || renderer.sharedMaterials.Length == 0) return;
-
-            if (_textDepthMpb == null) _textDepthMpb = new MaterialPropertyBlock();
-
-            try
-            {
-#if !LUNA_WEBGL
-                renderer.GetPropertyBlock(_textDepthMpb);
-#endif
-                _textDepthMpb.SetInt("_ZTest", (int)UnityEngine.Rendering.CompareFunction.Always);
-                renderer.SetPropertyBlock(_textDepthMpb);
-            }
-            catch { }
-
-            renderer.sortingOrder = 1000;
-
-            var shared = renderer.sharedMaterial;
-            if (shared != null && shared.renderQueue != 4000)
-            {
-                try
-                {
-                    shared.renderQueue = 4000;
-                }
-                catch { }
-            }
         }
 
         private void DisableOscillationIfSide()
         {
-            // [FIX] Delay check to ensure World Position is fully resolved.
-            DOVirtual.DelayedCall(0.02f, () =>
+            if (!onlyCenterOscillates) return;
+            if ((ActiveFlags & CapabilityFlags.Oscillate) == 0 || Pack.Oscillator == null) return;
+
+            if (Mathf.Abs(Transform.position.x) > centerXThreshold)
             {
-                if (!onlyCenterOscillates) return;
-                if ((ActiveFlags & CapabilityFlags.Oscillate) == 0 || Pack.Oscillator == null) return;
-
-                float worldX = Transform.position.x;
-                bool isCenter = Mathf.Abs(worldX) <= 0.5f;
-
-                if (isCenter) return;
-
                 OscillationSystem.Unregister(Pack.Oscillator);
-            }, false);
+            }
         }
+
+        private void CacheValueString()
+        {
+            if (Data != null)
+            {
+                _cachedPlusValueString = "+" + Data.Value.ToString();
+            }
+        }
+
+        private bool _isVisualDirty = false;
 
         protected override void AdjustStatModifierValue(int value = 0)
         {
@@ -230,6 +249,21 @@ namespace GamePlay.Items
             if (Data.Armor != previousArmor && _armorParts.Count > 0)
                 HandleArmorVisuals();
 
+            if (!_isVisualDirty)
+            {
+                _isVisualDirty = true;
+                StartCoroutine(ApplyVisualUpdatesNextFrame());
+            }
+        }
+
+        private IEnumerator ApplyVisualUpdatesNextFrame()
+        {
+            yield return null;
+            _isVisualDirty = false;
+            
+            if (this == null || !gameObject.activeInHierarchy || !isActiveAndEnabled || Data == null) yield break;
+
+            CacheValueString();
             UpdateGateColor();
             UpdateText();
             UpdateImage();
@@ -239,14 +273,27 @@ namespace GamePlay.Items
         {
             base.HandleWheelCollision();
 
-            if (_flyTextEffect != null && Data != null)
+            if (_flyTextEffect != null && Data != null && Time.time >= _nextFlyTextTime)
             {
-                _flyTextEffect.ShowCustomText("+" + Data.Value.ToString(), Color.yellow);
+                _nextFlyTextTime = Time.time + 0.15f; // Giảm số lần hiện custom text
+                _flyTextEffect.ShowCustomText(_cachedPlusValueString, Color.yellow);
             }
 
-            PlayScalePulse();
-            if (SoundManager.Instance != null)
-                SoundManager.Instance.PlayOneShot(hitByWheelSound);
+            if (Data.Type != StatType.Character) // bỏ phần scale khi va chạm +1 lính
+            {
+                if (Time.time >= _nextScalePulseTime)
+                {
+                    _nextScalePulseTime = Time.time + 0.1f;
+                    PlayScalePulse();
+                }
+            }
+
+            if (Time.time >= _nextAudioTime)
+            {
+                _nextAudioTime = Time.time + 0.1f;
+                if (SoundManager.Instance != null)
+                    SoundManager.Instance.PlayOneShot(hitByWheelSound);
+            }
 
             Pack.Effector?.PlayEffect(EffectType.Land);
         }
@@ -295,13 +342,17 @@ namespace GamePlay.Items
                 var copyData = new StatModifierGateData
                 {
                     Type = Data.Type,
-                    Value = (Data.Type == StatType.FireRate || Data.Type == StatType.FireRange) ? Data.Value / 20 : Data.Value,
+                    Value = (Data.Type == StatType.FireRate || Data.Type == StatType.FireRange) ? Data.Value : Data.Value,
                     Armor = Data.Armor
                 };
                 GameplayManager.Instance?.ChangeStatModifierData(copyData);
 
             }
-
+            if (_flyTextEffect != null && Data != null && Time.time >= _nextFlyTextTime)
+            {
+                _nextFlyTextTime = Time.time + 0.15f;
+                _flyTextEffect.ShowCustomText(_cachedPlusValueString, Color.yellow);
+            }
             Pack.Effector?.PlayEffect(EffectType.Land);
             DespawnInterval();
         }
@@ -349,6 +400,9 @@ namespace GamePlay.Items
         private void PlayBend()
         {
             if (!isActiveAndEnabled) return;
+            if (Time.time < _nextBendFeedbackTime) return;
+
+            _nextBendFeedbackTime = Time.time + 0.1f;
 
             KillBendSequence();
             transform.localRotation = _baseRotation;
@@ -410,7 +464,15 @@ namespace GamePlay.Items
                 CollisionSystem.Unregister(Pack.Hitable);
             }
 
-            StartCoroutine(ScaleDownRoutine());
+            if (Data != null && Data.Type == StatType.Character)
+            {
+                _isDespawning = false;
+                base.DespawnInterval();
+            }
+            else
+            {
+                StartCoroutine(ScaleDownRoutine());
+            }
         }
 
         private IEnumerator ScaleDownRoutine()
@@ -498,7 +560,7 @@ namespace GamePlay.Items
 
             try
             {
-                gateRenderer.GetPropertyBlock(_propBlock);
+                PreparePropertyBlock(gateRenderer, _propBlock);
                 Color targetColor = Data.Value > 0 ? increaseColor : decreaseColor;
                 _propBlock.SetColor("_Color", targetColor);
                 gateRenderer.SetPropertyBlock(_propBlock);
@@ -531,28 +593,7 @@ namespace GamePlay.Items
         private void UpdateText()
         {
             if (valueText != null)
-                valueText.text = Data.Value.ToString();
-
-            ApplyDepthToAllTexts();
-        }
-
-        private void CacheTextsIfNeeded()
-        {
-            if (_cachedTexts != null && _cachedTexts.Length > 0) return;
-            _cachedTexts = GetComponentsInChildren<TMP_Text>(true);
-        }
-
-        private void ApplyDepthToAllTexts()
-        {
-            CacheTextsIfNeeded();
-            if (_cachedTexts == null || _cachedTexts.Length == 0) return;
-
-            for (int i = 0; i < _cachedTexts.Length; i++)
-            {
-                var t = _cachedTexts[i];
-                if (t == null) continue;
-                ApplyDepthToSingleText(t);
-            }
+                valueText.text = _cachedPlusValueString;
         }
 
         private void UpdateImage()
@@ -579,7 +620,7 @@ namespace GamePlay.Items
 
             try
             {
-                progressSprite.GetPropertyBlock(_progressMpb);
+                PreparePropertyBlock(progressSprite, _progressMpb);
                 _progressMpb.SetFloat(FillAmountProp, fillAmount);
                 progressSprite.SetPropertyBlock(_progressMpb);
             }

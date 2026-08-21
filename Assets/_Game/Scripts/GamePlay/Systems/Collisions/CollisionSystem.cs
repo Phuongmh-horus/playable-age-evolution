@@ -17,6 +17,7 @@ namespace GamePlay.CollisionSystems
         // Managed data only
         private readonly List<IHitable> _targets = new List<IHitable>();
         private readonly List<Transform> _transforms = new List<Transform>();
+        private readonly List<Vector3> _positions = new List<Vector3>();
         private readonly List<uint> _masks = new List<uint>();
         private readonly List<ColliderData> _colliders = new List<ColliderData>();
 
@@ -35,6 +36,18 @@ namespace GamePlay.CollisionSystems
         private void OnDestroy()
         {
             if (Instance == this) Instance = null;
+        }
+
+        private void LateUpdate()
+        {
+            for (int i = 0; i < _transforms.Count; i++)
+            {
+                var tr = _transforms[i];
+                if (tr != null)
+                {
+                    _positions[i] = tr.position;
+                }
+            }
         }
 
         // ================= API PUBLIC =================
@@ -116,6 +129,7 @@ namespace GamePlay.CollisionSystems
                 if (!ReferenceEquals(_targets[i], target) && !Equals(_targets[i], target)) continue;
 
                 _transforms[i] = tr;
+                _positions[i] = tr.position;
                 _masks[i] = 1u << (int)target.EntityType;
                 _colliders[i] = target.GetColliderData();
                 _isDirty = true;
@@ -124,12 +138,14 @@ namespace GamePlay.CollisionSystems
 
             _targets.Add(target);
             _transforms.Add(tr);
+            _positions.Add(tr.position);
             _masks.Add(1u << (int)target.EntityType);
 
             var colData = target.GetColliderData();
             _colliders.Add(colData);
             _isDirty = true;
         }
+
 
         private void AddTargetsBatch(IList<IHitable> targets, IList<Transform> transforms)
         {
@@ -160,6 +176,7 @@ namespace GamePlay.CollisionSystems
         {
             _targets.Clear();
             _transforms.Clear();
+            _positions.Clear();
             _masks.Clear();
             _colliders.Clear();
             _isDirty = false;
@@ -230,12 +247,14 @@ namespace GamePlay.CollisionSystems
             {
                 _targets[index] = _targets[last];
                 _transforms[index] = _transforms[last];
+                _positions[index] = _positions[last];
                 _masks[index] = _masks[last];
                 _colliders[index] = _colliders[last];
             }
 
             _targets.RemoveAt(last);
             _transforms.RemoveAt(last);
+            _positions.RemoveAt(last);
             _masks.RemoveAt(last);
             _colliders.RemoveAt(last);
         }
@@ -265,6 +284,12 @@ namespace GamePlay.CollisionSystems
         {
             if (index < 0 || index >= _colliders.Count) return default;
             return _colliders[index];
+        }
+
+        public Vector3 GetPosition(int index)
+        {
+            if (index < 0 || index >= _positions.Count) return Vector3.zero;
+            return _positions[index];
         }
     }
 }

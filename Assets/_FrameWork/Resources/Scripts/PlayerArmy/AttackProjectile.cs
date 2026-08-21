@@ -79,7 +79,7 @@ namespace PlayerArmy
 
             transform.position = startPoint;
             transform.rotation = direction.sqrMagnitude > 0.0001f
-                ? Quaternion.LookRotation(new Vector3(direction.x, 0f, direction.z).normalized)
+                ? Quaternion.LookRotation(new Vector3(0f/*direction.x*/, 0f, direction.z).normalized)
                 : Quaternion.identity;
 
             EnemyProjectileSystem.RegisterProjectile(
@@ -92,7 +92,10 @@ namespace PlayerArmy
                 arcHeight,
                 rotationSpeed,
                 Pack.Attacker,
-                Pack.Mover);
+                Pack.Mover,
+                null,
+                EnemyProjectileSystem.ProjectileSpinAxis.Y,
+                arcHeight > 0.001f ? EnemyProjectileSystem.ProjectileMotionMode.Arc : EnemyProjectileSystem.ProjectileMotionMode.Straight);
         }
 
         public void DisposeProjectile()

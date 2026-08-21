@@ -176,9 +176,18 @@ namespace GamePlay.Items
             transform.DOKill();
         }
 
+        private float _nextHealthUpdateTime;
+
         private void HandleHealthChanged(int current, int max)
         {
             if (current == _lastShownCurrentHp && max == _lastShownMaxHp) return;
+
+            if (current > 0 && Time.time < _nextHealthUpdateTime)
+            {
+                return;
+            }
+
+            _nextHealthUpdateTime = Time.time + 0.1f;
 
             if (currentHpText != null)
                 currentHpText.text = TextUtility.ToShortNumberString(current);
@@ -341,9 +350,12 @@ namespace GamePlay.Items
             }
         }
 
+        private float _nextScalePulseTime;
         private void PlayScalePulse()
         {
             if (!isActiveAndEnabled) return;
+            if (Time.time < _nextScalePulseTime) return;
+            _nextScalePulseTime = Time.time + 0.1f;
 
             DOTween.Kill(transform);
             transform.localScale = _originalScale;

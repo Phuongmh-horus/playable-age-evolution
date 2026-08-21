@@ -16,18 +16,8 @@ MonoBehaviour:
   ContentName: WaveDefense
   Description: 
   SpawnableObjects:
-  - Prefab: {fileID: -3187097488725319018, guid: a95342978fb67cd44a54a3d86e9152f1, type: 3}
-    PositionOnMap: 22.549988
-    PositionOffset: {x: -11.5, y: 0, z: 0}
-    Rotation: {x: -0, y: 0, z: 0}
-    Scale: {x: 1, y: 1, z: 1}
-    propertyOverrides:
-    - rid: 5408492454963577566
-    - rid: 5408492454963577567
-    overrideMaxHp: 1
-    maxHp: 100
   - Prefab: {fileID: 8995184625690896215, guid: 702627302d9e86f42a7dd2126e267d68, type: 3}
-    PositionOnMap: 22.570007
+    PositionOnMap: 22.57001
     PositionOffset: {x: 12.5, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -36,6 +26,16 @@ MonoBehaviour:
     - rid: 5408492454963577569
     overrideMaxHp: 1
     maxHp: 10
+  - Prefab: {fileID: -3187097488725319018, guid: a95342978fb67cd44a54a3d86e9152f1, type: 3}
+    PositionOnMap: 25.54999
+    PositionOffset: {x: -11.5, y: 0, z: 0}
+    Rotation: {x: -0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    propertyOverrides:
+    - rid: 5408492454963577566
+    - rid: 5408492454963577567
+    overrideMaxHp: 1
+    maxHp: 100
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 27.590027
     PositionOffset: {x: 12.5, y: 0, z: 0}
@@ -47,7 +47,7 @@ MonoBehaviour:
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 8640508357732482888, guid: 0bf78c8c02ff13a45bd4cd44e7a3beda, type: 3}
-    PositionOnMap: 30
+    PositionOnMap: 35
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -97,7 +97,7 @@ MonoBehaviour:
     overrideMaxHp: 1
     maxHp: 10
   - Prefab: {fileID: 3360367997036094387, guid: 07b8ae76b78d10649ab82293fdf95c1f, type: 3}
-    PositionOnMap: 50
+    PositionOnMap: 55
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: -0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
@@ -1784,7 +1784,7 @@ MonoBehaviour:
     propertyOverrides:
     - rid: 5408492454963577838
     overrideMaxHp: 1
-    maxHp: 2500
+    maxHp: 4000
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 451
     PositionOffset: {x: 12.5, y: 0, z: 0}
@@ -3514,7 +3514,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 2500
+        maxHp: 4000
     - rid: 5408492454963577839
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:

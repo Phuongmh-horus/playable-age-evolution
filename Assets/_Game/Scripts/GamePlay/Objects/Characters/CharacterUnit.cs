@@ -52,6 +52,7 @@ namespace GamePlay.Characters
         private GameObject _currentWeapon;
         private WeaponUnit _currentWeaponUnit;
         private Renderer[] _currentWeaponRenderers;
+        private int _appliedVisualLevel = -1;
         private bool _projectileTargetRegistered;
         private bool _isCountedInRuntime;
         public event Action<IAttacker> OnHitComplete;
@@ -74,15 +75,13 @@ namespace GamePlay.Characters
         [SerializeField] private float dieVfxLifetime = 1.2f;
         [SerializeField] private int maxDeathVfxPerFrame = 20;
         [SerializeField] private bool playDeathVfxOnAttackDespawn = false;
-        [SerializeField] private Renderer _mainRenderer;
         private static float s_lastDeathVfxTime = -999f;
-        private const float DEATH_VFX_COOLDOWN = 0.02f;
         private static int s_lastDeathVfxFrame = -1;
         private static int s_deathVfxCountInFrame = 0;
         private static int s_lastAttackSfxFrame = -1;
         private static int s_attackSfxCountInFrame = 0;
         private static int s_lastAttackVfxFrame = -1;
-        private static int s_attackVfxCountInFrame = 0;
+        private const int AttackEffectFrameInterval = 10;
         private bool _isAttackDespawnScheduled;
 
         public Transform ProjectilePoint => EnsureProjectilePoint();
@@ -176,7 +175,11 @@ namespace GamePlay.Characters
             }
 
             RegisterProjectileTarget();
-            CombatSystem.Register(transform, Pack, ActiveFlags);
+            
+            // [OPTIMIZATION] Army controls Character attacks/movement natively. 
+            // Registering them to CombatSystem causes a massive O(N*M) CPU overhead for no reason.
+            CapabilityFlags safeFlags = ActiveFlags & ~(CapabilityFlags.Attack | CapabilityFlags.Move);
+            CombatSystem.Register(transform, Pack, safeFlags);
         }
 
         public void InitializePreview(int level)
@@ -216,8 +219,12 @@ namespace GamePlay.Characters
 
             // Limit level index to avoid out of bounds
             int safeIndex = Mathf.Clamp(levelIndex, 0, visualModels.Length - 1);
+            if (_appliedVisualLevel == safeIndex)
+            {
+                return;
+            }
 
-            Transform oldHolder = weaponHolder;
+            _appliedVisualLevel = safeIndex;
 
             for (int i = 0; i < visualModels.Length; i++)
             {
@@ -228,12 +235,6 @@ namespace GamePlay.Characters
 
                     if (isActive)
                     {
-                        var smr = visualModels[i].GetComponentInChildren<SkinnedMeshRenderer>();
-                        if (smr != null)
-                        {
-                            _mainRenderer = smr;
-                        }
-
                         if (Pack.Animator != null && Pack.Animator is AnimationComponent animComp)
                         {
                             animComp.SetAnimatorLevel(i);
@@ -339,7 +340,8 @@ namespace GamePlay.Characters
                 return;
             }
 
-            if (effectComponent != null) effectComponent.PlayEffect(EffectType.Attack);
+            if (effectComponent != null && CanPlayAttackVfxThisFrame())
+                effectComponent.PlayEffect(EffectType.Attack);
 
             Pack.Animator?.PlayAnimation(AnimationType.Attack, 0f, null, 1);
             ScheduleAttackDespawn(ResolveAttackDespawnDelay(enemyAttackDespawnDelay), dieVfxPrefab != null);
@@ -369,7 +371,8 @@ namespace GamePlay.Characters
 
         public void PlayAttackEffect()
         {
-            effectComponent?.PlayEffect(EffectType.Attack, transform.position, transform.rotation);
+            if (effectComponent != null && CanPlayAttackVfxThisFrame())
+                effectComponent.PlayEffect(EffectType.Attack, transform.position, transform.rotation);
         }
 
 
@@ -608,10 +611,10 @@ namespace GamePlay.Characters
         private float ResolveAttackDespawnDelay(float configuredDelay)
         {
             float delay = Mathf.Max(0f, configuredDelay);
-            if (!(Pack.Animator is AnimationComponent animationComponent))
+            if (!(Pack.Animator is IAnimationClipLengthProvider clipLengthProvider))
                 return delay;
 
-            float attackClipLength = animationComponent.GetAnimationClipLength(AnimationType.Attack);
+            float attackClipLength = clipLengthProvider.GetAnimationClipLength(AnimationType.Attack);
             if (attackClipLength <= 0f)
                 return delay;
 
@@ -685,17 +688,11 @@ namespace GamePlay.Characters
 
         private bool CanPlayAttackVfxThisFrame()
         {
-            if (Time.frameCount != s_lastAttackVfxFrame)
-            {
-                s_lastAttackVfxFrame = Time.frameCount;
-                s_attackVfxCountInFrame = 0;
-            }
-
-            int cap = Mathf.Max(1, maxAttackVfxPerFrame);
-            if (s_attackVfxCountInFrame >= cap)
+            int currentFrame = Time.frameCount;
+            if (s_lastAttackVfxFrame >= 0 && currentFrame - s_lastAttackVfxFrame < AttackEffectFrameInterval)
                 return false;
 
-            s_attackVfxCountInFrame++;
+            s_lastAttackVfxFrame = currentFrame;
             return true;
         }
 

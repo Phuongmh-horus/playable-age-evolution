@@ -8,22 +8,22 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/_FrameWork/Scenes/S_GamePlay_2.unity
     guid: a3f0b58071bf15541b4d658a34886ce1
-  - enabled: 1
+  - enabled: 0
     path: Assets/_FrameWork/Scenes/S_GamePlay t2 a2.unity
     guid: c12afce956e55734197f366f99390e8b
   - enabled: 1
     path: Assets/_FrameWork/Scenes/S_GamePlay 1.unity
-    guid: b8c076d50eb80594a8ed79b51e828776
-  - enabled: 1
+    guid: 49b1f51cb1b56694a93342f086c60c89
+  - enabled: 0
     path: Assets/_FrameWork/Scenes/S_GamePlay t1a3.unity
     guid: 8e8a9a1c5f383c848b2581afa257e252
-  - enabled: 1
+  - enabled: 0
     path: Assets/_FrameWork/Scenes/S_GamePlay t1a4.unity
     guid: 44c75858deda72346885824e4a19fb16
-  - enabled: 1
+  - enabled: 0
     path: Assets/_FrameWork/Scenes/S_GamePlay t3 a5.unity
     guid: d91eddc380704604a903b6d0d568e01b
-  - enabled: 1
+  - enabled: 0
     path: Assets/_FrameWork/Scenes/S_GamePlay t3 a4.unity
     guid: 961bac409e8a8354098a4ef03d136ceb
   m_configObjects: {}

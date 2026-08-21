@@ -52,6 +52,7 @@ namespace GamePlay.CombatSystems
         /// </summary>
         public enum ProjectileSpinAxis : byte
         {
+            None,
             X,
             Y,
             Z
@@ -75,13 +76,14 @@ namespace GamePlay.CombatSystems
             IAttacker attacker,
             IMover mover,
             IAttacker thrower = null,
-            ProjectileSpinAxis spinAxis = ProjectileSpinAxis.X,
-            ProjectileMotionMode motionMode = ProjectileMotionMode.Arc
+            ProjectileSpinAxis spinAxis = ProjectileSpinAxis.Z,
+            ProjectileMotionMode motionMode = ProjectileMotionMode.Straight,
+            bool alignRotationToDirection = true
         )
         {
             if (Instance == null) return;
             Instance.RegisterProjectileInternal(projectileTransform, startPoint, groundY, direction, distance,
-                duration, arcHeight, rotationSpeed, attacker, mover, thrower, spinAxis, motionMode);
+                duration, arcHeight, rotationSpeed, attacker, mover, thrower, spinAxis, motionMode, alignRotationToDirection);
         }
 
         private IHitable _playerHitable;
@@ -114,6 +116,8 @@ namespace GamePlay.CombatSystems
             public float RotationSpeed;
             public ProjectileSpinAxis SpinAxis;
             public ProjectileMotionMode MotionMode;
+            public Quaternion InitialRotation;
+            public bool AlignRotationToDirection;
 
             public ProjectileState State;
             public float WaitEndTime;
@@ -121,6 +125,7 @@ namespace GamePlay.CombatSystems
             public IAttacker Attacker;
             public IAttacker Thrower;
             public IMover Mover;
+            public uint TargetMask;
 
             public float Radius;
             public PoolEntity PoolEntity;
@@ -212,8 +217,27 @@ namespace GamePlay.CombatSystems
         private void UnregisterTargetInternal(IHitable target)
         {
             if (target == null) return;
-            if (_extraTargetSet.Remove(target))
-                _extraTargets.Remove(target);
+            if (!_extraTargetSet.Remove(target)) return;
+
+            for (int i = _extraTargets.Count - 1; i >= 0; i--)
+            {
+                if (!ReferenceEquals(_extraTargets[i], target)) continue;
+                RemoveExtraTargetAtSwapBack(i);
+                break;
+            }
+        }
+
+        private void RemoveExtraTargetAtSwapBack(int index)
+        {
+            int last = _extraTargets.Count - 1;
+            if (index < 0 || index > last) return;
+
+            if (index != last)
+            {
+                _extraTargets[index] = _extraTargets[last];
+            }
+
+            _extraTargets.RemoveAt(last);
         }
 
 
@@ -249,7 +273,8 @@ namespace GamePlay.CombatSystems
             IMover mover,
             IAttacker thrower,
             ProjectileSpinAxis spinAxis,
-            ProjectileMotionMode motionMode
+            ProjectileMotionMode motionMode,
+            bool alignRotationToDirection
         )
         {
             if (projectileTransform == null) return;
@@ -302,11 +327,14 @@ namespace GamePlay.CombatSystems
                 RotationSpeed = rotationSpeed,
                 SpinAxis = spinAxis,
                 MotionMode = motionMode,
+                InitialRotation = projectileTransform.rotation,
+                AlignRotationToDirection = alignRotationToDirection,
                 State = ProjectileState.Active,
                 WaitEndTime = 0f,
                 Attacker = attacker,
-                  Thrower = thrower,
-                  Mover = mover,
+                Thrower = thrower,
+                Mover = mover,
+                TargetMask = attacker != null ? attacker.TargetMask : 0,
                 Radius = radius,
                 PoolEntity = projectileTransform.GetComponent<PoolEntity>()
             };
@@ -370,6 +398,7 @@ namespace GamePlay.CombatSystems
             for (int i = _projectiles.Count - 1; i >= 0; i--)
             {
                 var p = _projectiles[i];
+                uint projectileTargetMask = p.TargetMask;
 
                 // If projectile transform got destroyed -> cleanup
                 if (p.Transform == null)
@@ -400,23 +429,28 @@ namespace GamePlay.CombatSystems
                 Vector3 pos = EvaluateProjectilePosition(p, t);
                 p.Transform.position = pos;
 
+                Quaternion baseRotation = p.InitialRotation;
+                Vector3 moveDir = pos - previousPos;
+                if (p.AlignRotationToDirection && moveDir.sqrMagnitude > 0.0001f)
+                {
+                    baseRotation = Quaternion.LookRotation(moveDir.normalized);
+                }
+
                 if (Mathf.Abs(p.RotationSpeed) > 0.001f)
                 {
-                    Vector3 direction = (pos - previousPos).normalized;
-
-                    if (direction.sqrMagnitude > 0.001f)
-                    {
-                        Quaternion lookRot = Quaternion.LookRotation(direction);
-                        float spinAngle = (now - p.StartTime) * p.RotationSpeed * 57.29578f; // Mathf.Rad2Deg
-                        p.Transform.rotation = lookRot * Quaternion.AngleAxis(spinAngle, ResolveSpinAxis(p.SpinAxis));
-                    }
+                    float spinAngle = (now - p.StartTime) * p.RotationSpeed * 57.29578f; // Mathf.Rad2Deg
+                    p.Transform.rotation = baseRotation * Quaternion.AngleAxis(spinAngle, ResolveSpinAxis(p.SpinAxis));
+                }
+                else
+                {
+                    p.Transform.rotation = baseRotation;
                 }
 
                 // Collision check with player
                 if (hasPlayer && p.Attacker != null)
                 {
                     // Mask check: attacker target mask must include player entity bit
-                    if ((p.Attacker.TargetMask & playerBit) != 0)
+                    if ((projectileTargetMask & playerBit) != 0)
                     {
                         if (CheckHitAlongSegment(previousPos, pos, p.Radius, playerPos, playerCol))
                         {
@@ -438,7 +472,7 @@ namespace GamePlay.CombatSystems
                         var target = _extraTargets[targetIndex];
                         if (target == null)
                         {
-                            _extraTargets.RemoveAt(targetIndex);
+                            RemoveExtraTargetAtSwapBack(targetIndex);
                             continue;
                         }
 
@@ -446,7 +480,7 @@ namespace GamePlay.CombatSystems
                         if (ReferenceEquals(target, _playerHitable)) continue;
 
                         uint targetBit = (uint)(1 << (int)target.EntityType);
-                        if ((p.Attacker.TargetMask & targetBit) == 0) continue;
+                        if ((projectileTargetMask & targetBit) == 0) continue;
 
                         if (CheckHitAlongSegment(previousPos, pos, p.Radius, target.Position, target.GetColliderData()))
                         {
@@ -468,22 +502,16 @@ namespace GamePlay.CombatSystems
                 {
                     for (int k = 0; k < collisionCount; k++)
                     {
+                        uint targetBit = collisionSystem.GetMask(k);
+                        if ((projectileTargetMask & targetBit) == 0) continue;
+
+                        Vector3 targetPos = collisionSystem.GetPosition(k);
+                        if (Mathf.Abs(targetPos.x - pos.x) > 6f || Mathf.Abs(targetPos.z - pos.z) > 6f) continue;
+
                         var target = collisionSystem.GetTargetBySortedIndex(k);
                         if (target == null || !target.IsActive) continue;
                         if (ReferenceEquals(target, _playerHitable)) continue;
-
-                        bool isExtraTarget = _extraTargetSet.Contains(target);
-
-                        if (isExtraTarget) continue;
-
-                        uint targetBit = collisionSystem.GetMask(k);
-                        if ((p.Attacker.TargetMask & targetBit) == 0) continue;
-
-                        var targetTr = collisionSystem.GetTransform(k);
-                        if (targetTr == null) continue;
-
-                        Vector3 targetPos = targetTr.position;
-                        if (Mathf.Abs(targetPos.x - pos.x) > 6f || Mathf.Abs(targetPos.z - pos.z) > 6f) continue;
+                        if (_extraTargetSet.Contains(target)) continue;
 
                         var colData = collisionSystem.GetColliderData(k);
                         if (CheckHitAlongSegment(previousPos, pos, p.Radius, targetPos, colData))
@@ -639,35 +667,89 @@ namespace GamePlay.CombatSystems
 
         private static bool CheckHitAlongSegment(Vector3 fromPos, Vector3 toPos, float projRadius, Vector3 targetFeetPos, ColliderData col)
         {
-            if (CheckHit(toPos, projRadius, targetFeetPos, col))
-            {
-                return true;
-            }
-
             Vector3 delta = toPos - fromPos;
-            float distance = delta.magnitude;
-            if (distance <= 0.0001f)
-            {
+            if (delta.sqrMagnitude <= 0.00000001f)
                 return CheckHit(fromPos, projRadius, targetFeetPos, col);
-            }
 
-            // Sweep by sub-steps to prevent tunneling through thin colliders (e.g. CapacityGate).
-            float stepSize = Mathf.Max(0.05f, projRadius * 0.5f);
-            int stepCount = Mathf.Clamp(Mathf.CeilToInt(distance / stepSize), 1, 8);
-            Vector3 step = delta / stepCount;
-            Vector3 samplePos = fromPos;
-
-            for (int i = 0; i <= stepCount; i++)
+            switch (col.Type)
             {
-                if (CheckHit(samplePos, projRadius, targetFeetPos, col))
-                {
-                    return true;
-                }
+                case ShapeType.Sphere:
+                    {
+                        float radius = Mathf.Max(0.01f, col.Size.x) + projRadius;
+                        Vector3 center = targetFeetPos + new Vector3(0f, col.Size.y, 0f);
+                        return SegmentIntersectsSphere(fromPos, delta, center, radius);
+                    }
 
-                samplePos += step;
+                case ShapeType.Box:
+                    {
+                        Vector3 half = col.Size + Vector3.one * projRadius;
+                        Vector3 center = targetFeetPos + new Vector3(0f, col.Size.y, 0f);
+                        return SegmentIntersectsAabb(fromPos, delta, center - half, center + half);
+                    }
+
+                case ShapeType.Cylinder:
+                    {
+                        float radius = Mathf.Max(0.01f, col.Size.x) + projRadius;
+                        float halfHeight = Mathf.Max(0.01f, col.Size.y);
+                        Vector3 center = targetFeetPos + new Vector3(0f, halfHeight, 0f);
+                        return SegmentIntersectsCylinder(fromPos, delta, center, radius, halfHeight + projRadius);
+                    }
+
+                default:
+                    return false;
+            }
+        }
+
+        private static bool SegmentIntersectsSphere(Vector3 origin, Vector3 delta, Vector3 center, float radius)
+        {
+            float lengthSqr = delta.sqrMagnitude;
+            float t = Mathf.Clamp01(Vector3.Dot(center - origin, delta) / lengthSqr);
+            return (origin + delta * t - center).sqrMagnitude <= radius * radius;
+        }
+
+        private static bool SegmentIntersectsAabb(Vector3 origin, Vector3 delta, Vector3 min, Vector3 max)
+        {
+            float entry = 0f;
+            float exit = 1f;
+            return UpdateSlab(origin.x, delta.x, min.x, max.x, ref entry, ref exit) &&
+                   UpdateSlab(origin.y, delta.y, min.y, max.y, ref entry, ref exit) &&
+                   UpdateSlab(origin.z, delta.z, min.z, max.z, ref entry, ref exit);
+        }
+
+        private static bool UpdateSlab(float origin, float delta, float min, float max, ref float entry, ref float exit)
+        {
+            if (Mathf.Abs(delta) <= 0.000001f)
+                return origin >= min && origin <= max;
+
+            float inverseDelta = 1f / delta;
+            float t0 = (min - origin) * inverseDelta;
+            float t1 = (max - origin) * inverseDelta;
+            if (t0 > t1)
+            {
+                float swap = t0;
+                t0 = t1;
+                t1 = swap;
             }
 
-            return false;
+            entry = Mathf.Max(entry, t0);
+            exit = Mathf.Min(exit, t1);
+            return entry <= exit;
+        }
+
+        private static bool SegmentIntersectsCylinder(Vector3 origin, Vector3 delta, Vector3 center, float radius, float halfHeight)
+        {
+            float entry = 0f;
+            float exit = 1f;
+            if (!UpdateSlab(origin.y, delta.y, center.y - halfHeight, center.y + halfHeight, ref entry, ref exit))
+                return false;
+
+            Vector2 radialOrigin = new Vector2(origin.x - center.x, origin.z - center.z);
+            Vector2 radialDelta = new Vector2(delta.x, delta.z);
+            float radialLengthSqr = radialDelta.sqrMagnitude;
+            float t = radialLengthSqr <= 0.00000001f
+                ? entry
+                : Mathf.Clamp(Vector2.Dot(-radialOrigin, radialDelta) / radialLengthSqr, entry, exit);
+            return (radialOrigin + radialDelta * t).sqrMagnitude <= radius * radius;
         }
 
         private static void DisposeManaged(ref ProjectileEntry p)
@@ -732,9 +814,8 @@ namespace GamePlay.CombatSystems
                 if (!ShouldApplyAoeToTarget(target, primaryTarget, splashAttacker.TargetMask)) continue;
                 if (_aoeAppliedTargets.Contains(target)) continue;
 
-                var targetTr = collisionSystem.GetTransform(i);
-                if (targetTr == null) continue;
-                if (!IsInsideRadius(hitPosition, target, radiusSqr, radius, targetTr.position)) continue;
+                Vector3 targetPos = collisionSystem.GetPosition(i);
+                if (!IsInsideRadius(hitPosition, target, radiusSqr, radius, targetPos)) continue;
 
                 target.OnHit(splashAttacker);
                 _aoeAppliedTargets.Add(target);
@@ -763,6 +844,7 @@ namespace GamePlay.CombatSystems
 
     }
 }
+
 
 
 

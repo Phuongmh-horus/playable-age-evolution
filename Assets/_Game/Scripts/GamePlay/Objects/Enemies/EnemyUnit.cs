@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using GamePlay.AnimationSystems;
 using GamePlay.CombatSystems;
 using GamePlay.Entities;
@@ -29,6 +30,7 @@ namespace GamePlay.Enemies
         [SerializeField] protected bool isKillHeroAsPercent;
         [SerializeField] protected float heroToRemain = 3f;
         protected bool _isAttacked;
+        private IHitable _pendingArmyHitTarget;
 
         public WeaponUnit WeaponPrefab;
         public Transform HandTransform;
@@ -39,6 +41,7 @@ namespace GamePlay.Enemies
 
 
         [Header("HP Bar Settings")]
+        [SerializeField] private GameObject _healthBarRoot;
 
         [SerializeField] private int defaultMaxHealth = 3;
 
@@ -55,18 +58,17 @@ namespace GamePlay.Enemies
 
         [SerializeField] private int maxDeathVfxPerFrame = 8;
 
-        private Renderer _mainRenderer;
-
         private static int s_lastDeathVfxFrame = -1;
 
         private static int s_deathVfxCountInFrame = 0;
 
         private static int s_lastDieSfxFrame = -1;
-        private static int s_dieSfxCountInFrame = 0;
+        private const int DieEffectFrameInterval = 20;
 
         private WeaponUnit _currentWeapon;
 
         private bool _despawnHandled;
+        private bool _deathVfxHandled;
 
         private bool _initialized; // [FIX] Prevent double initialization in Luna
 
@@ -75,7 +77,6 @@ namespace GamePlay.Enemies
         private Vector3 _originalBarScale;
 
         private Vector3 _originalLocalPos;
-
         [SerializeField, HideInInspector] private bool _healthOverriddenFromContent;
 
 
@@ -203,19 +204,23 @@ namespace GamePlay.Enemies
             _healthComponent = Pack.Healable as HealthComponent;
             EnsureHitTextEffect(false);
             _despawnHandled = false;
+            _deathVfxHandled = false;
             _isAttacked = false;
+            _pendingArmyHitTarget = null;
 
             if (hitTextFlyEffect != null)
                 hitTextFlyEffect.enabled = true;
 
             if (hpBarRenderer != null)
             {
-                hpBarRenderer.gameObject.SetActive(true);
-                hpBarRenderer.enabled = true;
                 hpBarRenderer.sortingOrder = 50;
 
                 // Cache Scale FIRST
                 _originalBarScale = hpBarRenderer.transform.localScale;
+                _originalLocalPos = hpBarRenderer.transform.localPosition;
+                _healthBarRoot = hpBarRenderer.transform.parent != null
+                    ? hpBarRenderer.transform.parent.gameObject
+                    : hpBarRenderer.gameObject;
 
                 // Initialize Visuals
                 if (_healthComponent != null)
@@ -237,6 +242,7 @@ namespace GamePlay.Enemies
             if (_despawnHandled) return;
 
             _despawnHandled = true;
+            _pendingArmyHitTarget = null;
 
 
 
@@ -285,23 +291,27 @@ namespace GamePlay.Enemies
             if (_isAttacked) return;
 
             _isAttacked = true;
-            PlayAnimation(AnimationType.Attack, waitAttackAnimation, () =>
+            _pendingArmyHitTarget = armySource as IHitable;
+            PlayAnimation(AnimationType.Attack, waitAttackAnimation, CompleteArmyMeleeAttack, 0);
+        }
+
+        private void CompleteArmyMeleeAttack()
+        {
+            if (_pendingArmyHitTarget != null)
             {
-                // [FIX] Melee attack: deal damage to player army directly
-                if (armySource is IHitable hitableArmy)
+                _pendingArmyHitTarget.OnHit(this);
+            }
+            else if (GameplayManager.Instance != null && GameplayManager.Instance.ActiveArmy != null)
+            {
+                var army = GameplayManager.Instance.ActiveArmy;
+                if (army.Units.Count > 0)
                 {
-                    hitableArmy.OnHit(this);
+                    army.Units[0].OnHit(this);
                 }
-                else if (GameplayManager.Instance != null && GameplayManager.Instance.ActiveArmy != null)
-                {
-                    var army = GameplayManager.Instance.ActiveArmy;
-                    if (army.Units.Count > 0)
-                    {
-                        army.Units[0].OnHit(this);
-                    }
-                }
-                DespawnInterval();
-            }, 0);
+            }
+
+            _pendingArmyHitTarget = null;
+            DespawnInterval();
         }
 
 
@@ -312,8 +322,6 @@ namespace GamePlay.Enemies
 
         }
 
-
-
         public void AttachWeapon(WeaponUnit weaponUnit)
 
         {
@@ -321,8 +329,6 @@ namespace GamePlay.Enemies
             _currentWeapon = weaponUnit;
 
         }
-
-
 
         public void ThrowWeapon()
 
@@ -332,11 +338,8 @@ namespace GamePlay.Enemies
 
         }
 
-
-
         protected override void HandleHealthChange(int current, int max)
         {
-            // Debug.Log($"[EnemyUnit] HandleHealthChange: {current}/{max}");
             UpdateImage(current, max);
             UpdateHealthText(current);
 
@@ -345,21 +348,8 @@ namespace GamePlay.Enemies
 
             if (current <= 0)
             {
-                // Debug.Log($"[EnemyUnit] Health <= 0. Triggering PlayDeathVfx on {name}");
                 PlayDeathVfx();
-
-                // Play SFX limit to 1 time per frame
-                if (Time.frameCount != s_lastDieSfxFrame)
-                {
-                    s_lastDieSfxFrame = Time.frameCount;
-                    s_dieSfxCountInFrame = 0;
-                }
-
-                if (s_dieSfxCountInFrame < 1 && SoundManager.Instance != null)
-                {
-                    s_dieSfxCountInFrame++;
-                    SoundManager.Instance.PlayOneShot(AudioClipName.SFX_EnemyDie);
-                }
+                PlayDieEffectPerFrame();
             }
 
 
@@ -398,12 +388,43 @@ namespace GamePlay.Enemies
             }
         }
 
-
-        private void UpdateImage(int currentHealth, int maxHealth)
-
+        protected void PlayDieEffectPerFrame()
         {
+            int currentFrame = Time.frameCount;
+            if (s_lastDieSfxFrame >= 0 && currentFrame - s_lastDieSfxFrame < DieEffectFrameInterval)
+            {
+                return;
+            }
 
+            s_lastDieSfxFrame = currentFrame;
+            Pack.Effector?.PlayEffect(EffectType.Die, transform.position + Vector3.up * 1f, transform.rotation);
+        }
+
+
+        private bool _isHealthBarDirty = false;
+
+        protected void UpdateImage(int currentHealth, int maxHealth)
+        {
             if (hpBarRenderer == null) return;
+
+            SetHealthBarVisible(maxHealth > 0 && currentHealth < maxHealth);
+
+            // [OPTIMIZATION] Throttle transform changes if taking many hits in a single frame
+            if (!_isHealthBarDirty)
+            {
+                _isHealthBarDirty = true;
+                StartCoroutine(ApplyHealthBarUpdateNextFrame(maxHealth));
+            }
+        }
+
+        private IEnumerator ApplyHealthBarUpdateNextFrame(int maxHealth)
+        {
+            yield return null;
+            _isHealthBarDirty = false;
+            
+            if (this == null || !gameObject.activeInHierarchy || _healthComponent == null || hpBarRenderer == null) yield break;
+
+            int currentHealth = _healthComponent.CurrentHealth;
 
 
 
@@ -465,6 +486,21 @@ namespace GamePlay.Enemies
 
         }
 
+        private void SetHealthBarVisible(bool visible)
+        {
+            if (_healthBarRoot == null)
+            {
+                _healthBarRoot = hpBarRenderer.transform.parent != null
+                    ? hpBarRenderer.transform.parent.gameObject
+                    : hpBarRenderer.gameObject;
+            }
+
+            if (_healthBarRoot.activeSelf != visible)
+            {
+                _healthBarRoot.SetActive(visible);
+            }
+        }
+
 
 
         public void MarkHealthOverriddenFromContent()
@@ -472,21 +508,41 @@ namespace GamePlay.Enemies
             _healthOverriddenFromContent = true;
         }
 
+        private float _nextHealthUpdateTime;
+
         protected void UpdateHealthText(int health)
         {
             if (healthText == null) return;
 
-            healthText.text = health > 0 ? health.ToString() : "";
+            if (health > 0)
+            {
+                if (Time.time < _nextHealthUpdateTime && health > 1) 
+                {
+                    return;
+                }
+                _nextHealthUpdateTime = Time.time + 0.1f;
+                healthText.text = health.ToString();
+            }
+            else
+            {
+                healthText.text = "";
+            }
         }
 
 
-        private void PlayDeathVfx()
+        protected void PlayDeathVfx()
 
         {
 
             if (dieVfxPrefab == null)
 
                 return;
+
+            if (_deathVfxHandled)
+
+                return;
+
+            _deathVfxHandled = true;
 
             if (!CanSpawnDeathVfxThisFrame())
 

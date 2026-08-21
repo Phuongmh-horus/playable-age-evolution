@@ -26,7 +26,9 @@ public class CurrencyAmountText : MonoBehaviour
     [SerializeField] private RectTransform animationRoot;
 
     private readonly List<Image> iconPool = new List<Image>(8);
+    private readonly List<Image> _activeIconsBuffer = new List<Image>(8);
     private int lastAmount = int.MinValue;
+    private Camera _cachedMainCamera;
 
     private void Awake()
     {
@@ -194,19 +196,19 @@ public class CurrencyAmountText : MonoBehaviour
 
         Vector2 endLocal = root.InverseTransformPoint(goldIcon.rectTransform.position);
         int burstCount = Mathf.Max(1, gainBurstCount);
-        var icons = new List<Image>(burstCount);
+        _activeIconsBuffer.Clear();
         for (int i = 0; i < burstCount; i++)
         {
             Image icon = GetOrCreateIcon(root);
             if (icon != null)
             {
-                icons.Add(icon);
+                _activeIconsBuffer.Add(icon);
             }
         }
 
-        if (icons.Count > 0)
+        if (_activeIconsBuffer.Count > 0)
         {
-            yield return StartCoroutine(AnimateIconsBurst(icons, startLocal, endLocal));
+            yield return StartCoroutine(AnimateIconsBurst(_activeIconsBuffer, startLocal, endLocal));
         }
 
         onComplete?.Invoke(newAmount);
@@ -283,7 +285,15 @@ public class CurrencyAmountText : MonoBehaviour
 
     private Camera GetMainCamera()
     {
-        return Camera.main;
+        if (_cachedMainCamera != null &&
+            _cachedMainCamera.enabled &&
+            _cachedMainCamera.gameObject.activeInHierarchy)
+        {
+            return _cachedMainCamera;
+        }
+
+        _cachedMainCamera = Camera.main;
+        return _cachedMainCamera;
     }
 
     private Image GetOrCreateIcon(RectTransform parent)

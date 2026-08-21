@@ -101,7 +101,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: e89e0209674e3694d830b9d114392864, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MatCapTex:
@@ -160,6 +160,7 @@ Material:
     - _BumpScale: 1
     - _CameraFadeEnd: 0
     - _CameraFadeStart: 0
+    - _ColorMask: 15
     - _Contrast: 1
     - _Cull: 2
     - _Cutoff: 0.5
@@ -270,6 +271,11 @@ Material:
     - _SpecularSmoothness: 20
     - _SpecularUV: 0
     - _SrcBlend: 1
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
     - _TransparencyMaskAmount: 1
     - _TransparencyMaskContrast: 1
     - _TwoHalfColors: 0
@@ -295,6 +301,7 @@ Material:
     - _UVTileV3U1: 0
     - _UVTileV3U2: 0
     - _UVTileV3U3: 0
+    - _UseUIAlphaClip: 0
     - _VertexColors: 0
     - _VertexColorsAmount: 1
     - _VertexColorsContrast: 1
@@ -305,7 +312,7 @@ Material:
     - _AnimeColor1: {r: 1, g: 1, b: 1, a: 1}
     - _AnimeColor2: {r: 1.35, g: 1.35, b: 1.35, a: 1}
     - _AnimeColor3: {r: 2, g: 2, b: 2, a: 1}
-    - _Color: {r: 0.8, g: 0.16, b: 0.16, a: 1}
+    - _Color: {r: 1, g: 0, b: 0, a: 1}
     - _DetailColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _Emissive: {r: 0, g: 0, b: 0, a: 0}

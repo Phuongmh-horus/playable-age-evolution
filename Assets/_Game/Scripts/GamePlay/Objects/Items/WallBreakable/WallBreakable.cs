@@ -26,6 +26,13 @@ namespace GamePlay.Items
         [SerializeField, Min(0f)] private float movingGateBlockHalfWidth = 2.25f;
         [SerializeField, Min(0f)] private float movingGateStopDistance = 0.45f;
 
+        [Header("No Shoot Zone Config")]
+        [SerializeField] private bool activateNoShootZoneOnBreak = false;
+        [SerializeField] private float noShootWorldXMin = 0f;
+        [SerializeField] private float noShootWorldXMax = 10f;
+        [SerializeField] private float noShootWorldZMin = 0f;
+        [SerializeField] private float noShootWorldZMax = 100f;
+
         protected bool isBreaked;
         protected bool isBreaking;
 
@@ -86,6 +93,11 @@ namespace GamePlay.Items
             isBreaking = false;
             base.OnBreak();
             breakableConfig?.ApplyBonus();
+
+            if (activateNoShootZoneOnBreak && GameplayManager.Instance != null && GameplayManager.Instance.ActiveArmy != null)
+            {
+                GameplayManager.Instance.ActiveArmy.ActivateNoShootZone(noShootWorldXMin, noShootWorldXMax, noShootWorldZMin, noShootWorldZMax);
+            }
 
             if (SoundManager.Instance != null)
             {

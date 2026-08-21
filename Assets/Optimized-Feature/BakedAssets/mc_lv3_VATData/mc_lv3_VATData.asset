@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d31323a8727014542b2e008917036ff6, type: 3}
+  m_Name: mc_lv3_VATData
+  m_EditorClassIdentifier: 
+  VATTexture: {fileID: 2800000, guid: 8d24d49f04f63b34f96cd4a404ee1c05, type: 3}
+  BakedStaticMesh: {fileID: 4300000, guid: 1258c4cb3b6856b4f9bf5a0de3386189, type: 2}
+  BoundingMin: {x: -1.0972127, y: -0.24725735, z: -0.8395935}
+  BoundingMax: {x: 0.99594027, y: 2.67591, z: 0.85744196}
+  TotalVertices: 2645
+  TotalFrames: 102
+  ModelScale: {x: 2.1999998, y: 2.1999998, z: 2.1999998}
+  Clips:
+  - ClipName: Body_base_idle
+    _stateHash: -1903184866
+    StartFrame: 0
+    EndFrame: 27
+    FrameRate: 30
+    IsLooping: 1
+  - ClipName: Merged_Animation_SideL_Attack
+    _stateHash: -1123718085
+    StartFrame: 28
+    EndFrame: 50
+    FrameRate: 30
+    IsLooping: 1
+  - ClipName: Merged_Animation_SideR_Attack
+    _stateHash: 1035698641
+    StartFrame: 51
+    EndFrame: 73
+    FrameRate: 30
+    IsLooping: 1
+  - ClipName: Merged_Animation_Attack
+    _stateHash: 1632508501
+    StartFrame: 74
+    EndFrame: 101
+    FrameRate: 30
+    IsLooping: 1
+  BakedMaterials:
+  - {fileID: 2100000, guid: 0f62a491ba89e094787b298201682f62, type: 2}
+  - {fileID: 2100000, guid: 3f71197010d72604aa02444d9763e6e8, type: 2}
+  WeaponAssets:
+  - WeaponName: lv3
+    _weaponHash: -2087705316
+    WeaponAsset: {fileID: 11400000, guid: c2ca9a1354dd8764085636b9de2b3839, type: 2}
+  DefaultWeaponAsset: {fileID: 11400000, guid: c2ca9a1354dd8764085636b9de2b3839, type: 2}
+  DefaultStateName: 1632508501
+  AnimatorAsset: {fileID: 0}
+  _legacyAnimatorParameters: []
+  _legacyAnimatorTransitions: []
+  _legacyAnimatorBlendTrees: []
+  _legacyAnimatorGraph:
+    schemaVersion: 5
+    defaultClipKey: 
+    nodes: []
+    edges: []
+    nextNodeId: 1
+    nextParameterId: 1
+    nextConditionId: 1
+    nextTransitionId: 1
+    nextBlendTreeId: 1
+    nextBlendChildId: 1

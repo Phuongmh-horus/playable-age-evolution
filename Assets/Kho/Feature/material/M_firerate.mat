@@ -155,7 +155,7 @@ Material:
     - _AnimeThreshold1: 0.45
     - _AnimeThreshold2: 0.85
     - _BlendOp: 0
-    - _Brightness: 0.65
+    - _Brightness: 2
     - _BumpScale: 1
     - _CameraFadeEnd: 0
     - _CameraFadeStart: 0
@@ -173,8 +173,8 @@ Material:
     - _DetailUV: 0
     - _DetailVertexColors: 0
     - _Diffuse: 1
-    - _DiffuseBrightness: 1.2
-    - _DiffuseContrast: 1.1
+    - _DiffuseBrightness: 1
+    - _DiffuseContrast: 1
     - _DiffusePerPixel: 0
     - _DiffuseWrap: 0.04
     - _DstBlend: 0
@@ -249,7 +249,7 @@ Material:
     - _RimBlend: 1
     - _RimContrast: 5
     - _RimInverse: 0
-    - _Saturation: 1.2
+    - _Saturation: 1
     - _ShadowOverlayAnimation: 0
     - _ShadowOverlayBrightness: 1
     - _ShadowOverlaySpeedU: 0.1

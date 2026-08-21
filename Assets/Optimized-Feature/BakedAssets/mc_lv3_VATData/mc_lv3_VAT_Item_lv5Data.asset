@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b2f3707b5b24e26ab0bd36a8f02e1c7, type: 3}
+  m_Name: mc_lv3_VAT_Item_lv5Data
+  m_EditorClassIdentifier: 
+  VATTexture: {fileID: 2800000, guid: 687757490b39759408fb6fd9c11da05b, type: 3}
+  BakedStaticMesh: {fileID: 4300000, guid: 1a0278c8930a00748a29021896cea852, type: 2}
+  BoundingMin: {x: -1.6667587, y: -0.13315997, z: -1.9584037}
+  BoundingMax: {x: 2.086296, y: 2.5188282, z: 2.2824373}
+  TotalVertices: 355
+  TotalFrames: 102
+  Clips:
+  - ClipName: Body_base_idle
+    _stateHash: -1903184866
+    StartFrame: 0
+    EndFrame: 27
+    FrameRate: 30
+    IsLooping: 1
+  - ClipName: Merged_Animation_SideL_Attack
+    _stateHash: -1123718085
+    StartFrame: 28
+    EndFrame: 50
+    FrameRate: 30
+    IsLooping: 1
+  - ClipName: Merged_Animation_SideR_Attack
+    _stateHash: 1035698641
+    StartFrame: 51
+    EndFrame: 73
+    FrameRate: 30
+    IsLooping: 1
+  - ClipName: Merged_Animation_Attack
+    _stateHash: 1632508501
+    StartFrame: 74
+    EndFrame: 101
+    FrameRate: 30
+    IsLooping: 1
+  BakedMaterials:
+  - {fileID: 2100000, guid: 2dc94be8c6fb85e498f8bfe326808676, type: 2}
