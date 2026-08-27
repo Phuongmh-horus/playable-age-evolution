@@ -131,7 +131,6 @@ GameObject:
   - component: {fileID: 3036404202336357057}
   - component: {fileID: 6047698961148238943}
   - component: {fileID: 1502503654052837142}
-  - component: {fileID: 9097235651121570061}
   m_Layer: 0
   m_Name: Boss_2
   m_TagString: Untagged
@@ -193,14 +192,15 @@ MonoBehaviour:
   hitTextFlyEffect: {fileID: 0}
   _healthBarRoot: {fileID: 5092033588395912544}
   defaultMaxHealth: 200
-  dieVfxPrefab: {fileID: 3658844881536662745, guid: d6dec12e7220e8f4c9d3d1c9f4ef1311, type: 3}
+  dieVfxPrefab: {fileID: 0}
   dieVfxOffset: {x: 0, y: 3, z: 0}
   dieVfxLifetime: 1.2
   maxDeathVfxPerFrame: 8
   _healthOverriddenFromContent: 0
   delayBetweenAttacks: 1
+  bossAttractionThreshold: 17
   armyAttackRange: 1
-  deathAnimationDuration: 1
+  deathAnimationDuration: 0
 --- !u!114 &7079246473552049795
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -287,30 +287,16 @@ MonoBehaviour:
     SfxVolume: 1
     WaitForAction: 0.5
     MaxVfxPerFrame: 1
+  - Type: 12
+    VfxPrefab: {fileID: 3658844881536662745, guid: d6dec12e7220e8f4c9d3d1c9f4ef1311, type: 3}
+    ParentToTarget: 1
+    SfxClip: {fileID: 8300000, guid: dec430151e9f1c4418bc903ca060b4c0, type: 3}
+    LoopSfx: 0
+    SfxVolume: 1
+    WaitForAction: 0.5
+    MaxVfxPerFrame: 1
   audioSource: {fileID: 0}
   warnIfNoAudioRouteInEditor: 0
---- !u!114 &9097235651121570061
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5745234145295871957}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e4338e7afe378744c880d0f09cb4669e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isDynamic: 1
-  customCullDistance: -1
-  targetRenderers:
-  - {fileID: 2069747382540472077}
-  - {fileID: 7375257029540412116}
-  - {fileID: 3718344019683603508}
-  - {fileID: 7478821325225086627}
-  - {fileID: 2548248809715104311}
-  targetAnimators:
-  - {fileID: 1314998513392062421}
 --- !u!1 &7589702209646420117
 GameObject:
   m_ObjectHideFlags: 0
@@ -500,7 +486,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1351785084499259712, guid: 4b587fb1f4060e7438e176cccde40d7b, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1351785084499259712, guid: 4b587fb1f4060e7438e176cccde40d7b, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1351785084499259712, guid: 4b587fb1f4060e7438e176cccde40d7b, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1351785084499259712, guid: 4b587fb1f4060e7438e176cccde40d7b, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -508,11 +506,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4b587fb1f4060e7438e176cccde40d7b, type: 3}
---- !u!137 &2548248809715104311 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 1351785084499259712, guid: 4b587fb1f4060e7438e176cccde40d7b, type: 3}
-  m_PrefabInstance: {fileID: 3575774084914383735}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3897033047310331036 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4b587fb1f4060e7438e176cccde40d7b, type: 3}
@@ -575,7 +568,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2638926696573467879, guid: da35da9c240e76446b188a802e10143d, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2638926696573467879, guid: da35da9c240e76446b188a802e10143d, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2638926696573467879, guid: da35da9c240e76446b188a802e10143d, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2638926696573467879, guid: da35da9c240e76446b188a802e10143d, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: da35da9c240e76446b188a802e10143d, type: 3}
@@ -591,7 +596,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8128843021322438256, guid: da35da9c240e76446b188a802e10143d, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8128843021322438256, guid: da35da9c240e76446b188a802e10143d, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8128843021322438256, guid: da35da9c240e76446b188a802e10143d, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8128843021322438256, guid: da35da9c240e76446b188a802e10143d, type: 3}
+      propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -607,19 +624,9 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: da35da9c240e76446b188a802e10143d, type: 3}
   m_PrefabInstance: {fileID: 4851860622857876036}
   m_PrefabAsset: {fileID: 0}
---- !u!137 &3718344019683603508 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 8128843021322438256, guid: da35da9c240e76446b188a802e10143d, type: 3}
-  m_PrefabInstance: {fileID: 4851860622857876036}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4962963468339336623 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: da35da9c240e76446b188a802e10143d, type: 3}
-  m_PrefabInstance: {fileID: 4851860622857876036}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &7478821325225086627 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 2638926696573467879, guid: da35da9c240e76446b188a802e10143d, type: 3}
   m_PrefabInstance: {fileID: 4851860622857876036}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &7864627876503146722 stripped

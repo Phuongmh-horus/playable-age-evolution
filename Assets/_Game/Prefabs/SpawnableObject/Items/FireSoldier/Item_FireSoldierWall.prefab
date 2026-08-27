@@ -250,6 +250,7 @@ GameObject:
   - component: {fileID: 4888467948349191867}
   - component: {fileID: -8487337446811042734}
   - component: {fileID: 8995184625690896215}
+  - component: {fileID: 1746281712208443510}
   m_Layer: 0
   m_Name: Item_FireSoldierWall
   m_TagString: Untagged
@@ -288,7 +289,7 @@ MonoBehaviour:
   CacheTransform: {fileID: 7946232523800976864}
   poolEntity: {fileID: 8995184625690896215}
   shapeType: 1
-  colliderSize: {x: 4, y: 4.5, z: 1}
+  colliderSize: {x: 5, y: 5, z: 1}
   isActive: 0
   isCustomCaster: 0
   hitTransform: {fileID: 0}
@@ -314,7 +315,7 @@ MonoBehaviour:
     LoopSfx: 0
     SfxVolume: 1
     WaitForAction: 0
-    MaxVfxPerFrame: 0
+    MaxVfxPerFrame: 1
   audioSource: {fileID: 0}
   warnIfNoAudioRouteInEditor: 0
 --- !u!114 &4888467948349191867
@@ -356,7 +357,7 @@ MonoBehaviour:
   heightOffset: 2
   zOffset: 0
   prewarmPoolCount: 12
-  minIntervalBetweenTexts: 0.1
+  frameCooldown: 2
 --- !u!114 &8995184625690896215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -378,8 +379,8 @@ MonoBehaviour:
     m_Bits: 4294967295
   size: {x: 1, y: 1}
   shapeType: 1
-  colliderOffsets: {x: 0, y: 5, z: 0}
-  colliderSize: {x: 4.5, y: 5, z: 0.5}
+  colliderOffsets: {x: 0, y: 2, z: 0}
+  colliderSize: {x: 5, y: 5, z: 1}
   LeftOffset: 0
   RightOffset: 0
   autoAddHitTextFlyEffectAtRuntime: 1
@@ -397,18 +398,26 @@ MonoBehaviour:
   hitFeedbackInterval: 0.1
   breakableConfig: {fileID: 0}
   breakAnimationWaitTime: 0.3
-  isUserBreakObject: 0
-  gameObjectToEnable: {fileID: 0}
-  gameObjectToDisable: {fileID: 0}
   delayInterval: 3
+  noProjectileFireZone: {fileID: 0}
   blocksMovingGates: 1
   movingGateBlockHalfWidth: 5
   movingGateStopDistance: 1
-  activateNoShootZoneOnBreak: 1
-  noShootWorldXMin: 6.5
-  noShootWorldXMax: 15
-  noShootWorldZMin: 0
-  noShootWorldZMax: 100
+--- !u!114 &1746281712208443510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5534066927484507522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2f223f5d1b47a94786ab673f109a326, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minX: 6
+  maxX: 17
+  activeOnStart: 0
 --- !u!1001 &5292538793133632314
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -526,7 +535,15 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: de7b088abd775c540b5ecd09964b5a84, type: 3}
+      propertyPath: m_MotionVectors
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: de7b088abd775c540b5ecd09964b5a84, type: 3}
       propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: de7b088abd775c540b5ecd09964b5a84, type: 3}
+      propertyPath: m_LightProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: de7b088abd775c540b5ecd09964b5a84, type: 3}

@@ -10,7 +10,6 @@ public class CullingSystem : MonoBehaviour
 
     private CullingState _state;
     private Transform _cachedTarget;
-    private readonly HashSet<CullingObject> _registeredObjects = new HashSet<CullingObject>();
 
     private void Awake()
     {
@@ -34,7 +33,7 @@ public class CullingSystem : MonoBehaviour
                 InitializeGrid();
             }
 
-            UpdateExecutionState();
+            CullingObject.RegisterPending(this);
         }
         else if (Instance != this)
         {
@@ -50,23 +49,12 @@ public class CullingSystem : MonoBehaviour
         }
     }
 
-    private void Update()
+    public void ManualUpdate()
     {
-        if (config == null || _state == null || _state.cells.Count == 0)
-        {
-            enabled = false;
-            return;
-        }
-
-        if (_registeredObjects.Count == 0)
-        {
-            enabled = false;
-            return;
-        }
+        if (config == null || _state == null || _state.cells.Count == 0) return;
 
         _state.frameCounter++;
-        int frameInterval = Mathf.Max(1, config.FrameInterval);
-        if (_state.frameCounter % frameInterval == 0)
+        if (_state.frameCounter % config.FrameInterval == 0)
         {
             PerformCullingCheck();
         }
@@ -114,11 +102,6 @@ public class CullingSystem : MonoBehaviour
     public void Register(CullingObject obj)
     {
         if (_state == null || obj == null) return;
-        if (!_registeredObjects.Add(obj))
-        {
-            UpdateExecutionState();
-            return;
-        }
 
         // If cells are not initialized yet, try to initialize
         if (_state.cells.Count == 0 && config != null)
@@ -126,20 +109,13 @@ public class CullingSystem : MonoBehaviour
             InitializeGrid();
         }
 
-        if (_state.cells.Count == 0)
-        {
-            UpdateExecutionState();
-            return;
-        }
+        if (_state.cells.Count == 0) return;
 
         CullingCell cell = GetCellFromPosition(obj.transform.position);
         if (cell != null)
         {
             obj.CurrentCell = cell;
-            if (!cell.Objects.Contains(obj))
-            {
-                cell.Objects.Add(obj);
-            }
+            cell.AddObject(obj);
         }
         else
         {
@@ -161,7 +137,6 @@ public class CullingSystem : MonoBehaviour
         Vector3 diff = obj.transform.position - targetPos;
         float distSqr = diff.x * diff.x + diff.z * diff.z;
         obj.SetCulled(distSqr > cullDistance * cullDistance);
-        UpdateExecutionState();
     }
 
     /// <summary>
@@ -171,11 +146,9 @@ public class CullingSystem : MonoBehaviour
     {
         if (_state == null || obj == null) return;
 
-        _registeredObjects.Remove(obj);
-
         if (obj.CurrentCell != null)
         {
-            obj.CurrentCell.Objects.Remove(obj);
+            obj.CurrentCell.RemoveObject(obj);
             obj.CurrentCell = null;
         }
 
@@ -185,8 +158,6 @@ public class CullingSystem : MonoBehaviour
         {
             _state.dynamicObjects.Remove(obj);
         }
-
-        UpdateExecutionState();
     }
 
     public void AddDynamicObject(CullingObject obj)
@@ -254,7 +225,7 @@ public class CullingSystem : MonoBehaviour
             {
                 if (obj.CurrentCell != null)
                 {
-                    obj.CurrentCell.Objects.Remove(obj);
+                    obj.CurrentCell.RemoveObject(obj);
                 }
                 else
                 {
@@ -265,7 +236,7 @@ public class CullingSystem : MonoBehaviour
 
                 if (newCell != null)
                 {
-                    newCell.Objects.Add(obj);
+                    newCell.AddObject(obj);
                 }
                 else
                 {
@@ -286,17 +257,7 @@ public class CullingSystem : MonoBehaviour
             CullingCell cell = _state.cells[c];
             if (cell.Objects.Count == 0) continue;
 
-            // Calculate the maximum possible cull distance limit for this cell
-            float maxLimit = defaultLimit;
-            for (int o = 0; o < cell.Objects.Count; o++)
-            {
-                CullingObject obj = cell.Objects[o];
-                if (obj != null && obj.CustomCullDistance > maxLimit)
-                {
-                    maxLimit = obj.CustomCullDistance;
-                }
-            }
-
+            float maxLimit = cell.GetMaxCullDistance(defaultLimit);
             float maxLimitSqr = maxLimit * maxLimit;
             float cellSqrDist = cell.GetSqrDistanceToPoint(targetPos.x, targetPos.z);
 
@@ -365,14 +326,6 @@ public class CullingSystem : MonoBehaviour
         // }
 
         return Vector3.zero;
-    }
-
-    private void UpdateExecutionState()
-    {
-        enabled = config != null &&
-                  _state != null &&
-                  _state.cells.Count > 0 &&
-                  _registeredObjects.Count > 0;
     }
 
 #if UNITY_EDITOR

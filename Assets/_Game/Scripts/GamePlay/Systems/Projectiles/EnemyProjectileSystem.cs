@@ -10,6 +10,7 @@ namespace GamePlay.CombatSystems
 {
     public class EnemyProjectileSystem : MonoSingleton<EnemyProjectileSystem>
     {
+        private int maxActiveProjectiles = 30;
         [Header("Player Binding (Optional)")]
         [SerializeField] private Crushers.WheelUnit playerWheelRef;
         private static IHitable s_pendingPlayer;
@@ -64,7 +65,7 @@ namespace GamePlay.CombatSystems
             Straight
         }
 
-        public static void RegisterProjectile(
+        public static bool RegisterProjectile(
             Transform projectileTransform,
             Vector3 startPoint,
             float groundY,
@@ -78,18 +79,19 @@ namespace GamePlay.CombatSystems
             IAttacker thrower = null,
             ProjectileSpinAxis spinAxis = ProjectileSpinAxis.Z,
             ProjectileMotionMode motionMode = ProjectileMotionMode.Straight,
-            bool alignRotationToDirection = true
+            bool alignRotationToDirection = true,
+            PoolEntity poolEntity = null
         )
         {
-            if (Instance == null) return;
-            Instance.RegisterProjectileInternal(projectileTransform, startPoint, groundY, direction, distance,
-                duration, arcHeight, rotationSpeed, attacker, mover, thrower, spinAxis, motionMode, alignRotationToDirection);
+            if (Instance == null) return false;
+            return Instance.RegisterProjectileInternal(projectileTransform, startPoint, groundY, direction, distance,
+                duration, arcHeight, rotationSpeed, attacker, mover, thrower, spinAxis, motionMode, alignRotationToDirection, poolEntity);
         }
 
         private IHitable _playerHitable;
-        private readonly List<IHitable> _extraTargets = new List<IHitable>(32);
+        private readonly List<IHitable> _extraTargets = new List<IHitable>(40);
         private readonly HashSet<IHitable> _extraTargetSet = new HashSet<IHitable>();
-        private readonly HashSet<IHitable> _aoeAppliedTargets = new HashSet<IHitable>();
+        private readonly List<int> _collisionQueryIndices = new List<int>(64);
         private bool _isGameplayPaused;
         private float _pausedAtTime;
 
@@ -129,52 +131,6 @@ namespace GamePlay.CombatSystems
 
             public float Radius;
             public PoolEntity PoolEntity;
-        }
-
-        private sealed class ExplosionShotAttacker : IAttacker
-        {
-            public event System.Action<IHitable> OnAttackComplete = delegate { };
-            public EntityType EntityType { get; private set; }
-            public Vector2 Size { get; } = Vector2.zero;
-            public int Damage { get; private set; }
-            public uint TargetMask { get; private set; }
-            public Vector3 Position { get; private set; }
-            public Transform Transform => null;
-            public bool IsEnabled => true;
-
-            public ExplosionShotAttacker() { }
-
-            public void Setup(int damage, uint targetMask, EntityType entityType, Vector3 position)
-            {
-                Damage = Mathf.Max(1, damage);
-                TargetMask = targetMask;
-                EntityType = entityType;
-                Position = position;
-            }
-
-            public void Initialize() { }
-            public void OnUpdate(float dt) { }
-            public void Dispose()
-            {
-                Instance?.ReturnExplosionShotAttacker(this);
-            }
-            public void Setup(int damage) { Damage = Mathf.Max(1, damage); }
-            public void OnAttackSucceed(IHitable target) { OnAttackComplete?.Invoke(target); }
-        }
-
-        private readonly Queue<ExplosionShotAttacker> _explosionShotAttackerPool = new Queue<ExplosionShotAttacker>(32);
-
-        private ExplosionShotAttacker GetExplosionShotAttacker()
-        {
-            return _explosionShotAttackerPool.Count > 0 ? _explosionShotAttackerPool.Dequeue() : new ExplosionShotAttacker();
-        }
-
-        private void ReturnExplosionShotAttacker(ExplosionShotAttacker attacker)
-        {
-            if (attacker != null)
-            {
-                _explosionShotAttackerPool.Enqueue(attacker);
-            }
         }
 
         private readonly List<ProjectileEntry> _projectiles = new List<ProjectileEntry>(64);
@@ -240,7 +196,6 @@ namespace GamePlay.CombatSystems
             _extraTargets.RemoveAt(last);
         }
 
-
         private void ClearAllProjectilesInternal()
         {
             if (_projectiles.Count == 0)
@@ -260,7 +215,7 @@ namespace GamePlay.CombatSystems
             enabled = false;
         }
 
-        private void RegisterProjectileInternal(
+        private bool RegisterProjectileInternal(
             Transform projectileTransform,
             Vector3 startPoint,
             float groundY,
@@ -274,17 +229,23 @@ namespace GamePlay.CombatSystems
             IAttacker thrower,
             ProjectileSpinAxis spinAxis,
             ProjectileMotionMode motionMode,
-            bool alignRotationToDirection
+            bool alignRotationToDirection,
+            PoolEntity poolEntity
         )
         {
-            if (projectileTransform == null) return;
+            if (projectileTransform == null) return false;
+
+            if (_projectiles.Count >= Mathf.Clamp(maxActiveProjectiles, 1, 40))
+            {
+                PoolEntity overflowProjectile = projectileTransform.GetComponent<PoolEntity>();
+                TryDespawnProjectile(projectileTransform, overflowProjectile);
+                return false;
+            }
 
             if (!enabled)
             {
                 enabled = true;
             }
-
-            projectileTransform.parent = null;
 
             Vector3 dir = direction;
             if (motionMode == ProjectileMotionMode.Arc)
@@ -336,13 +297,17 @@ namespace GamePlay.CombatSystems
                 Mover = mover,
                 TargetMask = attacker != null ? attacker.TargetMask : 0,
                 Radius = radius,
-                PoolEntity = projectileTransform.GetComponent<PoolEntity>()
+                PoolEntity = poolEntity
             };
 
             _projectiles.Add(entry);
+            return true;
         }
 
-        private void Update()
+        private CollisionSystem _collisionSystem;
+        private GameplayManager _gameplayManager;
+
+        public void ManualUpdate()
         {
             if (_projectiles.Count == 0)
             {
@@ -350,6 +315,7 @@ namespace GamePlay.CombatSystems
                 return;
             }
 
+            if (_gameplayManager == null) _gameplayManager = GameplayManager.Instance;
             if (!GameplayManager.IsGameStarted)
             {
                 if (!_isGameplayPaused)
@@ -391,8 +357,13 @@ namespace GamePlay.CombatSystems
                 playerCol = _playerHitable.GetColliderData();
             }
 
-            var collisionSystem = CollisionSystem.Instance;
+            if (_collisionSystem == null) _collisionSystem = CollisionSystem.Instance;
+            var collisionSystem = _collisionSystem;
             int collisionCount = collisionSystem != null ? collisionSystem.Count : 0;
+            if (collisionCount > _collisionQueryIndices.Capacity)
+            {
+                _collisionQueryIndices.Capacity = collisionCount;
+            }
 
             // Iterate backwards for safe remove
             for (int i = _projectiles.Count - 1; i >= 0; i--)
@@ -404,7 +375,7 @@ namespace GamePlay.CombatSystems
                 if (p.Transform == null)
                 {
                     DisposeManaged(ref p);
-                    _projectiles.RemoveAt(i);
+                    RemoveProjectileAtSwapBack(i);
                     continue;
                 }
 
@@ -416,7 +387,7 @@ namespace GamePlay.CombatSystems
                         p.Mover?.OnMovementFinished();
                         DisposeManaged(ref p);
                         TryDespawnProjectile(p.Transform, p.PoolEntity);
-                        _projectiles.RemoveAt(i);
+                        RemoveProjectileAtSwapBack(i);
                     }
                     continue;
                 }
@@ -430,10 +401,13 @@ namespace GamePlay.CombatSystems
                 p.Transform.position = pos;
 
                 Quaternion baseRotation = p.InitialRotation;
-                Vector3 moveDir = pos - previousPos;
-                if (p.AlignRotationToDirection && moveDir.sqrMagnitude > 0.0001f)
+                if (p.AlignRotationToDirection)
                 {
-                    baseRotation = Quaternion.LookRotation(moveDir.normalized);
+                    Vector3 dir = pos - previousPos;
+                    if (dir.sqrMagnitude > 1e-5f)
+                    {
+                        baseRotation = Quaternion.LookRotation(dir.normalized);
+                    }
                 }
 
                 if (Mathf.Abs(p.RotationSpeed) > 0.001f)
@@ -460,69 +434,40 @@ namespace GamePlay.CombatSystems
 
                             DisposeManaged(ref p);
                             TryDespawnProjectile(p.Transform, p.PoolEntity);
-                            _projectiles.RemoveAt(i);
+                            RemoveProjectileAtSwapBack(i);
                             continue;
                         }
                     }
                 }
-                if (p.Attacker != null && _extraTargets.Count > 0)
-                {
-                    for (int targetIndex = _extraTargets.Count - 1; targetIndex >= 0; targetIndex--)
-                    {
-                        var target = _extraTargets[targetIndex];
-                        if (target == null)
-                        {
-                            RemoveExtraTargetAtSwapBack(targetIndex);
-                            continue;
-                        }
-
-                        if (!target.IsActive) continue;
-                        if (ReferenceEquals(target, _playerHitable)) continue;
-
-                        uint targetBit = (uint)(1 << (int)target.EntityType);
-                        if ((projectileTargetMask & targetBit) == 0) continue;
-
-                        if (CheckHitAlongSegment(previousPos, pos, p.Radius, target.Position, target.GetColliderData()))
-                        {
-                            p.Attacker.OnAttackSucceed(target);
-                            target.OnHit(p.Thrower != null ? p.Thrower : p.Attacker);
-                            ApplyExplosionShotIfAvailable(p, target, pos, collisionSystem);
-
-                            DisposeManaged(ref p);
-                            TryDespawnProjectile(p.Transform, p.PoolEntity);
-                            _projectiles.RemoveAt(i);
-                            goto NextProjectile;
-                        }
-                    }
-                }
-
                 // Hit any registered collision target that matches the attacker mask.
-                // This covers EnemyUnit and CashTowerController, which already live in CollisionSystem.
+                // This includes character, enemy, and item targets in the shared spatial index.
                 if (collisionSystem != null && collisionCount > 0 && p.Attacker != null)
                 {
-                    for (int k = 0; k < collisionCount; k++)
+                    float queryPadding = p.Radius + collisionSystem.MaxHorizontalColliderExtent;
+                    collisionSystem.QueryIndicesNearSegment(previousPos, pos, queryPadding, _collisionQueryIndices);
+                    for (int candidateIndex = 0; candidateIndex < _collisionQueryIndices.Count; candidateIndex++)
                     {
+                        int k = _collisionQueryIndices[candidateIndex];
                         uint targetBit = collisionSystem.GetMask(k);
                         if ((projectileTargetMask & targetBit) == 0) continue;
 
-                        Vector3 targetPos = collisionSystem.GetPosition(k);
-                        if (Mathf.Abs(targetPos.x - pos.x) > 6f || Mathf.Abs(targetPos.z - pos.z) > 6f) continue;
+                        var targetTr = collisionSystem.GetTransform(k);
+                        if (targetTr == null) continue;
 
+                        Vector3 targetPos = targetTr.position;
                         var target = collisionSystem.GetTargetBySortedIndex(k);
                         if (target == null || !target.IsActive) continue;
                         if (ReferenceEquals(target, _playerHitable)) continue;
-                        if (_extraTargetSet.Contains(target)) continue;
 
                         var colData = collisionSystem.GetColliderData(k);
                         if (CheckHitAlongSegment(previousPos, pos, p.Radius, targetPos, colData))
                         {
                             p.Attacker.OnAttackSucceed(target);
                             target.OnHit(p.Thrower != null ? p.Thrower : p.Attacker);
-                            ApplyExplosionShotIfAvailable(p, target, pos, collisionSystem);
 
                             DisposeManaged(ref p);
                             TryDespawnProjectile(p.Transform, p.PoolEntity);
-                            _projectiles.RemoveAt(i);
+                            RemoveProjectileAtSwapBack(i);
                             goto NextProjectile;
                         }
                     }
@@ -535,7 +480,7 @@ namespace GamePlay.CombatSystems
                     p.Mover?.OnMovementFinished();
                     DisposeManaged(ref p);
                     TryDespawnProjectile(p.Transform, p.PoolEntity);
-                    _projectiles.RemoveAt(i);
+                    RemoveProjectileAtSwapBack(i);
                     continue;
                 }
 
@@ -544,6 +489,19 @@ namespace GamePlay.CombatSystems
             NextProjectile:
                 ;
             }
+        }
+
+        private void RemoveProjectileAtSwapBack(int index)
+        {
+            int lastIndex = _projectiles.Count - 1;
+            if (index < 0 || index > lastIndex) return;
+
+            if (index != lastIndex)
+            {
+                _projectiles[index] = _projectiles[lastIndex];
+            }
+
+            _projectiles.RemoveAt(lastIndex);
         }
 
         private static Vector3 EvaluateProjectilePosition(in ProjectileEntry projectile, float t)
@@ -591,9 +549,10 @@ namespace GamePlay.CombatSystems
                 return;
             }
 
-            if (GameplayManager.Instance != null && GameplayManager.Instance.Turnable != null)
+            if (_gameplayManager == null) _gameplayManager = GameplayManager.Instance;
+            if (_gameplayManager != null && _gameplayManager.Turnable != null)
             {
-                playerWheelRef = GameplayManager.Instance.Turnable;
+                playerWheelRef = _gameplayManager.Turnable;
                 _playerHitable = playerWheelRef;
                 return;
             }
@@ -772,11 +731,14 @@ namespace GamePlay.CombatSystems
             }
         }
 
+        // Explosion Shot AOE is intentionally disabled for this playable scenario.
+#if false
         private void ApplyExplosionShotIfAvailable(ProjectileEntry projectile, IHitable primaryTarget, Vector3 hitPosition, CollisionSystem collisionSystem)
         {
             if (projectile.Attacker == null || primaryTarget == null) return;
 
-            var gameplayManager = GameplayManager.Instance;
+            if (_gameplayManager == null) _gameplayManager = GameplayManager.Instance;
+            var gameplayManager = _gameplayManager;
             if (gameplayManager == null || !gameplayManager.IsExplosionShotUnlocked) return;
 
             int percent = gameplayManager.ExplosionShotDamagePercent;
@@ -807,21 +769,28 @@ namespace GamePlay.CombatSystems
             }
 
             if (collisionSystem == null) return;
-            int count = collisionSystem.Count;
-            for (int i = 0; i < count; i++)
+
+            // Include target pivots outside the splash radius when their collider overlaps it.
+            // The exact radius test below remains authoritative.
+            float queryPadding = radius + collisionSystem.MaxHorizontalColliderExtent;
+            collisionSystem.QueryIndicesNearSegment(hitPosition, hitPosition, queryPadding, _aoeCollisionQueryIndices);
+            for (int candidateIndex = 0; candidateIndex < _aoeCollisionQueryIndices.Count; candidateIndex++)
             {
+                int i = _aoeCollisionQueryIndices[candidateIndex];
                 var target = collisionSystem.GetTargetBySortedIndex(i);
                 if (!ShouldApplyAoeToTarget(target, primaryTarget, splashAttacker.TargetMask)) continue;
                 if (_aoeAppliedTargets.Contains(target)) continue;
 
-                Vector3 targetPos = collisionSystem.GetPosition(i);
-                if (!IsInsideRadius(hitPosition, target, radiusSqr, radius, targetPos)) continue;
+                var targetTr = collisionSystem.GetTransform(i);
+                if (targetTr == null) continue;
+                if (!IsInsideRadius(hitPosition, target, radiusSqr, radius, targetTr.position)) continue;
 
                 target.OnHit(splashAttacker);
                 _aoeAppliedTargets.Add(target);
             }
             splashAttacker.Dispose();
         }
+#endif
 
         private bool ShouldApplyAoeToTarget(IHitable target, IHitable primaryTarget, uint targetMask)
         {
@@ -844,7 +813,6 @@ namespace GamePlay.CombatSystems
 
     }
 }
-
 
 
 

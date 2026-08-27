@@ -28,7 +28,6 @@ namespace GamePlay.ComponentSystems
             [Tooltip("If > 0 then onComplete is invoked after this delay.")]
             public float WaitForAction = 0.5f;
 
-            [Tooltip("0 = unlimited. Limits this VFX prefab globally per frame to control burst draw calls.")]
             [Min(0)] public int MaxVfxPerFrame;
         }
 
@@ -40,6 +39,8 @@ namespace GamePlay.ComponentSystems
         private static readonly Dictionary<int, bool> s_uiVfxPrefabCache = new Dictionary<int, bool>(64);
         private static readonly Dictionary<int, int> s_vfxSpawnCountsThisFrame = new Dictionary<int, int>(64);
         private static int s_vfxSpawnFrame = -1;
+        private static int s_totalVfxSpawnsThisFrame;
+        private const int MaxVfxSpawnsAcrossAllPrefabsPerFrame = 2;
         private bool _cacheBuilt;
         private EffectType _activeLoopingEffectType = EffectType.None;
         private AudioClip _activeLoopingClip;
@@ -88,7 +89,7 @@ namespace GamePlay.ComponentSystems
         {
             base.Dispose();
 
-            DOVirtual.DelayedCall(0.01f, () => { }).SetId(this).Kill();
+            DOTween.Kill(this);
 
             StopActiveLoopingSfx();
         }
@@ -222,26 +223,34 @@ namespace GamePlay.ComponentSystems
         }
 
 
+        public List<GameObject> GetVfxPrefabs()
+        {
+            var list = new List<GameObject>();
+            if (effects == null) return list;
+
+            for (int i = 0; i < effects.Count; i++)
+            {
+                var effect = effects[i];
+                if (effect != null && effect.VfxPrefab != null)
+                {
+                    list.Add(effect.VfxPrefab);
+                }
+            }
+            return list;
+        }
+
         private static GameObject SafePoolGet(GameObject prefab)
         {
             if (prefab == null) return null;
 
             try
             {
-                var obj = prefab.Spawn();
-                return obj != null ? obj : Instantiate(prefab);
+                // Use Spawn to ensure it instantiates if pool is empty
+                return PoolSystem.Spawn(prefab.transform, Vector3.zero, Quaternion.identity)?.gameObject;
             }
             catch
             {
-                try
-                {
-                    return Instantiate(prefab);
-                }
-                catch (Exception e)
-                {
-                    Debug.LogWarning($"[EffectComponent] SafePoolGet failed for prefab: {e.Message}");
-                    return null;
-                }
+                return null;
             }
         }
 
@@ -308,6 +317,11 @@ namespace GamePlay.ComponentSystems
                 return;
             }
 
+            if (!PooledVfxLifetimeScheduler.CanSchedule())
+            {
+                return;
+            }
+
             try
             {
                 bool isUiVfx = IsUiVfxPrefab(entry.VfxPrefab);
@@ -326,6 +340,7 @@ namespace GamePlay.ComponentSystems
                 var particles = GetCachedParticleSystems(vfx);
                 if (particles == null || particles.Length == 0)
                 {
+                    vfx.Despawn();
                     return;
                 }
 
@@ -334,10 +349,7 @@ namespace GamePlay.ComponentSystems
 
                 if (lifeTime > 0f)
                 {
-                    DOVirtual.DelayedCall(Mathf.Max(0.05f, lifeTime), () =>
-                    {
-                        if (vfx != null) vfx.Despawn();
-                    }, false).SetId(vfx);
+                    PooledVfxLifetimeScheduler.Schedule(vfx, lifeTime);
                 }
             }
             catch
@@ -348,9 +360,14 @@ namespace GamePlay.ComponentSystems
 
         private static bool CanSpawnVfxThisFrame(GameObject prefab, int frameCap)
         {
-            if (prefab == null || frameCap <= 0)
+            if (prefab == null)
             {
                 return true;
+            }
+
+            if (frameCap <= 0)
+            {
+                frameCap = 3;
             }
 
             int frame = Time.frameCount;
@@ -358,6 +375,12 @@ namespace GamePlay.ComponentSystems
             {
                 s_vfxSpawnFrame = frame;
                 s_vfxSpawnCountsThisFrame.Clear();
+                s_totalVfxSpawnsThisFrame = 0;
+            }
+
+            if (s_totalVfxSpawnsThisFrame >= MaxVfxSpawnsAcrossAllPrefabsPerFrame)
+            {
+                return false;
             }
 
             int prefabId = prefab.GetInstanceID();
@@ -368,6 +391,7 @@ namespace GamePlay.ComponentSystems
             }
 
             s_vfxSpawnCountsThisFrame[prefabId] = count + 1;
+            s_totalVfxSpawnsThisFrame++;
             return true;
         }
 

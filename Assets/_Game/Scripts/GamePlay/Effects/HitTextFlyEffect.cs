@@ -21,19 +21,21 @@ public class HitTextFlyEffect : MonoBehaviour
     [Header("Custom Text Override")]
     private float customTextScaleMultiplier = 1.3f;
     private float customTextHeightOffsetMultiplier = 1.5f;
-    [SerializeField, Min(0)] private int prewarmPoolCount = 12;
-    private int maxTextSpawnsPerFrame = 8;
+    [SerializeField, Min(0)] private int prewarmPoolCount = 20;
+    private float maxTextSpawnsPerFrame = 1f;
+    private const int MaxActiveTextControllers = 20;
+    private const int MaxTextSpawnsAcrossAllPrefabsPerFrame = 3;
 
     private static readonly Stack<HitTextController> controllerPool = new Stack<HitTextController>();
     private static readonly List<HitTextController> activeControllers = new List<HitTextController>(64);
     private static readonly HashSet<int> warmedTextPrefabIds = new HashSet<int>();
     private static readonly Dictionary<int, int> textSpawnCountsThisFrame = new Dictionary<int, int>(8);
     private static int textSpawnFrame = -1;
+    private static int totalTextSpawnsThisFrame;
 
-    public bool LimitToOneTextPerFrame { get; set; } = true; // [FIX] Bật giới hạn text mỗi frame mặc định
+    public bool LimitToOneTextPerFrame { get; set; } = true;
+    [SerializeField, Tooltip("Số frame tối thiểu giữa 2 lần fly text")] private int frameCooldown = 2;
     private int _lastHitFrame = -1;
-    private float _lastHitTime = -1f;
-    [SerializeField] private float minIntervalBetweenTexts = 0.1f; // [FIX] Chỉ cho phép 1 text bay lên mỗi 0.1s
 
     private bool _isSubscribed;
 
@@ -146,7 +148,7 @@ public class HitTextFlyEffect : MonoBehaviour
     public void OnHit(int damage)
     {
         if (damage <= 0) return;
-        ShowDefaultText(damage.ToString());
+        ShowDefaultText(damage);
     }
 
     public void ShowCustomText(string text, Color? colorOverride = null)
@@ -159,26 +161,33 @@ public class HitTextFlyEffect : MonoBehaviour
             colorOverride);
     }
 
-    private void ShowDefaultText(string text, Color? colorOverride = null)
+    public void ShowCustomNumber(int value, Color? colorOverride = null)
     {
-        ShowText(text, heightOffset, horizontalRandomRange, 1f, colorOverride);
+        ShowText(
+            null,
+            heightOffset * customTextHeightOffsetMultiplier,
+            horizontalRandomRange,
+            customTextScaleMultiplier,
+            colorOverride,
+            value);
     }
 
-    private void ShowText(string text, float spawnHeightOffset, float horizontalRange, float scaleMultiplier, Color? colorOverride = null)
+    private void ShowDefaultText(int value)
     {
-        if (string.IsNullOrEmpty(text)) return;
+        ShowText(null, heightOffset, horizontalRandomRange, 1f, null, value);
+    }
+
+    private void ShowText(string text, float spawnHeightOffset, float horizontalRange, float scaleMultiplier, Color? colorOverride = null, int numericValue = int.MinValue)
+    {
+        if (numericValue == int.MinValue && string.IsNullOrEmpty(text)) return;
 
         if (LimitToOneTextPerFrame)
         {
-            if (_lastHitFrame == Time.frameCount) return;
+            // Bỏ qua nếu chưa đủ số frame delay (trừ lần đánh đầu tiên khi _lastHitFrame = -1)
+            if (_lastHitFrame != -1 && (Time.frameCount - _lastHitFrame) < frameCooldown) return;
+
             _lastHitFrame = Time.frameCount;
         }
-
-        if (Time.time - _lastHitTime < minIntervalBetweenTexts)
-        {
-            return;
-        }
-        _lastHitTime = Time.time;
 
         if (healthTextPrefab == null)
         {
@@ -187,6 +196,7 @@ public class HitTextFlyEffect : MonoBehaviour
 
         if (healthTextPrefab == null) return;
         if (!CanSpawnTextThisFrame(healthTextPrefab, maxTextSpawnsPerFrame)) return;
+        if (activeControllers.Count >= MaxActiveTextControllers) return;
 
         HitTextController controller = controllerPool.Count > 0
             ? controllerPool.Pop()
@@ -206,7 +216,8 @@ public class HitTextFlyEffect : MonoBehaviour
             fallDuration,
             horizontalOffset,
             scaleMultiplier,
-            colorOverride);
+            colorOverride,
+            numericValue);
 
         if (activated)
         {
@@ -218,7 +229,7 @@ public class HitTextFlyEffect : MonoBehaviour
         }
     }
 
-    private static bool CanSpawnTextThisFrame(TMP_Text prefab, int frameCap)
+    private static bool CanSpawnTextThisFrame(TMP_Text prefab, float frameCap)
     {
         if (prefab == null || frameCap <= 0)
         {
@@ -230,6 +241,12 @@ public class HitTextFlyEffect : MonoBehaviour
         {
             textSpawnFrame = frame;
             textSpawnCountsThisFrame.Clear();
+            totalTextSpawnsThisFrame = 0;
+        }
+
+        if (totalTextSpawnsThisFrame >= MaxTextSpawnsAcrossAllPrefabsPerFrame)
+        {
+            return false;
         }
 
         int prefabId = prefab.GetInstanceID();
@@ -240,6 +257,7 @@ public class HitTextFlyEffect : MonoBehaviour
         }
 
         textSpawnCountsThisFrame[prefabId] = count + 1;
+        totalTextSpawnsThisFrame++;
         return true;
     }
 
@@ -273,7 +291,8 @@ public class HitTextFlyEffect : MonoBehaviour
             float fallDuration,
             float horizontalOffset,
             float scaleMultiplier,
-            Color? colorOverride = null)
+            Color? colorOverride = null,
+            int numericValue = int.MinValue)
         {
             ResetRuntimeState();
 
@@ -308,7 +327,14 @@ public class HitTextFlyEffect : MonoBehaviour
 
             _textTransform.position = startPos;
             _textTransform.localScale = prefab.transform.localScale * Mathf.Max(0.01f, scaleMultiplier);
-            _textInstance.text = textToShow;
+            if (numericValue == int.MinValue)
+            {
+                _textInstance.text = textToShow;
+            }
+            else
+            {
+                _textInstance.SetText("{0}", numericValue);
+            }
             _isActive = true;
 
             Color baseColor = colorOverride ?? prefab.color;

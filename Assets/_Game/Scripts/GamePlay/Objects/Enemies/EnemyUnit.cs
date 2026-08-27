@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using GamePlay.AnimationSystems;
 using GamePlay.CombatSystems;
 using GamePlay.Entities;
@@ -22,8 +21,6 @@ namespace GamePlay.Enemies
 
     public class EnemyUnit : ItemUnit
     {
-        private static readonly List<MonoBehaviour> s_enemyBuffer = new List<MonoBehaviour>(64);
-
         [Header("Animation Settings")]
         [SerializeField] protected float waitAttackAnimation = 1f;
         [SerializeField] protected bool isHandleKillHero;
@@ -46,7 +43,6 @@ namespace GamePlay.Enemies
         [SerializeField] private int defaultMaxHealth = 3;
 
 
-
         [Header("Death VFX")]
 
         [SerializeField] private GameObject dieVfxPrefab;
@@ -56,17 +52,12 @@ namespace GamePlay.Enemies
 
         [SerializeField] private float dieVfxLifetime = 1.2f;
 
-        [SerializeField] private int maxDeathVfxPerFrame = 8;
+        [SerializeField] private int maxDeathVfxPerFrame = 5;
 
         private static int s_lastDeathVfxFrame = -1;
-
         private static int s_deathVfxCountInFrame = 0;
-
         private static int s_lastDieSfxFrame = -1;
         private const int DieEffectFrameInterval = 20;
-
-        private WeaponUnit _currentWeapon;
-
         private bool _despawnHandled;
         private bool _deathVfxHandled;
 
@@ -232,6 +223,11 @@ namespace GamePlay.Enemies
             UpdateHealthText(_healthComponent != null ? _healthComponent.CurrentHealth : defaultMaxHealth);
         }
 
+        protected virtual bool ShouldShowHealthUi(int currentHealth, int maxHealth)
+        {
+            return maxHealth > 0 && currentHealth < maxHealth;
+        }
+
 
         protected override void DespawnInterval()
 
@@ -322,22 +318,6 @@ namespace GamePlay.Enemies
 
         }
 
-        public void AttachWeapon(WeaponUnit weaponUnit)
-
-        {
-
-            _currentWeapon = weaponUnit;
-
-        }
-
-        public void ThrowWeapon()
-
-        {
-
-            _currentWeapon = null;
-
-        }
-
         protected override void HandleHealthChange(int current, int max)
         {
             UpdateImage(current, max);
@@ -349,7 +329,10 @@ namespace GamePlay.Enemies
             if (current <= 0)
             {
                 PlayDeathVfx();
-                PlayDieEffectPerFrame();
+                if (dieVfxPrefab == null)
+                {
+                    PlayDieEffectPerFrame();
+                }
             }
 
 
@@ -390,41 +373,30 @@ namespace GamePlay.Enemies
 
         protected void PlayDieEffectPerFrame()
         {
+            TryPlayDieEffect(transform.position + Vector3.up * 3f, transform.rotation);
+        }
+
+        protected bool TryPlayDieEffect(Vector3 position, Quaternion rotation)
+        {
             int currentFrame = Time.frameCount;
             if (s_lastDieSfxFrame >= 0 && currentFrame - s_lastDieSfxFrame < DieEffectFrameInterval)
             {
-                return;
+                return false;
             }
 
             s_lastDieSfxFrame = currentFrame;
-            Pack.Effector?.PlayEffect(EffectType.Die, transform.position + Vector3.up * 1f, transform.rotation);
+            Pack.Effector?.PlayEffect(EffectType.Die, position, rotation);
+            return true;
         }
 
-
-        private bool _isHealthBarDirty = false;
 
         protected void UpdateImage(int currentHealth, int maxHealth)
+
         {
+
             if (hpBarRenderer == null) return;
 
-            SetHealthBarVisible(maxHealth > 0 && currentHealth < maxHealth);
-
-            // [OPTIMIZATION] Throttle transform changes if taking many hits in a single frame
-            if (!_isHealthBarDirty)
-            {
-                _isHealthBarDirty = true;
-                StartCoroutine(ApplyHealthBarUpdateNextFrame(maxHealth));
-            }
-        }
-
-        private IEnumerator ApplyHealthBarUpdateNextFrame(int maxHealth)
-        {
-            yield return null;
-            _isHealthBarDirty = false;
-            
-            if (this == null || !gameObject.activeInHierarchy || _healthComponent == null || hpBarRenderer == null) yield break;
-
-            int currentHealth = _healthComponent.CurrentHealth;
+            SetHealthBarVisible(ShouldShowHealthUi(currentHealth, maxHealth));
 
 
 
@@ -499,6 +471,11 @@ namespace GamePlay.Enemies
             {
                 _healthBarRoot.SetActive(visible);
             }
+
+            if (healthText != null && healthText.gameObject.activeSelf != visible)
+            {
+                healthText.gameObject.SetActive(visible);
+            }
         }
 
 
@@ -508,25 +485,16 @@ namespace GamePlay.Enemies
             _healthOverriddenFromContent = true;
         }
 
-        private float _nextHealthUpdateTime;
-
         protected void UpdateHealthText(int health)
         {
             if (healthText == null) return;
+            if (_healthComponent != null &&
+                !ShouldShowHealthUi(health, _healthComponent.MaxHealth))
+            {
+                return;
+            }
 
-            if (health > 0)
-            {
-                if (Time.time < _nextHealthUpdateTime && health > 1) 
-                {
-                    return;
-                }
-                _nextHealthUpdateTime = Time.time + 0.1f;
-                healthText.text = health.ToString();
-            }
-            else
-            {
-                healthText.text = "";
-            }
+            healthText.SetText(health > 0 ? "{0}" : string.Empty, health);
         }
 
 
@@ -552,6 +520,9 @@ namespace GamePlay.Enemies
 
             Vector3 spawnPos = transform.position + dieVfxOffset;
 
+            if (!PooledVfxLifetimeScheduler.CanSchedule())
+                return;
+
             GameObject vfx = dieVfxPrefab.Spawn();
 
             if (vfx == null) return;
@@ -566,10 +537,7 @@ namespace GamePlay.Enemies
 
 
 
-            DOVirtual.DelayedCall(Mathf.Max(0.05f, dieVfxLifetime), () =>
-            {
-                if (vfx != null) vfx.Despawn();
-            }, false).SetId(vfx);
+            PooledVfxLifetimeScheduler.Schedule(vfx, dieVfxLifetime);
 
         }
 

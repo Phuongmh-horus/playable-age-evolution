@@ -589,7 +589,8 @@ MonoBehaviour:
   horizontalRandomRange: 0
   heightOffset: 6
   zOffset: -1
-  prewarmPoolCount: 12
+  prewarmPoolCount: 20
+  frameCooldown: 2
 --- !u!114 &4815934759929012617
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -703,7 +704,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 1575219604, guid: e6f61f34b59e49c48bbbf73a304f9735, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

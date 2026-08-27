@@ -80,15 +80,18 @@ namespace GamePlay.Items
 
         private static void PreparePropertyBlock(Renderer renderer, MaterialPropertyBlock block)
         {
-            if (block == null) return;
+            if (block == null || renderer == null) return;
 
-            if (renderer != null && renderer.sharedMaterial != null)
+            if (renderer.sharedMaterials != null && renderer.sharedMaterials.Length > 0)
             {
-                try
+                if (renderer is SpriteRenderer sr && sr.sprite == null)
+                {
+                    block.Clear();
+                }
+                else
                 {
                     renderer.GetPropertyBlock(block);
                 }
-                catch { block.Clear(); }
             }
             else
             {
@@ -169,9 +172,6 @@ namespace GamePlay.Items
                 _armorParts.Add(child);
         }
 
-        private string _cachedPlusValueString;
-        private float _nextFlyTextTime;
-
         public override void Initialize()
         {
             _isCollectedByArmy = false;
@@ -179,7 +179,6 @@ namespace GamePlay.Items
 
             _originalScale = transform.localScale;
             _baseRotation = transform.localRotation;
-            CacheValueString();
 
             // Ensure HitComponent is the registered IHitable for accurate collisions.
             var hitComp = hitComponent;
@@ -230,16 +229,6 @@ namespace GamePlay.Items
             }
         }
 
-        private void CacheValueString()
-        {
-            if (Data != null)
-            {
-                _cachedPlusValueString = "+" + Data.Value.ToString();
-            }
-        }
-
-        private bool _isVisualDirty = false;
-
         protected override void AdjustStatModifierValue(int value = 0)
         {
             int previousArmor = Data.Armor;
@@ -249,21 +238,6 @@ namespace GamePlay.Items
             if (Data.Armor != previousArmor && _armorParts.Count > 0)
                 HandleArmorVisuals();
 
-            if (!_isVisualDirty)
-            {
-                _isVisualDirty = true;
-                StartCoroutine(ApplyVisualUpdatesNextFrame());
-            }
-        }
-
-        private IEnumerator ApplyVisualUpdatesNextFrame()
-        {
-            yield return null;
-            _isVisualDirty = false;
-            
-            if (this == null || !gameObject.activeInHierarchy || !isActiveAndEnabled || Data == null) yield break;
-
-            CacheValueString();
             UpdateGateColor();
             UpdateText();
             UpdateImage();
@@ -273,20 +247,16 @@ namespace GamePlay.Items
         {
             base.HandleWheelCollision();
 
-            if (_flyTextEffect != null && Data != null && Time.time >= _nextFlyTextTime)
+            if (_flyTextEffect != null && Data != null)
             {
-                _nextFlyTextTime = Time.time + 0.15f; // Giảm số lần hiện custom text
-                _flyTextEffect.ShowCustomText(_cachedPlusValueString, Color.yellow);
+                _flyTextEffect.ShowCustomNumber(Data.Value, Color.yellow);
             }
 
-            if (Data.Type != StatType.Character) // bỏ phần scale khi va chạm +1 lính
-            {
-                if (Time.time >= _nextScalePulseTime)
-                {
-                    _nextScalePulseTime = Time.time + 0.1f;
-                    PlayScalePulse();
-                }
-            }
+            // if (Time.time >= _nextScalePulseTime)
+            // {
+            //     _nextScalePulseTime = Time.time + 0.1f;
+            //     PlayScalePulse();
+            // }
 
             if (Time.time >= _nextAudioTime)
             {
@@ -339,22 +309,14 @@ namespace GamePlay.Items
 
             if (Data != null)
             {
-                var copyData = new StatModifierGateData
-                {
-                    Type = Data.Type,
-                    Value = (Data.Type == StatType.FireRate || Data.Type == StatType.FireRange) ? Data.Value : Data.Value,
-                    Armor = Data.Armor
-                };
-                GameplayManager.Instance?.ChangeStatModifierData(copyData);
-
+                GameplayManager.Instance?.ChangeStatModifierData(Data);
             }
-            if (_flyTextEffect != null && Data != null && Time.time >= _nextFlyTextTime)
+            if (_flyTextEffect != null && Data != null)
             {
-                _nextFlyTextTime = Time.time + 0.15f;
-                _flyTextEffect.ShowCustomText(_cachedPlusValueString, Color.yellow);
+                _flyTextEffect.ShowCustomText("+" + Data.Value, Color.yellow);
             }
             Pack.Effector?.PlayEffect(EffectType.Land);
-            DespawnInterval();
+            DespawnInterval(skipScaleDown: true);
         }
 
         private void PlayScalePulse()
@@ -453,6 +415,11 @@ namespace GamePlay.Items
 
         protected override void DespawnInterval()
         {
+            DespawnInterval(skipScaleDown: false);
+        }
+
+        private void DespawnInterval(bool skipScaleDown)
+        {
             if (_isDespawning) return;
             _isDespawning = true;
 
@@ -464,15 +431,14 @@ namespace GamePlay.Items
                 CollisionSystem.Unregister(Pack.Hitable);
             }
 
-            if (Data != null && Data.Type == StatType.Character)
+            if (skipScaleDown)
             {
                 _isDespawning = false;
                 base.DespawnInterval();
+                return;
             }
-            else
-            {
-                StartCoroutine(ScaleDownRoutine());
-            }
+
+            StartCoroutine(ScaleDownRoutine());
         }
 
         private IEnumerator ScaleDownRoutine()
@@ -593,7 +559,7 @@ namespace GamePlay.Items
         private void UpdateText()
         {
             if (valueText != null)
-                valueText.text = _cachedPlusValueString;
+                valueText.SetText("+ {0}", Data.Value);
         }
 
         private void UpdateImage()

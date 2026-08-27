@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   VATTexture: {fileID: 2800000, guid: 8d24d49f04f63b34f96cd4a404ee1c05, type: 3}
   BakedStaticMesh: {fileID: 4300000, guid: 1258c4cb3b6856b4f9bf5a0de3386189, type: 2}
-  BoundingMin: {x: -1.0972127, y: -0.24725735, z: -0.8395935}
-  BoundingMax: {x: 0.99594027, y: 2.67591, z: 0.85744196}
+  BoundingMin: {x: -1.0972127, y: -0.24725738, z: -0.83959347}
+  BoundingMax: {x: 0.9959404, y: 2.67591, z: 0.8574421}
   TotalVertices: 2645
   TotalFrames: 102
   ModelScale: {x: 2.1999998, y: 2.1999998, z: 2.1999998}

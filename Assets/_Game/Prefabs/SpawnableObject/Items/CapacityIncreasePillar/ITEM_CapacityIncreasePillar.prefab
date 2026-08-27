@@ -53,7 +53,7 @@ MeshRenderer:
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
-  m_MotionVectors: 1
+  m_MotionVectors: 2
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 0
   m_RayTracingMode: 2
@@ -269,6 +269,7 @@ MonoBehaviour:
   heightOffset: 3
   zOffset: -3
   prewarmPoolCount: 12
+  frameCooldown: 2
 --- !u!114 &8150801666140739055
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -291,6 +292,7 @@ MonoBehaviour:
     LoopSfx: 0
     SfxVolume: 0.8
     WaitForAction: 0.5
+    MaxVfxPerFrame: 0
   - Type: 18
     VfxPrefab: {fileID: 0}
     ParentToTarget: 0
@@ -298,6 +300,7 @@ MonoBehaviour:
     LoopSfx: 0
     SfxVolume: 1
     WaitForAction: 0.5
+    MaxVfxPerFrame: 0
   audioSource: {fileID: 3473752288603796895}
   warnIfNoAudioRouteInEditor: 0
 --- !u!82 &3473752288603796895
@@ -449,7 +452,7 @@ MeshRenderer:
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
-  m_MotionVectors: 1
+  m_MotionVectors: 2
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 0
   m_RayTracingMode: 2

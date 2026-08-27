@@ -160,7 +160,7 @@ Material:
     - _AnimeThreshold2: 0.85
     - _BlendOp: 0
     - _BlendWeight: 0
-    - _Brightness: 3
+    - _Brightness: 2
     - _BumpScale: 1
     - _CameraFadeEnd: 0
     - _CameraFadeStart: 0
@@ -231,7 +231,7 @@ Material:
     - _NormalUV: 0
     - _NormalUV2: 0
     - _NumFrames: 102
-    - _NumVertices: 1581
+    - _NumVertices: 1916
     - _OcclusionStrength: 1
     - _Outline: 0
     - _OutlineComp: 6
@@ -301,7 +301,7 @@ Material:
     - _UVTileV3U3: 0
     - _VATBatchMode: 0
     - _VATTextureHeight: 102
-    - _VATTextureWidth: 1581
+    - _VATTextureWidth: 1916
     - _VertexColors: 0
     - _VertexColorsAmount: 1
     - _VertexColorsContrast: 1
@@ -312,9 +312,9 @@ Material:
     - _AnimeColor1: {r: 1, g: 1, b: 1, a: 1}
     - _AnimeColor2: {r: 1.35, g: 1.35, b: 1.35, a: 1}
     - _AnimeColor3: {r: 2, g: 2, b: 2, a: 1}
-    - _BoundingMax: {r: 0.92313075, g: 2.1679544, b: 0.7907303, a: 0}
-    - _BoundingMin: {r: -0.6833219, g: -0.15273845, b: -0.7023141, a: 0}
-    - _Color: {r: 0, g: 0.737255, b: 1, a: 1}
+    - _BoundingMax: {r: 0.9637881, g: 2.4952512, b: 0.81774473, a: 0}
+    - _BoundingMin: {r: -0.79149795, g: -0.16227274, b: -0.7186683, a: 0}
+    - _Color: {r: 0.8, g: 0.15999997, b: 0.72972566, a: 1}
     - _DetailColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _Emissive: {r: 0, g: 0, b: 0, a: 0}
@@ -333,4 +333,5 @@ Material:
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
     - _TwoHalfColorsColor1: {r: 1, g: 1, b: 1, a: 1}
     - _TwoHalfColorsColor2: {r: 0, g: 0, b: 0, a: 1}
+    - _VATFrameData: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []

@@ -13,10 +13,11 @@ namespace GamePlay.Items
 
         [SerializeField] protected float breakAnimationWaitTime = 0.3f;
 
-        [SerializeField] protected bool isUserBreakObject = false;
-        [SerializeField] protected GameObject gameObjectToEnable;
-        [SerializeField] protected GameObject gameObjectToDisable;
+        // [SerializeField] protected bool isUserBreakObject = false;
+        // [SerializeField] protected GameObject gameObjectToEnable;
+        // [SerializeField] protected GameObject gameObjectToDisable;
         [SerializeField] protected float delayInterval = 3f;
+        [SerializeField] private NoProjectileFireZone noProjectileFireZone;
 
         public bool IsBreaked => isBreaked;
         public bool BlocksMovingGates => blocksMovingGates && !isBreaked && !isBreaking && isActiveAndEnabled;
@@ -25,13 +26,6 @@ namespace GamePlay.Items
         [SerializeField] private bool blocksMovingGates = true;
         [SerializeField, Min(0f)] private float movingGateBlockHalfWidth = 2.25f;
         [SerializeField, Min(0f)] private float movingGateStopDistance = 0.45f;
-
-        [Header("No Shoot Zone Config")]
-        [SerializeField] private bool activateNoShootZoneOnBreak = false;
-        [SerializeField] private float noShootWorldXMin = 0f;
-        [SerializeField] private float noShootWorldXMax = 10f;
-        [SerializeField] private float noShootWorldZMin = 0f;
-        [SerializeField] private float noShootWorldZMax = 100f;
 
         protected bool isBreaked;
         protected bool isBreaking;
@@ -46,8 +40,14 @@ namespace GamePlay.Items
                 _entityType = EntityType.Obstacle;
             }
 
+            if (noProjectileFireZone == null)
+            {
+                noProjectileFireZone = GetComponentInChildren<NoProjectileFireZone>(true);
+            }
+
             isBreaked = false;
             isBreaking = false;
+            noProjectileFireZone?.Deactivate();
             base.Initialize();
         }
 
@@ -92,33 +92,29 @@ namespace GamePlay.Items
             isBreaked = true;
             isBreaking = false;
             base.OnBreak();
+            noProjectileFireZone?.Activate();
             breakableConfig?.ApplyBonus();
-
-            if (activateNoShootZoneOnBreak && GameplayManager.Instance != null && GameplayManager.Instance.ActiveArmy != null)
-            {
-                GameplayManager.Instance.ActiveArmy.ActivateNoShootZone(noShootWorldXMin, noShootWorldXMax, noShootWorldZMin, noShootWorldZMax);
-            }
 
             if (SoundManager.Instance != null)
             {
                 SoundManager.Instance.PlayOneShot(AudioClipName.SFX_CharacterAttack);
             }
 
-            if (isUserBreakObject)
-            {
-                // User breakable: enable/disable specific objects, no despawn
-                if (gameObjectToEnable != null)
-                    gameObjectToEnable.SetActive(true);
-                if (gameObjectToDisable != null)
-                    gameObjectToDisable.SetActive(false);
+            // if (isUserBreakObject)
+            // {
+            //     // User breakable: enable/disable specific objects, no despawn
+            //     if (gameObjectToEnable != null)
+            //         gameObjectToEnable.SetActive(true);
+            //     if (gameObjectToDisable != null)
+            //         gameObjectToDisable.SetActive(false);
 
-                Invoke(nameof(DespawnInterval), delayInterval);
-            }
-            else
-            {
-                // Normal breakable: despawn after break
-                DespawnInterval();
-            }
+            //     Invoke(nameof(DespawnInterval), delayInterval);
+            // }
+            // else
+            // {
+            // Normal breakable: despawn after break
+            DespawnInterval();
+            // }
         }
     }
 }

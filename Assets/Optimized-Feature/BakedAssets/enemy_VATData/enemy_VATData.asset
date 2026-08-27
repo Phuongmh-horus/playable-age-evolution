@@ -40,7 +40,7 @@ MonoBehaviour:
     _weaponHash: 526680070
     WeaponAsset: {fileID: 11400000, guid: c31915f62bf2d0947a5c0273beaf0492, type: 2}
   DefaultWeaponAsset: {fileID: 11400000, guid: c31915f62bf2d0947a5c0273beaf0492, type: 2}
-  DefaultStateName: -410495773
+  DefaultStateName: -1005413884
   AnimatorAsset: {fileID: 0}
   _legacyAnimatorParameters: []
   _legacyAnimatorTransitions: []

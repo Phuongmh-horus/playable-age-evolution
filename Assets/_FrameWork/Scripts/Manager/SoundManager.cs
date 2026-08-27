@@ -102,9 +102,19 @@ public class SoundManager : MonoSingleton<SoundManager>
 
         if (fxMusicSource == null)
         {
-            // [FIX] Last resort fallback for Luna - use PlayClipAtPoint
-            AudioSource.PlayClipAtPoint(clip, GetFallbackAudioPosition(), volume);
-            return;
+            // [FIX] Dynamically create an AudioSource once instead of spawning 'One Shot Audio' GameObjects via PlayClipAtPoint
+            fxMusicSource = gameObject.AddComponent<AudioSource>();
+            fxMusicSource.playOnAwake = false;
+            fxMusicSource.spatialBlend = 0f;
+            
+            if (audioMixer != null)
+            {
+                var soundFxGroups = audioMixer.FindMatchingGroups("SoundFx");
+                if (soundFxGroups != null && soundFxGroups.Length > 0)
+                {
+                    fxMusicSource.outputAudioMixerGroup = soundFxGroups[0];
+                }
+            }
         }
 
         fxMusicSource.PlayOneShot(clip, volume);
@@ -186,11 +196,18 @@ public class SoundManager : MonoSingleton<SoundManager>
 
         if (clipToPlay == null)
         {
-            string clipPath = "Sound/" + clipName;
+            // Only convert enum to string once as a fallback. Enum to string allocates.
+            string clipNameStr = clipName.ToString();
+            string clipPath = "Sound/" + clipNameStr;
             clipToPlay = Resources.Load<AudioClip>(clipPath);
         }
 
-        if (clipToPlay == null) return false;
+        if (clipToPlay == null) 
+        {
+            // If it really doesn't exist, cache a null clip to prevent re-searching
+            _sfxCache[clipName] = new CachedSfxData { Clip = null, Volume = 0f };
+            return false;
+        }
 
         _sfxCache[clipName] = new CachedSfxData
         {

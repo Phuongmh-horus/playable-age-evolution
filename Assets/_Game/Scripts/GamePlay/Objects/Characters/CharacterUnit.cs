@@ -26,20 +26,11 @@ namespace GamePlay.Characters
         [SerializeField] private GameObject[] visualModels;
 
         [Header("Weapons")]
-        [SerializeField] protected Transform[] weaponHolders;
-        [HideInInspector] protected Transform weaponHolder;
         [SerializeField] private Transform projectilePoint;
         [SerializeField] private Transform bodyscalable;
 
-        [Header("Effects")]
-        [FormerlySerializedAs("effectCaster")]
-        [SerializeField] protected EffectComponent effectComponent;
-
         [Header("Sound Effects")]
         [SerializeField] private AudioClipName attackSfx = AudioClipName.SFX_CharacterAttack;
-        [SerializeField, Min(1)] private int maxAttackSfxPerFrame = 6;
-        [SerializeField] private bool playAttackVfxOnObstacleHit = false;
-        [SerializeField, Min(1)] private int maxAttackVfxPerFrame = 3;
         [SerializeField, Min(0f)] private float obstacleAttackDespawnDelay = 0.5f;
         [SerializeField, Min(0f)] private float enemyAttackDespawnDelay = 0.5f;
 
@@ -49,9 +40,6 @@ namespace GamePlay.Characters
 
         [SerializeField] public int Level = -1;
 
-        private GameObject _currentWeapon;
-        private WeaponUnit _currentWeaponUnit;
-        private Renderer[] _currentWeaponRenderers;
         private int _appliedVisualLevel = -1;
         private bool _projectileTargetRegistered;
         private bool _isCountedInRuntime;
@@ -73,15 +61,14 @@ namespace GamePlay.Characters
         public GameObject DieVfxPrefab => dieVfxPrefab;
         [SerializeField] private Vector3 dieVfxOffset = Vector3.zero;
         [SerializeField] private float dieVfxLifetime = 1.2f;
-        [SerializeField] private int maxDeathVfxPerFrame = 20;
+        [SerializeField] private int maxDeathVfxPerFrame = 5;
         [SerializeField] private bool playDeathVfxOnAttackDespawn = false;
         private static float s_lastDeathVfxTime = -999f;
         private static int s_lastDeathVfxFrame = -1;
         private static int s_deathVfxCountInFrame = 0;
-        private static int s_lastAttackSfxFrame = -1;
-        private static int s_attackSfxCountInFrame = 0;
-        private static int s_lastAttackVfxFrame = -1;
-        private const int AttackEffectFrameInterval = 10;
+        private static int s_lastAttackSfxFrame = -10;
+        private static int s_lastAttackVfxFrame = -10;
+        private const int AttackEffectFrameInterval = 20;
         private bool _isAttackDespawnScheduled;
 
         public Transform ProjectilePoint => EnsureProjectilePoint();
@@ -109,21 +96,7 @@ namespace GamePlay.Characters
             }
         }
 
-        private static void SafePoolRelease(GameObject obj)
-        {
-            if (obj == null) return;
-
-            try
-            {
-                obj.Despawn();
-            }
-            catch
-            {
-                Destroy(obj);
-            }
-        }
-
-        private string _originalWeaponHolderName;
+        private readonly List<Transform> _transformQueryBuffer = new List<Transform>();
 
         protected override void Awake()
         {
@@ -131,11 +104,6 @@ namespace GamePlay.Characters
 
             BuildCapabilityPack();
             Level = -1;
-
-            if (weaponHolder != null)
-            {
-                _originalWeaponHolderName = weaponHolder.name;
-            }
 
             EnsureProjectilePoint();
             EnsureBodyScalable();
@@ -157,8 +125,7 @@ namespace GamePlay.Characters
             }
 
             ResetTransientRuntimeState();
-            Setup(level, includeWeapon: true);
-            ShowWeapon();
+            Setup(level);
 
             if ((ActiveFlags & CapabilityFlags.Move) != 0) Pack.Mover.Initialize();
             if ((ActiveFlags & CapabilityFlags.Attack) != 0) Pack.Attacker.Initialize();
@@ -175,17 +142,13 @@ namespace GamePlay.Characters
             }
 
             RegisterProjectileTarget();
-            
-            // [OPTIMIZATION] Army controls Character attacks/movement natively. 
-            // Registering them to CombatSystem causes a massive O(N*M) CPU overhead for no reason.
-            CapabilityFlags safeFlags = ActiveFlags & ~(CapabilityFlags.Attack | CapabilityFlags.Move);
-            CombatSystem.Register(transform, Pack, safeFlags);
+            CombatSystem.Register(transform, Pack, ActiveFlags);
         }
 
         public void InitializePreview(int level)
         {
             ResetTransientRuntimeState();
-            Setup(level, includeWeapon: false);
+            Setup(level);
 
             if ((ActiveFlags & CapabilityFlags.Animator) != 0)
             {
@@ -193,13 +156,10 @@ namespace GamePlay.Characters
                 Pack.Animator.PlayAnimation(AnimationType.Idle, 0f, null, 0);
             }
 
-            HideWeapon();
         }
 
         private void OnDisable()
         {
-            ReleaseCurrentWeapon();
-
             DOTween.Kill(this, "AttackDespawn");
             _isAttackDespawnScheduled = false;
 
@@ -231,7 +191,10 @@ namespace GamePlay.Characters
                 if (visualModels[i] != null)
                 {
                     bool isActive = (i == safeIndex);
-                    visualModels[i].SetActive(isActive);
+                    if (visualModels[i].activeSelf != isActive)
+                    {
+                        visualModels[i].SetActive(isActive);
+                    }
 
                     if (isActive)
                     {
@@ -240,53 +203,21 @@ namespace GamePlay.Characters
                             animComp.SetAnimatorLevel(i);
                         }
 
-                        if (weaponHolders != null && i >= 0 && i < weaponHolders.Length && weaponHolders[i] != null)
-                        {
-                            weaponHolder = weaponHolders[i];
-
-                            if (_currentWeapon != null)
-                            {
-                                _currentWeapon.transform.SetParent(weaponHolder, false);
-                                _currentWeapon.transform.localPosition = Vector3.zero;
-                                _currentWeapon.transform.localRotation = Quaternion.identity;
-                                _currentWeapon.transform.localScale = Vector3.one;
-                            }
-                        }
                     }
                 }
             }
-
-            if (_currentWeaponUnit != null)
-            {
-                _currentWeaponUnit.ApplyVisualLevel(levelIndex);
-            }
         }
 
-        public void Setup(int level, bool includeWeapon = true)
+        public void Setup(int level)
         {
             Level = level;
             SetupComponents();
-            if (includeWeapon && _currentWeapon == null)
-            {
-                // Weapon is usually handled by PlayerArmySystem now
-            }
         }
 
         private void SetupComponents()
         {
             if ((ActiveFlags & CapabilityFlags.Attack) != 0)
                 Pack.Attacker.Setup(1); // Base damage, modified by ArmyUpgradeManager
-        }
-
-        private void SetupModel(bool includeWeapon = true)
-        {
-            if (!includeWeapon)
-            {
-                ReleaseCurrentWeapon();
-                return;
-            }
-
-            SetupWeapon();
         }
 
         private void RegisterEvents(bool register)
@@ -331,17 +262,11 @@ namespace GamePlay.Characters
 
             if (isObstacle)
             {
-                if (playAttackVfxOnObstacleHit && effectComponent != null && CanPlayAttackVfxThisFrame())
-                    effectComponent.PlayEffect(EffectType.Attack);
-
                 float despawnDelay = ResolveAttackDespawnDelay(obstacleAttackDespawnDelay);
                 Pack.Animator?.PlayAnimation(AnimationType.Attack, 0f, null, 1);
                 ScheduleAttackDespawn(despawnDelay, playDeathVfxOnAttackDespawn);
                 return;
             }
-
-            if (effectComponent != null && CanPlayAttackVfxThisFrame())
-                effectComponent.PlayEffect(EffectType.Attack);
 
             Pack.Animator?.PlayAnimation(AnimationType.Attack, 0f, null, 1);
             ScheduleAttackDespawn(ResolveAttackDespawnDelay(enemyAttackDespawnDelay), dieVfxPrefab != null);
@@ -371,85 +296,11 @@ namespace GamePlay.Characters
 
         public void PlayAttackEffect()
         {
-            if (effectComponent != null && CanPlayAttackVfxThisFrame())
-                effectComponent.PlayEffect(EffectType.Attack, transform.position, transform.rotation);
-        }
-
-
-        // -----------------------------------------------------------------------
-        // [FIX] SetupWeapon — use SafePoolGet instead of PoolManager.Instance.Get
-        // -----------------------------------------------------------------------
-        private void SetupWeapon()
-        {
-            // Now managed by SetWeaponPrefabOverride
-        }
-
-        public void HideWeapon()
-        {
-            SetWeaponVisible(false);
-        }
-
-        public void ShowWeapon()
-        {
-            if (_currentWeapon == null)
+            if (SoundManager.Instance != null && CanPlayAttackSfxThisFrame())
             {
-                SetupWeapon();
-            }
-
-            SetWeaponVisible(true);
-        }
-
-        public Transform ActiveWeaponHolder
-        {
-            get
-            {
-                if (weaponHolder != null) return weaponHolder;
-                if (weaponHolders == null || weaponHolders.Length == 0) return null;
-                int idx = Mathf.Clamp(Level >= 0 ? Level : 0, 0, weaponHolders.Length - 1);
-                return weaponHolders[idx];
-            }
-        }
-
-        public void SetWeaponPrefabOverride(GameObject prefab)
-        {
-            var holder = ActiveWeaponHolder;
-            if (holder != null)
-            {
-                for (int i = holder.childCount - 1; i >= 0; i--)
-                {
-                    var child = holder.GetChild(i);
-                    SafePoolRelease(child.gameObject);
-                }
-            }
-
-            _currentWeapon = null;
-            _currentWeaponRenderers = null;
-
-            if (prefab == null)
-            {
-                return;
-            }
-
-            _currentWeapon = SafePoolGet(prefab);
-
-            if (_currentWeapon == null)
-            {
-                return;
-            }
-
-            var weaponTransform = _currentWeapon.transform;
-            if (holder != null)
-            {
-                weaponTransform.SetParent(holder, false);
-            }
-            weaponTransform.localPosition = Vector3.zero;
-            weaponTransform.localRotation = Quaternion.identity;
-            weaponTransform.localScale = Vector3.one;
-
-            _currentWeaponRenderers = _currentWeapon.GetComponentsInChildren<Renderer>(true);
-            if (_currentWeapon.TryGetComponent<WeaponUnit>(out var weaponUnit))
-            {
-                weaponUnit.SetDefault();
+                var sfx = attackSfx != AudioClipName.None ? attackSfx : AudioClipName.SFX_CharacterAttack;
+                if (sfx != AudioClipName.None)
+                    SoundManager.Instance.PlayOneShot(sfx);
             }
         }
 
@@ -460,10 +311,11 @@ namespace GamePlay.Characters
                 return projectilePoint;
             }
 
-            var projectilePoints = GetComponentsInChildren<Transform>(true);
-            for (int i = 0; i < projectilePoints.Length; i++)
+            GetComponentsInChildren(true, _transformQueryBuffer);
+            int projectilePointCount = _transformQueryBuffer.Count;
+            for (int i = 0; i < projectilePointCount; i++)
             {
-                var candidate = projectilePoints[i];
+                var candidate = _transformQueryBuffer[i];
                 if (candidate == null)
                 {
                     continue;
@@ -475,6 +327,7 @@ namespace GamePlay.Characters
                     break;
                 }
             }
+            _transformQueryBuffer.Clear();
 
             return projectilePoint;
         }
@@ -487,30 +340,6 @@ namespace GamePlay.Characters
             Debug.LogWarning($"[CharacterUnit] BodyScalable missing on {name}. Please assign in Inspector.");
 #endif
             return transform;
-        }
-
-        public WeaponUnit DetachWeaponForProjectile()
-        {
-            if (_currentWeapon == null)
-            {
-                return null;
-            }
-
-            var weapon = _currentWeapon;
-            var weaponUnit = weapon.GetComponent<WeaponUnit>();
-            if (weaponUnit == null)
-            {
-                weaponUnit = weapon.GetComponentInChildren<WeaponUnit>(true);
-            }
-            if (weaponUnit == null)
-            {
-                return null;
-            }
-
-            _currentWeapon = null;
-            _currentWeaponRenderers = null;
-            weapon.transform.SetParent(null, true);
-            return weaponUnit;
         }
 
         private void DespawnInterval(bool playDeathVfx = true)
@@ -567,12 +396,10 @@ namespace GamePlay.Characters
             if (_isAttackDespawnScheduled)
                 return;
 
-            if (effectComponent != null)
-            {
-                effectComponent.PlayEffect(EffectType.Hit, transform.position, transform.rotation);
-            }
-
-            DespawnInterval();
+            // EnemyUnit and BossUnit both resolve their attack through this
+            // IHitable path. Make the death-VFX intent explicit rather than
+            // relying on DespawnInterval's optional-parameter default.
+            RecycleImmediate(playDeathVfx: true);
             OnHitComplete?.Invoke(source);
         }
 
@@ -636,6 +463,8 @@ namespace GamePlay.Characters
             s_lastDeathVfxTime = Time.time;
 
             var spawnPos = Transform.position + dieVfxOffset;
+            if (!PooledVfxLifetimeScheduler.CanSchedule())
+                return;
             var vfx = SafePoolGet(dieVfxPrefab);
             if (vfx == null) return;
 
@@ -643,10 +472,7 @@ namespace GamePlay.Characters
             vfx.transform.rotation = Quaternion.identity;
             vfx.SetActive(true);
 
-            DOVirtual.DelayedCall(Mathf.Max(0.05f, dieVfxLifetime), () =>
-            {
-                if (vfx != null) SafePoolRelease(vfx);
-            }, false).SetId(vfx);
+            PooledVfxLifetimeScheduler.Schedule(vfx, dieVfxLifetime);
         }
 
 
@@ -661,7 +487,7 @@ namespace GamePlay.Characters
                 s_deathVfxCountInFrame = 0;
             }
 
-            int limit = IsBossMassKill ? 10 : 1;
+            int limit = IsBossMassKill ? Mathf.Min(3, maxDeathVfxPerFrame) : maxDeathVfxPerFrame;
 
             if (s_deathVfxCountInFrame >= limit)
                 return false;
@@ -672,17 +498,12 @@ namespace GamePlay.Characters
 
         private bool CanPlayAttackSfxThisFrame()
         {
-            if (Time.frameCount != s_lastAttackSfxFrame)
-            {
-                s_lastAttackSfxFrame = Time.frameCount;
-                s_attackSfxCountInFrame = 0;
-            }
+            int currentFrame = Time.frameCount;
 
-            int cap = Mathf.Max(1, maxAttackSfxPerFrame);
-            if (s_attackSfxCountInFrame >= cap)
+            if (currentFrame - s_lastAttackSfxFrame < AttackEffectFrameInterval)
                 return false;
 
-            s_attackSfxCountInFrame++;
+            s_lastAttackSfxFrame = currentFrame;
             return true;
         }
 
@@ -718,7 +539,6 @@ namespace GamePlay.Characters
 
         public override void Free()
         {
-            ReleaseCurrentWeapon();
             base.Free();
         }
 
@@ -778,32 +598,6 @@ namespace GamePlay.Characters
             if (!_projectileTargetRegistered) return;
             EnemyProjectileSystem.UnregisterTarget(this);
             _projectileTargetRegistered = false;
-        }
-
-        private void ReleaseCurrentWeapon()
-        {
-            if (_currentWeapon == null) return;
-
-            _currentWeapon.transform.SetParent(null, false);
-            SafePoolRelease(_currentWeapon);
-
-            _currentWeapon = null;
-            _currentWeaponRenderers = null;
-        }
-
-        private void SetWeaponVisible(bool visible)
-        {
-            if (_currentWeapon == null) return;
-
-            if (_currentWeaponRenderers == null || _currentWeaponRenderers.Length == 0)
-                _currentWeaponRenderers = _currentWeapon.GetComponentsInChildren<Renderer>(true);
-
-            for (int i = 0; i < _currentWeaponRenderers.Length; i++)
-            {
-                var renderer = _currentWeaponRenderers[i];
-                if (renderer == null) continue;
-                renderer.enabled = visible;
-            }
         }
 
         #region JUMP

@@ -14,10 +14,14 @@ namespace GamePlay.Enemies
 
         [Header("Boss Settings")]
         [SerializeField, Min(0f)] private float delayBetweenAttacks = 1f;
+        [SerializeField, Min(0f)] private float bossAttractionThreshold = 15f;
         [SerializeField, Min(0.1f)] private float armyAttackRange = 1f;
         [SerializeField, Min(0f)] private float deathAnimationDuration = 1f;
 
+        public float AttractionThreshold => bossAttractionThreshold;
+
         private float _nextAttackTime;
+        private float _nextArmyTargetScanTime;
         private bool _deathHandled;
         private bool _hasEngagedArmy;
         private IHitable _pendingArmyHitTarget;
@@ -75,6 +79,12 @@ namespace GamePlay.Enemies
         {
             if ((Pack.Healable?.IsDead ?? false) || _deathHandled || _isAttacked || Time.time < _nextAttackTime) return;
 
+            if (Time.time < _nextArmyTargetScanTime)
+            {
+                return;
+            }
+            _nextArmyTargetScanTime = Time.time + 0.1f;
+
             if (TryGetClosestActiveArmyAttacker(_hasEngagedArmy, out var armyAttacker))
             {
                 Pack.Mover?.OnMovementFinished();
@@ -127,8 +137,12 @@ namespace GamePlay.Enemies
             UpdateHealthText(current);
             PlayDeathVfx();
             PlayAnimation(AnimationType.Death, deathAnimationDuration, DespawnInterval);
-            Pack.Effector?.PlayEffect(EffectType.Die, transform.position, transform.rotation);
-            PlayDieEffectPerFrame();
+            TryPlayDieEffect(transform.position, transform.rotation);
+        }
+
+        protected override bool ShouldShowHealthUi(int currentHealth, int maxHealth)
+        {
+            return maxHealth > 0;
         }
 
         private void TryAttackArmy(IAttacker armySource)
@@ -202,8 +216,9 @@ namespace GamePlay.Enemies
                 return false;
             }
 
-            float closestDist = float.MaxValue;
+            float closestDistSqr = float.MaxValue;
             GamePlay.Characters.CharacterUnit closestUnit = null;
+            Vector3 bossPosition = transform.position;
 
             for (int i = 0; i < army.Units.Count; i++)
             {
@@ -213,10 +228,11 @@ namespace GamePlay.Enemies
                     continue;
                 }
 
-                float dist = Vector3.Distance(transform.position, unit.transform.position);
-                if (dist < closestDist)
+                Vector3 delta = unit.transform.position - bossPosition;
+                float distSqr = delta.sqrMagnitude;
+                if (distSqr < closestDistSqr)
                 {
-                    closestDist = dist;
+                    closestDistSqr = distSqr;
                     closestUnit = unit;
                 }
             }
@@ -226,7 +242,7 @@ namespace GamePlay.Enemies
                 return false;
             }
 
-            if (!allowAnyDistance && closestDist > armyAttackRange)
+            if (!allowAnyDistance && closestDistSqr > armyAttackRange * armyAttackRange)
             {
                 return false;
             }

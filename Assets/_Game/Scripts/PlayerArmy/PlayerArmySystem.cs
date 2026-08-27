@@ -13,18 +13,15 @@ using GamePlay.Weapons;
 using Pools;
 using UnityEngine;
 using DG.Tweening;
-using WeaponCraft;
 
 namespace PlayerArmy
 {
-    public enum PlayerArmyState : byte { Idle, IntroRun, Active, KnockBack }
+    public enum PlayerArmyState : byte { Idle, IntroRun, Active }
     public enum PlayerArmyAttackMode : byte { Melee, ForwardRanged, ThrownProjectile }
 
     [DisallowMultipleComponent]
     public class PlayerArmySystem : MonoBehaviour, IAttacker
     {
-        private static readonly int StrafeBlendAnimatorHash = Animator.StringToHash("Strafe Blend");
-
         [Header("Movement")]
         [SerializeField] private Transform bodyRoot;
         [SerializeField] private float fallbackForwardSpeed = 6f;
@@ -36,19 +33,20 @@ namespace PlayerArmy
         [SerializeField] private float collisionCheckRangeZ = 25f;
         [SerializeField] private Vector2 collisionSize = new Vector2(3f, 3f);
 
-        private const float StrafeBlendUpdateThreshold = 0.05f;
-        private float _currentStrafeBlend = 0f;
-        private float _lastAppliedStrafeBlend = float.NaN;
+        private const float LateralAnimationThreshold = 0.05f;
+        private AnimationType _currentMovementAnimation = AnimationType.None;
 
         [Header("Spawn")]
         [SerializeField] private CharacterUnit characterPrefab;
-        [SerializeField] private WeaponUnit baseWeaponPrefab;
+        [SerializeField] private WeaponUnit weaponProjectilePrefab;
 
         public CharacterUnit CharacterPrefab => characterPrefab;
         [SerializeField, Min(1)] private int fallbackCharacterLevel = 1;
         [SerializeField, Min(1)] private int maxActiveSpawnedUnits = 100;
         [SerializeField, Min(0f)] private float unitSpacing = 1.2f;
-        [SerializeField, Tooltip("Dùng trực tiếp các character đã đặt sẵn trên scene để giảm thời gian spawn lúc boot.")] private bool useSceneUnitsOnly = true;
+        [SerializeField] private bool useSceneUnitsOnly = true;
+        [SerializeField, Tooltip("Số character inactive tối thiểu chuẩn bị trước cho FireSoldier +1 và SoldierBall.")] private int characterPrewarmReserve = 60;
+        [SerializeField] private int maxCharacterSpawnsPerFrame = 10;
 
         [Header("Attack")]
         [SerializeField] private PlayerArmyAttackMode attackMode = PlayerArmyAttackMode.ThrownProjectile;
@@ -61,18 +59,27 @@ namespace PlayerArmy
         [SerializeField] private int _baseProjectileDamage = 5;
         private int attackDamage = 5;
 
-        [Header("Audio")]
+        [Header("Projectile")]
         [SerializeField, Min(0.05f)] private float attackInterval = 0.75f;
         [SerializeField, Min(0.1f)] private float projectileDistance = 6f;
         [SerializeField, Min(0.05f)] private float projectileDuration = 0.55f;
         [SerializeField] private float projectileRotationSpeed = 540f;
-
+        [SerializeField, Min(1)] private int maxProjectileLaunchesPerFrame = 2;
+        [SerializeField, Tooltip("Maximum army units evaluated for an attack per tick.")]
+        private int maxAttackEvaluationsPerTick = 24;
+        [SerializeField, Min(1), Tooltip("Mobile safety cap. Excess delayed shots are discarded instead of becoming a burst after gates.")]
+        private int maxPendingProjectileAttacks = 24;
+        [SerializeField] private int projectilePrewarmReserve = 30;
         [SerializeField, Min(0f)] private float unitscalevalue = 1.35f;
-        [SerializeField] private WeaponUnit weaponProjectilePrefab;
 
         [Header("Refs")]
         [SerializeField] private InputManager inputManager;
         [SerializeField] private PlayerArmyEffectSystem effectSystem;
+
+        [Header("Runtime Tick")]
+        [SerializeField, Min(1)] private int collisionTickInterval = 2;
+        [SerializeField, Min(1)] private int attackTickInterval = 2;
+        [SerializeField, Min(1)] private int pruneTickInterval = 15;
 
         [Header("Runtime Units")]
         [SerializeField] private List<CharacterUnit> characterUnits = new List<CharacterUnit>();
@@ -82,23 +89,29 @@ namespace PlayerArmy
         private PlayerArmyState currentState = PlayerArmyState.Active;
         private float _currentForwardSpeed;
         private float _targetX;
+        private int _tickOffset;
 
         private HashSet<int> _currentEnemyContactIds = new HashSet<int>();
         private HashSet<int> _previousEnemyContactIds = new HashSet<int>();
         private HashSet<int> _currentEnvironmentContactIds = new HashSet<int>();
         private HashSet<int> _previousEnvironmentContactIds = new HashSet<int>();
-        private readonly Queue<CharacterUnit> _activeSpawnedUnits = new Queue<CharacterUnit>();
-        private readonly Dictionary<int, float> _nextAttackTimes = new Dictionary<int, float>();
-
         private struct PendingProjectileAttack
         {
             public CharacterUnit Unit;
             public float TriggerTime;
         }
-        private readonly List<PendingProjectileAttack> _pendingProjectileAttacks = new List<PendingProjectileAttack>(32);
+        private struct PendingUnitSpawn
+        {
+            public int Level;
+            public int Remaining;
+            public bool PlayMoveAnimation;
+        }
+        private readonly List<PendingProjectileAttack> _pendingProjectileAttacks = new List<PendingProjectileAttack>(80);
+        private readonly List<PendingUnitSpawn> _pendingUnitSpawns = new List<PendingUnitSpawn>(10);
         private readonly List<CharacterUnit> _unitSnapshotBuffer = new List<CharacterUnit>(64);
         private readonly Dictionary<int, GamePlay.Items.StatModifierGate> _fireSoldierGateCache = new Dictionary<int, GamePlay.Items.StatModifierGate>(16);
-        private GameObject _weaponOverridePrefab;
+        private readonly List<int> _collisionQueryIndices = new List<int>(64);
+        private readonly bool[] _occupiedArmyIndices = new bool[HardMaxActiveSpawnedUnits];
         private int _resolvedWeaponDamage;
         private int _damageBonusPoints;
         private float _baseAttackInterval;
@@ -106,9 +119,17 @@ namespace PlayerArmy
         private int _fireRateBonusPoints;
         private float _baseFireRange;
         private float _fireRangeBonus;
+        private bool _wasProjectileFireSuppressed;
+        private float _projectileFireResumeTime = float.NegativeInfinity;
+        private int _nextAttackUnitIndex;
+
         private static readonly Dictionary<int, Vector2Int[]> s_honeycombRingCache = new Dictionary<int, Vector2Int[]>(16);
 
-        private const int HardMaxActiveSpawnedUnits = 60;
+        private readonly List<IHitable> _frameAttackableTargets = new List<IHitable>(32);
+        private readonly List<Transform> _frameAttackableTransforms = new List<Transform>(32);
+        private readonly List<float> _frameAttackableHalfWidths = new List<float>(32);
+
+        private const int HardMaxActiveSpawnedUnits = 65;
         private const float HoneycombForwardStepFactor = 0.8660254f;
         private static readonly Vector2Int[] HoneycombDirections = new Vector2Int[6]
         {
@@ -119,10 +140,9 @@ namespace PlayerArmy
         private readonly HashSet<int> _finishTowerHitIdsThisFrame = new HashSet<int>();
         private readonly List<CharacterUnit> _finishTowerHitUnitsBuffer = new List<CharacterUnit>(32);
         private int _finishTowerLastHitFrame = -1;
-
-        private readonly Dictionary<string, int> _samuraiAttackCounters = new Dictionary<string, int>();
-        private float _lastSwordSkillIncrementTime = -1f;
-        private readonly List<GameObject> _prewarmPrefabBuffer = new List<GameObject>(16);
+        private const int MaxVisualUpgradesPerFrame = 24;
+        private int _pendingVisualUpgradeLevel = -1;
+        private int _pendingVisualUpgradeIndex;
 
         public IReadOnlyList<CharacterUnit> Units => characterUnits;
         public PlayerArmyEffectSystem EffectSystem => effectSystem;
@@ -150,32 +170,6 @@ namespace PlayerArmy
                                          1 << (int)EntityType.FinishTower |
                                          1 << (int)EntityType.GateNewEra;
 
-        private bool _isNoShootZoneActive;
-        private float _noShootZoneXMin, _noShootZoneXMax, _noShootZoneZMin, _noShootZoneZMax;
-
-        public void ActivateNoShootZone(float xMin, float xMax, float zMin, float zMax)
-        {
-            _noShootZoneXMin = xMin;
-            _noShootZoneXMax = xMax;
-            _noShootZoneZMin = zMin;
-            _noShootZoneZMax = zMax;
-            _isNoShootZoneActive = true;
-        }
-
-        public void DeactivateNoShootZone()
-        {
-            _isNoShootZoneActive = false;
-        }
-
-        private bool IsInNoShootZone()
-        {
-            if (!_isNoShootZoneActive) return false;
-            Vector3 pos = Position;
-            return pos.x >= _noShootZoneXMin && pos.x <= _noShootZoneXMax &&
-                   pos.z >= _noShootZoneZMin && pos.z <= _noShootZoneZMax;
-        }
-
-
 
         private bool _isInitialized = false;
 
@@ -188,6 +182,7 @@ namespace PlayerArmy
             CacheDefaultState();
             //ClearSceneUnits();
             ResetRuntimeSpawnState();
+            _tickOffset = Mathf.Abs(GetInstanceID()) % Mathf.Max(1, pruneTickInterval);
 
             var sceneUnits = GetComponentsInChildren<CharacterUnit>(true);
             for (int i = 0; i < sceneUnits.Length; i++)
@@ -195,11 +190,14 @@ namespace PlayerArmy
                 var unit = sceneUnits[i];
                 if (unit == null || unit == this) continue;
 
-                // Nếu unit chưa được đăng ký, gọi AddUnit
-                if (!characterUnits.Contains(unit))
+                if (characterUnits.Contains(unit))
                 {
-                    AddUnit(unit, true, true);
+                    unit.ArmyIndex = GetNextAvailableArmyIndex();
+                    SetNextAttackTime(unit, Time.time + attackInterval, true);
+                    continue;
                 }
+
+                AddUnit(unit, true, true);
             }
         }
 
@@ -209,63 +207,71 @@ namespace PlayerArmy
             {
                 Initialize();
                 currentState = PlayerArmyState.Active;
-                SubscribeWeaponChange();
             }
-            else
-            {
-                SubscribeWeaponChange();
-            }
+
+            GameEventBus.OnAddWheelCard += HandleAddArmyCardEvent;
         }
 
         public IEnumerator PrewarmArmyPrefabsAsync(int maxPerFrame)
         {
             int batchSize = Mathf.Max(1, maxPerFrame);
-
             if (characterPrefab != null && !characterPrefab.gameObject.scene.IsValid())
             {
-                yield return PoolSystem.PrewarmAsync(characterPrefab, 60, batchSize);
+                int activeSceneUnits = CountActiveSceneUnits();
+                int runtimeCapacity = Mathf.Max(0, Mathf.Clamp(maxActiveSpawnedUnits, 1, HardMaxActiveSpawnedUnits) - activeSceneUnits);
+                int requiredInactiveCount = Mathf.Min(runtimeCapacity, Mathf.Max(0, characterPrewarmReserve));
+                yield return PoolSystem.EnsurePrewarmAsync(characterPrefab, requiredInactiveCount, batchSize);
 
                 var characterUnit = characterPrefab.GetComponent<CharacterUnit>();
-                if (characterUnit != null && characterUnit.DieVfxPrefab != null)
+                if (characterUnit != null)
                 {
-                    var dieVfxTransform = characterUnit.DieVfxPrefab.transform;
-                    if (dieVfxTransform != null && !characterUnit.DieVfxPrefab.scene.IsValid())
+                    if (characterUnit.DieVfxPrefab != null)
                     {
-                        yield return PoolSystem.PrewarmAsync(dieVfxTransform, 20, batchSize);
+                        var dieVfxTransform = characterUnit.DieVfxPrefab.transform;
+                        if (dieVfxTransform != null && !characterUnit.DieVfxPrefab.scene.IsValid())
+                        {
+                            yield return PoolSystem.EnsurePrewarmAsync(dieVfxTransform, 10, batchSize);
+                        }
+                    }
+
+                    if (characterUnit.Pack.Effector is EffectComponent effectComp)
+                    {
+                        var vfxPrefabs = effectComp.GetVfxPrefabs();
+                        for (int v = 0; v < vfxPrefabs.Count; v++)
+                        {
+                            var vfx = vfxPrefabs[v];
+                            if (vfx != null && !vfx.scene.IsValid())
+                            {
+                                yield return PoolSystem.EnsurePrewarmAsync(vfx.transform, 4, batchSize);
+                            }
+                        }
                     }
                 }
             }
 
             if (weaponProjectilePrefab != null && !weaponProjectilePrefab.gameObject.scene.IsValid())
             {
-                yield return PoolSystem.PrewarmAsync(weaponProjectilePrefab, 150, batchSize);
+                yield return PoolSystem.EnsurePrewarmAsync(weaponProjectilePrefab, 30, batchSize);
             }
+        }
+
+        private int CountActiveSceneUnits()
+        {
+            int count = 0;
+            for (int i = 0; i < characterUnits.Count; i++)
+            {
+                var unit = characterUnits[i];
+                if (unit != null && unit.IsActive && unit.gameObject.scene.IsValid())
+                {
+                    count++;
+                }
+            }
+
+            return count;
         }
 
         private void OnDestroy()
         {
-            UnsubscribeWeaponChange();
-        }
-
-        private void SubscribeWeaponChange()
-        {
-            var manager = GameplayManager.Instance;
-            if (manager != null)
-            {
-                manager.OnWeaponChange += OnWeaponChanged;
-            }
-
-            GameEventBus.OnAddWheelCard += HandleAddArmyCardEvent;
-        }
-
-        private void UnsubscribeWeaponChange()
-        {
-            var manager = GameplayManager.Instance;
-            if (manager != null)
-            {
-                manager.OnWeaponChange -= OnWeaponChanged;
-            }
-
             GameEventBus.OnAddWheelCard -= HandleAddArmyCardEvent;
         }
 
@@ -279,69 +285,6 @@ namespace PlayerArmy
             // SpawnUnits(fallbackCharacterLevel, 1);
         }
 
-        private void OnWeaponChanged(WeaponItem weapon)
-        {
-            var prefab = ResolveWeaponPrefab(weapon);
-            _weaponOverridePrefab = prefab;
-            ApplyWeaponOverrideToAllUnits(prefab);
-
-            var projectilePrefab = ResolveProjectilePrefab(weapon);
-            UpdateProjectilePrefab(projectilePrefab);
-        }
-
-        /// <summary>
-        /// Applies a weapon prefab override to every active unit.
-        /// Pass null to clear to the unit's default weapon.
-        /// </summary>
-        private void ApplyWeaponOverrideToAllUnits(GameObject prefab)
-        {
-            for (int i = 0; i < characterUnits.Count; i++)
-            {
-                var unit = characterUnits[i];
-                if (unit == null)
-                {
-                    continue;
-                }
-
-                unit.SetWeaponPrefabOverride(prefab);
-            }
-        }
-
-        private GameObject ResolveWeaponPrefab(WeaponItem weapon)
-        {
-            return baseWeaponPrefab != null ? baseWeaponPrefab.gameObject : null;
-        }
-
-        /// <summary>
-        /// Resolves the projectile prefab for a given weapon tier.
-        /// Derives from the weapon prefab's WeaponUnit component if available.
-        /// TODO: Consider storing projectile prefab directly in CharacterEntry if needed.
-        /// </summary>
-        private WeaponUnit ResolveProjectilePrefab(WeaponItem weapon)
-        {
-            if (weapon == null)
-            {
-                return null;
-            }
-
-            var weaponPrefab = ResolveWeaponPrefab(weapon);
-            if (weaponPrefab == null)
-            {
-                return null;
-            }
-
-            var weaponUnit = weaponPrefab.GetComponent<WeaponUnit>();
-            return weaponUnit;
-        }
-
-        private void UpdateProjectilePrefab(WeaponUnit prefab)
-        {
-            if (prefab != null)
-            {
-                weaponProjectilePrefab = prefab;
-            }
-        }
-
 #if UNITY_EDITOR
         private void OnValidate()
         {
@@ -351,32 +294,15 @@ namespace PlayerArmy
         }
 #endif
 
-        private void Update()
+        public void ManualUpdate()
         {
-            if (_pendingSwordSkills.Count > 0)
-            {
-                for (int i = _pendingSwordSkills.Count - 1; i >= 0; i--)
-                {
-                    var skill = _pendingSwordSkills[i];
-                    skill.RemainingDelay -= Time.deltaTime;
-                    if (skill.RemainingDelay <= 0f)
-                    {
-                        LaunchSwordSkill(skill.WeaponPrefab, skill.SamuraiConfig, skill.Unit, skill.StartPoint, skill.Forward, skill.Rotation, skill.Distance, skill.Damage);
-                        _pendingSwordSkills.RemoveAt(i);
-                    }
-                    else
-                    {
-                        _pendingSwordSkills[i] = skill;
-                    }
-                }
-            }
+
+            ProcessPendingVisualUpgrades();
 
             if (currentState == PlayerArmyState.Idle || !GameplayManager.IsGameStarted)
             {
                 return;
             }
-
-            PruneInactiveSpawnedUnits();
 
             float dt = Time.deltaTime;
 
@@ -384,8 +310,23 @@ namespace PlayerArmy
 
             if (currentState == PlayerArmyState.Active)
             {
-                UpdateCollisionChecks();
-                UpdateCharacterAttacks();
+                ProcessPendingUnitSpawns();
+                int frame = Time.frameCount + _tickOffset;
+                if (frame % Mathf.Max(1, pruneTickInterval) == 0)
+                {
+                    PruneInactiveSpawnedUnits();
+                }
+
+                if (frame % Mathf.Max(1, collisionTickInterval) == 0)
+                {
+                    UpdateCollisionChecks();
+                }
+
+                if (frame % Mathf.Max(1, attackTickInterval) == 0)
+                {
+                    UpdateCharacterAttacks();
+                }
+
                 UpdatePendingProjectileAttacks();
             }
             else
@@ -413,11 +354,11 @@ namespace PlayerArmy
             else if (!useSceneUnitsOnly)
             {
                 RegisterRuntimeUnit(unit);
-                SetNextAttackTime(unit, Time.time + attackInterval);
-                if (!_activeSpawnedUnits.Contains(unit))
-                {
-                    _activeSpawnedUnits.Enqueue(unit);
-                }
+                SetNextAttackTime(unit, Time.time + attackInterval, true);
+            }
+            else
+            {
+                SetNextAttackTime(unit, Time.time + attackInterval, true);
             }
         }
 
@@ -438,15 +379,17 @@ namespace PlayerArmy
             }
 
             characterUnits.Clear();
-            _activeSpawnedUnits.Clear();
-            _nextAttackTimes.Clear();
-            DeactivateNoShootZone();
-            _wasInNoShootZoneLastFrame = false;
         }
 
         public CharacterUnit SpawnCharacterUnit(int level, Vector3 position, Quaternion rotation, float? nextAttackTime = null, bool playMoveAnimation = false)
         {
             if (!TryReserveSpawnSlot())
+            {
+                return null;
+            }
+
+            int index = GetNextAvailableArmyIndex();
+            if (index < 0 || index >= HardMaxActiveSpawnedUnits)
             {
                 return null;
             }
@@ -462,10 +405,13 @@ namespace PlayerArmy
                 characterUnits.Add(unit);
             }
 
+            unit.ArmyIndex = index;
+            unit.transform.SetPositionAndRotation(position, rotation);
+
             return unit;
         }
 
-        private CharacterUnit CreateRuntimeCharacterUnit(int level, Vector3 position, Quaternion rotation, float? nextAttackTime = null, bool playMoveAnimation = false)
+        private CharacterUnit CreateRuntimeCharacterUnit(int level, Vector3 position, Quaternion rotation, float? nextAttackTime = null, bool playMoveAnimation = false, bool refreshCombatProfile = true)
         {
             int resolvedLevel = ResolveSpawnLevel(level);
 
@@ -480,103 +426,13 @@ namespace PlayerArmy
                 return null;
             }
 
-            InitializeRuntimeUnit(unit, resolvedLevel, nextAttackTime, playMoveAnimation);
+            InitializeRuntimeUnit(unit, resolvedLevel, nextAttackTime, playMoveAnimation, refreshCombatProfile);
             return unit;
         }
 
         private int ResolveSpawnLevel(int requestedLevel)
         {
             return Mathf.Max(1, requestedLevel > 0 ? requestedLevel : fallbackCharacterLevel);
-        }
-
-        private struct DelayedSwordSkill
-        {
-            public WeaponUnit WeaponPrefab;
-            public CardSystem.Data.SamuraiSkillConfigSO SamuraiConfig;
-            public CharacterUnit Unit;
-            public Vector3 StartPoint;
-            public Vector3 Forward;
-            public Quaternion Rotation;
-            public float Distance;
-            public int Damage;
-            public float RemainingDelay;
-        }
-
-        private readonly List<DelayedSwordSkill> _pendingSwordSkills = new List<DelayedSwordSkill>(8);
-
-        private void LaunchSwordSkill(
-            WeaponUnit weaponPrefab,
-            CardSystem.Data.SamuraiSkillConfigSO samuraiConfig,
-            CharacterUnit unit,
-            Vector3 startPoint,
-            Vector3 forward,
-            Quaternion rotation,
-            float distance,
-            int damage)
-        {
-            if (this == null || !IsActive || unit == null || weaponPrefab == null || samuraiConfig == null) return;
-
-            float speed = samuraiConfig.ProjectileSpeed > 0 ? samuraiConfig.ProjectileSpeed : 60f;
-            float duration = distance / speed;
-            var swordProjectile = weaponPrefab.Spawn(startPoint, rotation, null);
-            if (swordProjectile != null)
-            {
-                if (ArmyUpgradeManager.Instance != null)
-                {
-                    swordProjectile.ApplyVisualLevel(ArmyUpgradeManager.Instance.CurrentLevel);
-                }
-                swordProjectile.transform.localScale = unit.SelfScale * Mathf.Max(0f, unitscalevalue);
-                swordProjectile.SetFly();
-                if (!swordProjectile.Launch(
-                    startPoint,
-                    forward,
-                    distance,
-                    duration,
-                    0f,
-                    0f,
-                    damage,
-                    EnemyProjectileSystem.ProjectileSpinAxis.X,
-                    EnemyProjectileSystem.ProjectileMotionMode.Straight))
-                {
-                    swordProjectile.Despawn();
-                }
-            }
-        }
-
-        private void SpawnUnits(int level, int amount, float? nextAttackTime = null, bool playMoveAnimation = false)
-        {
-            int spawnCount = Mathf.Max(0, amount);
-            if (spawnCount <= 0)
-            {
-                return;
-            }
-
-            int resolvedLevel = ResolveSpawnLevel(level);
-            Transform root = GetBodyRoot();
-            Quaternion rotation = root.rotation;
-
-            // Generate a fixed max count for consistent jitter/spacing
-            int totalCount = Mathf.Clamp(maxActiveSpawnedUnits, 1, 60);
-
-            for (int i = 0; i < spawnCount; i++)
-            {
-                int index = GetNextAvailableArmyIndex();
-                Vector3 spawnPosition = GetHoneycombSpawnPosition(root, index, totalCount);
-                var unit = SpawnCharacterUnit(resolvedLevel, spawnPosition, rotation, nextAttackTime, playMoveAnimation);
-                if (unit != null)
-                {
-                    unit.ArmyIndex = index;
-                    if (_weaponOverridePrefab != null)
-                    {
-                        unit.SetWeaponPrefabOverride(_weaponOverridePrefab);
-                    }
-                }
-            }
-        }
-
-        private float ResolveSharedNextAttackTimeForSpawn()
-        {
-            return Time.time + attackInterval;
         }
 
         public void PlayEffect(EffectType effectType, Transform anchor = null, Action onComplete = null, float waitForAction = 0f)
@@ -642,6 +498,7 @@ namespace PlayerArmy
         public void SetIdle()
         {
             currentState = PlayerArmyState.Idle;
+            _currentMovementAnimation = AnimationType.Idle;
             ClearPendingProjectileAttacks();
             ClearContactState();
             foreach (var unit in characterUnits)
@@ -656,6 +513,7 @@ namespace PlayerArmy
         public void SetActive()
         {
             currentState = PlayerArmyState.Active;
+            _currentMovementAnimation = AnimationType.Attack;
             ClearPendingProjectileAttacks();
             ClearContactState();
             if (characterUnits != null)
@@ -664,9 +522,8 @@ namespace PlayerArmy
                 {
                     if (characterUnits[i] != null)
                     {
-                        characterUnits[i].ShowWeapon();
-                        characterUnits[i].PlayAnimation(AnimationType.Attack, 0f, null, 0); // [FIX] Play Attack on layer 0 when game starts
-                        _nextAttackTimes[characterUnits[i].GetInstanceID()] = Time.time; //+ Mathf.Max(0.05f, attackInterval);
+                        characterUnits[i].PlayAnimation(AnimationType.Attack, 0f, null, 0);
+                        SetNextAttackTime(characterUnits[i], Time.time, true);
                     }
                 }
             }
@@ -675,6 +532,7 @@ namespace PlayerArmy
         private void ClearPendingProjectileAttacks()
         {
             _pendingProjectileAttacks.Clear();
+            _pendingUnitSpawns.Clear();
         }
 
         private void ClearContactState()
@@ -687,6 +545,11 @@ namespace PlayerArmy
 
         public void AddCards(List<CardSpawnRequestData> requests, CardSpawnEffectType effectType)
         {
+            if (requests == null || requests.Count == 0)
+            {
+                return;
+            }
+
             if (useSceneUnitsOnly && effectType == CardSpawnEffectType.DropWithoutAction && characterUnits.Count > 0)
             {
                 int targetLevel = fallbackCharacterLevel;
@@ -696,29 +559,72 @@ namespace PlayerArmy
                 }
 
                 ApplyUnitCombatProfile();
-
-                for (int i = 0; i < characterUnits.Count; i++)
-                {
-                    var unit = characterUnits[i];
-                    if (unit == null) continue;
-
-                    unit.gameObject.SetActive(true);
-                    unit.Initialize(targetLevel, true);
-                    unit.Setup(targetLevel, GameplayManager.IsGameStarted);
-                    unit.ShowWeapon();
-                }
                 return;
             }
 
-            float syncNextAttackTime = ResolveSharedNextAttackTimeForSpawn();
             bool playMoveAnimation = effectType != CardSpawnEffectType.DropWithoutAction;
 
-            for (int i = 0; i < requests.Count; i++)
+            for (int requestIndex = 0; requestIndex < requests.Count; requestIndex++)
             {
-                var req = requests[i];
-                int level = req.Level > 0 ? req.Level : ResolveCurrentArmyLevel();
-                int amount = Mathf.Max(1, req.Amount);
-                SpawnUnits(level, amount, null, playMoveAnimation);
+                CardSpawnRequestData request = requests[requestIndex];
+                if (request.CardType != CardType.Character || request.Amount <= 0)
+                {
+                    continue;
+                }
+
+                _pendingUnitSpawns.Add(new PendingUnitSpawn
+                {
+                    Level = ResolveSpawnLevel(request.Level),
+                    Remaining = request.Amount,
+                    PlayMoveAnimation = playMoveAnimation
+                });
+            }
+
+            ApplyUnitCombatProfile();
+        }
+
+        private void ProcessPendingUnitSpawns()
+        {
+            if (_pendingUnitSpawns.Count == 0 || characterPrefab == null)
+            {
+                return;
+            }
+
+            int spawnBudget = Mathf.Clamp(maxCharacterSpawnsPerFrame, 1, 3);
+            int activeCapacity = Mathf.Clamp(maxActiveSpawnedUnits, 1, HardMaxActiveSpawnedUnits);
+            Transform root = GetBodyRoot();
+
+            for (int requestIndex = 0; requestIndex < _pendingUnitSpawns.Count && spawnBudget > 0;)
+            {
+                PendingUnitSpawn pending = _pendingUnitSpawns[requestIndex];
+                while (pending.Remaining > 0 && spawnBudget > 0 && CountActiveUnits() < activeCapacity)
+                {
+                    int armyIndex = GetNextAvailableArmyIndex();
+                    if (armyIndex < 0 || armyIndex >= activeCapacity)
+                    {
+                        break;
+                    }
+
+                    Vector3 position = GetHoneycombSpawnPosition(root, armyIndex, activeCapacity);
+                    if (SpawnCharacterUnit(pending.Level, position, root.rotation, null, pending.PlayMoveAnimation) == null)
+                    {
+                        pending.Remaining = 0;
+                        break;
+                    }
+
+                    pending.Remaining--;
+                    spawnBudget--;
+                }
+
+                if (pending.Remaining <= 0 || CountActiveUnits() >= activeCapacity)
+                {
+                    _pendingUnitSpawns.RemoveAt(requestIndex);
+                }
+                else
+                {
+                    _pendingUnitSpawns[requestIndex] = pending;
+                    requestIndex++;
+                }
             }
         }
 
@@ -733,19 +639,27 @@ namespace PlayerArmy
 
             // [FIX] Use multiplier logic to scale down interval without hitting the floor too fast
             float multiplier = 1f / (1f + _fireRateBonusPoints * 0.005f);
-            attackInterval = Mathf.Max(0.05f, _baseAttackInterval * multiplier);
-            projectileDuration = Mathf.Max(0.05f, _baseProjectileDuration * multiplier);
+            attackInterval = Mathf.Max(0.01f, _baseAttackInterval * (multiplier + 0.15f));
+            projectileDuration = Mathf.Max(0.01f, _baseProjectileDuration * multiplier);
 
-            float nextAttackTime = Time.time + attackInterval;
-            for (int i = 0; i < characterUnits.Count; i++)
+            int unitCount = characterUnits.Count;
+            if (unitCount == 0)
             {
-                var unit = characterUnits[i];
+                return;
+            }
+
+            int evaluationBudget = Mathf.Min(Mathf.Max(1, maxAttackEvaluationsPerTick), unitCount);
+            int startIndex = _nextAttackUnitIndex % unitCount;
+            for (int evaluated = 0; evaluated < evaluationBudget; evaluated++)
+            {
+                int index = (startIndex + evaluated) % unitCount;
+                var unit = characterUnits[index];
                 if (unit == null || !unit.IsActive)
                 {
                     continue;
                 }
 
-                _nextAttackTimes[unit.GetInstanceID()] = nextAttackTime;
+                SetNextAttackTime(unit, Time.time + attackInterval, true);
             }
         }
 
@@ -785,14 +699,11 @@ namespace PlayerArmy
             return Mathf.Max(1, Mathf.CeilToInt(baseDamage * (percent / 100f)));
         }
 
-        public void UpgradeAllUnitsToLevel(int levelbonus, bool includeWeapon = true)
+        public void UpgradeAllUnitsToLevel(int targetLevel, bool includeWeapon = true)
         {
             if (ArmyUpgradeManager.Instance != null)
             {
-                for (int i = 0; i < levelbonus; i++)
-                {
-                    ArmyUpgradeManager.Instance.UpgradeLevel();
-                }
+                ArmyUpgradeManager.Instance.SetLevel(targetLevel);
             }
         }
 
@@ -834,9 +745,6 @@ namespace PlayerArmy
         }
 
         public IReadOnlyList<CardSpawnRequestData> GetQueuedCardRequests() => null;
-
-        public void ClearQueuedRequests() { }
-
         private void ResolveDependencies()
         {
             if (bodyRoot == null)
@@ -874,7 +782,7 @@ namespace PlayerArmy
             int toKill = characterUnits.Count - remainingCount;
             int killed = 0;
 
-            GamePlay.Characters.CharacterUnit.IsBossMassKill = true;
+            CharacterUnit.IsBossMassKill = true;
             try
             {
                 // Kill from the end of the list (outer units)
@@ -890,7 +798,7 @@ namespace PlayerArmy
             }
             finally
             {
-                GamePlay.Characters.CharacterUnit.IsBossMassKill = false;
+                CharacterUnit.IsBossMassKill = false;
             }
         }
 
@@ -902,14 +810,35 @@ namespace PlayerArmy
             _damageBonusPoints = levelIndex * damageBonusPerUpgrade;
             RefreshCombatDamage();
 
-            // [FIX] Apply visual configs directly to existing units by toggling their child models
-            for (int i = 0; i < characterUnits.Count; i++)
+            _pendingVisualUpgradeLevel = levelIndex;
+            _pendingVisualUpgradeIndex = 0;
+        }
+
+        private void ProcessPendingVisualUpgrades()
+        {
+            if (_pendingVisualUpgradeLevel < 0)
             {
-                var unit = characterUnits[i];
-                if (unit != null)
+                return;
+            }
+
+            int processed = 0;
+            while (_pendingVisualUpgradeIndex < characterUnits.Count &&
+                   processed < MaxVisualUpgradesPerFrame)
+            {
+                CharacterUnit unit = characterUnits[_pendingVisualUpgradeIndex++];
+                if (unit == null || !unit.IsActive)
                 {
-                    unit.ApplyVisualLevel(levelIndex);
+                    continue;
                 }
+
+                unit.ApplyVisualLevel(_pendingVisualUpgradeLevel);
+                processed++;
+            }
+
+            if (_pendingVisualUpgradeIndex >= characterUnits.Count)
+            {
+                _pendingVisualUpgradeLevel = -1;
+                _pendingVisualUpgradeIndex = 0;
             }
         }
         // private void ClearSceneUnits()
@@ -927,14 +856,10 @@ namespace PlayerArmy
         //     }
         //
         //     characterUnits.Clear();
-        //     _activeSpawnedUnits.Clear();
-        //     _nextAttackTimes.Clear();
         // }
 
         private void ResetRuntimeSpawnState()
         {
-            _activeSpawnedUnits.Clear();
-            _nextAttackTimes.Clear();
         }
 
         private Vector3 GetHoneycombSpawnPosition(Transform root, int index, int totalCount)
@@ -1068,28 +993,29 @@ namespace PlayerArmy
             root.localPosition = new Vector3(newX, localPos.y, localPos.z);
 
             float lateralVelocity = (dt > 0f) ? (newX - localPos.x) / dt : 0f;
-            float targetStrafeBlend = Mathf.Clamp(lateralVelocity * 0.25f, -1f, 1f);
-            _currentStrafeBlend = Mathf.Lerp(_currentStrafeBlend, targetStrafeBlend, dt * 15f);
-
             _targetX = tempTargetX;
 
-            // Determine correct animation based on lateral movement
-            AnimationType targetAnimation = AnimationType.Attack;
-            if (lateralVelocity < -1f) // Adjust threshold as needed
+            for (int i = 0; i < characterUnits.Count; i++)
             {
-                targetAnimation = AnimationType.MoveLeft;
-            }
-            else if (lateralVelocity > 1f)
-            {
-                targetAnimation = AnimationType.MoveRight;
+                var unit = characterUnits[i];
+                if (unit != null && unit.IsActive)
+                {
+                    CollisionSystem.NotifyMoved(unit);
+                }
             }
 
-            if (_lastAppliedStrafeBlend == (int)targetAnimation)
+            AnimationType targetAnimation = lateralVelocity < -LateralAnimationThreshold
+                ? AnimationType.MoveLeft
+                : lateralVelocity > LateralAnimationThreshold
+                    ? AnimationType.MoveRight
+                    : AnimationType.Attack;
+
+            if (_currentMovementAnimation == targetAnimation)
             {
                 return;
             }
 
-            _lastAppliedStrafeBlend = (int)targetAnimation;
+            _currentMovementAnimation = targetAnimation;
 
             for (int i = 0; i < characterUnits.Count; i++)
             {
@@ -1118,36 +1044,29 @@ namespace PlayerArmy
             uint myMask = TargetMask;
             float myHalfX = mySize.x * 0.5f;
             float myHalfZ = mySize.y * 0.5f;
+            float preCullX = Mathf.Max(myHalfX + 1f, collisionCheckRangeX);
+            float preCullZ = Mathf.Max(myHalfZ + 1f, collisionCheckRangeZ);
+            int formationUnitCount = Mathf.Min(characterUnits.Count, HardMaxActiveSpawnedUnits);
+            Vector3 queryStart = myPos - transform.forward * preCullZ;
+            Vector3 queryEnd = myPos + transform.forward * preCullZ;
+            collisionSystem.QueryIndicesNearSegment(queryStart, queryEnd, preCullX, _collisionQueryIndices);
 
-            // [OPTIMIZATION] Calculate dynamic army bounds once per frame to include edge units
-            float estimatedRings = characterUnits.Count > 1 ? Mathf.Sqrt(characterUnits.Count / 3f) : 0f;
-            float armyRadiusX = estimatedRings * unitSpacing;
-            float armyRadiusZ = estimatedRings * unitSpacing * HoneycombForwardStepFactor;
-            float dynamicHalfX = myHalfX + armyRadiusX;
-            float dynamicHalfZ = myHalfZ + armyRadiusZ;
-
-            float preCullX = Mathf.Max(dynamicHalfX + 1f, collisionCheckRangeX);
-            float preCullZ = Mathf.Max(dynamicHalfZ + 1f, collisionCheckRangeZ);
-
-            for (int i = 0; i < collisionSystem.Count; i++)
+            for (int candidateIndex = 0; candidateIndex < _collisionQueryIndices.Count; candidateIndex++)
             {
-                var target = collisionSystem.GetTargetBySortedIndex(i);
-                if (target == null || !target.IsActive)
+                int i = _collisionQueryIndices[candidateIndex];
+                uint categoryBits = collisionSystem.GetMask(i);
+                if ((myMask & categoryBits) == 0)
                 {
                     continue;
                 }
 
-                if (ReferenceEquals(target, this))
-                {
-                    continue;
-                }
-
-                Vector3 tPos = collisionSystem.GetPosition(i);
                 var targetTr = collisionSystem.GetTransform(i);
                 if (targetTr == null)
                 {
                     continue;
                 }
+
+                Vector3 tPos = targetTr.position;
                 float distX = tPos.x - myPos.x;
                 float distZ = tPos.z - myPos.z;
                 float absDistX = Mathf.Abs(distX);
@@ -1157,15 +1076,13 @@ namespace PlayerArmy
                     continue;
                 }
 
-                var colData = collisionSystem.GetColliderData(i);
-                uint categoryBits = colData.CategoryBits != 0
-                    ? colData.CategoryBits
-                    : (uint)(1 << (int)target.EntityType);
-                if ((myMask & categoryBits) == 0)
+                var target = collisionSystem.GetTargetBySortedIndex(i);
+                if (target == null || !target.IsActive || ReferenceEquals(target, this))
                 {
                     continue;
                 }
 
+                var colData = collisionSystem.GetColliderData(i);
                 float tHalfX = Mathf.Abs(colData.Size.x);
                 float tHalfZ = Mathf.Abs(colData.Size.z);
                 if (colData.Type != ShapeType.Box)
@@ -1174,21 +1091,14 @@ namespace PlayerArmy
                     tHalfX = tHalfZ;
                 }
 
-                // Check dynamic bounds for FireSoldier (MovingGate) to allow edge units to collect it
-                if (target.EntityType == EntityType.MovingGate)
-                {
-                    bool hitDynamicX = absDistX <= (dynamicHalfX + tHalfX);
-                    bool hitDynamicZ = absDistZ <= (dynamicHalfZ + tHalfZ);
-
-                    if (hitDynamicX && hitDynamicZ && TryCollectFireSoldierWithUnit(target, targetTr, tPos, tHalfX, tHalfZ))
-                    {
-                        continue;
-                    }
-                }
-
-                // Strict bounds for other collisions
                 bool hitX = absDistX <= (myHalfX + tHalfX);
                 bool hitZ = absDistZ <= (myHalfZ + tHalfZ);
+
+                if (target.EntityType == EntityType.MovingGate &&
+                    TryCollectFireSoldierWithFormation(target, targetTr, tPos, tHalfX, tHalfZ, formationUnitCount))
+                {
+                    continue;
+                }
 
                 if (!hitX || !hitZ)
                 {
@@ -1230,108 +1140,142 @@ namespace PlayerArmy
             _currentEnvironmentContactIds = tmpEnv;
         }
 
-        private bool _wasInNoShootZoneLastFrame;
+        private bool TryCollectFireSoldierWithFormation(
+            IHitable target,
+            Transform targetTransform,
+            Vector3 targetPosition,
+            float targetHalfX,
+            float targetHalfZ,
+            int formationUnitCount)
+        {
+            int targetId = targetTransform.GetInstanceID();
+            if (!_fireSoldierGateCache.TryGetValue(targetId, out var gate) || gate == null)
+            {
+                gate = targetTransform.GetComponentInParent<GamePlay.Items.StatModifierGate>();
+                _fireSoldierGateCache[targetId] = gate;
+            }
+
+            if (gate == null || gate.Data == null || gate.Data.Type != GamePlay.Items.StatType.Character)
+            {
+                return false;
+            }
+
+            if (formationUnitCount <= 0)
+            {
+                return false;
+            }
+
+            Transform root = GetBodyRoot();
+            Vector3 localTargetPosition = root.InverseTransformPoint(targetPosition);
+            GetFormationHalfExtents(formationUnitCount, out float formationHalfX, out float formationHalfZ);
+
+            if (Mathf.Abs(localTargetPosition.x) > formationHalfX + targetHalfX ||
+                Mathf.Abs(localTargetPosition.z) > formationHalfZ + targetHalfZ)
+            {
+                return false;
+            }
+
+            gate.CollectByArmy();
+            return true;
+        }
+
+        private void GetFormationHalfExtents(int unitCount, out float halfX, out float halfZ)
+        {
+            int cappedCount = Mathf.Max(1, unitCount);
+            int outerRing = Mathf.CeilToInt((Mathf.Sqrt(12f * cappedCount - 3f) - 3f) / 6f);
+            float spacing = Mathf.Max(0.01f, unitSpacing);
+            const float characterColliderPadding = 0.75f;
+
+            halfX = outerRing * spacing * 1.5f + characterColliderPadding;
+            halfZ = outerRing * spacing * HoneycombForwardStepFactor + characterColliderPadding;
+        }
 
         private void UpdateCharacterAttacks()
         {
-            bool currentlyInNoShootZone = IsInNoShootZone();
-            if (currentlyInNoShootZone)
-            {
-                ClearPendingProjectileAttacks();
-                _wasInNoShootZoneLastFrame = true;
-                return;
-            }
-
-            float now = Time.time;
-
-            if (_wasInNoShootZoneLastFrame)
-            {
-                _wasInNoShootZoneLastFrame = false;
-                for (int i = 0; i < characterUnits.Count; i++)
-                {
-                    var u = characterUnits[i];
-                    if (u != null)
-                    {
-                        // Stagger completely so they don't fire all at once
-                        u.NextAttackTime = now + UnityEngine.Random.Range(0f, Mathf.Max(0.2f, attackInterval));
-                    }
-                }
-            }
-
             if (characterUnits.Count == 0)
             {
                 return;
             }
 
-            // Cache best forward target for the entire army this frame to avoid O(N * C) complexity
-            bool hasArmyTarget = TryFindBestForwardTargetForArmy(out var sharedTargetInfo);
-
-            for (int i = 0; i < characterUnits.Count; i++)
+            bool isProjectileFireSuppressed = attackMode == PlayerArmyAttackMode.ThrownProjectile &&
+                                              GamePlay.Items.NoProjectileFireZone.Contains(Position);
+            if (isProjectileFireSuppressed)
             {
-                var unit = characterUnits[i];
+                _wasProjectileFireSuppressed = true;
+                _pendingProjectileAttacks.Clear();
+                return;
+            }
+
+            float now = Time.time;
+            if (_wasProjectileFireSuppressed)
+            {
+                _wasProjectileFireSuppressed = false;
+                _projectileFireResumeTime = now;
+            }
+
+            _frameAttackableTargets.Clear();
+            _frameAttackableTransforms.Clear();
+            _frameAttackableHalfWidths.Clear();
+            bool needsDirectTargetCache = attackMode != PlayerArmyAttackMode.ThrownProjectile;
+            var collisionSystem = needsDirectTargetCache ? CollisionSystem.Instance : null;
+            if (collisionSystem != null && collisionSystem.Count > 0)
+            {
+                Vector2 attackWindow = ResolveAttackWindow();
+                Vector3 armyPosition = Position;
+                float attackRange = Mathf.Max(0.1f, attackWindow.y);
+                collisionSystem.QueryIndicesNearSegment(
+                    armyPosition - transform.forward * attackRange,
+                    armyPosition + transform.forward * attackRange,
+                    Mathf.Max(attackWindow.x, attackRange),
+                    _collisionQueryIndices);
+
+                for (int candidateIndex = 0; candidateIndex < _collisionQueryIndices.Count; candidateIndex++)
+                {
+                    int i = _collisionQueryIndices[candidateIndex];
+                    var target = collisionSystem.GetTargetBySortedIndex(i);
+                    if (target == null || !target.IsActive) continue;
+
+                    var targetTr = collisionSystem.GetTransform(i);
+                    if (targetTr == null) continue;
+
+                    var colData = collisionSystem.GetColliderData(i);
+                    uint categoryBits = colData.CategoryBits != 0 ? colData.CategoryBits : (uint)(1 << (int)target.EntityType);
+                    if ((TargetMask & categoryBits) == 0) continue;
+
+                    if (target is GamePlay.Items.StatModifierGate gate && gate.Data != null && gate.Data.Type == GamePlay.Items.StatType.Character) continue;
+
+                    float targetHalfWidth = colData.Size.x > colData.Size.z ? colData.Size.x : colData.Size.z;
+                    if (targetHalfWidth < 0) targetHalfWidth = -targetHalfWidth;
+
+                    _frameAttackableTargets.Add(target);
+                    _frameAttackableTransforms.Add(targetTr);
+                    _frameAttackableHalfWidths.Add(targetHalfWidth);
+                }
+            }
+
+            int unitCount = characterUnits.Count;
+            int evaluationBudget = Mathf.Min(Mathf.Max(1, maxAttackEvaluationsPerTick), unitCount);
+            int startIndex = _nextAttackUnitIndex % unitCount;
+            for (int evaluated = 0; evaluated < evaluationBudget; evaluated++)
+            {
+                int index = (startIndex + evaluated) % unitCount;
+                var unit = characterUnits[index];
                 if (unit == null || !unit.IsActive)
                 {
                     continue;
                 }
 
-                if (now < unit.NextAttackTime)
+                float nextAttackTime = Mathf.Max(unit.NextAttackTime, GetProjectileResumeAttackTime(unit));
+                if (now < nextAttackTime)
                 {
                     continue;
                 }
 
-                if (hasArmyTarget)
-                {
-                    TryPerformAttackWithSharedTarget(unit, sharedTargetInfo);
-                }
-                else
-                {
-                    TryPerformAttack(unit); // fallback
-                }
-
-                // Add variance to the attack interval (e.g. +/- 20%) to keep them desynchronized over time naturally
-                float variance = Mathf.Max(0.05f, attackInterval * 0.25f);
-                unit.NextAttackTime = now + Mathf.Max(0.05f, attackInterval) + UnityEngine.Random.Range(-variance, variance);
+                TryPerformAttack(unit);
+                SetNextAttackTime(unit, now + Mathf.Max(0.05f, attackInterval));
             }
-        }
 
-        private bool TryPerformAttackWithSharedTarget(CharacterUnit unit, ForwardTargetInfo sharedTargetInfo)
-        {
-            switch (attackMode)
-            {
-                case PlayerArmyAttackMode.ThrownProjectile:
-                    return TryPerformThrownProjectileAttack(unit);
-                default:
-                    return TryPerformDirectAttackWithSharedTarget(unit, sharedTargetInfo);
-            }
-        }
-
-        private bool TryPerformDirectAttackWithSharedTarget(CharacterUnit unit, ForwardTargetInfo targetInfo)
-        {
-            if (unit == null || !unit.IsActive) return false;
-
-
-            int effectiveDamage = ResolveEffectiveAttackDamage();
-            Vector2 attackWindow = ResolveAttackWindow();
-            Vector3 origin = unit.transform.position + unit.transform.forward * Mathf.Max(0f, attackOriginOffset);
-
-            var attackSource = GetUnitAttackSource();
-            attackSource.SetupSource(unit.transform, origin, attackWindow, effectiveDamage, TargetMask);
-            attackSource.OnAttackSucceed(targetInfo.Target);
-            targetInfo.Target.OnHit(attackSource);
-            OnAttackComplete?.Invoke(targetInfo.Target);
-            attackSource.Dispose();
-            if (effectSystem != null)
-            {
-                effectSystem.PlayEffectAt(EffectType.Attack, targetInfo.Position, Quaternion.identity, unit.transform, null, 0f);
-            }
-            return true;
-        }
-
-        private bool TryFindBestForwardTargetForArmy(out ForwardTargetInfo result)
-        {
-            Vector2 attackWindow = ResolveAttackWindow();
-            Vector3 origin = Position + transform.forward * Mathf.Max(0f, attackOriginOffset);
-            return TryFindBestForwardTarget(null, origin, Mathf.Max(0.1f, attackWindow.y), attackWindow.x * 2f, out result); // slightly wider window for the army
+            _nextAttackUnitIndex = (startIndex + evaluationBudget) % unitCount;
         }
 
         private bool TryPerformAttack(CharacterUnit unit)
@@ -1359,6 +1303,7 @@ namespace PlayerArmy
                 return false;
             }
 
+            //unit.PlayAnimation(AnimationType.Attack, 0f, null, 1);
 
             int effectiveDamage = ResolveEffectiveAttackDamage();
             var attackSource = GetUnitAttackSource();
@@ -1387,7 +1332,12 @@ namespace PlayerArmy
                 return TryPerformDirectAttack(unit);
             }
 
-            unit.ShowWeapon();
+            if (_pendingProjectileAttacks.Count >= Mathf.Max(1, maxPendingProjectileAttacks))
+            {
+                return false;
+            }
+
+            //unit.PlayAnimation(AnimationType.Attack, 0.4f, null, 1);
 
             _pendingProjectileAttacks.Add(new PendingProjectileAttack
             {
@@ -1407,15 +1357,31 @@ namespace PlayerArmy
 
             if (_pendingProjectileAttacks.Count == 0) return;
 
+            if (GamePlay.Items.NoProjectileFireZone.Contains(Position))
+            {
+                _wasProjectileFireSuppressed = true;
+                _pendingProjectileAttacks.Clear();
+                return;
+            }
+
             float now = Time.time;
-            for (int i = _pendingProjectileAttacks.Count - 1; i >= 0; i--)
+            int launchBudget = Mathf.Max(1, maxProjectileLaunchesPerFrame);
+            for (int i = _pendingProjectileAttacks.Count - 1; i >= 0 && launchBudget > 0; i--)
             {
                 var attack = _pendingProjectileAttacks[i];
-                if (now >= attack.TriggerTime)
+                if (now < attack.TriggerTime)
                 {
-                    _pendingProjectileAttacks.RemoveAt(i);
-                    ExecuteThrownProjectileAttack(attack.Unit);
+                    continue;
                 }
+
+                ExecuteThrownProjectileAttack(attack.Unit);
+                int last = _pendingProjectileAttacks.Count - 1;
+                if (i != last)
+                {
+                    _pendingProjectileAttacks[i] = _pendingProjectileAttacks[last];
+                }
+                _pendingProjectileAttacks.RemoveAt(last);
+                launchBudget--;
             }
         }
 
@@ -1426,17 +1392,14 @@ namespace PlayerArmy
                 return;
             }
 
-            var wp = weaponProjectilePrefab.Spawn(startPoint, rotation, GetBodyRoot());
+            var wp = weaponProjectilePrefab.Spawn(startPoint, rotation, null);
             if (wp == null)
             {
                 return;
             }
 
-            if (wp.TryGetComponent<WeaponUnit>(out var weaponUnit))
-            {
-                int currentLevelIndex = ArmyUpgradeManager.Instance != null ? ArmyUpgradeManager.Instance.CurrentLevel : 0;
-                weaponUnit.ApplyVisualLevel(currentLevelIndex);
-            }
+            int currentLevelIndex = ArmyUpgradeManager.Instance != null ? ArmyUpgradeManager.Instance.CurrentLevel : 0;
+            wp.ApplyVisualLevel(currentLevelIndex);
 
             wp.transform.localScale = unit.SelfScale * Mathf.Max(0f, unitscalevalue);
             wp.SetFly();
@@ -1445,12 +1408,14 @@ namespace PlayerArmy
                     startPoint,
                     forward,
                     distance,
-                    Mathf.Max(0.55f, projectileDuration),
+                    Mathf.Max(0.45f, projectileDuration),
                     0f,
-                    projectileRotationSpeed * Mathf.Deg2Rad,
+                    projectileRotationSpeed,
                     damage,
                     EnemyProjectileSystem.ProjectileSpinAxis.Y,
-                    EnemyProjectileSystem.ProjectileMotionMode.Straight))
+                    EnemyProjectileSystem.ProjectileMotionMode.Straight,
+                    null,
+                    true))
             {
                 wp.Despawn();
                 TryPerformDirectAttack(unit);
@@ -1475,49 +1440,7 @@ namespace PlayerArmy
 
             LaunchPlayerProjectile(unit, startPoint, forward, rotation, distance, damage);
 
-            // Samurai Sword Skill Logic
-            if (GameplayManager.Instance != null && GameplayManager.Instance.ActiveSamuraiBuffs.Count > 0)
-            {
-                if (Time.time - _lastSwordSkillIncrementTime >= _baseAttackInterval * 0.5f)
-                {
-                    _lastSwordSkillIncrementTime = Time.time;
-                    for (int i = 0; i < GameplayManager.Instance.ActiveSamuraiBuffs.Count; i++)
-                    {
-                        var samuraiBuff = GameplayManager.Instance.ActiveSamuraiBuffs[i];
-                        if (samuraiBuff != null && samuraiBuff.SamuraiConfig != null && samuraiBuff.AssociatedWeapon != null)
-                        {
-                            string buffId = string.IsNullOrEmpty(samuraiBuff.BuffId) ? samuraiBuff.name : samuraiBuff.BuffId;
-                            if (!_samuraiAttackCounters.TryGetValue(buffId, out int count))
-                            {
-                                count = 0;
-                            }
-                            count++;
-
-                            if (count >= samuraiBuff.SamuraiConfig.ShotThreshold)
-                            {
-                                count = 0;
-                                // Phóng từng skill với delay nhỉnh hơn nhau để không bị trùng (0.15s, 0.3s...)
-                                _pendingSwordSkills.Add(new DelayedSwordSkill
-                                {
-                                    WeaponPrefab = samuraiBuff.AssociatedWeapon,
-                                    SamuraiConfig = samuraiBuff.SamuraiConfig,
-                                    Unit = unit,
-                                    StartPoint = startPoint,
-                                    Forward = forward,
-                                    Rotation = rotation,
-                                    Distance = distance,
-                                    Damage = damage * 2,
-                                    RemainingDelay = 0.2f + (i * 0.15f)
-                                });
-                            }
-                            _samuraiAttackCounters[buffId] = count;
-                        }
-                    }
-                }
-            }
-
             unit.PlayAttackEffect();
-            unit.HideWeapon();
         }
 
         private struct ForwardTargetInfo
@@ -1530,48 +1453,28 @@ namespace PlayerArmy
         private bool TryFindBestForwardTarget(CharacterUnit unit, Vector3 origin, float range, float width, out ForwardTargetInfo result)
         {
             result = default;
-
-            var collisionSystem = CollisionSystem.Instance;
-            if (collisionSystem == null || collisionSystem.Count <= 0)
+            if (unit == null || _frameAttackableTargets.Count == 0)
             {
                 return false;
             }
 
-            Vector3 forward = unit != null ? unit.transform.forward : transform.forward;
-            Vector3 right = unit != null ? unit.transform.right : transform.right;
+            Vector3 forward = unit.transform.forward;
+            Vector3 right = unit.transform.right;
             float halfWidth = Mathf.Max(0.05f, width * 0.5f);
             float bestForward = float.MaxValue;
             IHitable bestTarget = null;
             Vector3 bestPosition = default;
 
-            for (int i = 0; i < collisionSystem.Count; i++)
+            for (int i = 0; i < _frameAttackableTargets.Count; i++)
             {
-                var target = collisionSystem.GetTargetBySortedIndex(i);
-                if (target == null || !target.IsActive || (unit != null && ReferenceEquals(target, unit)))
+                var target = _frameAttackableTargets[i];
+                if (ReferenceEquals(target, unit))
                 {
                     continue;
                 }
 
-                var targetTransform = collisionSystem.GetTransform(i);
-                if (targetTransform == null)
-                {
-                    continue;
-                }
-
-                var colData = collisionSystem.GetColliderData(i);
-                uint categoryBits = colData.CategoryBits != 0
-                    ? colData.CategoryBits
-                    : (uint)(1 << (int)target.EntityType);
-                if ((TargetMask & categoryBits) == 0)
-                {
-                    continue;
-                }
-
-                // [FIX] Ignore FireSoldiers (StatModifierGate with StatType.Character) from being targeted for attacks
-                if (target is GamePlay.Items.StatModifierGate gate && gate.Data != null && gate.Data.Type == GamePlay.Items.StatType.Character)
-                {
-                    continue;
-                }
+                var targetTransform = _frameAttackableTransforms[i];
+                float targetHalfWidth = _frameAttackableHalfWidths[i];
 
                 Vector3 delta = targetTransform.position - origin;
                 float forwardDistance = Vector3.Dot(delta, forward);
@@ -1582,9 +1485,6 @@ namespace PlayerArmy
 
                 float lateralDistance = Vector3.Dot(delta, right);
                 if (lateralDistance < 0) lateralDistance = -lateralDistance; // faster than Mathf.Abs
-
-                float targetHalfWidth = colData.Size.x > colData.Size.z ? colData.Size.x : colData.Size.z;
-                if (targetHalfWidth < 0) targetHalfWidth = -targetHalfWidth; // fallback to abs logic just in case
 
                 if (lateralDistance > halfWidth + targetHalfWidth)
                 {
@@ -1623,44 +1523,53 @@ namespace PlayerArmy
             }
         }
 
-        private void InitializeRuntimeUnit(CharacterUnit unit, int level, float? nextAttackTime = null, bool playMoveAnimation = false)
+        private void InitializeRuntimeUnit(CharacterUnit unit, int level, float? nextAttackTime = null, bool playMoveAnimation = false, bool refreshCombatProfile = true)
         {
             if (unit == null) return;
 
-            unit.gameObject.SetActive(true);
+            if (!unit.gameObject.activeSelf)
+            {
+                unit.gameObject.SetActive(true);
+            }
             if (unit.transform.parent != GetBodyRoot())
             {
                 unit.transform.SetParent(GetBodyRoot(), true);
             }
 
             unit.Initialize(level, true);
-            unit.Setup(level, GameplayManager.IsGameStarted);
+            unit.Setup(level);
 
             int currentLevelIndex = ArmyUpgradeManager.Instance != null ? ArmyUpgradeManager.Instance.CurrentLevel : 0;
 
             unit.ApplyVisualLevel(currentLevelIndex);
 
-            ApplyUnitCombatProfile();
-
-            if (_weaponOverridePrefab != null)
+            if (refreshCombatProfile)
             {
-                unit.SetWeaponPrefabOverride(_weaponOverridePrefab);
+                ApplyUnitCombatProfile();
             }
-            else
-            {
-                if (GameplayManager.IsGameStarted) unit.ShowWeapon(); else unit.HideWeapon();
-            }
-            unit.PlayAnimation(playMoveAnimation ? AnimationType.Attack : AnimationType.Idle, 0f, null, 0);
 
+            unit.PlayAnimation(ResolveRuntimeUnitAnimation(), 0f, null, 0);
 
             RegisterRuntimeUnit(unit);
+            SetNextAttackTime(unit, nextAttackTime ?? (Time.time + attackInterval), !nextAttackTime.HasValue);
 
-            float assignedAttackTime = nextAttackTime ?? (Time.time + attackInterval + UnityEngine.Random.Range(-attackInterval * 0.2f, attackInterval * 0.2f));
-            SetNextAttackTime(unit, assignedAttackTime);
+        }
 
-            if (!_activeSpawnedUnits.Contains(unit))
+        private AnimationType ResolveRuntimeUnitAnimation()
+        {
+            if (!GameplayManager.IsGameStarted || currentState != PlayerArmyState.Active)
             {
-                _activeSpawnedUnits.Enqueue(unit);
+                return AnimationType.Idle;
+            }
+
+            switch (_currentMovementAnimation)
+            {
+                case AnimationType.MoveLeft:
+                case AnimationType.MoveRight:
+                case AnimationType.Attack:
+                    return _currentMovementAnimation;
+                default:
+                    return AnimationType.Attack;
             }
         }
 
@@ -1672,7 +1581,6 @@ namespace PlayerArmy
             }
 
             CollisionSystem.Register(unit, unit.transform);
-            EnemyProjectileSystem.RegisterTarget(unit);
         }
 
         private void UnregisterRuntimeUnit(CharacterUnit unit, bool deactivate)
@@ -1683,8 +1591,6 @@ namespace PlayerArmy
             }
 
             CollisionSystem.Unregister(unit);
-            EnemyProjectileSystem.UnregisterTarget(unit);
-            _nextAttackTimes.Remove(unit.GetInstanceID());
 
             if (deactivate && unit.gameObject.activeInHierarchy)
             {
@@ -1714,15 +1620,6 @@ namespace PlayerArmy
 
             if (removedAny)
             {
-                _activeSpawnedUnits.Clear();
-                for (int i = 0; i < characterUnits.Count; i++)
-                {
-                    var unit = characterUnits[i];
-                    if (unit != null && unit.IsActive)
-                    {
-                        _activeSpawnedUnits.Enqueue(unit);
-                    }
-                }
 
                 TryTriggerLoseWhenArmyEmpty();
             }
@@ -1748,20 +1645,42 @@ namespace PlayerArmy
 
         private int GetNextAvailableArmyIndex()
         {
-            for (int i = 0; i < 1000; i++)
+            BuildOccupiedArmyIndices();
+            int index = FindNextAvailableArmyIndex();
+            return index >= 0 ? index : characterUnits.Count;
+        }
+
+        private void BuildOccupiedArmyIndices()
+        {
+            Array.Clear(_occupiedArmyIndices, 0, _occupiedArmyIndices.Length);
+            for (int i = 0; i < characterUnits.Count; i++)
             {
-                bool isTaken = false;
-                for (int j = 0; j < characterUnits.Count; j++)
+                var unit = characterUnits[i];
+                if (unit == null || !unit.IsActive)
                 {
-                    if (characterUnits[j] != null && characterUnits[j].IsActive && characterUnits[j].ArmyIndex == i)
-                    {
-                        isTaken = true;
-                        break;
-                    }
+                    continue;
                 }
-                if (!isTaken) return i;
+
+                int index = unit.ArmyIndex;
+                if (index >= 0 && index < _occupiedArmyIndices.Length)
+                {
+                    _occupiedArmyIndices[index] = true;
+                }
             }
-            return characterUnits.Count;
+        }
+
+        private int FindNextAvailableArmyIndex()
+        {
+            int limit = Mathf.Min(_occupiedArmyIndices.Length, Mathf.Clamp(maxActiveSpawnedUnits, 1, HardMaxActiveSpawnedUnits));
+            for (int i = 0; i < limit; i++)
+            {
+                if (!_occupiedArmyIndices[i])
+                {
+                    return i;
+                }
+            }
+
+            return -1;
         }
 
         private Vector3 GetHoneycombLocalPosition(int index, int totalCount)
@@ -1799,19 +1718,48 @@ namespace PlayerArmy
         private bool TryReserveSpawnSlot()
         {
             PruneInactiveSpawnedUnits();
-            int cap = Mathf.Clamp(maxActiveSpawnedUnits, 1, 60);
-            return _activeSpawnedUnits.Count < cap;
+            int cap = Mathf.Clamp(maxActiveSpawnedUnits, 1, HardMaxActiveSpawnedUnits);
+            return CountActiveUnits() < cap;
         }
 
-        private void SetNextAttackTime(CharacterUnit unit, float nextAttackTime)
+        private void SetNextAttackTime(CharacterUnit unit, float nextAttackTime, bool addIndependentPhase = false)
         {
             if (unit == null)
             {
                 return;
             }
 
+            if (addIndependentPhase)
+            {
+                nextAttackTime += GetAttackPhase(unit) * Mathf.Max(0.05f, attackInterval);
+            }
+
             unit.NextAttackTime = nextAttackTime;
-            _nextAttackTimes[unit.GetInstanceID()] = nextAttackTime;
+        }
+
+        private float GetProjectileResumeAttackTime(CharacterUnit unit)
+        {
+            if (attackMode != PlayerArmyAttackMode.ThrownProjectile ||
+                float.IsNegativeInfinity(_projectileFireResumeTime))
+            {
+                return float.NegativeInfinity;
+            }
+
+            return _projectileFireResumeTime + GetAttackPhase(unit) * Mathf.Max(0.05f, attackInterval);
+        }
+
+        private static float GetAttackPhase(CharacterUnit unit)
+        {
+            unchecked
+            {
+                uint hash = (uint)unit.GetInstanceID();
+                hash ^= hash >> 16;
+                hash *= 0x7FEB352Du;
+                hash ^= hash >> 15;
+                hash *= 0x846CA68Bu;
+                hash ^= hash >> 16;
+                return (hash & 0x00FFFFFFu) * (1f / 16777216f);
+            }
         }
 
         private bool IsEnvironmentTarget(EntityType entityType)
@@ -1847,32 +1795,6 @@ namespace PlayerArmy
         /// - Giết các unit chạm tháp. Nếu số lượng unit <= số lượng va chạm, giữ lại 1 unit cuối.
         /// - Khi unit cuối cùng chạm tháp, trigger EndGame.
         /// </summary>
-
-        private bool TryCollectFireSoldierWithUnit(
-            IHitable target,
-            Transform targetTransform,
-            Vector3 targetPosition,
-            float targetHalfX,
-            float targetHalfZ)
-        {
-            int targetId = targetTransform.GetInstanceID();
-            if (!_fireSoldierGateCache.TryGetValue(targetId, out var gate) || gate == null)
-            {
-                gate = targetTransform.GetComponentInParent<GamePlay.Items.StatModifierGate>();
-                _fireSoldierGateCache[targetId] = gate;
-            }
-
-            if (gate == null || gate.Data == null || gate.Data.Type != GamePlay.Items.StatType.Character)
-            {
-                return false;
-            }
-
-            // [OPTIMIZATION] Avoid O(N) loop over all characters. 
-            // Since the army bounding box already overlaps, we collect it directly.
-            gate.CollectByArmy();
-            return true;
-        }
-
         private void ResolveFinishTowerContact(IHitable towerTarget, Vector3 towerPos, float tHalfX, float tHalfZ)
         {
             if (towerTarget == null)
@@ -2059,4 +1981,3 @@ namespace PlayerArmy
         }
     }
 }
-
