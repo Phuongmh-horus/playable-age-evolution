@@ -17,6 +17,8 @@ namespace GamePlay.Enemies
         [SerializeField, Min(0f)] private float bossAttractionThreshold = 15f;
         [SerializeField, Min(0.1f)] private float armyAttackRange = 1f;
         [SerializeField, Min(0f)] private float deathAnimationDuration = 1f;
+        [SerializeField, Min(0.05f), Tooltip("Minimum interval between boss hit VFX spawns.")]
+        private float hitEffectCooldown = 0.12f;
 
         public float AttractionThreshold => bossAttractionThreshold;
 
@@ -25,6 +27,7 @@ namespace GamePlay.Enemies
         private bool _deathHandled;
         private bool _hasEngagedArmy;
         private IHitable _pendingArmyHitTarget;
+        private float _nextHitEffectTime;
 
         public override void Initialize()
         {
@@ -67,8 +70,9 @@ namespace GamePlay.Enemies
 
         private void HandleBossDamaged(int damage)
         {
-            if (damage > 0)
+            if (damage > 0 && Time.time >= _nextHitEffectTime)
             {
+                _nextHitEffectTime = Time.time + Mathf.Max(0.05f, hitEffectCooldown);
                 // Play EffectType.Hit with a forward offset
                 Vector3 hitPos = transform.position + transform.forward * 1.5f;
                 Pack.Effector?.PlayEffect(EffectType.Hit, hitPos, transform.rotation);
@@ -137,7 +141,8 @@ namespace GamePlay.Enemies
             UpdateHealthText(current);
             PlayDeathVfx();
             PlayAnimation(AnimationType.Death, deathAnimationDuration, DespawnInterval);
-            TryPlayDieEffect(transform.position, transform.rotation);
+            Pack.Effector?.PlayEffect(EffectType.Die, transform.position, transform.rotation);
+            PlayDieEffectPerFrame();
         }
 
         protected override bool ShouldShowHealthUi(int currentHealth, int maxHealth)

@@ -11,6 +11,7 @@ using GamePlay.Items;
 using GamePlay.Managers;
 using GamePlay.Map;
 using GamePlay.Effects;
+using GamePlay.Rendering;
 using PlayerArmy;
 using Pools;
 using UnityEngine;
@@ -52,11 +53,13 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     [Header("Explosion Shot Buff")]
     [SerializeField, Min(0f)] private float explosionShotRadius = 3.25f;
     [SerializeField, Min(0)] private int explosionShotBasePercent = 90;
+
     [SerializeField, Min(0)] private int explosionShotUpgradePercent = 35;
 
     [Header("Refs")]
     [SerializeField] private MapGenerator mapGenerator;
     [SerializeField] private MapContentGenerator contentGenerator;
+    [SerializeField] private PlayableRenderVisibilitySystem renderVisibilitySystem;
 
     [Header("Player/Wheel")]
     [HideInInspector] public WheelUnit Turnable;
@@ -69,8 +72,16 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     private bool IsArmyMode => true;
 
     [Header("Startup Performance")]
-    [SerializeField] private int initItemsPerFrame = 5;
-    [SerializeField] private int spawnItemsPerFrame = 10;
+    [SerializeField] private int initItemsPerFrame = 3; // Reduced to prevent lag spikes
+    [SerializeField] private int spawnItemsPerFrame = 3;
+
+    [Header("Runtime Memory Recovery")]
+    [SerializeField] private bool trimInactivePools = true;
+    private float poolTrimQuietPeriod = 4f;
+    private float poolTrimInterval = 2f;
+    private int retainedPoolInstances = 4;
+    private int pooledObjectsDestroyedPerTrim = 6;
+    private float _nextPoolTrimTime;
 
     [Header("Startup Flow")]
     [SerializeField] private bool waitForTapBeforeGameplay = true;
@@ -152,7 +163,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     private PlayableWaveDefenseEntitySystem _waveSys;
     private CombatSystem _combatSys;
-    private CullingSystem _cullingSys;
     private EnemyProjectileSystem _enemyProjectileSys;
     private EnemyManager _enemyManager;
     private GamePlay.Inputs.InputManager _inputManager;
@@ -165,6 +175,8 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         if (_inputManager == null) _inputManager = GamePlay.Inputs.InputManager.Instance;
         _inputManager?.ManualUpdate();
         PooledVfxLifetimeScheduler.Tick(Time.time);
+        GamePlay.Characters.CharacterUnit.TickScheduledDespawns(Time.time);
+        HitTextFlyEffect.TickActiveControllers(dt);
 
         // Gameplay-only transient systems do not need to run during boot/intro.
         // Keeping this gate before their dispatch avoids walking their active lists
@@ -175,7 +187,6 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         }
 
         // Critical effects: every frame (smooth animations)
-        HitTextFlyEffect.TickActiveControllers(dt);
         BrickFallMotion.TickActiveMotions(dt);
         CurrencyDropItem.TickActiveDrops(dt);
         DebrisBlock.TickActiveBlocks(dt);
@@ -187,14 +198,13 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
         if (_waveSys == null) _waveSys = PlayableWaveDefenseEntitySystem.Instance;
         if (_combatSys == null) _combatSys = CombatSystem.Instance;
-        if (_cullingSys == null) _cullingSys = CullingSystem.Instance;
         if (_enemyProjectileSys == null) _enemyProjectileSys = EnemyProjectileSystem.Instance;
         if (_enemyManager == null) _enemyManager = EnemyManager.Instance;
 
+        TryTrimInactivePools();
         ActiveArmy?.ManualUpdate();
         if (_waveSys != null) _waveSys.ManualUpdate();
         if (_combatSys != null) _combatSys.ManualUpdate();
-        if (_cullingSys != null) _cullingSys.ManualUpdate();
         if (_enemyProjectileSys != null) _enemyProjectileSys.ManualUpdate();
         if (_enemyManager != null) _enemyManager.ManualUpdate();
         if (_waveSys != null && _waveSys.EndGameWhenAllMovingEntitiesCleared)
@@ -205,6 +215,25 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
                 EndGame(true);
                 return;
             }
+        }
+    }
+
+    private void TryTrimInactivePools()
+    {
+        if (!trimInactivePools || Time.time < _nextPoolTrimTime)
+        {
+            return;
+        }
+
+        _nextPoolTrimTime = Time.time + poolTrimInterval;
+        if (PoolSystem.SecondsSinceLastSpawn < poolTrimQuietPeriod)
+        {
+            return;
+        }
+
+        if (PoolSystem.TrimInactive(retainedPoolInstances, pooledObjectsDestroyedPerTrim) > 0)
+        {
+            EffectComponent.CleanupDestroyedRuntimeCaches();
         }
     }
 
@@ -391,7 +420,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
                 ? initialCards
                 : BuildInitialArmyCardsFromRuntimeState();
             ActiveArmy.AddCards(seedCards, CardSpawnEffectType.DropWithoutAction);
-            ActiveArmy.SetActive();
+            ActiveArmy.SetIdle();
         }
 
         if (EnemyManager.Instance != null) EnemyManager.Instance.UnregisterAllEnemies();
@@ -415,30 +444,14 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
                 {
                     item.Initialize();
 
-                    if (item is EnemyUnit enemyUnit)
+                    if (item is EnemyUnit enemyUnit && enemyUnit.DieVfxPrefab != null)
                     {
-                        if (enemyUnit.DieVfxPrefab != null)
+                        // Ensure it's actually a prefab (not a scene object) to avoid Luna ItemNotFoundException
+                        if (!enemyUnit.DieVfxPrefab.scene.IsValid())
                         {
-                            // Ensure it's actually a prefab (not a scene object) to avoid Luna ItemNotFoundException
-                            if (!enemyUnit.DieVfxPrefab.scene.IsValid())
+                            if (prewarmedVfx.Add(enemyUnit.DieVfxPrefab))
                             {
-                                if (prewarmedVfx.Add(enemyUnit.DieVfxPrefab))
-                                {
-                                    yield return PoolSystem.EnsurePrewarmAsync(enemyUnit.DieVfxPrefab.transform, 10, batchSize);
-                                }
-                            }
-                        }
-
-                        if (enemyUnit.Pack.Effector is GamePlay.ComponentSystems.EffectComponent effectComp)
-                        {
-                            var vfxPrefabs = effectComp.GetVfxPrefabs();
-                            for (int v = 0; v < vfxPrefabs.Count; v++)
-                            {
-                                var vfx = vfxPrefabs[v];
-                                if (vfx != null && !vfx.scene.IsValid() && prewarmedVfx.Add(vfx))
-                                {
-                                    yield return PoolSystem.EnsurePrewarmAsync(vfx.transform, 10, batchSize);
-                                }
+                                yield return PoolSystem.EnsurePrewarmAsync(enemyUnit.DieVfxPrefab.transform, 5, batchSize);
                             }
                         }
                     }
@@ -453,13 +466,27 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             ActiveArmy.SetIdle();
         }
 
+        if (contentGenerator != null)
+        {
+            if (renderVisibilitySystem == null)
+            {
+                renderVisibilitySystem = GetComponent<PlayableRenderVisibilitySystem>();
+            }
+            if (renderVisibilitySystem == null)
+            {
+                renderVisibilitySystem = gameObject.AddComponent<PlayableRenderVisibilitySystem>();
+            }
+
+            renderVisibilitySystem.Configure(Camera.main, PlayerTransform, contentGenerator.generatedObjects);
+        }
+
         // Prewarm Extra VFX
         foreach (var prefab in extraVfxPrefabs)
         {
             if (prefab != null)
             {
                 // [FIX] Reduce prewarm count for vfx_hero_upgrade to optimize performance
-                int prewarmCount = prefab.name.ToLower().Contains("upgrade") ? 2 : 10;
+                int prewarmCount = prefab.name.ToLower().Contains("upgrade") ? 1 : 10;
                 yield return PoolSystem.EnsurePrewarmAsync(prefab.transform, prewarmCount, Mathf.Max(1, spawnItemsPerFrame));
             }
         }

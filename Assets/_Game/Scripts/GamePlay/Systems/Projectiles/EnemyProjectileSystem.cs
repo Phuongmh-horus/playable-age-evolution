@@ -10,7 +10,12 @@ namespace GamePlay.CombatSystems
 {
     public class EnemyProjectileSystem : MonoSingleton<EnemyProjectileSystem>
     {
-        private int maxActiveProjectiles = 30;
+        [Header("Projectile Budget")]
+        [SerializeField, Min(1), Tooltip("Hard cap shared by player and enemy projectiles.")]
+        private int maxActiveProjectiles = 15;
+        public static int MaxActiveProjectiles => Instance != null
+            ? Mathf.Max(1, Instance.maxActiveProjectiles)
+            : 1;
         [Header("Player Binding (Optional)")]
         [SerializeField] private Crushers.WheelUnit playerWheelRef;
         private static IHitable s_pendingPlayer;
@@ -88,8 +93,13 @@ namespace GamePlay.CombatSystems
                 duration, arcHeight, rotationSpeed, attacker, mover, thrower, spinAxis, motionMode, alignRotationToDirection, poolEntity);
         }
 
+        public static bool CanRegisterProjectile()
+        {
+            return Instance != null && Instance._projectiles.Count < MaxActiveProjectiles;
+        }
+
         private IHitable _playerHitable;
-        private readonly List<IHitable> _extraTargets = new List<IHitable>(40);
+        private readonly List<IHitable> _extraTargets = new List<IHitable>(32);
         private readonly HashSet<IHitable> _extraTargetSet = new HashSet<IHitable>();
         private readonly List<int> _collisionQueryIndices = new List<int>(64);
         private bool _isGameplayPaused;
@@ -235,7 +245,7 @@ namespace GamePlay.CombatSystems
         {
             if (projectileTransform == null) return false;
 
-            if (_projectiles.Count >= Mathf.Clamp(maxActiveProjectiles, 1, 40))
+            if (_projectiles.Count >= Mathf.Max(1, maxActiveProjectiles))
             {
                 PoolEntity overflowProjectile = projectileTransform.GetComponent<PoolEntity>();
                 TryDespawnProjectile(projectileTransform, overflowProjectile);
@@ -360,10 +370,6 @@ namespace GamePlay.CombatSystems
             if (_collisionSystem == null) _collisionSystem = CollisionSystem.Instance;
             var collisionSystem = _collisionSystem;
             int collisionCount = collisionSystem != null ? collisionSystem.Count : 0;
-            if (collisionCount > _collisionQueryIndices.Capacity)
-            {
-                _collisionQueryIndices.Capacity = collisionCount;
-            }
 
             // Iterate backwards for safe remove
             for (int i = _projectiles.Count - 1; i >= 0; i--)

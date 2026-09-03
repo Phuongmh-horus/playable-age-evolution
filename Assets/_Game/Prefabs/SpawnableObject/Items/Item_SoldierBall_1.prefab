@@ -327,7 +327,7 @@ MonoBehaviour:
   size: {x: 1, y: 1}
   shapeType: 1
   colliderOffsets: {x: 0, y: 2, z: 0}
-  colliderSize: {x: 5, y: 5, z: 3}
+  colliderSize: {x: 5, y: 5, z: 5}
   LeftOffset: 0
   RightOffset: 0
   autoAddHitTextFlyEffectAtRuntime: 1
@@ -342,7 +342,7 @@ MonoBehaviour:
   wheelRotate: {fileID: 3444930746270741929}
   IsStopMove: 1
   effectComponent: {fileID: 2018191943066992144}
-  hitFeedbackInterval: 0.2
+  hitFeedbackInterval: 0.35
 --- !u!114 &8138363187892157136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -358,7 +358,7 @@ MonoBehaviour:
   CacheTransform: {fileID: 7946232523800976864}
   poolEntity: {fileID: -3187097488725319018}
   shapeType: 1
-  colliderSize: {x: 5, y: 5, z: 3}
+  colliderSize: {x: 5, y: 5, z: 5}
   isActive: 0
   isCustomCaster: 0
   hitTransform: {fileID: 0}
@@ -384,7 +384,7 @@ MonoBehaviour:
     LoopSfx: 0
     SfxVolume: 1
     WaitForAction: 0.5
-    MaxVfxPerFrame: 0
+    MaxVfxPerFrame: 1
   audioSource: {fileID: 0}
   warnIfNoAudioRouteInEditor: 0
 --- !u!114 &4888467948349191867
@@ -425,7 +425,7 @@ MonoBehaviour:
   horizontalRandomRange: 2
   heightOffset: 4.5
   zOffset: -3
-  prewarmPoolCount: 12
+  prewarmPoolCount: 8
   frameCooldown: 10
 --- !u!1 &6645158359046438870
 GameObject:

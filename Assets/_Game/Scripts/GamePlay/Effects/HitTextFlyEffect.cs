@@ -7,6 +7,8 @@ using Random = UnityEngine.Random;
 
 public class HitTextFlyEffect : MonoBehaviour
 {
+    private const int MaxActiveTexts = 8;
+
     [SerializeField] private GamePlay.HealthSystems.HealthComponent healthComponent;
     [SerializeField] private TMP_Text healthTextPrefab;
     [SerializeField] private bool autoResolveHealthComponent = true;
@@ -22,19 +24,16 @@ public class HitTextFlyEffect : MonoBehaviour
     private float customTextScaleMultiplier = 1.3f;
     private float customTextHeightOffsetMultiplier = 1.5f;
     [SerializeField, Min(0)] private int prewarmPoolCount = 20;
-    private float maxTextSpawnsPerFrame = 1f;
-    private const int MaxActiveTextControllers = 20;
-    private const int MaxTextSpawnsAcrossAllPrefabsPerFrame = 3;
+    private int maxTextSpawnsPerFrame = 2;
 
     private static readonly Stack<HitTextController> controllerPool = new Stack<HitTextController>();
     private static readonly List<HitTextController> activeControllers = new List<HitTextController>(64);
     private static readonly HashSet<int> warmedTextPrefabIds = new HashSet<int>();
     private static readonly Dictionary<int, int> textSpawnCountsThisFrame = new Dictionary<int, int>(8);
     private static int textSpawnFrame = -1;
-    private static int totalTextSpawnsThisFrame;
 
     public bool LimitToOneTextPerFrame { get; set; } = true;
-    [SerializeField, Tooltip("Số frame tối thiểu giữa 2 lần fly text")] private int frameCooldown = 2;
+    [SerializeField, Tooltip("Số frame tối thiểu giữa 2 lần fly text")] private int frameCooldown = 5;
     private int _lastHitFrame = -1;
 
     private bool _isSubscribed;
@@ -183,9 +182,7 @@ public class HitTextFlyEffect : MonoBehaviour
 
         if (LimitToOneTextPerFrame)
         {
-            // Bỏ qua nếu chưa đủ số frame delay (trừ lần đánh đầu tiên khi _lastHitFrame = -1)
             if (_lastHitFrame != -1 && (Time.frameCount - _lastHitFrame) < frameCooldown) return;
-
             _lastHitFrame = Time.frameCount;
         }
 
@@ -195,8 +192,8 @@ public class HitTextFlyEffect : MonoBehaviour
         }
 
         if (healthTextPrefab == null) return;
+        if (activeControllers.Count >= MaxActiveTexts) return;
         if (!CanSpawnTextThisFrame(healthTextPrefab, maxTextSpawnsPerFrame)) return;
-        if (activeControllers.Count >= MaxActiveTextControllers) return;
 
         HitTextController controller = controllerPool.Count > 0
             ? controllerPool.Pop()
@@ -229,7 +226,7 @@ public class HitTextFlyEffect : MonoBehaviour
         }
     }
 
-    private static bool CanSpawnTextThisFrame(TMP_Text prefab, float frameCap)
+    private static bool CanSpawnTextThisFrame(TMP_Text prefab, int frameCap)
     {
         if (prefab == null || frameCap <= 0)
         {
@@ -241,12 +238,6 @@ public class HitTextFlyEffect : MonoBehaviour
         {
             textSpawnFrame = frame;
             textSpawnCountsThisFrame.Clear();
-            totalTextSpawnsThisFrame = 0;
-        }
-
-        if (totalTextSpawnsThisFrame >= MaxTextSpawnsAcrossAllPrefabsPerFrame)
-        {
-            return false;
         }
 
         int prefabId = prefab.GetInstanceID();
@@ -257,7 +248,6 @@ public class HitTextFlyEffect : MonoBehaviour
         }
 
         textSpawnCountsThisFrame[prefabId] = count + 1;
-        totalTextSpawnsThisFrame++;
         return true;
     }
 

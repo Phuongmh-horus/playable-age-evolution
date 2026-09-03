@@ -23551,6 +23551,14 @@
                     {
                         "name": "RemoveProjectileAtSwapBack",
                         "excluded": false
+                    },
+                    {
+                        "name": "MaxActiveProjectiles#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CanRegisterProjectile",
+                        "excluded": false
                     }
                 ]
             },
@@ -24015,6 +24023,10 @@
                     {
                         "name": "HasAppliedPrimaryBuffThisRun",
                         "excluded": true
+                    },
+                    {
+                        "name": "TryTrimInactivePools",
+                        "excluded": false
                     }
                 ]
             },
@@ -26032,7 +26044,7 @@
                     },
                     {
                         "name": "op_Inequality",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "getDefaultValue",
@@ -35295,216 +35307,6 @@
                 ]
             },
             {
-                "className": "CullingCell",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetSqrDistanceToPoint",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AddObject",
-                        "excluded": true
-                    },
-                    {
-                        "name": "RemoveObject",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetMaxCullDistance",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "CullingComponent",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "GridOrigin#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CellCountX#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CellCountZ#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CellSizeX#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CellSizeZ#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "FrameInterval#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "DefaultCullDistance#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TargetTransform#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CellCountX#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "CellCountZ#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "CellSizeX#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "CellSizeZ#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "FrameInterval#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "DefaultCullDistance#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "TargetTransform#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GridOriginTransform#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GridOriginTransform#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "OnDrawGizmosSelected",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "CullingObject",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "IsDynamic#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CustomCullDistance#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnEnable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnDisable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetCulled",
-                        "excluded": false
-                    },
-                    {
-                        "name": "IsDynamic#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "ForceSetCulled",
-                        "excluded": true
-                    },
-                    {
-                        "name": "RegisterPending",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "CullingState",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "CullingSystem",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "InitializeGrid",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Register",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Unregister",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetCellFromPosition",
-                        "excluded": false
-                    },
-                    {
-                        "name": "PerformCullingCheck",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetTargetPosition",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnDestroy",
-                        "excluded": true
-                    },
-                    {
-                        "name": "AddDynamicObject",
-                        "excluded": true
-                    },
-                    {
-                        "name": "RemoveDynamicObject",
-                        "excluded": true
-                    },
-                    {
-                        "name": "ManualUpdate",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
                 "className": "CurrencyAmountText",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -36104,7 +35906,7 @@
                     },
                     {
                         "name": "NotifyMovedBatch",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "NotifyColliderChanged",
@@ -37493,6 +37295,14 @@
                     {
                         "name": "FindPoolableInParents",
                         "excluded": false
+                    },
+                    {
+                        "name": "SecondsSinceLastSpawn#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TrimInactive",
+                        "excluded": false
                     }
                 ]
             },
@@ -38145,32 +37955,6 @@
                 ]
             },
             {
-                "className": "MeshRendererCullingObject",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Start",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ApplyCulling",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CacheAnimatorModes",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EnsureTargetsCached",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
                 "className": "Pools.GenericPoolable",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -38411,10 +38195,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "SafePoolGet",
-                        "excluded": false
-                    },
-                    {
                         "name": "ProjectilePoint#get",
                         "excluded": false
                     },
@@ -38581,6 +38361,18 @@
                     {
                         "name": "TryAddTarget",
                         "excluded": true
+                    },
+                    {
+                        "name": "GetPooledObject",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TickScheduledDespawns",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CancelScheduledDespawn",
+                        "excluded": false
                     }
                 ]
             },
@@ -38754,6 +38546,10 @@
                     },
                     {
                         "name": "GetVfxPrefabs",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CleanupDestroyedRuntimeCaches",
                         "excluded": false
                     }
                 ]
@@ -39360,7 +39156,7 @@
                     },
                     {
                         "name": "AddUnit$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "RemoveUnit",
@@ -39455,7 +39251,27 @@
                         "excluded": false
                     },
                     {
-                        "name": "ProcessPendingUnitSpawns",
+                        "name": "LaunchSwordSkill",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SpawnUnits",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ProcessPendingSpawns",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ClearQueuedRequests",
+                        "excluded": true
+                    },
+                    {
+                        "name": "FindDueProjectileAttackIndex",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RemovePendingProjectileAttackAtSwapBack",
                         "excluded": false
                     }
                 ]
@@ -42359,8 +42175,12 @@
                         "excluded": false
                     },
                     {
-                        "name": "TryPlayDieEffect",
-                        "excluded": false
+                        "name": "AttachWeapon",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ThrowWeapon",
+                        "excluded": true
                     }
                 ]
             },
@@ -42989,10 +42809,6 @@
                         "excluded": true
                     },
                     {
-                        "name": "IsVisible#set",
-                        "excluded": true
-                    },
-                    {
                         "name": "CurrentFrameLower#get",
                         "excluded": false
                     },
@@ -43226,6 +43042,14 @@
                     },
                     {
                         "name": "ApplyCurrentFrameToRenderer",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetExternalVisibility",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyVisibility",
                         "excluded": false
                     }
                 ]
@@ -43857,7 +43681,67 @@
                 ]
             },
             {
-                "className": "PlayerArmy.PlayerArmySystem.PendingUnitSpawn",
+                "className": "GamePlay.Characters.CharacterUnit.ScheduledDespawn",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "GamePlay.Rendering.PlayableRenderVisibilitySystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Configure",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDisable",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RefreshVisibility",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetAllVisible",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RemoveAtSwapBack",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "GamePlay.Rendering.PlayableRenderVisibilitySystem.Entry",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
@@ -43879,6 +43763,36 @@
                     {
                         "name": "$clone",
                         "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "PlayerArmy.PlayerArmySystem.DelayedSwordSkill",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
                     }
                 ]
             }
@@ -44260,11 +44174,11 @@
                         "name": "Assets/Kho/Map/mode1/Fire1.png"
                     },
                     {
-                        "maxWidth": 512,
-                        "maxHeight": 512,
+                        "maxWidth": 256,
+                        "maxHeight": 256,
                         "format": "jpeg",
                         "compression": "quantSize",
-                        "quality": 65,
+                        "quality": 70,
                         "script": "",
                         "ext": "",
                         "name": "Assets/_Game/Resources/Sprites/Mob Era_Icon.png"

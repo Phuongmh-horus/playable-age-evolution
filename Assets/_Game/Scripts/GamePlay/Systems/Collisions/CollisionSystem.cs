@@ -13,20 +13,22 @@ namespace GamePlay.CollisionSystems
     public class CollisionSystem : MonoBehaviour
     {
         private const float SpatialCellSize = 8f;
+        private const int CleanupTickInterval = 30;
         public static CollisionSystem Instance { get; private set; }
 
         // Managed data only
-        private readonly List<IHitable> _targets = new List<IHitable>();
-        private readonly List<Transform> _transforms = new List<Transform>();
-        private readonly List<uint> _masks = new List<uint>();
-        private readonly List<ColliderData> _colliders = new List<ColliderData>();
-        private readonly List<Vector2Int> _spatialCells = new List<Vector2Int>();
-        private readonly Dictionary<IHitable, int> _targetIndices = new Dictionary<IHitable, int>();
-        private readonly Dictionary<Transform, IHitable> _transformTargets = new Dictionary<Transform, IHitable>();
+        private readonly List<IHitable> _targets = new List<IHitable>(1024);
+        private readonly List<Transform> _transforms = new List<Transform>(1024);
+        private readonly List<uint> _masks = new List<uint>(1024);
+        private readonly List<ColliderData> _colliders = new List<ColliderData>(1024);
+        private readonly List<Vector2Int> _spatialCells = new List<Vector2Int>(1024);
+        private readonly Dictionary<IHitable, int> _targetIndices = new Dictionary<IHitable, int>(1024);
+        private readonly Dictionary<Transform, IHitable> _transformTargets = new Dictionary<Transform, IHitable>(1024);
         private readonly Dictionary<Vector2Int, List<int>> _spatialBuckets = new Dictionary<Vector2Int, List<int>>(64);
         private readonly Stack<List<int>> _spatialBucketPool = new Stack<List<int>>(64);
 
         private float _maxHorizontalColliderExtent;
+        private int _nextCleanupFrame;
 
         private void Awake()
         {
@@ -326,6 +328,12 @@ namespace GamePlay.CollisionSystems
         /// </summary>
         public void ManualUpdate()
         {
+            if (Time.frameCount < _nextCleanupFrame)
+            {
+                return;
+            }
+
+            _nextCleanupFrame = Time.frameCount + CleanupTickInterval;
             for (int i = _targets.Count - 1; i >= 0; i--)
             {
                 var t = _targets[i];
@@ -333,10 +341,7 @@ namespace GamePlay.CollisionSystems
                 if (IsUnityNull(t) || tr == null || IsUnityNull(tr))
                 {
                     RemoveAtSwapBack(i);
-                    continue;
                 }
-
-                RefreshTargetData(i);
             }
         }
 

@@ -78,8 +78,8 @@ MonoBehaviour:
   maxActiveSpawnedUnits: 61
   unitSpacing: 1.3
   useSceneUnitsOnly: 1
-  characterPrewarmReserve: 50
-  maxCharacterSpawnsPerFrame: 1
+  characterPrewarmReserve: 24
+  maxCharacterSpawnsPerFrame: 3
   attackMode: 2
   meleeAttackSize: {x: 1.4, y: 2.2}
   rangedAttackSize: {x: 1.8, y: 6}
@@ -94,13 +94,14 @@ MonoBehaviour:
   maxProjectileLaunchesPerFrame: 3
   maxAttackEvaluationsPerTick: 24
   maxPendingProjectileAttacks: 24
-  projectilePrewarmReserve: 30
+  projectilePrewarmReserve: 16
   unitscalevalue: 1.5
   inputManager: {fileID: 5783931141563337667}
   effectSystem: {fileID: 16920303580411128}
   collisionTickInterval: 2
   attackTickInterval: 2
   pruneTickInterval: 15
+  maxVisualUpgradesPerFrame: 5
   characterUnits:
   - {fileID: 7977750878149802929}
 --- !u!114 &5783931141563337667

@@ -82,6 +82,8 @@ namespace GamePlay.Items
         {
             if (block == null || renderer == null) return;
 
+            // Avoid "MaterialPropertyBlock index 0 is out of range" warning by only getting
+            // the property block when the renderer has valid materials and is ready.
             if (renderer.sharedMaterials != null && renderer.sharedMaterials.Length > 0)
             {
                 if (renderer is SpriteRenderer sr && sr.sprite == null)
@@ -263,9 +265,9 @@ namespace GamePlay.Items
                 _nextAudioTime = Time.time + 0.1f;
                 if (SoundManager.Instance != null)
                     SoundManager.Instance.PlayOneShot(hitByWheelSound);
+                
+                Pack.Effector?.PlayEffect(EffectType.Land);
             }
-
-            Pack.Effector?.PlayEffect(EffectType.Land);
         }
 
         protected override void HandleNonWheelCollision(IAttacker source)
@@ -556,10 +558,15 @@ namespace GamePlay.Items
             if (_armorPerPart <= 0f) _armorPerPart = 1f;
         }
 
+        private int _lastTextValue = int.MinValue;
+
         private void UpdateText()
         {
-            if (valueText != null)
+            if (valueText != null && Data != null && _lastTextValue != Data.Value)
+            {
+                _lastTextValue = Data.Value;
                 valueText.SetText("+ {0}", Data.Value);
+            }
         }
 
         private void UpdateImage()

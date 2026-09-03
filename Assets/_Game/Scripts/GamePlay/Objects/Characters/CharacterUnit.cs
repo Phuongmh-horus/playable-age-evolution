@@ -8,7 +8,6 @@ using GamePlay.Entities;
 using GamePlay.Effects;
 using GamePlay.Items;
 using GamePlay.Weapons;
-using DG.Tweening;
 using Pools;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -31,6 +30,9 @@ namespace GamePlay.Characters
 
         [Header("Sound Effects")]
         [SerializeField] private AudioClipName attackSfx = AudioClipName.SFX_CharacterAttack;
+        [SerializeField] private float maxAttackSfxPerFrame = 1;
+        [SerializeField] private bool playAttackVfxOnObstacleHit = false;
+        [SerializeField, Min(1)] private int maxAttackVfxPerFrame = 3;
         [SerializeField, Min(0f)] private float obstacleAttackDespawnDelay = 0.5f;
         [SerializeField, Min(0f)] private float enemyAttackDespawnDelay = 0.5f;
 
@@ -65,35 +67,27 @@ namespace GamePlay.Characters
         [SerializeField] private bool playDeathVfxOnAttackDespawn = false;
         private static float s_lastDeathVfxTime = -999f;
         private static int s_lastDeathVfxFrame = -1;
-        private static int s_deathVfxCountInFrame = 0;
-        private static int s_lastAttackSfxFrame = -10;
-        private static int s_lastAttackVfxFrame = -10;
-        private const int AttackEffectFrameInterval = 20;
+        private static int s_lastAttackSfxFrame = -1;
+        private static int s_lastAttackVfxFrame = -1;
+        private const int AttackEffectFrameInterval = 15;
         private bool _isAttackDespawnScheduled;
+
+        private struct ScheduledDespawn
+        {
+            public CharacterUnit Unit;
+            public float Time;
+            public bool PlayDeathVfx;
+        }
+
+        private static readonly List<ScheduledDespawn> s_scheduledDespawns = new List<ScheduledDespawn>(128);
 
         public Transform ProjectilePoint => EnsureProjectilePoint();
 
-        private static GameObject SafePoolGet(GameObject prefab)
+        private static GameObject GetPooledObject(GameObject prefab)
         {
             if (prefab == null) return null;
 
-            try
-            {
-                var obj = prefab.Spawn();
-                return obj != null ? obj : Instantiate(prefab);
-            }
-            catch
-            {
-                try
-                {
-                    return Instantiate(prefab);
-                }
-                catch (Exception e)
-                {
-                    Debug.LogWarning($"[CharacterUnit] SafePoolGet failed for prefab: {e.Message}");
-                    return null;
-                }
-            }
+            return prefab.Spawn();
         }
 
         private readonly List<Transform> _transformQueryBuffer = new List<Transform>();
@@ -160,7 +154,7 @@ namespace GamePlay.Characters
 
         private void OnDisable()
         {
-            DOTween.Kill(this, "AttackDespawn");
+            CancelScheduledDespawn();
             _isAttackDespawnScheduled = false;
 
             RegisterEvents(false);
@@ -349,7 +343,7 @@ namespace GamePlay.Characters
 
         public void RecycleImmediate(bool playDeathVfx = false)
         {
-            DOTween.Kill(this, "AttackDespawn");
+            CancelScheduledDespawn();
             _isAttackDespawnScheduled = false;
 
             if ((ActiveFlags & CapabilityFlags.Move) != 0) Pack.Mover.Dispose();
@@ -405,7 +399,7 @@ namespace GamePlay.Characters
 
         private void ScheduleAttackDespawn(float delay, bool playDeathVfx)
         {
-            DOTween.Kill(this, "AttackDespawn");
+            CancelScheduledDespawn();
             float safeDelay = Mathf.Max(0f, delay);
             if (safeDelay <= 0f)
             {
@@ -415,16 +409,63 @@ namespace GamePlay.Characters
             }
 
             _isAttackDespawnScheduled = true;
-            DOVirtual.DelayedCall(safeDelay, () =>
+            s_scheduledDespawns.Add(new ScheduledDespawn
             {
-                _isAttackDespawnScheduled = false;
-                DespawnInterval(playDeathVfx);
-            }, false).SetId(this).SetId("AttackDespawn");
+                Unit = this,
+                Time = Time.time + safeDelay,
+                PlayDeathVfx = playDeathVfx
+            });
+        }
+
+        private void CancelScheduledDespawn()
+        {
+            for (int i = s_scheduledDespawns.Count - 1; i >= 0; i--)
+            {
+                if (!ReferenceEquals(s_scheduledDespawns[i].Unit, this))
+                {
+                    continue;
+                }
+
+                int last = s_scheduledDespawns.Count - 1;
+                if (i != last)
+                {
+                    s_scheduledDespawns[i] = s_scheduledDespawns[last];
+                }
+
+                s_scheduledDespawns.RemoveAt(last);
+            }
+        }
+
+        public static void TickScheduledDespawns(float currentTime)
+        {
+            for (int i = s_scheduledDespawns.Count - 1; i >= 0; i--)
+            {
+                ScheduledDespawn scheduled = s_scheduledDespawns[i];
+                if (scheduled.Unit != null && currentTime < scheduled.Time)
+                {
+                    continue;
+                }
+
+                int last = s_scheduledDespawns.Count - 1;
+                if (i != last)
+                {
+                    s_scheduledDespawns[i] = s_scheduledDespawns[last];
+                }
+
+                s_scheduledDespawns.RemoveAt(last);
+                if (scheduled.Unit == null || !scheduled.Unit.isActiveAndEnabled)
+                {
+                    continue;
+                }
+
+                scheduled.Unit._isAttackDespawnScheduled = false;
+                scheduled.Unit.DespawnInterval(scheduled.PlayDeathVfx);
+            }
         }
 
         private void ResetTransientRuntimeState()
         {
-            DOTween.Kill(this, "AttackDespawn");
+            CancelScheduledDespawn();
 
             _isAttackDespawnScheduled = false;
             RegisterEvents(false);
@@ -465,7 +506,7 @@ namespace GamePlay.Characters
             var spawnPos = Transform.position + dieVfxOffset;
             if (!PooledVfxLifetimeScheduler.CanSchedule())
                 return;
-            var vfx = SafePoolGet(dieVfxPrefab);
+            var vfx = GetPooledObject(dieVfxPrefab);
             if (vfx == null) return;
 
             vfx.transform.position = spawnPos;
@@ -475,32 +516,47 @@ namespace GamePlay.Characters
             PooledVfxLifetimeScheduler.Schedule(vfx, dieVfxLifetime);
         }
 
-
-
         public static bool IsBossMassKill = false;
+        private const int DeathVfxFrameInterval = 10;
+        private static int s_bossDeathVfxFrame = -1;
+        private static int s_bossDeathVfxCount = 0;
 
         private bool CanSpawnDeathVfxThisFrame()
         {
-            if (Time.frameCount != s_lastDeathVfxFrame)
+            int currentFrame = Time.frameCount;
+
+            if (IsBossMassKill)
             {
-                s_lastDeathVfxFrame = Time.frameCount;
-                s_deathVfxCountInFrame = 0;
+                if (s_bossDeathVfxFrame != currentFrame)
+                {
+                    s_bossDeathVfxFrame = currentFrame;
+                    s_bossDeathVfxCount = 0;
+                }
+
+                if (s_bossDeathVfxCount < maxDeathVfxPerFrame)
+                {
+                    s_bossDeathVfxCount++;
+                    s_lastDeathVfxFrame = currentFrame;
+                    return true;
+                }
+                return false;
             }
 
-            int limit = IsBossMassKill ? Mathf.Min(3, maxDeathVfxPerFrame) : maxDeathVfxPerFrame;
-
-            if (s_deathVfxCountInFrame >= limit)
+            if (s_lastDeathVfxFrame >= 0 && currentFrame - s_lastDeathVfxFrame < DeathVfxFrameInterval)
+            {
                 return false;
+            }
 
-            s_deathVfxCountInFrame++;
+            s_lastDeathVfxFrame = currentFrame;
             return true;
         }
+
+        private const int AttackSfxFrameInterval = 20;
 
         private bool CanPlayAttackSfxThisFrame()
         {
             int currentFrame = Time.frameCount;
-
-            if (currentFrame - s_lastAttackSfxFrame < AttackEffectFrameInterval)
+            if (s_lastAttackSfxFrame >= 0 && currentFrame - s_lastAttackSfxFrame < AttackSfxFrameInterval)
                 return false;
 
             s_lastAttackSfxFrame = currentFrame;

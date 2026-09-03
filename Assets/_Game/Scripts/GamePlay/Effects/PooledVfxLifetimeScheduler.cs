@@ -5,7 +5,7 @@ namespace GamePlay.Effects
 {
     public static class PooledVfxLifetimeScheduler
     {
-        private const int MaxActiveEntries = 48;
+        private const int MaxActiveEntries = 24;
         private struct Entry
         {
             public GameObject Vfx;

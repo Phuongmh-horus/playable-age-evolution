@@ -150,10 +150,13 @@ namespace GamePlay.Items
 
 
 
+        private int _lastHealthTextValue = -1;
+
         protected void UpdateHealthText(int health)
         {
-            if (healthText == null) return;
-
+            if (healthText == null || _lastHealthTextValue == health) return;
+            
+            _lastHealthTextValue = health;
             healthText.SetText(health > 0 ? "{0}" : string.Empty, health);
         }
 

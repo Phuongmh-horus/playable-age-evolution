@@ -21,6 +21,8 @@ namespace GamePlay.Enemies
 
     public class EnemyUnit : ItemUnit
     {
+        private static readonly List<MonoBehaviour> s_enemyBuffer = new List<MonoBehaviour>(64);
+
         [Header("Animation Settings")]
         [SerializeField] protected float waitAttackAnimation = 1f;
         [SerializeField] protected bool isHandleKillHero;
@@ -43,6 +45,7 @@ namespace GamePlay.Enemies
         [SerializeField] private int defaultMaxHealth = 3;
 
 
+
         [Header("Death VFX")]
 
         [SerializeField] private GameObject dieVfxPrefab;
@@ -55,9 +58,14 @@ namespace GamePlay.Enemies
         [SerializeField] private int maxDeathVfxPerFrame = 5;
 
         private static int s_lastDeathVfxFrame = -1;
+
         private static int s_deathVfxCountInFrame = 0;
+
         private static int s_lastDieSfxFrame = -1;
         private const int DieEffectFrameInterval = 20;
+
+        private WeaponUnit _currentWeapon;
+
         private bool _despawnHandled;
         private bool _deathVfxHandled;
 
@@ -318,6 +326,22 @@ namespace GamePlay.Enemies
 
         }
 
+        public void AttachWeapon(WeaponUnit weaponUnit)
+
+        {
+
+            _currentWeapon = weaponUnit;
+
+        }
+
+        public void ThrowWeapon()
+
+        {
+
+            _currentWeapon = null;
+
+        }
+
         protected override void HandleHealthChange(int current, int max)
         {
             UpdateImage(current, max);
@@ -373,20 +397,14 @@ namespace GamePlay.Enemies
 
         protected void PlayDieEffectPerFrame()
         {
-            TryPlayDieEffect(transform.position + Vector3.up * 3f, transform.rotation);
-        }
-
-        protected bool TryPlayDieEffect(Vector3 position, Quaternion rotation)
-        {
             int currentFrame = Time.frameCount;
             if (s_lastDieSfxFrame >= 0 && currentFrame - s_lastDieSfxFrame < DieEffectFrameInterval)
             {
-                return false;
+                return;
             }
 
             s_lastDieSfxFrame = currentFrame;
-            Pack.Effector?.PlayEffect(EffectType.Die, position, rotation);
-            return true;
+            Pack.Effector?.PlayEffect(EffectType.Die, transform.position + Vector3.up * 3f, transform.rotation);
         }
 
 
@@ -485,15 +503,18 @@ namespace GamePlay.Enemies
             _healthOverriddenFromContent = true;
         }
 
+        private int _lastHealthTextValue = -1;
+
         protected void UpdateHealthText(int health)
         {
-            if (healthText == null) return;
+            if (healthText == null || _lastHealthTextValue == health) return;
             if (_healthComponent != null &&
                 !ShouldShowHealthUi(health, _healthComponent.MaxHealth))
             {
                 return;
             }
 
+            _lastHealthTextValue = health;
             healthText.SetText(health > 0 ? "{0}" : string.Empty, health);
         }
 
@@ -541,34 +562,18 @@ namespace GamePlay.Enemies
 
         }
 
+        private const int DeathVfxFrameInterval = 10;
+
         private bool CanSpawnDeathVfxThisFrame()
-
         {
-
-            if (Time.frameCount != s_lastDeathVfxFrame)
-
+            int currentFrame = Time.frameCount;
+            if (s_lastDeathVfxFrame >= 0 && currentFrame - s_lastDeathVfxFrame < DeathVfxFrameInterval)
             {
-
-                s_lastDeathVfxFrame = Time.frameCount;
-
-                s_deathVfxCountInFrame = 0;
-
+                return false;
             }
 
-
-
-            int frameCap = Mathf.Max(1, maxDeathVfxPerFrame);
-
-            if (s_deathVfxCountInFrame >= frameCap)
-
-                return false;
-
-
-
-            s_deathVfxCountInFrame++;
-
+            s_lastDeathVfxFrame = currentFrame;
             return true;
-
         }
 
 

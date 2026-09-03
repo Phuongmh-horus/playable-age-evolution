@@ -80,7 +80,6 @@ GameObject:
   - component: {fileID: 8642035831445312969}
   - component: {fileID: -4877352769531665167}
   - component: {fileID: 6339603737489692449}
-  - component: {fileID: 5434848554141557515}
   m_Layer: 0
   m_Name: Item_FireSoldier_1
   m_TagString: Untagged
@@ -216,7 +215,7 @@ MonoBehaviour:
   heightOffset: 5
   zOffset: -2
   prewarmPoolCount: 12
-  frameCooldown: 2
+  frameCooldown: 5
 --- !u!114 &6339603737489692449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,25 +241,6 @@ MonoBehaviour:
     MaxVfxPerFrame: 0
   audioSource: {fileID: 0}
   warnIfNoAudioRouteInEditor: 0
---- !u!114 &5434848554141557515
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5673493373336310411}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e4338e7afe378744c880d0f09cb4669e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isDynamic: 1
-  customCullDistance: -1
-  targetRenderers:
-  - {fileID: 3869106041976896764}
-  - {fileID: 481225401967869322}
-  - {fileID: 8332779389696577091}
-  targetAnimators: []
 --- !u!1 &7016322267275254508
 GameObject:
   m_ObjectHideFlags: 0
@@ -655,11 +635,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4d9afc9ca7e1ddd4faf75b66a724fc68, type: 3}
---- !u!23 &3869106041976896764 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -3172516988344942489, guid: 4d9afc9ca7e1ddd4faf75b66a724fc68, type: 3}
-  m_PrefabInstance: {fileID: 7370466149124242587}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7044648604810222448 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4d9afc9ca7e1ddd4faf75b66a724fc68, type: 3}
