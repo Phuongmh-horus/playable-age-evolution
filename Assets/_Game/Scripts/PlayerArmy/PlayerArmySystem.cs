@@ -677,7 +677,6 @@ namespace PlayerArmy
                     if (characterUnits[i] != null)
                     {
                         characterUnits[i].PlayAnimation(AnimationType.Attack, 0f, null, 0);
-                        // [FIX] Pass addIndependentPhase = false so the first logical shot matches the animation start perfectly
                         SetNextAttackTime(characterUnits[i], Time.time, false);
                     }
                 }
@@ -755,10 +754,6 @@ namespace PlayerArmy
                 {
                     continue;
                 }
-
-                // [FIX] Do NOT reset SetNextAttackTime here.
-                // Resetting it aborts the current attack cycle (animation is already mid-swing),
-                // causing a missed projectile. The new interval will apply naturally on the next shot.
             }
         }
 

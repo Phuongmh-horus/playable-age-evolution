@@ -2,7 +2,7 @@
     "version": "7.0.0",
     "projectId": "63ccf8777b0e90446b06eab6c8eae0c6",
     "applicationID": 39501,
-    "creativeName": "ME_wavedefense_thua",
+    "creativeName": "ME_wavedefense_thang",
     "pgServer": "EU",
     "window": {
         "‐⁏": true
@@ -92,6 +92,7 @@
                 "Assets/AnimationBaker/UnityAnimations/Body_base/Body_base_60_runner_anim_walk.anim",
                 "Assets/Kho/Feature/texture/T_flag.png",
                 "Assets/Kho/Main_charater/mesh/enermy/",
+                "Assets/Kho/Main_charater/mesh/enermy/vk_enemy.fbx",
                 "Assets/Kho/Main_charater/mesh/enermy/vk_enemy_t2.fbx",
                 "Assets/Kho/Main_charater/mesh/enermy/vk_enemy_t3.fbx",
                 "Assets/Kho/Main_charater/mesh/enermy/vk_enemy_t4.fbx",
@@ -105,7 +106,6 @@
                 "Assets/_FrameWork/Sprites/Sprite Atlas.spriteatlas",
                 "Assets/_Game/Animations/Anim_Timeline_UP/runner_anim_idle_break.fbx",
                 "Assets/_Game/Animations/Anim_Timeline_UP/runner_anim_victory.fbx",
-                "Assets/_Game/Resources/Sprites/Win_Endcard.png",
                 "Assets/Kho/Main_charater/mesh/enermy/clo_enemy_t2_v1.fbx",
                 "Assets/Kho/Main_charater/mesh/enermy/clo_enemy_t2_v2.fbx",
                 "Assets/Kho/Main_charater/mesh/enermy/clo_enemy_t2_v3.fbx",
@@ -179,8 +179,7 @@
                 "Assets/Kho/Main_charater/mesh/clo_t1_a1_lv5.fbx",
                 "Assets/Kho/Main_charater/mesh/clo_t1_a1_lv1.fbx",
                 "Assets/Kho/Main_charater/mesh/clo_t1_a1_lv3.fbx",
-                "Assets/Kho/Main_charater/mesh/clo_t1_a1_lv5.fbx",
-                "Assets/Kho/Main_charater/mesh/enermy/vk_enemy.fbx"
+                "Assets/Kho/Main_charater/mesh/clo_t1_a1_lv5.fbx"
             ],
             "includes": [
                 "Assets/AnimationBaker/UnityAnimations/Body_base/Body_base_60_CasualRunner_anim_jump.anim",
@@ -239,9 +238,11 @@
             ]
         },
         "scenes": [
+            "Assets/_FrameWork/Scenes/S_GamePlay 2.unity"
+        ],
+        "disabledScenes": [
             "Assets/_FrameWork/Scenes/S_GamePlay 1.unity"
         ],
-        "disabledScenes": [],
         "startupScene": 0,
         "packages": {
             "default": {

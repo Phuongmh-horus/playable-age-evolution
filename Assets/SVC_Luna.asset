@@ -1211,7 +1211,7 @@ MonoBehaviour:
     keywords: []
   _includedShaderVariants: []
   _excludedShaderVariants: []
-  version: 1857
+  version: 2046
   _shaderParsedShaders:
   - ParsedSubShaders:
     - Index: 0
@@ -2636,7 +2636,7 @@ MonoBehaviour:
   _sceneLightData:
     PointLightCount: 0
     SpotLightCount: 0
-    DirectionalLightCount: 2
+    DirectionalLightCount: 5
     LightmapOn: 1
     DirlightmapCombined: 1
     DirectionalCookieExists: 0

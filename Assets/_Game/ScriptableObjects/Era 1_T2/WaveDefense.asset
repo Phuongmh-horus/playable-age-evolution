@@ -605,7 +605,7 @@ MonoBehaviour:
     propertyOverrides:
     - rid: 5408492454963577667
     overrideMaxHp: 1
-    maxHp: 200
+    maxHp: 150
   - Prefab: {fileID: 3360367997036094387, guid: ef8a3aed54a409a4fb48a1e34e0e5c28, type: 3}
     PositionOnMap: 215.96997
     PositionOffset: {x: 12.5, y: 0, z: 0}
@@ -2524,7 +2524,7 @@ MonoBehaviour:
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:
         overrideMaxHp: 1
-        maxHp: 200
+        maxHp: 150
     - rid: 5408492454963577668
       type: {class: HealthComponentOverride, ns: , asm: Assembly-CSharp}
       data:

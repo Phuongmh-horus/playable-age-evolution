@@ -25314,8 +25314,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a392e452bed495b8987bcb6ab3686d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 200
-  currentHealth: 200
+  maxHealth: 150
+  currentHealth: 150
   isImmortal: 0
 --- !u!114 &382543852
 MonoBehaviour:
@@ -33781,6 +33781,14 @@ PrefabInstance:
       value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 4191607503265218018, guid: 55a1a62cb86aacf40b7570ec31de7f0d, type: 3}
+      propertyPath: collisionSize.x
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4191607503265218018, guid: 55a1a62cb86aacf40b7570ec31de7f0d, type: 3}
+      propertyPath: collisionSize.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4191607503265218018, guid: 55a1a62cb86aacf40b7570ec31de7f0d, type: 3}
       propertyPath: projectileDuration
       value: 1
       objectReference: {fileID: 0}
@@ -33791,6 +33799,10 @@ PrefabInstance:
     - target: {fileID: 4191607503265218018, guid: 55a1a62cb86aacf40b7570ec31de7f0d, type: 3}
       propertyPath: projectileRotationSpeed
       value: 540
+      objectReference: {fileID: 0}
+    - target: {fileID: 7977750878149802929, guid: 55a1a62cb86aacf40b7570ec31de7f0d, type: 3}
+      propertyPath: maxAttackVfxPerFrame
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
