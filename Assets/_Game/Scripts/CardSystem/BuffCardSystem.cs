@@ -38,9 +38,13 @@ namespace GamePlay.CardSystem
 
         /// <summary>Danh sách các card đã thu thập (chỉ lưu config để truy vấn).</summary>
         private readonly List<CardInfoData> _collectedCards = new List<CardInfoData>();
+        private readonly List<GameObject> _inFlightVisuals = new List<GameObject>(8);
+        private RectTransform _targetCanvasRect;
+        private RectTransform _cardVisualPrefabRect;
 
         public void Clear()
         {
+            CancelInFlightAnimations();
             _collectedCards.Clear();
             if (cardSlots != null)
             {
@@ -65,6 +69,19 @@ namespace GamePlay.CardSystem
                 return;
             }
             Instance = this;
+            CacheReferences();
+        }
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            CacheReferences();
+        }
+#endif
+
+        private void OnDisable()
+        {
+            CancelInFlightAnimations();
         }
 
         public void PrewarmCards()
@@ -72,11 +89,13 @@ namespace GamePlay.CardSystem
             if (cardVisualPrefab == null) return;
 
             int slotCapacity = cardSlots != null && cardSlots.Count > 0 ? cardSlots.Count : 8;
-            int amountToPrewarm = Mathf.Clamp(slotCapacity * 2, 5, 15);
+            int amountToPrewarm = Mathf.Clamp(slotCapacity, 3, 8);
+            PoolSystem.SetMinimumInactiveRetention(cardVisualPrefab, amountToPrewarm);
 
-            for (int i = 0; i < amountToPrewarm; i++)
+            int missingCount = amountToPrewarm - PoolSystem.GetInactiveCount(cardVisualPrefab);
+            if (missingCount > 0)
             {
-                PoolSystem.Prewarm(cardVisualPrefab, 1);
+                PoolSystem.Prewarm(cardVisualPrefab, missingCount);
             }
         }
 
@@ -121,14 +140,16 @@ namespace GamePlay.CardSystem
             Vector3 centerLocalPos = new Vector3(screenCenter.x + offsetX, screenCenter.y + offsetY, 0f);
             Vector3 destLocalPos = centerLocalPos;
 
-            var visualGo = cardVisualPrefab.gameObject.Spawn();
-            var visual = visualGo.GetComponent<CardInfoVisual>();
-            visual.transform.SetParent(targetCanvas.transform, false);
+            var visual = cardVisualPrefab.Spawn();
+            if (visual == null) return;
+
+            visual.transform.SetParent(_targetCanvasRect, false);
+            TrackInFlight(visual.gameObject);
 
 
             float originalScale = 1f;
-            var rect = visual.GetComponent<RectTransform>();
-            var prefabRect = cardVisualPrefab.GetComponent<RectTransform>();
+            var rect = visual.transform as RectTransform;
+            var prefabRect = _cardVisualPrefabRect;
             if (prefabRect != null && rect != null)
             {
                 rect.anchorMin = new Vector2(0.5f, 0.5f);
@@ -153,7 +174,8 @@ namespace GamePlay.CardSystem
                 flyToDestDuration,
                 targetSize: targetSlot != null ? targetSlot.rect.size : Vector2.zero,
                 targetSlot: targetSlot,
-                scaleAtCenter: scaleAtCenter);
+                scaleAtCenter: scaleAtCenter,
+                onComplete: () => UntrackInFlight(visual.gameObject));
         }
 
         public void PlayCustomCollectAnimation(GameObject customPrefab, IncreaseElementData elementData, int levelCard, Transform sourceWorldTransform, int index = 0, int total = 1)
@@ -185,19 +207,23 @@ namespace GamePlay.CardSystem
             Vector3 destLocalPos = centerLocalPos;
 
             var visual = customPrefab.gameObject.Spawn();
-            visual.transform.SetParent(targetCanvas.transform, false);
+            if (visual == null) return;
 
-            var rect = visual.GetComponent<RectTransform>();
+            visual.transform.SetParent(_targetCanvasRect, false);
+
+            var rect = visual.transform as RectTransform;
             if (rect == null)
             {
                 // BuffDef.VisualPrefab MUST have RectTransform pre-attached in Editor
                 Debug.LogWarning($"[BuffCardSystem] Custom prefab '{customPrefab.name}' missing RectTransform. Add it in Editor to avoid runtime GC.");
-                visual.SetActive(false);
+                visual.Despawn();
                 return;
             }
 
+            TrackInFlight(visual);
+
             float originalScale = 1f;
-            var prefabRect = customPrefab.GetComponent<RectTransform>();
+            var prefabRect = customPrefab.transform as RectTransform;
             if (prefabRect != null && rect != null)
             {
                 rect.anchorMin = new Vector2(0.5f, 0.5f);
@@ -222,13 +248,23 @@ namespace GamePlay.CardSystem
             rect.localScale = Vector3.one * scaleAtCenter;
 
             // Phase A: Fly to center
-            yield return StartCoroutine(CoFlyTo(rect, start, center, flyToCenterDuration, scaleAtCenter, scaleAtCenter));
+            float elapsed = 0f;
+            while (elapsed < flyToCenterDuration)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / flyToCenterDuration));
+                rect.anchoredPosition = Vector3.Lerp(start, center, t);
+                yield return null;
+            }
+
+            rect.anchoredPosition = center;
+            rect.localScale = Vector3.one * scaleAtCenter;
 
             // Phase B: Reveal (No scaling per user request)
             rect.localScale = Vector3.one * scaleAtCenter;
 
             // Small delay before flying to destination
-            float elapsed = 0f;
+            elapsed = 0f;
             while (elapsed < 0.5f)
             {
                 elapsed += Time.deltaTime;
@@ -282,34 +318,11 @@ namespace GamePlay.CardSystem
                 rect.anchoredPosition = dest;
                 rect.localScale = Vector3.one * targetScale;
             }
+
+            UntrackInFlight(rect.gameObject);
         }
 
 
-
-        private System.Collections.IEnumerator CoFlyTo(RectTransform rect, Vector2 from, Vector2 to, float duration, float startScale, float targetScale, RectTransform targetSlot = null)
-        {
-            if (duration <= 0f)
-            {
-                if (targetSlot != null) rect.position = targetSlot.position;
-                else rect.anchoredPosition = to;
-                rect.localScale = Vector3.one * targetScale;
-                yield break;
-            }
-
-            float elapsed = 0f;
-            while (elapsed < duration)
-            {
-                elapsed += Time.deltaTime;
-                float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration));
-                if (targetSlot != null) rect.position = Vector3.Lerp(from, targetSlot.position, t);
-                else rect.anchoredPosition = Vector3.Lerp(from, to, t);
-                rect.localScale = Vector3.one * Mathf.Lerp(startScale, targetScale, t);
-                yield return null;
-            }
-            if (targetSlot != null) rect.position = targetSlot.position;
-            else rect.anchoredPosition = to;
-            rect.localScale = Vector3.one * targetScale;
-        }
 
         private Vector2 GetScreenCenterLocal()
         {
@@ -323,7 +336,7 @@ namespace GamePlay.CardSystem
             }
 
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                targetCanvas.GetComponent<RectTransform>(),
+                _targetCanvasRect,
                 new Vector2(Screen.width * 0.5f, Screen.height * 0.5f),
                 uiCam,
                 out Vector2 localCenter
@@ -348,13 +361,51 @@ namespace GamePlay.CardSystem
             }
 
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                targetCanvas.GetComponent<RectTransform>(),
+                _targetCanvasRect,
                 screenPoint,
                 uiCam,
                 out Vector2 localPoint
             );
 
             return localPoint;
+        }
+
+        private void CacheReferences()
+        {
+            _targetCanvasRect = targetCanvas != null ? targetCanvas.transform as RectTransform : null;
+            _cardVisualPrefabRect = cardVisualPrefab != null ? cardVisualPrefab.transform as RectTransform : null;
+        }
+
+        private void TrackInFlight(GameObject visual)
+        {
+            if (visual != null && !_inFlightVisuals.Contains(visual))
+            {
+                _inFlightVisuals.Add(visual);
+            }
+        }
+
+        private void UntrackInFlight(GameObject visual)
+        {
+            if (visual != null)
+            {
+                _inFlightVisuals.Remove(visual);
+            }
+        }
+
+        private void CancelInFlightAnimations()
+        {
+            StopAllCoroutines();
+
+            for (int i = _inFlightVisuals.Count - 1; i >= 0; i--)
+            {
+                GameObject visual = _inFlightVisuals[i];
+                if (visual != null)
+                {
+                    visual.Despawn();
+                }
+            }
+
+            _inFlightVisuals.Clear();
         }
     }
 }

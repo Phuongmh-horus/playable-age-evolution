@@ -37,14 +37,12 @@ namespace GamePlay.CombatSystems
 
         public static void RegisterTarget(IHitable target)
         {
-            if (Instance == null) return;
-            Instance.RegisterTargetInternal(target);
+            // Explosion-shot AOE is disabled in this playable; shared CollisionSystem
+            // already owns projectile targets, so maintaining a second registry is wasteful.
         }
 
         public static void UnregisterTarget(IHitable target)
         {
-            if (Instance == null) return;
-            Instance.UnregisterTargetInternal(target);
         }
 
         public static void ClearAllProjectiles()
@@ -99,9 +97,11 @@ namespace GamePlay.CombatSystems
         }
 
         private IHitable _playerHitable;
+#if false
         private readonly List<IHitable> _extraTargets = new List<IHitable>(32);
         private readonly HashSet<IHitable> _extraTargetSet = new HashSet<IHitable>();
-        private readonly List<int> _collisionQueryIndices = new List<int>(64);
+#endif
+        private readonly List<CollisionCandidate> _collisionCandidates = new List<CollisionCandidate>(128);
         private bool _isGameplayPaused;
         private float _pausedAtTime;
 
@@ -119,6 +119,7 @@ namespace GamePlay.CombatSystems
             public Vector3 P1;
             public Vector3 P2;
             public Vector3 Direction;
+            public Vector3 PreviousPosition;
 
             public float StartTime;
             public float Duration;
@@ -144,6 +145,8 @@ namespace GamePlay.CombatSystems
         }
 
         private readonly List<ProjectileEntry> _projectiles = new List<ProjectileEntry>(64);
+        private readonly int[] _targetMaskBitCounts = new int[32];
+        private uint _activeTargetMask;
 
         protected override void Awake()
         {
@@ -153,10 +156,6 @@ namespace GamePlay.CombatSystems
 
         private void Start()
         {
-            if (_projectiles.Count == 0)
-            {
-                enabled = false;
-            }
         }
 
         private void RegisterPlayerInternal(IHitable player)
@@ -173,6 +172,7 @@ namespace GamePlay.CombatSystems
             _playerHitable = null;
         }
 
+#if false
         private void RegisterTargetInternal(IHitable target)
         {
             if (target == null) return;
@@ -205,12 +205,12 @@ namespace GamePlay.CombatSystems
 
             _extraTargets.RemoveAt(last);
         }
+#endif
 
         private void ClearAllProjectilesInternal()
         {
             if (_projectiles.Count == 0)
             {
-                enabled = false;
                 return;
             }
 
@@ -222,7 +222,11 @@ namespace GamePlay.CombatSystems
             }
 
             _projectiles.Clear();
-            enabled = false;
+            for (int bit = 0; bit < _targetMaskBitCounts.Length; bit++)
+            {
+                _targetMaskBitCounts[bit] = 0;
+            }
+            _activeTargetMask = 0;
         }
 
         private bool RegisterProjectileInternal(
@@ -247,15 +251,9 @@ namespace GamePlay.CombatSystems
 
             if (_projectiles.Count >= Mathf.Max(1, maxActiveProjectiles))
             {
-                PoolEntity overflowProjectile = projectileTransform.GetComponent<PoolEntity>();
-                TryDespawnProjectile(projectileTransform, overflowProjectile);
                 return false;
             }
 
-            if (!enabled)
-            {
-                enabled = true;
-            }
 
             Vector3 dir = direction;
             if (motionMode == ProjectileMotionMode.Arc)
@@ -263,8 +261,15 @@ namespace GamePlay.CombatSystems
                 dir.y = 0f;
             }
 
-            if (dir.sqrMagnitude < 0.0001f) dir = Vector3.forward;
-            dir.Normalize();
+            float directionSqrMagnitude = dir.sqrMagnitude;
+            if (directionSqrMagnitude < 0.0001f)
+            {
+                dir = Vector3.forward;
+            }
+            else if (Mathf.Abs(directionSqrMagnitude - 1f) > 0.0001f)
+            {
+                dir *= 1f / Mathf.Sqrt(directionSqrMagnitude);
+            }
 
             Vector3 p0 = startPoint;
             Vector3 p2 = new Vector3(p0.x, groundY, p0.z) + (dir * distance);
@@ -291,6 +296,7 @@ namespace GamePlay.CombatSystems
                 P1 = p1,
                 P2 = p2,
                 Direction = dir,
+                PreviousPosition = p0,
                 StartTime = Time.time,
                 Duration = Mathf.Max(0.01f, duration),
                 InvDuration = 1f / Mathf.Max(0.01f, duration),
@@ -311,6 +317,7 @@ namespace GamePlay.CombatSystems
             };
 
             _projectiles.Add(entry);
+            AddTargetMask(entry.TargetMask);
             return true;
         }
 
@@ -321,7 +328,6 @@ namespace GamePlay.CombatSystems
         {
             if (_projectiles.Count == 0)
             {
-                enabled = false;
                 return;
             }
 
@@ -346,16 +352,22 @@ namespace GamePlay.CombatSystems
                 _isGameplayPaused = false;
             }
 
-            // Player validity check (Unity object might be destroyed)
-            if (_playerHitable != null && (_playerHitable as Object) == null)
-                _playerHitable = null;
+            uint wheelBit = 1u << (int)EntityType.Wheel;
+            bool needsPlayerCollision = (_activeTargetMask & wheelBit) != 0;
+            if (needsPlayerCollision)
+            {
+                // Player projectiles target scene entities only. Avoid resolving and
+                // reading the player collider while no active projectile targets Wheel.
+                if (_playerHitable != null && (_playerHitable as Object) == null)
+                    _playerHitable = null;
 
-            TryResolvePlayerReference();
+                TryResolvePlayerReference();
+            }
 
             float now = Time.time;
 
             // Cache player data if available
-            bool hasPlayer = _playerHitable != null && _playerHitable.IsActive;
+            bool hasPlayer = needsPlayerCollision && _playerHitable != null && _playerHitable.IsActive;
             Vector3 playerPos = Vector3.zero;
             uint playerBit = 0;
             ColliderData playerCol = default;
@@ -399,15 +411,15 @@ namespace GamePlay.CombatSystems
                 }
 
                 // Active movement
-                float t = Mathf.Clamp01((now - p.StartTime) * p.InvDuration);
-
-                float previousT = Mathf.Clamp01((now - Time.deltaTime - p.StartTime) * p.InvDuration);
-                Vector3 previousPos = EvaluateProjectilePosition(p, previousT);
+                float elapsed = now - p.StartTime;
+                float t = Mathf.Clamp01(elapsed * p.InvDuration);
+                Vector3 previousPos = p.PreviousPosition;
                 Vector3 pos = EvaluateProjectilePosition(p, t);
                 p.Transform.position = pos;
+                p.PreviousPosition = pos;
 
                 Quaternion baseRotation = p.InitialRotation;
-                if (p.AlignRotationToDirection)
+                if (p.AlignRotationToDirection && p.MotionMode != ProjectileMotionMode.Straight)
                 {
                     Vector3 dir = pos - previousPos;
                     if (dir.sqrMagnitude > 1e-5f)
@@ -418,12 +430,15 @@ namespace GamePlay.CombatSystems
 
                 if (Mathf.Abs(p.RotationSpeed) > 0.001f)
                 {
-                    float spinAngle = (now - p.StartTime) * p.RotationSpeed * 57.29578f; // Mathf.Rad2Deg
+                    float spinAngle = elapsed * p.RotationSpeed * 57.29578f; // Mathf.Rad2Deg
                     p.Transform.rotation = baseRotation * Quaternion.AngleAxis(spinAngle, ResolveSpinAxis(p.SpinAxis));
                 }
                 else
                 {
-                    p.Transform.rotation = baseRotation;
+                    if (p.MotionMode != ProjectileMotionMode.Straight)
+                    {
+                        p.Transform.rotation = baseRotation;
+                    }
                 }
 
                 // Collision check with player
@@ -447,26 +462,19 @@ namespace GamePlay.CombatSystems
                 }
                 // Hit any registered collision target that matches the attacker mask.
                 // This includes character, enemy, and item targets in the shared spatial index.
-                if (collisionSystem != null && collisionCount > 0 && p.Attacker != null)
+                bool hasRegistryTargets = !hasPlayer || (projectileTargetMask & ~playerBit) != 0;
+                if (hasRegistryTargets && collisionSystem != null && collisionCount > 0 && p.Attacker != null)
                 {
-                    float queryPadding = p.Radius + collisionSystem.MaxHorizontalColliderExtent;
-                    collisionSystem.QueryIndicesNearSegment(previousPos, pos, queryPadding, _collisionQueryIndices);
-                    for (int candidateIndex = 0; candidateIndex < _collisionQueryIndices.Count; candidateIndex++)
+                    float queryPadding = p.Radius + collisionSystem.GetMaxHorizontalColliderExtent(projectileTargetMask);
+                    collisionSystem.QueryCandidatesNearSegment(previousPos, pos, queryPadding, _collisionCandidates, projectileTargetMask);
+                    for (int candidateIndex = 0; candidateIndex < _collisionCandidates.Count; candidateIndex++)
                     {
-                        int k = _collisionQueryIndices[candidateIndex];
-                        uint targetBit = collisionSystem.GetMask(k);
-                        if ((projectileTargetMask & targetBit) == 0) continue;
-
-                        var targetTr = collisionSystem.GetTransform(k);
-                        if (targetTr == null) continue;
-
-                        Vector3 targetPos = targetTr.position;
-                        var target = collisionSystem.GetTargetBySortedIndex(k);
+                        CollisionCandidate candidate = _collisionCandidates[candidateIndex];
+                        var target = candidate.Target;
                         if (target == null || !target.IsActive) continue;
                         if (ReferenceEquals(target, _playerHitable)) continue;
 
-                        var colData = collisionSystem.GetColliderData(k);
-                        if (CheckHitAlongSegment(previousPos, pos, p.Radius, targetPos, colData))
+                        if (CheckHitAlongSegment(previousPos, pos, p.Radius, candidate.Position, candidate.Collider))
                         {
                             p.Attacker.OnAttackSucceed(target);
                             target.OnHit(p.Thrower != null ? p.Thrower : p.Attacker);
@@ -502,12 +510,43 @@ namespace GamePlay.CombatSystems
             int lastIndex = _projectiles.Count - 1;
             if (index < 0 || index > lastIndex) return;
 
+            RemoveTargetMask(_projectiles[index].TargetMask);
+
             if (index != lastIndex)
             {
                 _projectiles[index] = _projectiles[lastIndex];
             }
 
             _projectiles.RemoveAt(lastIndex);
+        }
+
+        private void AddTargetMask(uint mask)
+        {
+            _activeTargetMask |= mask;
+            for (int bit = 0; bit < _targetMaskBitCounts.Length; bit++)
+            {
+                uint bitMask = 1u << bit;
+                if ((mask & bitMask) != 0)
+                {
+                    _targetMaskBitCounts[bit]++;
+                }
+            }
+        }
+
+        private void RemoveTargetMask(uint mask)
+        {
+            for (int bit = 0; bit < _targetMaskBitCounts.Length; bit++)
+            {
+                uint bitMask = 1u << bit;
+                if ((mask & bitMask) == 0) continue;
+
+                int nextCount = Mathf.Max(0, _targetMaskBitCounts[bit] - 1);
+                _targetMaskBitCounts[bit] = nextCount;
+                if (nextCount == 0)
+                {
+                    _activeTargetMask &= ~bitMask;
+                }
+            }
         }
 
         private static Vector3 EvaluateProjectilePosition(in ProjectileEntry projectile, float t)
@@ -778,8 +817,9 @@ namespace GamePlay.CombatSystems
 
             // Include target pivots outside the splash radius when their collider overlaps it.
             // The exact radius test below remains authoritative.
-            float queryPadding = radius + collisionSystem.MaxHorizontalColliderExtent;
-            collisionSystem.QueryIndicesNearSegment(hitPosition, hitPosition, queryPadding, _aoeCollisionQueryIndices);
+            uint splashTargetMask = splashAttacker.TargetMask;
+            float queryPadding = radius + collisionSystem.GetMaxHorizontalColliderExtent(splashTargetMask);
+            collisionSystem.QueryIndicesNearSegment(hitPosition, hitPosition, queryPadding, _aoeCollisionQueryIndices, splashTargetMask);
             for (int candidateIndex = 0; candidateIndex < _aoeCollisionQueryIndices.Count; candidateIndex++)
             {
                 int i = _aoeCollisionQueryIndices[candidateIndex];

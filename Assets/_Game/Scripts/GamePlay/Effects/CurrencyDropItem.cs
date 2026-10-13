@@ -265,7 +265,6 @@ public class CurrencyDropItem : ItemUnit
     public static void ClearActiveDrops()
     {
         s_activeDrops.Clear();
-        s_activeDrops.TrimExcess();
     }
 }
 

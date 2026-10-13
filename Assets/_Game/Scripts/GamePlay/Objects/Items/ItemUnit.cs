@@ -252,9 +252,6 @@ namespace GamePlay.Items
             // GameplayManager.StartGame() does: transforms.Add(g.Transform) where g is ItemUnit
             if ((ActiveFlags & CapabilityFlags.Hit) != 0 && Pack.Hitable != null)
             {
-                // [DEBUG] Log which IHitable is being registered and its collider data
-                var colData = Pack.Hitable.GetColliderData();
-                bool isHitComponent = Pack.Hitable is HitComponent;
                 // CRITICAL: Use this.transform (ItemUnit root), NOT HitComponent.transform
                 CollisionSystem.Register(Pack.Hitable, transform);
             }

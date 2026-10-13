@@ -26,16 +26,27 @@ namespace GamePlay.Items
         private float _hitFeedbackEndTime;
         private const float HitFeedbackDuration = 0.3f;
 
-        public static readonly List<SoldierBall> ActiveBalls = new List<SoldierBall>();
+        public static readonly List<SoldierBall> ActiveFeedbackBalls = new List<SoldierBall>();
+        private bool _isFeedbackTickRegistered;
 
-        private void OnEnable()
+        public static void ClearFeedbackTicks()
         {
-            ActiveBalls.Add(this);
+            for (int i = ActiveFeedbackBalls.Count - 1; i >= 0; i--)
+            {
+                var ball = ActiveFeedbackBalls[i];
+                if (ball == null) continue;
+
+                ball._isFeedbackTickRegistered = false;
+                ball._hitFeedbackEndTime = 0f;
+                ball.transform.localScale = Vector3.one;
+            }
+
+            ActiveFeedbackBalls.Clear();
         }
 
         private void OnDisable()
         {
-            ActiveBalls.Remove(this);
+            UnregisterFeedbackTick();
         }
 
         public void Tick()
@@ -50,6 +61,7 @@ namespace GamePlay.Items
             {
                 transform.localScale = Vector3.one;
                 _hitFeedbackEndTime = 0f;
+                UnregisterFeedbackTick();
                 return;
             }
 
@@ -141,7 +153,28 @@ namespace GamePlay.Items
             _nextHitFeedbackTime = Time.time + hitFeedbackInterval;
             transform.localScale = Vector3.one;
             _hitFeedbackEndTime = Time.time + HitFeedbackDuration;
+            if (!_isFeedbackTickRegistered)
+            {
+                _isFeedbackTickRegistered = true;
+                ActiveFeedbackBalls.Add(this);
+            }
             effectComponent?.PlayEffect(EffectType.Break, transform.position + Vector3.up * 1.5f + Vector3.forward * -1.5f);
+        }
+
+        private void UnregisterFeedbackTick()
+        {
+            if (!_isFeedbackTickRegistered) return;
+
+            _isFeedbackTickRegistered = false;
+            for (int i = ActiveFeedbackBalls.Count - 1; i >= 0; i--)
+            {
+                if (!ReferenceEquals(ActiveFeedbackBalls[i], this)) continue;
+
+                int last = ActiveFeedbackBalls.Count - 1;
+                ActiveFeedbackBalls[i] = ActiveFeedbackBalls[last];
+                ActiveFeedbackBalls.RemoveAt(last);
+                break;
+            }
         }
 
         protected virtual void OnBreak()
@@ -171,4 +204,3 @@ namespace GamePlay.Items
         }
     }
 }
-

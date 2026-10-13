@@ -39,6 +39,12 @@ namespace GamePlay.Items
         private readonly List<UpgradeResolution> _upgradeResolutionBuffer = new List<UpgradeResolution>(8);
         private static bool _hasConsumedForcedExplosionGate;
         private EffectComponent _gateEffectComponent;
+        private TMPro.TMP_Text[] _depthTexts;
+        private Renderer[] _depthTextRenderers;
+        private MaterialPropertyBlock _depthPropertyBlock;
+        private bool _textDepthApplied;
+        private bool _ownsTimeScale;
+        private float _timeScaleBeforeDrain = 1f;
         private struct UpgradeResolution
         {
             public IncreaseElement Element;
@@ -66,9 +72,15 @@ namespace GamePlay.Items
 
 #endif
 
+        protected override void Awake()
+        {
+            base.Awake();
+            _gateEffectComponent = GetComponent<EffectComponent>();
+            CacheTextDepthTargets();
+        }
+
         public override void Initialize()
         {
-            _gateEffectComponent = GetComponent<EffectComponent>();
             _hasCollided = false; // Reset lock on init
             EnsureGateSetup();
 
@@ -167,26 +179,29 @@ namespace GamePlay.Items
 
         private void FixTextDepthImmediate()
         {
-            var texts = GetComponentsInChildren<TMPro.TMP_Text>(true);
-            if (texts == null || texts.Length == 0) return;
+            if (_textDepthApplied) return;
+            if (_depthTexts == null) CacheTextDepthTargets();
+            if (_depthTexts == null || _depthTexts.Length == 0) return;
 
-            MaterialPropertyBlock mbp = new MaterialPropertyBlock();
+            if (_depthPropertyBlock == null)
+                _depthPropertyBlock = new MaterialPropertyBlock();
 
-            foreach (var t in texts)
+            for (int i = 0; i < _depthTexts.Length; i++)
             {
+                var t = _depthTexts[i];
                 if (t == null) continue;
 
                 t.isOverlay = false;
                 t.ForceMeshUpdate();
 
-                var renderer = t.GetComponent<Renderer>();
+                var renderer = _depthTextRenderers[i];
                 if (renderer != null)
                 {
                     try
                     {
-                        mbp.Clear();
-                        mbp.SetInt("_ZTest", (int)UnityEngine.Rendering.CompareFunction.LessEqual);
-                        renderer.SetPropertyBlock(mbp);
+                        _depthPropertyBlock.Clear();
+                        _depthPropertyBlock.SetInt("_ZTest", (int)UnityEngine.Rendering.CompareFunction.LessEqual);
+                        renderer.SetPropertyBlock(_depthPropertyBlock);
                     }
                     catch { }
                     renderer.sortingOrder = 0;
@@ -197,6 +212,19 @@ namespace GamePlay.Items
                         shared.renderQueue = 3000;
                     }
                 }
+            }
+
+            _textDepthApplied = true;
+        }
+
+        private void CacheTextDepthTargets()
+        {
+            _depthTexts = GetComponentsInChildren<TMPro.TMP_Text>(true);
+            _depthTextRenderers = new Renderer[_depthTexts.Length];
+            for (int i = 0; i < _depthTexts.Length; i++)
+            {
+                var text = _depthTexts[i];
+                _depthTextRenderers[i] = text != null ? text.GetComponent<Renderer>() : null;
             }
         }
 
@@ -363,6 +391,11 @@ namespace GamePlay.Items
             _hasCollided = false;
         }
 
+        private void OnDisable()
+        {
+            RestoreOwnedTimeScale();
+        }
+
         private IEnumerator Phase2(IncreaseElement selectedElement, float distanceOffset)
         {
             int totalGold = GameplayManager.Instance.GetCurrency(CurrencyType.Gold);
@@ -372,7 +405,11 @@ namespace GamePlay.Items
             }
 
             Transform playerTrans = GameplayManager.Instance.PlayerTransform;
-            int spendPerFrame = Mathf.Max(1, Mathf.CeilToInt(totalGold / (goldDrainDuration * 30f)));
+            float safeDrainDuration = Mathf.Max(0.05f, goldDrainDuration);
+            const float currencyCommitInterval = 1f / 15f;
+            float drainElapsed = 0f;
+            float currencyCommitTimer = currencyCommitInterval;
+            int totalSpent = 0;
             _upgradeByElementBuffer.Clear();
             _exhaustedElementsBuffer.Clear();
             _upgradeResolutionBuffer.Clear();
@@ -391,7 +428,8 @@ namespace GamePlay.Items
             }
 
             // Làm chậm thời gian để người chơi có cảm giác "hồi hộp" khi vàng đang được sử dụng
-            float originalTimeScale = Time.timeScale;
+            _timeScaleBeforeDrain = Time.timeScale;
+            _ownsTimeScale = true;
             Time.timeScale = goldDrainTimeScale;
 
             while (GameplayManager.Instance.GetCurrency(CurrencyType.Gold) > 0)
@@ -403,8 +441,30 @@ namespace GamePlay.Items
                     rootAnimTrans.position = pos;
                 }
 
+                float unscaledDeltaTime = Time.unscaledDeltaTime;
+                drainElapsed += unscaledDeltaTime;
+                currencyCommitTimer += unscaledDeltaTime;
+                bool drainComplete = drainElapsed >= safeDrainDuration;
+                if (!drainComplete && currencyCommitTimer < currencyCommitInterval)
+                {
+                    yield return null;
+                    continue;
+                }
+
+                currencyCommitTimer = 0f;
+                int targetSpent = drainComplete
+                    ? totalGold
+                    : Mathf.FloorToInt(totalGold * Mathf.Clamp01(drainElapsed / safeDrainDuration));
+                int spendRequest = Mathf.Max(0, targetSpent - totalSpent);
+                if (spendRequest <= 0)
+                {
+                    if (drainComplete) break;
+                    yield return null;
+                    continue;
+                }
+
                 int goldBefore = GameplayManager.Instance.GetCurrency(CurrencyType.Gold);
-                GameplayManager.Instance.TrySpendCurrency(CurrencyType.Gold, Mathf.Min(goldBefore, spendPerFrame));
+                GameplayManager.Instance.TrySpendCurrency(CurrencyType.Gold, Mathf.Min(goldBefore, spendRequest));
                 int goldAfter = GameplayManager.Instance.GetCurrency(CurrencyType.Gold);
                 int spent = goldBefore - goldAfter;
 
@@ -413,8 +473,9 @@ namespace GamePlay.Items
                     break;
                 }
 
+                totalSpent += spent;
                 currentUpgradeSpent += spent;
-                goldDrainFxTimer += Time.deltaTime;
+                goldDrainFxTimer += unscaledDeltaTime;
 
                 if (goldDrainFxTimer >= goldDrainEffectInterval && activeElement != null)
                 {
@@ -470,7 +531,7 @@ namespace GamePlay.Items
             }
 
             // Khôi phục lại tốc độ game
-            Time.timeScale = originalTimeScale;
+            RestoreOwnedTimeScale();
 
             if (_upgradeByElementBuffer.Count == 0)
             {
@@ -484,6 +545,14 @@ namespace GamePlay.Items
                     _upgradeResolutionBuffer.Add(new UpgradeResolution(pair.Key, pair.Value));
                 }
             }
+        }
+
+        private void RestoreOwnedTimeScale()
+        {
+            if (!_ownsTimeScale) return;
+
+            Time.timeScale = _timeScaleBeforeDrain;
+            _ownsTimeScale = false;
         }
 
         private bool TryActivateElement(IncreaseElement element, HashSet<IncreaseElement> exhaustedElementsBuffer, int currentUpgradeSpent, out int upgradeCost)

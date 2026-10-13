@@ -44,6 +44,11 @@ namespace GamePlay.Items
             return false;
         }
 
+        public static void ClearAll()
+        {
+            ActiveZones.Clear();
+        }
+
         public void Activate()
         {
             if (IsActiveZone)

@@ -55,7 +55,6 @@ namespace GamePlay.Effects
         public static void ClearActiveBlocks()
         {
             s_activeBlocks.Clear();
-            s_activeBlocks.TrimExcess();
         }
 
         public void SetColor(Color color)

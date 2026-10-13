@@ -40,7 +40,7 @@ namespace GamePlay.Weapons
             }
 
             // Runtime safety: ensure pack is valid even if inspector list was empty.
-            if (Pack.Mover == null || Pack.Attacker == null)
+            if (Pack.Attacker == null)
             {
                 BuildCapabilityPack();
             }
@@ -48,13 +48,6 @@ namespace GamePlay.Weapons
             if ((ActiveFlags & CapabilityFlags.Attack) != 0 && Pack.Attacker != null)
             {
                 Pack.Attacker.Initialize();
-
-                // [FIX] Force Weapon to target Enemies defaults (Character + Wheel)
-                // This ensures it hits the Wheel even if serialization is wrong
-                if (Pack.Attacker is AttackComponent attackComp)
-                {
-                    attackComp.SetTargetPreset(AttackComponent.AttackTargetPreset.Enemy);
-                }
             }
         }
 
@@ -122,18 +115,19 @@ namespace GamePlay.Weapons
                 startPoint,
                 startPoint.y,
                 launchDirection,
-                Mathf.Max(0.1f, distance),
-                Mathf.Max(0.01f, duration),
-                Mathf.Max(0f, arcHeight),
+                distance,
+                duration,
+                arcHeight,
                 rotationSpeed,
                 Pack.Attacker,
                 Pack.Mover,
                 thrower,
                 spinAxis,
                 motionMode,
-                    alignRotationToDirection,
-                    this))
+                alignRotationToDirection,
+                this))
             {
+                Despawn();
                 return false;
             }
 

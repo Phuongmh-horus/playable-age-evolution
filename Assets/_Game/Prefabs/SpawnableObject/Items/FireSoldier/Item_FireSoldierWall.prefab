@@ -375,7 +375,7 @@ MonoBehaviour:
   colliderSize: {x: 5, y: 5, z: 1}
   LeftOffset: 0
   RightOffset: 0
-  autoAddHitTextFlyEffectAtRuntime: 1
+  autoAddHitTextFlyEffectAtRuntime: 0
   Data:
     Type: 0
     Value: 0

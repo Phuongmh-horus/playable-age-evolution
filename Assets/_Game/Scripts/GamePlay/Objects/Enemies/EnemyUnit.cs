@@ -544,19 +544,9 @@ namespace GamePlay.Enemies
             if (!PooledVfxLifetimeScheduler.CanSchedule())
                 return;
 
-            GameObject vfx = dieVfxPrefab.Spawn();
+            GameObject vfx = dieVfxPrefab.Spawn(spawnPos, Quaternion.identity);
 
             if (vfx == null) return;
-
-
-
-            vfx.transform.position = spawnPos;
-
-            vfx.transform.rotation = Quaternion.identity;
-
-            vfx.SetActive(true);
-
-
 
             PooledVfxLifetimeScheduler.Schedule(vfx, dieVfxLifetime);
 

@@ -5,7 +5,7 @@ namespace GamePlay.Effects
 {
     public static class PooledVfxLifetimeScheduler
     {
-        private const int MaxActiveEntries = 24;
+        private const int MaxActiveEntries = 12;
         private struct Entry
         {
             public GameObject Vfx;
@@ -67,6 +67,21 @@ namespace GamePlay.Effects
                 }
                 _activeEntries[_count].Vfx = null;
             }
+        }
+
+        public static void Clear(bool despawnActive = true)
+        {
+            for (int i = _count - 1; i >= 0; i--)
+            {
+                GameObject vfx = _activeEntries[i].Vfx;
+                _activeEntries[i] = default;
+                if (despawnActive && vfx != null)
+                {
+                    vfx.Despawn();
+                }
+            }
+
+            _count = 0;
         }
     }
 }

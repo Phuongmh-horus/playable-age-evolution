@@ -45,12 +45,6 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
     [SerializeField] private float scaleUpDuration = 0.1f;
     [SerializeField] private float scaleDownDuration = 0.2f;
 
-    [Header("Despawn Scale FX")]
-    [SerializeField] private bool ensureDespawnScaleEffect = true;
-    [SerializeField, Min(1f)] private float despawnScaleMultiplier = 1.08f;
-    [SerializeField, Min(0.01f)] private float despawnExpandDuration = 0.06f;
-    [SerializeField, Min(0.01f)] private float despawnShrinkDuration = 0.12f;
-
     [Header("Hit Fly Text")]
     [SerializeField] private HitTextFlyEffect hitTextFlyEffect;
     [SerializeField] private HitComponent hitComponent;
@@ -622,7 +616,7 @@ public class CapacityIncreasePillar : StatModifierItem<StatModifierCapacityData>
         }
 
         float t = 0;
-        float duration = despawnShrinkDuration;
+        float duration = 0.2f;
         Vector3 startScale = transform.localScale;
         while (t < duration)
         {

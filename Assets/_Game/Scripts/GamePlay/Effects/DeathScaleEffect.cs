@@ -163,7 +163,6 @@ public class DeathScaleEffect : MonoBehaviour
     public static void ClearAll()
     {
         activeEffects.Clear();
-        activeEffects.TrimExcess();
     }
 
     private static void RemoveAtSwapBack(int index)

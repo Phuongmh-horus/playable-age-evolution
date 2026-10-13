@@ -172,16 +172,15 @@ namespace WeaponCraft
                     int tier = FindLowestMergeable(mergeCount, maxTier);
                     if (tier < 0) break;
 
-                    // Collect sources
-                    var sources = new List<WeaponItem>(mergeCount);
-                    for (int i = _items.Count - 1; i >= 0 && sources.Count < mergeCount; i--)
-                        if (_items[i].Tier == tier) sources.Add(_items[i]);
-
-                    // Remove sources
-                    for (int i = 0; i < sources.Count; i++)
+                    int removed = 0;
+                    for (int i = _items.Count - 1; i >= 0 && removed < mergeCount; i--)
                     {
-                        _items.Remove(sources[i]);
-                        _seqMap.Remove(sources[i]);
+                        if (_items[i].Tier == tier)
+                        {
+                            _seqMap.Remove(_items[i]);
+                            _items.RemoveAt(i);
+                            removed++;
+                        }
                     }
 
                     // Create result

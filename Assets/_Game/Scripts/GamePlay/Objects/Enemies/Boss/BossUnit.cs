@@ -15,8 +15,7 @@ namespace GamePlay.Enemies
         [Header("Boss Settings")]
         [SerializeField, Min(0f)] private float delayBetweenAttacks = 1f;
         [SerializeField, Min(0f)] private float bossAttractionThreshold = 15f;
-        [SerializeField, Min(0.1f)] private float armyAttackRange = 1f;
-        [SerializeField, Min(0f)] private float deathAnimationDuration = 1f;
+        [SerializeField, Min(0.1f)] private float armyAttackRange = 2f;
         [SerializeField, Min(0.05f), Tooltip("Minimum interval between boss hit VFX spawns.")]
         private float hitEffectCooldown = 0.12f;
 
@@ -64,7 +63,6 @@ namespace GamePlay.Enemies
             {
                 _healthComponent.OnTakeDamaged -= HandleBossDamaged;
             }
-
             base.DespawnInterval();
         }
 
@@ -73,9 +71,7 @@ namespace GamePlay.Enemies
             if (damage > 0 && Time.time >= _nextHitEffectTime)
             {
                 _nextHitEffectTime = Time.time + Mathf.Max(0.05f, hitEffectCooldown);
-                // Play EffectType.Hit with a forward offset
-                Vector3 hitPos = transform.position + transform.forward * 1.5f;
-                Pack.Effector?.PlayEffect(EffectType.Hit, hitPos, transform.rotation);
+                Pack.Effector?.PlayEffect(EffectType.Hit, transform.position + transform.forward * 1.5f, transform.rotation);
             }
         }
 
@@ -109,8 +105,6 @@ namespace GamePlay.Enemies
             _isAttacked = true;
             _hasEngagedArmy = true;
             PlayableWaveDefenseEntitySystem.Instance?.Unregister(this);
-            SoundManager.Instance?.PlayOneShot(AudioClipName.SFX_EnemyAttack);
-
             PlayAnimation(AnimationType.Attack, waitForAction: waitAttackAnimation, onComplete: CompleteWheelAttack);
         }
 
@@ -137,12 +131,7 @@ namespace GamePlay.Enemies
 
             _deathHandled = true;
             _isAttacked = true;
-            UpdateImage(current, max);
-            UpdateHealthText(current);
-            PlayDeathVfx();
-            PlayAnimation(AnimationType.Death, deathAnimationDuration, DespawnInterval);
-            Pack.Effector?.PlayEffect(EffectType.Die, transform.position, transform.rotation);
-            PlayDieEffectPerFrame();
+            base.HandleHealthChange(current, max);
         }
 
         protected override bool ShouldShowHealthUi(int currentHealth, int maxHealth)
@@ -161,9 +150,8 @@ namespace GamePlay.Enemies
             _hasEngagedArmy = true;
             _pendingArmyHitTarget = armySource as IHitable;
             PlayableWaveDefenseEntitySystem.Instance?.Unregister(this);
-            SoundManager.Instance?.PlayOneShot(AudioClipName.SFX_EnemyAttack);
-
             PlayAnimation(AnimationType.Attack, waitForAction: waitAttackAnimation, onComplete: CompleteArmyAttack);
+            Pack.Effector?.PlayEffect(EffectType.Attack, transform.position, transform.rotation);
         }
 
         private void CompleteWheelAttack()

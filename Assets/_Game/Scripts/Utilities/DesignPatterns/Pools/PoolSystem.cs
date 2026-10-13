@@ -15,15 +15,14 @@ namespace Pools
             public readonly HashSet<IPoolable> Active = new HashSet<IPoolable>();
             public Component PrefabComponent;
             public Transform Root;
+            public int MinimumInactiveRetention;
+            public float LastActivityTime;
         }
 
         private static readonly Dictionary<int, Pool> Pools = new Dictionary<int, Pool>(64);
         private static readonly Dictionary<IPoolable, Pool> PoolByInstance = new Dictionary<IPoolable, Pool>(1024);
         private static readonly Dictionary<int, Pool> PoolByGameObjectId = new Dictionary<int, Pool>(1024);
         private static readonly Dictionary<int, IPoolable> PoolableByGameObjectId = new Dictionary<int, IPoolable>(1024);
-        private static float _lastSpawnTime;
-
-        public static float SecondsSinceLastSpawn => Mathf.Max(0f, Time.time - _lastSpawnTime);
 
         public static void ClearAllPools()
         {
@@ -98,6 +97,14 @@ namespace Pools
 
             int key = prefab.gameObject.GetInstanceID();
             return Pools.TryGetValue(key, out var pool) ? pool.Inactive.Count : 0;
+        }
+
+        public static void SetMinimumInactiveRetention<T>(T prefab, int count) where T : Component
+        {
+            if (prefab == null) return;
+
+            Pool pool = GetOrCreatePool(prefab);
+            pool.MinimumInactiveRetention = Mathf.Max(pool.MinimumInactiveRetention, Mathf.Max(0, count));
         }
 
         public static bool IsPooled(Component component)
@@ -225,8 +232,12 @@ namespace Pools
             PoolByInstance[instance] = pool;
             PoolByGameObjectId[((Component)instance).gameObject.GetInstanceID()] = pool;
             PoolableByGameObjectId[((Component)instance).gameObject.GetInstanceID()] = instance;
-            _lastSpawnTime = Time.time;
-            return ((Component)instance).gameObject.GetComponent(prefab.GetType());
+            pool.LastActivityTime = Time.time;
+            Component instanceComponent = (Component)instance;
+            var requestedType = prefab.GetType();
+            return requestedType.IsInstanceOfType(instanceComponent)
+                ? instanceComponent
+                : instanceComponent.GetComponent(requestedType);
         }
 
         private static Pool GetOrCreatePool(Component prefab)
@@ -269,9 +280,10 @@ namespace Pools
             PoolableByGameObjectId[go.GetInstanceID()] = instance;
             go.SetActive(false);
             pool.Inactive.Push(instance);
+            pool.LastActivityTime = Time.time;
         }
 
-        public static int TrimInactive(int retainPerPool, int maxDestroyCount)
+        public static int TrimInactive(int retainPerPool, int maxDestroyCount, float quietPeriod = 0f)
         {
             if (!Application.isPlaying || maxDestroyCount <= 0 || Pools.Count == 0)
             {
@@ -279,6 +291,8 @@ namespace Pools
             }
 
             int retainedCount = Mathf.Max(0, retainPerPool);
+            float requiredQuietTime = Mathf.Max(0f, quietPeriod);
+            float now = Time.time;
             int remainingBudget = maxDestroyCount;
             int destroyedCount = 0;
 
@@ -289,7 +303,13 @@ namespace Pools
                     break;
                 }
 
-                int overflowCount = pool.Inactive.Count - retainedCount;
+                if (now - pool.LastActivityTime < requiredQuietTime)
+                {
+                    continue;
+                }
+
+                int poolRetainedCount = Mathf.Max(retainedCount, pool.MinimumInactiveRetention);
+                int overflowCount = pool.Inactive.Count - poolRetainedCount;
                 if (overflowCount <= 0)
                 {
                     continue;
@@ -365,6 +385,7 @@ namespace Pools
             poolableComponent.transform.SetParent(pool.Root, false);
 
             pool.Inactive.Push(poolable);
+            pool.LastActivityTime = Time.time;
         }
 
         private static IPoolable FindPoolableInParents(Transform transform)

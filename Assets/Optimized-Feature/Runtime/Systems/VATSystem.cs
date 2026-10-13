@@ -16,8 +16,12 @@ namespace OptimizedFeature.Scripts
         // only communicates through the static queue APIs below, so its lifecycle
         // does not depend on script execution order or a scene-wide lookup.
         private readonly List<VAT_RenderComponent> _registeredAnimators = new List<VAT_RenderComponent>();
+        private readonly Dictionary<VAT_RenderComponent, int> _registeredAnimatorIndices =
+            new Dictionary<VAT_RenderComponent, int>();
         private static readonly List<VAT_RenderComponent> PendingRegisterAnimators = new List<VAT_RenderComponent>();
         private static readonly List<VAT_RenderComponent> PendingUnregisterAnimators = new List<VAT_RenderComponent>();
+        private static readonly HashSet<VAT_RenderComponent> PendingRegisterSet = new HashSet<VAT_RenderComponent>();
+        private static readonly HashSet<VAT_RenderComponent> PendingUnregisterSet = new HashSet<VAT_RenderComponent>();
 
         private void Awake()
         {
@@ -31,7 +35,6 @@ namespace OptimizedFeature.Scripts
                 return;
             }
 
-            _runtimeMeshBatcher = new VATRuntimeMeshBatcher();
             ProcessPendingRequests();
         }
 
@@ -43,17 +46,14 @@ namespace OptimizedFeature.Scripts
         {
             if (animator == null) return;
 
-            if (PendingUnregisterAnimators.Contains(animator))
-            {
-                PendingUnregisterAnimators.Remove(animator);
-            }
+            PendingUnregisterSet.Remove(animator);
 
-            if (Instance != null && Instance._registeredAnimators.Contains(animator))
+            if (Instance != null && Instance._registeredAnimatorIndices.ContainsKey(animator))
             {
                 return;
             }
 
-            if (!PendingRegisterAnimators.Contains(animator))
+            if (PendingRegisterSet.Add(animator))
             {
                 PendingRegisterAnimators.Add(animator);
             }
@@ -66,10 +66,10 @@ namespace OptimizedFeature.Scripts
         {
             if (animator == null) return;
 
-            PendingRegisterAnimators.Remove(animator);
+            PendingRegisterSet.Remove(animator);
 
-            if (Instance != null && Instance._registeredAnimators.Contains(animator) &&
-                !PendingUnregisterAnimators.Contains(animator))
+            if (Instance != null && Instance._registeredAnimatorIndices.ContainsKey(animator) &&
+                PendingUnregisterSet.Add(animator))
             {
                 PendingUnregisterAnimators.Add(animator);
             }
@@ -79,12 +79,6 @@ namespace OptimizedFeature.Scripts
         {
             if (Instance != this) return;
 
-            if (_runtimeMeshBatcher != null)
-            {
-                _runtimeMeshBatcher.Dispose();
-                _runtimeMeshBatcher = null;
-            }
-
             // Preserve live components if a replacement manager is created after
             // a scene transition. Invalid Unity references are filtered and the
             // static queue is cleared by that manager's first processing pass.
@@ -92,13 +86,14 @@ namespace OptimizedFeature.Scripts
             for (int i = 0; i < count; i++)
             {
                 VAT_RenderComponent animator = _registeredAnimators[i];
-                if (animator != null && !PendingRegisterAnimators.Contains(animator))
+                if (animator != null && PendingRegisterSet.Add(animator))
                 {
                     PendingRegisterAnimators.Add(animator);
                 }
             }
 
             _registeredAnimators.Clear();
+            _registeredAnimatorIndices.Clear();
             Instance = null;
         }
 
@@ -110,7 +105,11 @@ namespace OptimizedFeature.Scripts
             {
                 for (int i = 0; i < unregCount; i++)
                 {
-                    _registeredAnimators.Remove(PendingUnregisterAnimators[i]);
+                    VAT_RenderComponent animator = PendingUnregisterAnimators[i];
+                    if (PendingUnregisterSet.Remove(animator))
+                    {
+                        RemoveRegisteredAnimator(animator);
+                    }
                 }
                 PendingUnregisterAnimators.Clear();
             }
@@ -124,9 +123,12 @@ namespace OptimizedFeature.Scripts
                 for (int i = 0; i < regCount; i++)
                 {
                     VAT_RenderComponent anim = PendingRegisterAnimators[i];
+                    if (!PendingRegisterSet.Remove(anim)) continue;
+
                     if (anim != null && anim.enabled && anim.gameObject.activeInHierarchy &&
-                        !_registeredAnimators.Contains(anim))
+                        !_registeredAnimatorIndices.ContainsKey(anim))
                     {
+                        _registeredAnimatorIndices.Add(anim, _registeredAnimators.Count);
                         _registeredAnimators.Add(anim);
                     }
                 }
@@ -134,17 +136,31 @@ namespace OptimizedFeature.Scripts
             }
         }
 
+        private void RemoveRegisteredAnimator(VAT_RenderComponent animator)
+        {
+            if (!_registeredAnimatorIndices.TryGetValue(animator, out int index)) return;
+
+            int last = _registeredAnimators.Count - 1;
+            VAT_RenderComponent moved = _registeredAnimators[last];
+            _registeredAnimatorIndices.Remove(animator);
+            if (index != last)
+            {
+                _registeredAnimators[index] = moved;
+                _registeredAnimatorIndices[moved] = index;
+            }
+            _registeredAnimators.RemoveAt(last);
+        }
+
         [Header("Frustum Culling Settings")]
         [SerializeField] private bool _enableCulling = true;
         [SerializeField] private float _cullInterval = 0.1f; // 10Hz check to save CPU cycles
+        [SerializeField, Min(0.1f)] private float _minimumRuntimeCullInterval = 0.2f;
+        [SerializeField, Range(4, 64)] private int _maxCullChecksPerFrame = 16;
         [Tooltip("Camera used for VAT frustum culling. If empty or destroyed, VATSystem falls back to Camera.main.")]
         [SerializeField] private Camera _mainCamera;
         private float _cullTimer = 0f;
-
-        [Header("Runtime Mesh Batching")]
-        [Tooltip("Combines compatible VAT renderers with the same mesh and material into runtime meshes.")]
-        [SerializeField] private bool _enableRuntimeMeshBatching = true;
-        private VATRuntimeMeshBatcher _runtimeMeshBatcher;
+        private int _cullCursor;
+        private bool _cullPassActive;
 
         private void Update()
         {
@@ -154,14 +170,17 @@ namespace OptimizedFeature.Scripts
             int count = _registeredAnimators.Count;
 
             // Trigger culling check at the specified interval
-            bool runCullCheck = false;
+            int cullStart = -1;
+            int cullEnd = -1;
             if (_enableCulling)
             {
                 _cullTimer += deltaTime;
-                if (_cullTimer >= _cullInterval)
+                float effectiveCullInterval = Mathf.Max(_minimumRuntimeCullInterval, _cullInterval);
+                if (!_cullPassActive && _cullTimer >= effectiveCullInterval)
                 {
                     _cullTimer = 0f;
-                    runCullCheck = true;
+                    _cullCursor = 0;
+                    _cullPassActive = count > 0;
                     // A manually assigned camera has priority. Camera.main is
                     // only a fallback when no valid explicit reference exists.
                     if (_mainCamera == null)
@@ -169,6 +188,17 @@ namespace OptimizedFeature.Scripts
                         _mainCamera = Camera.main;
                     }
                 }
+
+                if (_cullPassActive)
+                {
+                    cullStart = Mathf.Clamp(_cullCursor, 0, count);
+                    cullEnd = Mathf.Min(count, cullStart + Mathf.Max(4, _maxCullChecksPerFrame));
+                }
+            }
+            else
+            {
+                _cullCursor = 0;
+                _cullPassActive = false;
             }
 
             // Direct index loop avoiding enumerator GC allocations
@@ -179,7 +209,7 @@ namespace OptimizedFeature.Scripts
                 {
                     if (_enableCulling)
                     {
-                        if (runCullCheck)
+                        if (!anim.HasExternalCullingOwner && i >= cullStart && i < cullEnd && anim.IsExternallyVisible)
                         {
                             bool isVisible = true;
                             if (_mainCamera != null)
@@ -217,17 +247,16 @@ namespace OptimizedFeature.Scripts
                 }
             }
 
-            if (_runtimeMeshBatcher != null)
+            if (_cullPassActive)
             {
-                if (_enableRuntimeMeshBatching)
+                _cullCursor = cullEnd;
+                if (_cullCursor >= count)
                 {
-                    _runtimeMeshBatcher.UpdateBatches(_registeredAnimators);
-                }
-                else
-                {
-                    _runtimeMeshBatcher.Clear();
+                    _cullCursor = 0;
+                    _cullPassActive = false;
                 }
             }
+
         }
     }
 }

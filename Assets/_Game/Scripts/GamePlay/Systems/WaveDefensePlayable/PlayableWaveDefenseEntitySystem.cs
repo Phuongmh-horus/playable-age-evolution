@@ -15,6 +15,8 @@ public class PlayableWaveDefenseEntitySystem : MonoBehaviour
     [SerializeField, Min(0f)] private float moveSpeed = 8f;
     [SerializeField, Min(0f)] private float gateMoveSpeed = 8f;
     [SerializeField, Min(0f)] private float rotationSpeed = 5f;
+    [SerializeField, Min(0.05f)] private float farUpdateInterval = 0.1f;
+    [SerializeField, Min(50f)] private float fullRateForwardDistance = 220f;
 
     [Header("Homing")]
     [SerializeField, Min(0f)] private float attractionThreshold = 10f;
@@ -37,6 +39,9 @@ public class PlayableWaveDefenseEntitySystem : MonoBehaviour
         public float MoveSpeed;
         public bool IsAttractive;
         public Vector2Int CollisionCell;
+        public Vector3 Position;
+        public float LastUpdateTime;
+        public float NextUpdateTime;
     }
 
     private void Awake()
@@ -98,38 +103,64 @@ public class PlayableWaveDefenseEntitySystem : MonoBehaviour
 
     public void ManualUpdate()
     {
+        Vector3 playerPos = _playerTransform != null ? _playerTransform.position : Vector3.zero;
+        ManualUpdateAt(Time.time, Time.deltaTime, playerPos);
+    }
+
+    private void ManualUpdateAt(float now, float frameDeltaTime, Vector3 playerPos)
+    {
         if (_entries.Count == 0)
         {
             CompleteIfNeeded();
             return;
         }
 
-        Vector3 playerPos = _playerTransform != null ? _playerTransform.position : Vector3.zero;
         float playerZ = playerPos.z;
-        float dt = Time.deltaTime;
+        float safeFarUpdateInterval = Mathf.Max(0.05f, farUpdateInterval);
+        float safeFullRateDistance = Mathf.Max(50f, fullRateForwardDistance);
 
         for (int i = _entries.Count - 1; i >= 0; i--)
         {
             Entry entry = _entries[i];
+            bool isNear = entry.Position.z - playerZ <= safeFullRateDistance;
+            if (!isNear && now < entry.NextUpdateTime)
+            {
+                continue;
+            }
+
             if (entry.Item == null || entry.Transform == null || !entry.Item.gameObject.activeInHierarchy)
             {
                 RemoveAtSwapBack(i);
                 continue;
             }
 
-            Vector3 currentPos = entry.Transform.position;
-            Vector3 targetDir = Vector3.back;
+            bool resumingFromFarSchedule = isNear && entry.NextUpdateTime > now;
+            float dt = !isNear || resumingFromFarSchedule
+                ? Mathf.Max(frameDeltaTime, now - entry.LastUpdateTime)
+                : frameDeltaTime;
+            entry.LastUpdateTime = now;
+            entry.NextUpdateTime = isNear ? now : now + safeFarUpdateInterval;
 
-            if (entry.Item.EntityType == EntityType.MovingGate && TryBlockMovingGate(entry, ref currentPos))
+            Vector3 previousPos = entry.Position;
+            Vector3 currentPos = previousPos;
+
+            // A wall is a progression lock, not merely a collision boundary.
+            // Keep every gate at its authored position until that wall finishes
+            // breaking so gates retain their spacing instead of accumulating.
+            if (entry.Item.EntityType == EntityType.MovingGate &&
+                TryPauseMovingGateAtBlocker(entry, ref currentPos))
             {
-                if (entry.Transform.position != currentPos)
+                if (currentPos != previousPos)
                 {
                     entry.Transform.position = currentPos;
+                    entry.Position = currentPos;
                     NotifyCollisionCellChanged(ref entry, currentPos);
-                    _entries[i] = entry;
                 }
+                _entries[i] = entry;
                 continue;
             }
+
+            Vector3 targetDir = Vector3.back;
 
             if (entry.IsAttractive && _playerTransform != null)
             {
@@ -151,13 +182,14 @@ public class PlayableWaveDefenseEntitySystem : MonoBehaviour
 
             currentPos += targetDir * entry.MoveSpeed * dt;
             entry.Transform.position = currentPos;
+            entry.Position = currentPos;
             NotifyCollisionCellChanged(ref entry, currentPos);
 
             if (currentPos.z < playerZ + despawnZOffset)
             {
-                var go = entry.Item.gameObject;
+                ItemUnit item = entry.Item;
                 RemoveAtSwapBack(i);
-                go.Despawn();
+                item.ReleaseGeneratedContent();
                 continue;
             }
 
@@ -187,14 +219,20 @@ public class PlayableWaveDefenseEntitySystem : MonoBehaviour
         bool isGate = item.EntityType == EntityType.MovingGate;
         bool isPowerGate = item.EntityType == EntityType.PowerGate;
         bool isAttractive = item.EntityType == EntityType.Enemy || item.EntityType == EntityType.Boss;
+        Transform itemTransform = item.Transform;
+        Vector3 itemPosition = itemTransform.position;
+        float now = Time.time;
 
         _entries.Add(new Entry
         {
             Item = item,
-            Transform = item.Transform,
+            Transform = itemTransform,
             MoveSpeed = isGate ? gateMoveSpeed : (isPowerGate ? moveSpeed + 4f : moveSpeed),
             IsAttractive = isAttractive,
-            CollisionCell = CollisionSystem.GetSpatialCell(item.Transform.position)
+            CollisionCell = CollisionSystem.GetSpatialCell(itemPosition),
+            Position = itemPosition,
+            LastUpdateTime = now,
+            NextUpdateTime = now + (farUpdateInterval * ((_entries.Count & 7) * 0.125f))
         });
     }
 
@@ -248,7 +286,7 @@ public class PlayableWaveDefenseEntitySystem : MonoBehaviour
         }
     }
 
-    private bool TryBlockMovingGate(Entry movingGate, ref Vector3 currentPos)
+    private bool TryPauseMovingGateAtBlocker(Entry movingGate, ref Vector3 currentPos)
     {
         if (movingGate.Transform == null || _movingGateBlockers.Count == 0)
         {

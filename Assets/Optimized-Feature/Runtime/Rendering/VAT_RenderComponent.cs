@@ -61,6 +61,7 @@ namespace OptimizedFeature.Scripts
         // --- Visibility ---
         private bool _isVisible = true;
         private bool _isExternallyVisible = true;
+        private bool _hasExternalCullingOwner;
         private bool _isRuntimeBatchHidden;
         private readonly List<Renderer> _childRenderers = new List<Renderer>();
         private readonly List<Renderer> _rendererQueryBuffer = new List<Renderer>();
@@ -74,6 +75,9 @@ namespace OptimizedFeature.Scripts
         private int _currentFrameLower;
         private int _currentFrameUpper;
         private float _currentBlendWeight;
+        private bool _hasAppliedFrame;
+        private float _visibleUpdateAccumulator;
+        private const float MaxSteadyStateUpdateRate = 30f;
 
         // --- Public API ---
         public VATAssetDataSO VatAssetData => _vatAssetData;
@@ -86,6 +90,8 @@ namespace OptimizedFeature.Scripts
         public int CurrentBlendTreeId => _currentBlendTreeId;
         public float CurrentStateNormalizedTime => GetNormalizedTime(_currentState, _currentStateTime);
         public bool IsVisible => _isVisible && _isExternallyVisible;
+        public bool IsExternallyVisible => _isExternallyVisible;
+        public bool HasExternalCullingOwner => _hasExternalCullingOwner;
         public int CurrentFrameLower => _currentFrameLower;
         public int CurrentFrameUpper => _currentFrameUpper;
         public float CurrentBlendWeight => _currentBlendWeight;
@@ -102,6 +108,8 @@ namespace OptimizedFeature.Scripts
             _stateA = new VATAnimStateData(string.Empty, 0, 0, 0);
             _stateB = new VATAnimStateData(string.Empty, 0, 0, 0);
             RebuildAnimatorRuntimeData();
+            _visibleUpdateAccumulator = (Mathf.Abs(GetInstanceID()) & 7) *
+                                        (1f / (MaxSteadyStateUpdateRate * 8f));
 
             // Avoid the array-returning overload: projectile pool activation must
             // not allocate when VAT components initialize for the first time.
@@ -641,6 +649,22 @@ namespace OptimizedFeature.Scripts
             ApplyVisibility();
         }
 
+        public void SetExternalCullingOwner(bool owned)
+        {
+            if (_hasExternalCullingOwner == owned)
+            {
+                return;
+            }
+
+            _hasExternalCullingOwner = owned;
+            if (owned)
+            {
+                // The external owner drives the external visibility channel.
+                // Clear any stale result left by VATSystem's internal culler.
+                SetVisibility(true);
+            }
+        }
+
         private void ApplyVisibility()
         {
             bool visible = _isVisible && _isExternallyVisible;
@@ -785,6 +809,25 @@ namespace OptimizedFeature.Scripts
             {
                 _deferredInvisibleDelta += deltaTime;
                 return;
+            }
+
+            _visibleUpdateAccumulator += deltaTime;
+            if (!_isBlending)
+            {
+                float sourceFrameRate = Mathf.Max(1f, _currentState.FrameRate);
+                float updateStep = 1f / Mathf.Min(sourceFrameRate, MaxSteadyStateUpdateRate);
+                if (_visibleUpdateAccumulator < updateStep)
+                {
+                    return;
+                }
+
+                deltaTime = _visibleUpdateAccumulator;
+                _visibleUpdateAccumulator = 0f;
+            }
+            else
+            {
+                deltaTime = _visibleUpdateAccumulator;
+                _visibleUpdateAccumulator = 0f;
             }
 
             if (_deferredInvisibleDelta > 0f)
@@ -1178,6 +1221,7 @@ namespace OptimizedFeature.Scripts
                     _currentFrameLower, _currentFrameUpper, _currentBlendWeight, 0f));
                 _meshRenderer.SetPropertyBlock(propertyBlock, materialIndex);
             }
+            _hasAppliedFrame = true;
 
             // Re-assert the renderer state after asset binding. This also
             // recovers from a stale prefab/culling state that disabled the
@@ -1200,9 +1244,21 @@ namespace OptimizedFeature.Scripts
 
         private void UpdateShaderFrames(int frameLower, int frameUpper, float blendWeight)
         {
+            bool frameChanged = !_hasAppliedFrame ||
+                                frameLower != _currentFrameLower ||
+                                frameUpper != _currentFrameUpper ||
+                                Mathf.Abs(blendWeight - _currentBlendWeight) > 0.0001f;
+
             _currentFrameLower = frameLower;
             _currentFrameUpper = frameUpper;
             _currentBlendWeight = blendWeight;
+
+            if (!frameChanged)
+            {
+                return;
+            }
+
+            _hasAppliedFrame = true;
 
             if (!_isRuntimeBatchHidden)
             {

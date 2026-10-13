@@ -80,10 +80,26 @@ namespace GamePlay.CardSystem
             _rectTransform.localScale = Vector3.one * scaleAtCenter;
 
             // Phase A: bay ra trung tâm màn hình
-            yield return StartCoroutine(FlyTo(startScreen, centerScreen, dur1, scaleAtCenter));
+            float elapsed = 0f;
+            while (elapsed < dur1)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / dur1));
+                _rectTransform.anchoredPosition = Vector3.Lerp(startScreen, centerScreen, t);
+                yield return null;
+            }
+
+            _rectTransform.anchoredPosition = centerScreen;
+            _rectTransform.localScale = Vector3.one * scaleAtCenter;
 
             // Phase B: reveal � doi sang sprite thuc te + hien icon
-            yield return StartCoroutine(RevealCard(data, dur2, scaleAtCenter));
+            UpdateVisual(data);
+            elapsed = 0f;
+            while (elapsed < dur2)
+            {
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
 
             // Phase C: bay ve vi tri dich, dong thoi lerp size ve targetSlot
             if (targetSlot != null)
@@ -97,7 +113,7 @@ namespace GamePlay.CardSystem
                     targetScale = targetSize.x / Mathf.Max(_rectTransform.sizeDelta.x, 0.01f);
                 }
 
-                float elapsed = 0f;
+                elapsed = 0f;
                 while (elapsed < dur3)
                 {
                     elapsed += Time.deltaTime;
@@ -118,7 +134,7 @@ namespace GamePlay.CardSystem
                     targetScale = targetSize.x / Mathf.Max(_rectTransform.sizeDelta.x, 0.01f);
                 }
 
-                float elapsed = 0f;
+                elapsed = 0f;
                 while (elapsed < dur3)
                 {
                     elapsed += Time.deltaTime;
@@ -168,33 +184,5 @@ namespace GamePlay.CardSystem
             }
         }
 
-        private IEnumerator RevealCard(CardInfoData data, float duration, float scaleAtCenter)
-        {
-            UpdateVisual(data);
-
-            float elapsed = 0f;
-            while (elapsed < duration)
-            {
-                elapsed += Time.deltaTime;
-                yield return null;
-            }
-
-            _rectTransform.localScale = Vector3.one * scaleAtCenter;
-        }
-
-        private IEnumerator FlyTo(Vector3 start, Vector3 end, float duration, float targetScale = 1f, float startScale = 1f, RectTransform targetSlot = null)
-        {
-            float elapsed = 0f;
-            while (elapsed < duration)
-            {
-                elapsed += Time.deltaTime;
-                float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration));
-                _rectTransform.anchoredPosition = Vector3.Lerp(start, end, t);
-                _rectTransform.localScale = Vector3.one * Mathf.Lerp(startScale, targetScale, t);
-                yield return null;
-            }
-            _rectTransform.anchoredPosition = end;
-            _rectTransform.localScale = Vector3.one * targetScale;
-        }
     }
 }

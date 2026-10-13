@@ -21,9 +21,6 @@ namespace GamePlay.Roads
         [SerializeField] private Transform totalSegment;
         [SerializeField] private Transform middlePoint;
 
-        [Header("Validates")]
-        [SerializeField] private bool autoUpdateOnValidate = true;
-
         [Header("Connections")]
         [SerializeField] private Transform entryPoint;
         [SerializeField] private Transform exitPoint;
@@ -180,22 +177,7 @@ namespace GamePlay.Roads
         }
 
 #if UNITY_EDITOR
-        private void OnValidate()
-        {
-            // Auto-bind removed; assign MeshRenderer manually in Inspector.
 
-            if (autoUpdateOnValidate)
-            {
-                // Tránh thao tác phá Prefab Asset
-                if (!PrefabUtility.IsPartOfPrefabAsset(this))
-                {
-                    bool changed = UpdateSegmentDimensions();
-                    changed |= AutoCalculatePoints();
-                    if (changed)
-                        EditorUtility.SetDirty(this);
-                }
-            }
-        }
 
         private bool AutoCalculatePoints()
         {

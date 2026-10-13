@@ -30,9 +30,7 @@ namespace GamePlay.Characters
 
         [Header("Sound Effects")]
         [SerializeField] private AudioClipName attackSfx = AudioClipName.SFX_CharacterAttack;
-        [SerializeField] private float maxAttackSfxPerFrame = 1;
-        [SerializeField] private bool playAttackVfxOnObstacleHit = false;
-        [SerializeField, Min(1)] private int maxAttackVfxPerFrame = 3;
+
         [SerializeField, Min(0f)] private float obstacleAttackDespawnDelay = 0.5f;
         [SerializeField, Min(0f)] private float enemyAttackDespawnDelay = 0.5f;
 
@@ -83,11 +81,11 @@ namespace GamePlay.Characters
 
         public Transform ProjectilePoint => EnsureProjectilePoint();
 
-        private static GameObject GetPooledObject(GameObject prefab)
+        private static GameObject GetPooledObject(GameObject prefab, Vector3 position, Quaternion rotation)
         {
             if (prefab == null) return null;
 
-            return prefab.Spawn();
+            return prefab.Spawn(position, rotation);
         }
 
         private readonly List<Transform> _transformQueryBuffer = new List<Transform>();
@@ -139,7 +137,7 @@ namespace GamePlay.Characters
             CombatSystem.Register(transform, Pack, ActiveFlags);
         }
 
-        public void InitializePreview(int level)
+        public void InitializePreview(int level, bool playIdleAnimation = true)
         {
             ResetTransientRuntimeState();
             Setup(level);
@@ -147,7 +145,10 @@ namespace GamePlay.Characters
             if ((ActiveFlags & CapabilityFlags.Animator) != 0)
             {
                 Pack.Animator.Initialize();
-                Pack.Animator.PlayAnimation(AnimationType.Idle, 0f, null, 0);
+                if (playIdleAnimation)
+                {
+                    Pack.Animator.PlayAnimation(AnimationType.Idle, 0f, null, 0);
+                }
             }
 
         }
@@ -178,26 +179,41 @@ namespace GamePlay.Characters
                 return;
             }
 
+            int oldIndex = _appliedVisualLevel;
             _appliedVisualLevel = safeIndex;
 
-            for (int i = 0; i < visualModels.Length; i++)
+            if (oldIndex >= 0 && oldIndex < visualModels.Length)
             {
-                if (visualModels[i] != null)
+                var oldModel = visualModels[oldIndex];
+                if (oldModel != null && oldModel.activeSelf)
                 {
-                    bool isActive = (i == safeIndex);
-                    if (visualModels[i].activeSelf != isActive)
+                    oldModel.SetActive(false);
+                }
+            }
+            else
+            {
+                // [FIX] Initial setup (oldIndex == -1): ensure all other models are turned off
+                // Useful for prefabs placed directly in the scene with models enabled.
+                for (int i = 0; i < visualModels.Length; i++)
+                {
+                    if (i != safeIndex && visualModels[i] != null && visualModels[i].activeSelf)
                     {
-                        visualModels[i].SetActive(isActive);
+                        visualModels[i].SetActive(false);
                     }
+                }
+            }
 
-                    if (isActive)
-                    {
-                        if (Pack.Animator != null && Pack.Animator is AnimationComponent animComp)
-                        {
-                            animComp.SetAnimatorLevel(i);
-                        }
+            var newModel = visualModels[safeIndex];
+            if (newModel != null)
+            {
+                if (!newModel.activeSelf)
+                {
+                    newModel.SetActive(true);
+                }
 
-                    }
+                if (Pack.Animator != null && Pack.Animator is AnimationComponent animComp)
+                {
+                    animComp.SetAnimatorLevel(safeIndex);
                 }
             }
         }
@@ -506,12 +522,8 @@ namespace GamePlay.Characters
             var spawnPos = Transform.position + dieVfxOffset;
             if (!PooledVfxLifetimeScheduler.CanSchedule())
                 return;
-            var vfx = GetPooledObject(dieVfxPrefab);
+            var vfx = GetPooledObject(dieVfxPrefab, spawnPos, Quaternion.identity);
             if (vfx == null) return;
-
-            vfx.transform.position = spawnPos;
-            vfx.transform.rotation = Quaternion.identity;
-            vfx.SetActive(true);
 
             PooledVfxLifetimeScheduler.Schedule(vfx, dieVfxLifetime);
         }

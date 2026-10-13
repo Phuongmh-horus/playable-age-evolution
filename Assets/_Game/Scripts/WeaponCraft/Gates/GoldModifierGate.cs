@@ -39,12 +39,6 @@ namespace WeaponCraft
         [SerializeField] private float scaleUpDuration = 0.08f;
         [SerializeField] private float scaleDownDuration = 0.15f;
 
-        [Header("Despawn Scale FX")]
-        [SerializeField] private bool ensureDespawnScaleEffect = true;
-        [SerializeField, Min(1f)] private float despawnScaleMultiplier = 1.08f;
-        [SerializeField, Min(0.01f)] private float despawnExpandDuration = 0.06f;
-        [SerializeField, Min(0.01f)] private float despawnShrinkDuration = 0.2f;
-
         private Vector3 _originalScale;
         private Coroutine _scalePulseRoutine;
         private int _lastScalePulseFrame = -1;
@@ -526,7 +520,7 @@ namespace WeaponCraft
             }
 
             float t = 0;
-            float duration = despawnShrinkDuration;
+            float duration = 0.2f;
             Vector3 startScale = transform.localScale;
             while (t < duration)
             {

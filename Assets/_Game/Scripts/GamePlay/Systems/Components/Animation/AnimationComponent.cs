@@ -112,7 +112,11 @@ namespace GamePlay.AnimationSystems
 
         public override void Dispose()
         {
-            DOTween.Kill(this);
+            if (_delayedCallRoutine != null)
+            {
+                StopCoroutine(_delayedCallRoutine);
+                _delayedCallRoutine = null;
+            }
             _pendingCompletion = null;
             base.Dispose();
         }
@@ -129,6 +133,8 @@ namespace GamePlay.AnimationSystems
         }
 
 
+
+        private Coroutine _delayedCallRoutine;
 
         public void PlayAnimation(AnimationType animationType, float waitForAction = 0.5f, Action onComplete = null, int layer = 0)
         {
@@ -156,7 +162,12 @@ namespace GamePlay.AnimationSystems
             if (onComplete == null)
                 return;
 
-            DOTween.Kill(this);
+            if (_delayedCallRoutine != null)
+            {
+                StopCoroutine(_delayedCallRoutine);
+                _delayedCallRoutine = null;
+            }
+
             _pendingCompletion = onComplete;
             if (waitForAction <= 0f)
             {
@@ -164,7 +175,16 @@ namespace GamePlay.AnimationSystems
                 return;
             }
 
-            DOVirtual.DelayedCall(waitForAction, _cachedCompletionCallback, false).SetId(this);
+            _delayedCallRoutine = StartCoroutine(CoDelayedCall(waitForAction));
+        }
+
+        private IEnumerator CoDelayedCall(float delay)
+        {
+            if (delay > 0f)
+                yield return new WaitForSeconds(delay);
+
+            _delayedCallRoutine = null;
+            InvokePendingCompletion();
         }
 
         private void InvokePendingCompletion()

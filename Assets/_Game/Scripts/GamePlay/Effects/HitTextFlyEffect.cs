@@ -12,7 +12,6 @@ public class HitTextFlyEffect : MonoBehaviour
     [SerializeField] private GamePlay.HealthSystems.HealthComponent healthComponent;
     [SerializeField] private TMP_Text healthTextPrefab;
     [SerializeField] private bool autoResolveHealthComponent = true;
-    [SerializeField] private string defaultTextPrefabResourcePath = "Prefabs/HitDamage";
     [SerializeField] private float flyUpDistance = 2f;
     [SerializeField] private float flyUpDuration = 0.25f;
     [SerializeField] private float fallDownDistance = 2.5f;
@@ -53,6 +52,26 @@ public class HitTextFlyEffect : MonoBehaviour
             int last = activeControllers.Count - 1;
             activeControllers[i] = activeControllers[last];
             activeControllers.RemoveAt(last);
+        }
+    }
+
+    public static void ClearAll(bool despawnActive = true, bool clearRunCaches = false)
+    {
+        for (int i = activeControllers.Count - 1; i >= 0; i--)
+        {
+            HitTextController controller = activeControllers[i];
+            if (controller != null)
+            {
+                controller.Stop(despawnActive);
+            }
+        }
+
+        activeControllers.Clear();
+        textSpawnCountsThisFrame.Clear();
+        textSpawnFrame = -1;
+        if (clearRunCaches)
+        {
+            warmedTextPrefabIds.Clear();
         }
     }
 
@@ -120,10 +139,6 @@ public class HitTextFlyEffect : MonoBehaviour
             }
         }
 
-        if (healthTextPrefab == null && !string.IsNullOrEmpty(defaultTextPrefabResourcePath))
-        {
-            healthTextPrefab = Resources.Load<TMP_Text>(defaultTextPrefabResourcePath);
-        }
     }
 
     public void WarmupRuntimeCaches()
@@ -140,7 +155,8 @@ public class HitTextFlyEffect : MonoBehaviour
         int prefabId = healthTextPrefab.GetInstanceID();
         if (!warmedTextPrefabIds.Add(prefabId)) return;
 
-        int warmCount = Mathf.Max(0, prewarmPoolCount);
+        int warmCount = Mathf.Min(Mathf.Max(0, prewarmPoolCount), MaxActiveTexts);
+        PoolSystem.SetMinimumInactiveRetention(healthTextPrefab, warmCount);
         PoolSystem.Prewarm(healthTextPrefab, warmCount);
     }
 
@@ -171,12 +187,24 @@ public class HitTextFlyEffect : MonoBehaviour
             value);
     }
 
+    public void ShowCustomSignedNumber(int value, Color? colorOverride = null)
+    {
+        ShowText(
+            null,
+            heightOffset * customTextHeightOffsetMultiplier,
+            horizontalRandomRange,
+            customTextScaleMultiplier,
+            colorOverride,
+            value,
+            true);
+    }
+
     private void ShowDefaultText(int value)
     {
         ShowText(null, heightOffset, horizontalRandomRange, 1f, null, value);
     }
 
-    private void ShowText(string text, float spawnHeightOffset, float horizontalRange, float scaleMultiplier, Color? colorOverride = null, int numericValue = int.MinValue)
+    private void ShowText(string text, float spawnHeightOffset, float horizontalRange, float scaleMultiplier, Color? colorOverride = null, int numericValue = int.MinValue, bool showPositiveSign = false)
     {
         if (numericValue == int.MinValue && string.IsNullOrEmpty(text)) return;
 
@@ -214,7 +242,8 @@ public class HitTextFlyEffect : MonoBehaviour
             horizontalOffset,
             scaleMultiplier,
             colorOverride,
-            numericValue);
+            numericValue,
+            showPositiveSign);
 
         if (activated)
         {
@@ -282,7 +311,8 @@ public class HitTextFlyEffect : MonoBehaviour
             float horizontalOffset,
             float scaleMultiplier,
             Color? colorOverride = null,
-            int numericValue = int.MinValue)
+            int numericValue = int.MinValue,
+            bool showPositiveSign = false)
         {
             ResetRuntimeState();
 
@@ -291,7 +321,7 @@ public class HitTextFlyEffect : MonoBehaviour
             _textInstance = null;
             try
             {
-                _textInstance = prefab.Spawn();
+                _textInstance = prefab.Spawn(startPos, prefab.transform.rotation);
             }
             catch (System.Exception e)
             {
@@ -310,12 +340,6 @@ public class HitTextFlyEffect : MonoBehaviour
             _fadeInDuration = Mathf.Max(0.0001f, _flyUpDuration * 0.3f);
             _elapsed = 0f;
 
-            if (!_textInstance.gameObject.activeSelf)
-            {
-                _textInstance.gameObject.SetActive(true);
-            }
-
-            _textTransform.position = startPos;
             _textTransform.localScale = prefab.transform.localScale * Mathf.Max(0.01f, scaleMultiplier);
             if (numericValue == int.MinValue)
             {
@@ -323,7 +347,7 @@ public class HitTextFlyEffect : MonoBehaviour
             }
             else
             {
-                _textInstance.SetText("{0}", numericValue);
+                _textInstance.SetText(showPositiveSign && numericValue > 0 ? "+{0}" : "{0}", numericValue);
             }
             _isActive = true;
 
@@ -399,6 +423,17 @@ public class HitTextFlyEffect : MonoBehaviour
             }
 
             if (_textInstance != null)
+            {
+                _textInstance.Despawn();
+            }
+
+            ResetRuntimeState();
+            _pool?.Push(this);
+        }
+
+        public void Stop(bool despawn)
+        {
+            if (_isActive && despawn && _textInstance != null)
             {
                 _textInstance.Despawn();
             }

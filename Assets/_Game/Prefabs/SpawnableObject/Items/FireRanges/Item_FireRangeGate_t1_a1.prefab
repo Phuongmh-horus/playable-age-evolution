@@ -362,7 +362,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -502,7 +502,7 @@ MonoBehaviour:
   colliderSize: {x: 1, y: 1, z: 1}
   LeftOffset: 0
   RightOffset: 0
-  autoAddHitTextFlyEffectAtRuntime: 1
+  autoAddHitTextFlyEffectAtRuntime: 0
   Data:
     Type: 2
     Value: 500
@@ -580,7 +580,6 @@ MonoBehaviour:
   healthComponent: {fileID: -3838020290431464979}
   healthTextPrefab: {fileID: 6512158636180351403, guid: 5efc501b0b4aa06408c9b9b97d9f516a, type: 3}
   autoResolveHealthComponent: 1
-  defaultTextPrefabResourcePath: Prefabs/HitDamage
   flyUpDistance: 3
   flyUpDuration: 0.25
   fallDownDistance: 2.5
@@ -604,15 +603,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CacheTransform: {fileID: 4507396324829435445}
   poolEntity: {fileID: 3360367997036094387}
-  effects:
-  - Type: 0
-    VfxPrefab: {fileID: 0}
-    ParentToTarget: 1
-    SfxClip: {fileID: 0}
-    LoopSfx: 0
-    SfxVolume: 1
-    WaitForAction: 0.5
-    MaxVfxPerFrame: 0
+  effects: []
   audioSource: {fileID: 0}
   warnIfNoAudioRouteInEditor: 0
 --- !u!1 &5693978707386011338
@@ -642,7 +633,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.81, y: 1.1, z: 1.0080645}
+  m_LocalScale: {x: 1.03, y: 1.1, z: 1.0080645}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4619014758220754148}
@@ -688,8 +679,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 1575219604, guid: e6f61f34b59e49c48bbbf73a304f9735, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Sprite: {fileID: 21300000, guid: b616e087e0a9412459dd499f138660e5, type: 3}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -908,7 +899,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1181,7 +1172,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.52, y: 0.81, z: 0.7428571}
+  m_LocalScale: {x: 1.0781288, y: 1.4503849, z: 0.7428571}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4619014758220754148}
@@ -1206,7 +1197,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 271930816aa30c04ba172f5b9c79cd86, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1227,11 +1218,11 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 1520064832, guid: e6f61f34b59e49c48bbbf73a304f9735, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8e7fdebdc0c65da4dbdadddbc62b67f5, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 1
+  m_DrawMode: 0
   m_Size: {x: 7.878634, y: 0.7878634}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0

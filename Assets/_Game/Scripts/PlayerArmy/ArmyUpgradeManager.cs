@@ -45,7 +45,7 @@ public class ArmyUpgradeManager : MonoBehaviour
 
         _currentLevelIndex = targetLevel;
 
-        var armySystem = FindObjectOfType<PlayerArmySystem>();
+        var armySystem = GameplayManager.Instance != null ? GameplayManager.Instance.ActiveArmy : null;
         if (armySystem != null)
         {
             armySystem.ApplyLevelUpgrade(_currentLevelIndex);

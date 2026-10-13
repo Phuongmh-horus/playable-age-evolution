@@ -109,7 +109,7 @@ Transform:
   m_GameObject: {fileID: 5092033588395912544}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 9.2, z: 0.2}
+  m_LocalPosition: {x: 0, y: 11, z: 0.2}
   m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -177,7 +177,7 @@ MonoBehaviour:
   size: {x: 1, y: 1}
   shapeType: 2
   colliderOffsets: {x: 0, y: 2, z: 0}
-  colliderSize: {x: 3, y: 5, z: 1}
+  colliderSize: {x: 3, y: 6, z: 1}
   LeftOffset: 0
   RightOffset: 0
   autoAddHitTextFlyEffectAtRuntime: 1
@@ -194,13 +194,13 @@ MonoBehaviour:
   defaultMaxHealth: 3000
   dieVfxPrefab: {fileID: 0}
   dieVfxOffset: {x: 0, y: 3, z: 0}
-  dieVfxLifetime: 1.2
-  maxDeathVfxPerFrame: 8
+  dieVfxLifetime: 1
+  maxDeathVfxPerFrame: 2
   _healthOverriddenFromContent: 0
   delayBetweenAttacks: 1
-  bossAttractionThreshold: 17
-  armyAttackRange: 1
-  deathAnimationDuration: 0
+  bossAttractionThreshold: 20
+  armyAttackRange: 2
+  hitEffectCooldown: 0.12
 --- !u!114 &7079246473552049795
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,7 +245,7 @@ MonoBehaviour:
   CacheTransform: {fileID: 6524933506058905331}
   poolEntity: {fileID: 7295300047386825524}
   shapeType: 2
-  colliderSize: {x: 3, y: 5, z: 1}
+  colliderSize: {x: 3, y: 6, z: 1}
   isActive: 0
   isCustomCaster: 0
   hitTransform: {fileID: 0}
@@ -282,7 +282,26 @@ MonoBehaviour:
   - Type: 14
     VfxPrefab: {fileID: 462670460786600360, guid: 285fb53922afad341b016d11032d75ea, type: 3}
     ParentToTarget: 1
+    VfxScale: {x: 3, y: 3, z: 3}
     SfxClip: {fileID: 8300000, guid: 78df047f488dc4547ac19845de5e7d2c, type: 3}
+    LoopSfx: 0
+    SfxVolume: 1
+    WaitForAction: 0.5
+    MaxVfxPerFrame: 1
+  - Type: 12
+    VfxPrefab: {fileID: 3658844881536662745, guid: d6dec12e7220e8f4c9d3d1c9f4ef1311, type: 3}
+    ParentToTarget: 1
+    VfxScale: {x: 2, y: 2, z: 2}
+    SfxClip: {fileID: 8300000, guid: dec430151e9f1c4418bc903ca060b4c0, type: 3}
+    LoopSfx: 0
+    SfxVolume: 1
+    WaitForAction: 0.5
+    MaxVfxPerFrame: 1
+  - Type: 10
+    VfxPrefab: {fileID: 0}
+    ParentToTarget: 0
+    VfxScale: {x: 1, y: 1, z: 1}
+    SfxClip: {fileID: 8300000, guid: 7edadfcc3d824cf4ab9b975d83a843b7, type: 3}
     LoopSfx: 0
     SfxVolume: 1
     WaitForAction: 0.5
@@ -399,8 +418,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 3304935195342362854}
   m_Father: {fileID: 6524933506058905331}
@@ -513,15 +532,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 8387c18f4e93d3842b619a1208c2fdaa, type: 3}
       propertyPath: m_LocalScale.x
-      value: 4
+      value: 5.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8387c18f4e93d3842b619a1208c2fdaa, type: 3}
       propertyPath: m_LocalScale.y
-      value: 4
+      value: 5.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8387c18f4e93d3842b619a1208c2fdaa, type: 3}
       propertyPath: m_LocalScale.z
-      value: 4
+      value: 5.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8387c18f4e93d3842b619a1208c2fdaa, type: 3}
       propertyPath: m_LocalPosition.x

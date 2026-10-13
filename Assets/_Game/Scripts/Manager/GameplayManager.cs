@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using GamePlay.AnimationSystems;
+using GamePlay.CardSystem;
 using GamePlay.CollisionSystems;
 using UnityEngine.Events;
 using GamePlay.CombatSystems;
@@ -34,8 +35,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     [SerializeField] private bool autoGenerateMapInEditor = true;
     [SerializeField] private bool autoGenerateContentInEditor = false;
     [SerializeField] private bool regenerateOnEraChangeOnly = true;
-    [SerializeField] private bool usePrebakedMapInPlayMode = true;
-    [SerializeField] private bool usePrebakedContentInPlayMode = true;
+
     private EraDataSO _lastEraEditor;
     private ContentDataSO _lastContentEditor;
     private bool _isGeneratingEditor;
@@ -50,11 +50,12 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
     [Header("End Game Audio")]
     [SerializeField] private AudioClipName winEndcardSfx = AudioClipName.SFX_Level_Complete;
     [SerializeField] private AudioClipName loseEndcardSfx = AudioClipName.SFX_CharacterDie;
-    [Header("Explosion Shot Buff")]
-    [SerializeField, Min(0f)] private float explosionShotRadius = 3.25f;
-    [SerializeField, Min(0)] private int explosionShotBasePercent = 90;
 
-    [SerializeField, Min(0)] private int explosionShotUpgradePercent = 35;
+    //[Header("Explosion Shot Buff")]
+    private float explosionShotRadius = 3.25f;
+    private int explosionShotBasePercent = 90;
+
+    private int explosionShotUpgradePercent = 35;
 
     [Header("Refs")]
     [SerializeField] private MapGenerator mapGenerator;
@@ -77,10 +78,13 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     [Header("Runtime Memory Recovery")]
     [SerializeField] private bool trimInactivePools = true;
-    private float poolTrimQuietPeriod = 4f;
-    private float poolTrimInterval = 2f;
-    private int retainedPoolInstances = 4;
-    private int pooledObjectsDestroyedPerTrim = 6;
+    private float poolTrimQuietPeriod = 12f;
+    private float poolTrimInterval = 4f;
+    // Pools with real burst demand set their own minimum retention. Keeping a
+    // blanket reserve for every one-off content/VFX prefab multiplies RAM by the
+    // number of distinct assets in the playable.
+    private int retainedPoolInstances = 0;
+    private int pooledObjectsDestroyedPerTrim = 2;
     private float _nextPoolTrimTime;
 
     [Header("Startup Flow")]
@@ -191,9 +195,9 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         CurrencyDropItem.TickActiveDrops(dt);
         DebrisBlock.TickActiveBlocks(dt);
 
-        for (int i = 0; i < SoldierBall.ActiveBalls.Count; i++)
+        for (int i = SoldierBall.ActiveFeedbackBalls.Count - 1; i >= 0; i--)
         {
-            SoldierBall.ActiveBalls[i].Tick();
+            SoldierBall.ActiveFeedbackBalls[i].Tick();
         }
 
         if (_waveSys == null) _waveSys = PlayableWaveDefenseEntitySystem.Instance;
@@ -226,12 +230,7 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         }
 
         _nextPoolTrimTime = Time.time + poolTrimInterval;
-        if (PoolSystem.SecondsSinceLastSpawn < poolTrimQuietPeriod)
-        {
-            return;
-        }
-
-        if (PoolSystem.TrimInactive(retainedPoolInstances, pooledObjectsDestroyedPerTrim) > 0)
+        if (PoolSystem.TrimInactive(retainedPoolInstances, pooledObjectsDestroyedPerTrim, poolTrimQuietPeriod) > 0)
         {
             EffectComponent.CleanupDestroyedRuntimeCaches();
         }
@@ -432,10 +431,16 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
             yield return StartCoroutine(ActiveArmy.PrewarmArmyPrefabsAsync(Mathf.Max(1, spawnItemsPerFrame)));
         }
 
+        BuffCardSystem.Instance?.PrewarmCards();
+
         // Initialize Content Items
         if (contentGenerator != null && contentGenerator.generatedObjects != null)
         {
-            HashSet<GameObject> prewarmedVfx = new HashSet<GameObject>();
+            HashSet<GameObject> prewarmedCriticalVfx = new HashSet<GameObject>();
+            Dictionary<GameObject, int> itemVfxUseCounts = new Dictionary<GameObject, int>(32);
+            HashSet<GameObject> prewarmedCardVisuals = new HashSet<GameObject>();
+            List<EffectComponent> effectComponents = new List<EffectComponent>(4);
+            List<GameObject> itemVfxPrefabs = new List<GameObject>(8);
             int batchSize = Mathf.Max(1, initItemsPerFrame);
             for (int i = 0; i < contentGenerator.generatedObjects.Count; i++)
             {
@@ -449,14 +454,71 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
                         // Ensure it's actually a prefab (not a scene object) to avoid Luna ItemNotFoundException
                         if (!enemyUnit.DieVfxPrefab.scene.IsValid())
                         {
-                            if (prewarmedVfx.Add(enemyUnit.DieVfxPrefab))
+                            if (prewarmedCriticalVfx.Add(enemyUnit.DieVfxPrefab))
                             {
+                                PoolSystem.SetMinimumInactiveRetention(enemyUnit.DieVfxPrefab.transform, 5);
                                 yield return PoolSystem.EnsurePrewarmAsync(enemyUnit.DieVfxPrefab.transform, 5, batchSize);
                             }
                         }
                     }
+
+                    effectComponents.Clear();
+                    item.GetComponentsInChildren(true, effectComponents);
+                    itemVfxPrefabs.Clear();
+                    for (int effectIndex = 0; effectIndex < effectComponents.Count; effectIndex++)
+                    {
+                        effectComponents[effectIndex].CollectVfxPrefabs(itemVfxPrefabs);
+                    }
+
+                    for (int vfxIndex = 0; vfxIndex < itemVfxPrefabs.Count; vfxIndex++)
+                    {
+                        GameObject vfxPrefab = itemVfxPrefabs[vfxIndex];
+                        if (vfxPrefab != null && !vfxPrefab.scene.IsValid())
+                        {
+                            itemVfxUseCounts.TryGetValue(vfxPrefab, out int useCount);
+                            itemVfxUseCounts[vfxPrefab] = useCount + 1;
+                        }
+                    }
+
+                    if (item is CapacityIncreaseGate capacityGate &&
+                        capacityGate.Data != null &&
+                        capacityGate.Data.ElementDataList != null)
+                    {
+                        var elementDataList = capacityGate.Data.ElementDataList;
+                        for (int elementIndex = 0; elementIndex < elementDataList.Count; elementIndex++)
+                        {
+                            var elementData = elementDataList[elementIndex];
+                            GameObject cardPrefab = elementData != null && elementData.BuffDef != null
+                                ? elementData.BuffDef.VisualPrefab
+                                : null;
+                            if (cardPrefab == null || cardPrefab.scene.IsValid() || !prewarmedCardVisuals.Add(cardPrefab))
+                            {
+                                continue;
+                            }
+
+                            PoolSystem.SetMinimumInactiveRetention(cardPrefab.transform, 1);
+                            yield return PoolSystem.EnsurePrewarmAsync(cardPrefab.transform, 1, batchSize);
+                        }
+                    }
                 }
                 if ((i + 1) % batchSize == 0) yield return null;
+            }
+
+            // Only reserve scene-wide VFX that are reused by multiple content
+            // objects. Unique effects stay lazy and are released after the quiet
+            // period; otherwise a content-heavy map retains several copies of
+            // every one-shot prefab for the entire run.
+            foreach (var pair in itemVfxUseCounts)
+            {
+                GameObject vfxPrefab = pair.Key;
+                if (vfxPrefab == null || pair.Value < 2 || prewarmedCriticalVfx.Contains(vfxPrefab))
+                {
+                    continue;
+                }
+
+                int reserve = pair.Value >= 8 ? 2 : 1;
+                PoolSystem.SetMinimumInactiveRetention(vfxPrefab.transform, reserve);
+                yield return PoolSystem.EnsurePrewarmAsync(vfxPrefab.transform, reserve, batchSize);
             }
         }
 
@@ -485,8 +547,8 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
         {
             if (prefab != null)
             {
-                // [FIX] Reduce prewarm count for vfx_hero_upgrade to optimize performance
-                int prewarmCount = prefab.name.ToLower().Contains("upgrade") ? 1 : 10;
+                int prewarmCount = prefab.name.IndexOf("upgrade", System.StringComparison.OrdinalIgnoreCase) >= 0 ? 1 : 2;
+                PoolSystem.SetMinimumInactiveRetention(prefab.transform, prewarmCount);
                 yield return PoolSystem.EnsurePrewarmAsync(prefab.transform, prewarmCount, Mathf.Max(1, spawnItemsPerFrame));
             }
         }
@@ -532,9 +594,13 @@ public class GameplayManager : MonoSingleton<GameplayManager>, IGameplayFlow
 
     private static void ClearRuntimeTickCaches()
     {
+        PooledVfxLifetimeScheduler.Clear();
+        HitTextFlyEffect.ClearAll();
         CurrencyDropItem.ClearActiveDrops();
         DeathScaleEffect.ClearAll();
         DebrisBlock.ClearActiveBlocks();
+        SoldierBall.ClearFeedbackTicks();
+        NoProjectileFireZone.ClearAll();
     }
 
 

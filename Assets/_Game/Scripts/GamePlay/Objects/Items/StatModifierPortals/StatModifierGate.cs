@@ -63,7 +63,19 @@ namespace GamePlay.Items
         [SerializeField] private bool onlyCenterOscillates = true;
         [SerializeField] private float centerXThreshold = 0.1f;
 
+        private struct ArmorPartState
+        {
+            public Transform Part;
+            public Transform Parent;
+            public int SiblingIndex;
+            public Vector3 LocalPosition;
+            public Quaternion LocalRotation;
+            public Vector3 LocalScale;
+            public bool ActiveSelf;
+        }
+
         private readonly List<Transform> _armorParts = new List<Transform>();
+        private readonly List<ArmorPartState> _armorPartStates = new List<ArmorPartState>();
         private int _maxArmor;
         private int _currentActiveParts;
         private float _armorPerPart = 1f;
@@ -71,7 +83,7 @@ namespace GamePlay.Items
         private Vector3 _originalScale;
         private Quaternion _baseRotation;
         private Coroutine _scalePulseRoutine;
-        private Sequence _bendSequence;
+        private Coroutine _bendRoutine;
         private bool _isCollectedByArmy;
         private HitTextFlyEffect _flyTextEffect;
         private float _nextBendFeedbackTime;
@@ -168,15 +180,30 @@ namespace GamePlay.Items
         private void SetupArmorParts()
         {
             _armorParts.Clear();
+            _armorPartStates.Clear();
             if (armorParent == null) return;
 
             foreach (Transform child in armorParent)
+            {
                 _armorParts.Add(child);
+                _armorPartStates.Add(new ArmorPartState
+                {
+                    Part = child,
+                    Parent = child.parent,
+                    SiblingIndex = child.GetSiblingIndex(),
+                    LocalPosition = child.localPosition,
+                    LocalRotation = child.localRotation,
+                    LocalScale = child.localScale,
+                    ActiveSelf = child.gameObject.activeSelf
+                });
+            }
         }
 
         public override void Initialize()
         {
             _isCollectedByArmy = false;
+            _isDespawning = false;
+            RestoreArmorParts();
             base.Initialize();
 
             _originalScale = transform.localScale;
@@ -315,7 +342,7 @@ namespace GamePlay.Items
             }
             if (_flyTextEffect != null && Data != null)
             {
-                _flyTextEffect.ShowCustomText("+" + Data.Value, Color.yellow);
+                _flyTextEffect.ShowCustomSignedNumber(Data.Value, Color.yellow);
             }
             Pack.Effector?.PlayEffect(EffectType.Land);
             DespawnInterval(skipScaleDown: true);
@@ -369,13 +396,38 @@ namespace GamePlay.Items
             _nextBendFeedbackTime = Time.time + 0.1f;
 
             KillBendSequence();
+            _bendRoutine = StartCoroutine(CoBendPulse());
+        }
+
+        private IEnumerator CoBendPulse()
+        {
             transform.localRotation = _baseRotation;
             Quaternion toRot = _baseRotation * Quaternion.Euler(-bendAngle, 0f, 0f);
 
-            _bendSequence = DOTween.Sequence();
-            _bendSequence.SetId(this);
-            _bendSequence.Append(transform.DOLocalRotateQuaternion(toRot, bendDuration).SetEase(Ease.OutQuad));
-            _bendSequence.Append(transform.DOLocalRotateQuaternion(_baseRotation, returnDuration).SetEase(Ease.InQuad));
+            float t = 0f;
+            while (t < bendDuration)
+            {
+                t += Time.deltaTime;
+                float k = Mathf.Clamp01(t / Mathf.Max(0.001f, bendDuration));
+                // Ease Out Quad
+                float easeK = k * (2f - k);
+                transform.localRotation = Quaternion.Lerp(_baseRotation, toRot, easeK);
+                yield return null;
+            }
+
+            t = 0f;
+            while (t < returnDuration)
+            {
+                t += Time.deltaTime;
+                float k = Mathf.Clamp01(t / Mathf.Max(0.001f, returnDuration));
+                // Ease In Quad
+                float easeK = k * k;
+                transform.localRotation = Quaternion.Lerp(toRot, _baseRotation, easeK);
+                yield return null;
+            }
+
+            transform.localRotation = _baseRotation;
+            _bendRoutine = null;
         }
 
         private void StopScalePulse()
@@ -394,10 +446,11 @@ namespace GamePlay.Items
 
         private void KillBendSequence()
         {
-            if (_bendSequence != null)
+            if (_bendRoutine != null)
             {
-                _bendSequence.Kill(true);
-                _bendSequence = null;
+                StopCoroutine(_bendRoutine);
+                _bendRoutine = null;
+                transform.localRotation = _baseRotation;
             }
         }
 
@@ -409,8 +462,10 @@ namespace GamePlay.Items
 
         private void OnDisable()
         {
+            _isDespawning = false;
             StopScalePulse();
             KillBendSequence();
+            RestoreArmorParts();
         }
 
         private bool _isDespawning = false;
@@ -520,6 +575,45 @@ namespace GamePlay.Items
             seq.SetId(part);
         }
 
+        private void RestoreArmorParts()
+        {
+            for (int i = 0; i < _armorPartStates.Count; i++)
+            {
+                Transform part = _armorPartStates[i].Part;
+                if (part != null)
+                {
+                    DOTween.Kill(part, false);
+                }
+            }
+
+            for (int i = 0; i < _armorPartStates.Count; i++)
+            {
+                ArmorPartState state = _armorPartStates[i];
+                Transform part = state.Part;
+                if (part == null) continue;
+
+                if (part.parent != state.Parent)
+                {
+                    part.SetParent(state.Parent, false);
+                }
+
+                if (state.Parent != null)
+                {
+                    int siblingIndex = Mathf.Clamp(state.SiblingIndex, 0, state.Parent.childCount - 1);
+                    part.SetSiblingIndex(siblingIndex);
+                }
+
+                part.localPosition = state.LocalPosition;
+                part.localRotation = state.LocalRotation;
+                part.localScale = state.LocalScale;
+
+                if (part.gameObject.activeSelf != state.ActiveSelf)
+                {
+                    part.gameObject.SetActive(state.ActiveSelf);
+                }
+            }
+        }
+
         private void UpdateGateColor()
         {
             if (gateRenderer == null || gateRenderer.sharedMaterials == null || gateRenderer.sharedMaterials.Length == 0) return;
@@ -559,6 +653,7 @@ namespace GamePlay.Items
         }
 
         private int _lastTextValue = int.MinValue;
+        private float _lastFillAmount = -1f;
 
         private void UpdateText()
         {
@@ -575,11 +670,11 @@ namespace GamePlay.Items
 
             if (Data.Armor <= 0)
             {
-                if (hpBar != null) hpBar.SetActive(false);
+                if (hpBar != null && hpBar.activeSelf) hpBar.SetActive(false);
                 return;
             }
 
-            if (hpBar != null) hpBar.SetActive(true);
+            if (hpBar != null && !hpBar.activeSelf) hpBar.SetActive(true);
 
             float armorPercent = _maxArmor > 0 ? (float)Data.Armor / _maxArmor : 0f;
 
@@ -588,6 +683,9 @@ namespace GamePlay.Items
             float fillAmount = Mathf.Lerp(min, max, armorPercent);
 
             if (progressSprite.sharedMaterials == null || progressSprite.sharedMaterials.Length == 0) return;
+
+            if (Mathf.Approximately(_lastFillAmount, fillAmount)) return;
+            _lastFillAmount = fillAmount;
 
             if (_progressMpb == null) _progressMpb = new MaterialPropertyBlock();
 

@@ -26,8 +26,6 @@ namespace GamePlay.Effects
         public Color BaseColor;
         [SerializeField, Min(0)] private int prewarmPoolCount = 40;
 
-        private static readonly System.Collections.Generic.HashSet<int> s_prewarmedPrefabs = new System.Collections.Generic.HashSet<int>();
-
         private void Start()
         {
             WarmupRuntimeCaches();
@@ -37,11 +35,11 @@ namespace GamePlay.Effects
         {
             if (debrisPrefab != null && prewarmPoolCount > 0)
             {
-                int prefabId = debrisPrefab.GetInstanceID();
-                if (!s_prewarmedPrefabs.Contains(prefabId))
+                PoolSystem.SetMinimumInactiveRetention(debrisPrefab, prewarmPoolCount);
+                int missingCount = prewarmPoolCount - PoolSystem.GetInactiveCount(debrisPrefab);
+                if (missingCount > 0)
                 {
-                    s_prewarmedPrefabs.Add(prefabId);
-                    PoolSystem.Prewarm(debrisPrefab, prewarmPoolCount);
+                    PoolSystem.Prewarm(debrisPrefab, missingCount);
                 }
             }
         }
@@ -68,11 +66,9 @@ namespace GamePlay.Effects
             // Get random position inside the collision shape
             Vector3 randomPos = GetRandomPositionInShape(center);
 
-            // Instantiate block
-            var blockObj = debrisPrefab.Spawn();
-
-            blockObj.transform.SetPositionAndRotation(randomPos, Random.rotation);
-            blockObj.gameObject.SetActive(true);
+            // Position before activation so pooled OnEnable/VFX never run at the old transform.
+            var blockObj = PoolSystem.Spawn(debrisPrefab, randomPos, Random.rotation);
+            if (blockObj == null) return;
 
             // Random scale
             float scale = Random.Range(blockScaleRange.x, blockScaleRange.y);

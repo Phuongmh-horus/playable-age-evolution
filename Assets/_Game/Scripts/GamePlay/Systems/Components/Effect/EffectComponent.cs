@@ -18,6 +18,7 @@ namespace GamePlay.ComponentSystems
             [Header("VFX")]
             public GameObject VfxPrefab;
             public bool ParentToTarget = true;
+            public Vector3 VfxScale = Vector3.one;
 
             [Header("SFX (Optional)")]
             public AudioClip SfxClip;
@@ -36,6 +37,7 @@ namespace GamePlay.ComponentSystems
 
         private EffectEntry[] _runtime;
         private static readonly Dictionary<int, ParticleSystem[]> s_particleSystemsCache = new Dictionary<int, ParticleSystem[]>(128);
+        private static readonly Dictionary<int, float> s_vfxLifetimeCache = new Dictionary<int, float>(64);
         private static readonly List<int> s_destroyedParticleCacheKeys = new List<int>(32);
         private static readonly Dictionary<int, bool> s_uiVfxPrefabCache = new Dictionary<int, bool>(64);
         private static readonly Dictionary<int, int> s_vfxSpawnCountsThisFrame = new Dictionary<int, int>(64);
@@ -130,11 +132,23 @@ namespace GamePlay.ComponentSystems
             if (_cacheBuilt)
                 return;
 
-            _runtime = new EffectEntry[32]; // Max enum size + buffer
-            _lastPlayTimes = new float[32];
             _cacheBuilt = true;
             if (effects == null) return;
 
+            int maxTypeIndex = -1;
+            for (int i = 0; i < effects.Count; i++)
+            {
+                var effect = effects[i];
+                if (effect == null || effect.Type == EffectType.None) continue;
+                maxTypeIndex = Mathf.Max(maxTypeIndex, (int)effect.Type);
+            }
+
+            // Empty EffectComponents are common on legacy prefabs. Keep them inert instead
+            // of allocating two fixed-size arrays for every pooled instance.
+            if (maxTypeIndex < 0) return;
+
+            _runtime = new EffectEntry[maxTypeIndex + 1];
+            _lastPlayTimes = new float[maxTypeIndex + 1];
             for (int i = 0; i < effects.Count; i++)
             {
                 var effect = effects[i];
@@ -163,6 +177,13 @@ namespace GamePlay.ComponentSystems
                     BuildCache();
 
                 int typeIndex = (int)effectType;
+                bool hasEntry = _runtime != null && typeIndex >= 0 && typeIndex < _runtime.Length && _runtime[typeIndex] != null;
+                if (!hasEntry && onComplete == null)
+                {
+                    return;
+                }
+
+                EnsureLastPlayTimeCapacity(typeIndex);
                 if (typeIndex >= 0 && typeIndex < _lastPlayTimes.Length)
                 {
                     float lastTime = _lastPlayTimes[typeIndex];
@@ -179,7 +200,6 @@ namespace GamePlay.ComponentSystems
                     _lastPlayTimes[typeIndex] = Time.time;
                 }
 
-                bool hasEntry = _runtime != null && typeIndex >= 0 && typeIndex < _runtime.Length && _runtime[typeIndex] != null;
                 EffectEntry entry = hasEntry ? _runtime[typeIndex] : null;
                 if (hasEntry)
                 {
@@ -213,31 +233,45 @@ namespace GamePlay.ComponentSystems
             }
         }
 
+        private void EnsureLastPlayTimeCapacity(int typeIndex)
+        {
+            if (typeIndex < 0) return;
+            if (_lastPlayTimes != null && typeIndex < _lastPlayTimes.Length) return;
+
+            int currentLength = _lastPlayTimes != null ? _lastPlayTimes.Length : 0;
+            Array.Resize(ref _lastPlayTimes, Mathf.Max(currentLength, typeIndex + 1));
+        }
+
 
         public System.Collections.Generic.List<GameObject> GetVfxPrefabs()
         {
             var list = new System.Collections.Generic.List<GameObject>();
-            if (effects == null) return list;
-            
+            CollectVfxPrefabs(list);
+            return list;
+        }
+
+        public void CollectVfxPrefabs(List<GameObject> results)
+        {
+            if (results == null || effects == null) return;
+
             for (int i = 0; i < effects.Count; i++)
             {
                 var effect = effects[i];
                 if (effect != null && effect.VfxPrefab != null)
                 {
-                    list.Add(effect.VfxPrefab);
+                    results.Add(effect.VfxPrefab);
                 }
             }
-            return list;
         }
 
-        private static GameObject SafePoolGet(GameObject prefab)
+        private static GameObject SafePoolGet(GameObject prefab, Vector3 position, Quaternion rotation, Transform parent)
         {
             if (prefab == null) return null;
 
             try
             {
                 // Use Spawn to ensure it instantiates if pool is empty
-                return PoolSystem.Spawn(prefab.transform, Vector3.zero, Quaternion.identity)?.gameObject;
+                return PoolSystem.Spawn(prefab.transform, position, rotation, parent)?.gameObject;
             }
             catch
             {
@@ -318,16 +352,13 @@ namespace GamePlay.ComponentSystems
             {
                 bool isUiVfx = IsUiVfxPrefab(entry.VfxPrefab);
                 Transform targetParent = ResolveVfxParent(effectType, entry, parent, isUiVfx);
-                vfx = SafePoolGet(entry.VfxPrefab);
+                vfx = SafePoolGet(entry.VfxPrefab, position, rotation, targetParent);
                 if (vfx == null)
                 {
                     return;
                 }
 
-                vfx.transform.SetParent(targetParent, false);
-                vfx.transform.position = position;
-                vfx.transform.rotation = rotation;
-                vfx.SetActive(true);
+                vfx.transform.localScale = entry.VfxScale;
 
                 var particles = GetCachedParticleSystems(vfx);
                 if (particles == null || particles.Length == 0)
@@ -336,7 +367,7 @@ namespace GamePlay.ComponentSystems
                     return;
                 }
 
-                float lifeTime = GetParticleLifetime(vfx);
+                float lifeTime = GetParticleLifetime(entry.VfxPrefab, vfx);
                 PlayParticles(particles);
 
                 PooledVfxLifetimeScheduler.Schedule(vfx, Mathf.Max(0.1f, lifeTime));
@@ -359,10 +390,9 @@ namespace GamePlay.ComponentSystems
                 return true;
             }
 
-            // Older scene instances contain permissive overrides (2-8). Keep one
-            // global spawn per prefab/frame so dense simultaneous hits cannot revive
-            // the original overdraw/GC burst before every scene is resaved.
-            frameCap = 3;
+            // Keep a hard safety ceiling for legacy scene overrides while respecting
+            // lower Inspector limits used by expensive hit/upgrade effects.
+            frameCap = frameCap > 0 ? Mathf.Min(frameCap, 3) : 3;
 
             int frame = Time.frameCount;
             if (s_vfxSpawnFrame != frame)
@@ -517,8 +547,14 @@ namespace GamePlay.ComponentSystems
             }
         }
 
-        private static float GetParticleLifetime(GameObject vfxObject)
+        private static float GetParticleLifetime(GameObject prefab, GameObject vfxObject)
         {
+            int prefabId = prefab != null ? prefab.GetInstanceID() : 0;
+            if (prefabId != 0 && s_vfxLifetimeCache.TryGetValue(prefabId, out float cachedLifetime))
+            {
+                return cachedLifetime;
+            }
+
             var particleSystems = GetCachedParticleSystems(vfxObject);
             if (particleSystems == null || particleSystems.Length == 0) return 0f;
 
@@ -549,6 +585,11 @@ namespace GamePlay.ComponentSystems
                 float lifeTime = duration + startLifetime;
                 if (lifeTime > maxLifetime)
                     maxLifetime = lifeTime;
+            }
+
+            if (prefabId != 0)
+            {
+                s_vfxLifetimeCache[prefabId] = maxLifetime;
             }
 
             return maxLifetime;
