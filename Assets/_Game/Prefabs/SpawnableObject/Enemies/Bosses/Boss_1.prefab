@@ -27,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.81, y: 1.1, z: 1.0080645}
+  m_LocalScale: {x: 1.06, y: 1.2, z: 1.0080645}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7645983136263762198}
@@ -73,8 +73,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 1575219604, guid: e6f61f34b59e49c48bbbf73a304f9735, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Sprite: {fileID: 21300000, guid: b616e087e0a9412459dd499f138660e5, type: 3}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -177,10 +177,10 @@ MonoBehaviour:
   size: {x: 1, y: 1}
   shapeType: 2
   colliderOffsets: {x: 0, y: 2, z: 0}
-  colliderSize: {x: 3, y: 6, z: 1}
+  colliderSize: {x: 4, y: 6, z: 1}
   LeftOffset: 0
   RightOffset: 0
-  autoAddHitTextFlyEffectAtRuntime: 1
+  autoAddHitTextFlyEffectAtRuntime: 0
   waitAttackAnimation: 0.5
   isHandleKillHero: 1
   isKillHeroAsPercent: 1
@@ -245,7 +245,7 @@ MonoBehaviour:
   CacheTransform: {fileID: 6524933506058905331}
   poolEntity: {fileID: 7295300047386825524}
   shapeType: 2
-  colliderSize: {x: 3, y: 6, z: 1}
+  colliderSize: {x: 4, y: 6, z: 1}
   isActive: 0
   isCustomCaster: 0
   hitTransform: {fileID: 0}
@@ -335,7 +335,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.52, y: 0.81, z: 0.7428571}
+  m_LocalScale: {x: 1.090227, y: 1.4503849, z: 0.7428571}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7645983136263762198}
@@ -360,7 +360,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 271930816aa30c04ba172f5b9c79cd86, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -381,11 +381,11 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 1520064832, guid: e6f61f34b59e49c48bbbf73a304f9735, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8e7fdebdc0c65da4dbdadddbc62b67f5, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 1
+  m_DrawMode: 0
   m_Size: {x: 7.967044, y: 0.7878634}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
@@ -434,15 +434,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 2078899bbdb957c418e91929be04948f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.8
+      value: 0.74999994
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2078899bbdb957c418e91929be04948f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.8
+      value: 0.74999994
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2078899bbdb957c418e91929be04948f, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.8
+      value: 0.74999994
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2078899bbdb957c418e91929be04948f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -458,7 +458,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2078899bbdb957c418e91929be04948f, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9659258
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2078899bbdb957c418e91929be04948f, type: 3}
       propertyPath: m_LocalRotation.x
@@ -466,7 +466,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2078899bbdb957c418e91929be04948f, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.2588191
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2078899bbdb957c418e91929be04948f, type: 3}
       propertyPath: m_LocalRotation.z
@@ -478,7 +478,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2078899bbdb957c418e91929be04948f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 30
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2078899bbdb957c418e91929be04948f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -660,11 +660,11 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: ba175221fb8c65d4fa6def2a2a6b488d, type: 2}
     - target: {fileID: 5866666021909216657, guid: 8387c18f4e93d3842b619a1208c2fdaa, type: 3}
       propertyPath: m_CullingMode
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 8387c18f4e93d3842b619a1208c2fdaa, type: 3}
       propertyPath: m_ApplyRootMotion
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5942453728675451856, guid: 8387c18f4e93d3842b619a1208c2fdaa, type: 3}
       propertyPath: m_LocalPosition.x

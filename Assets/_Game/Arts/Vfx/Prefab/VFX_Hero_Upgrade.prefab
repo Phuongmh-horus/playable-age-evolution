@@ -24487,7 +24487,6 @@ GameObject:
   - component: {fileID: 3255214848279219501}
   - component: {fileID: 7092813291336630846}
   - component: {fileID: 4316820123769681074}
-  - component: {fileID: 7139683549286692338}
   m_Layer: 0
   m_Name: VFX_Hero_Upgrade
   m_TagString: Untagged
@@ -29389,27 +29388,6 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!114 &7139683549286692338
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5489509100550448236}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a390247ffba65da40bb17c6e0cff989d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  particles:
-  - {fileID: 7092813291336630846}
-  - {fileID: 6764321445443796220}
-  - {fileID: 4428251820195971612}
-  - {fileID: 3800297575161762203}
-  - {fileID: 6516174846209464376}
-  - {fileID: 1463899809570261383}
-  - {fileID: 3360191025042156019}
-  targetPropertyName: _Color
 --- !u!1 &6850688108420051861
 GameObject:
   m_ObjectHideFlags: 0

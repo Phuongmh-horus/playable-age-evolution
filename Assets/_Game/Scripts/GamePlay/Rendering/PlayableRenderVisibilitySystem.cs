@@ -34,6 +34,7 @@ namespace GamePlay.Rendering
             public bool IsVisible;
         }
 
+        private static readonly Animator[] EmptyAnimators = new Animator[0];
         private readonly List<ItemEntry> _itemEntries = new List<ItemEntry>(256);
         [SerializeField, Range(4, 64)] private int visibilityChecksPerFrame = 16;
         private Camera _camera;
@@ -111,7 +112,8 @@ namespace GamePlay.Rendering
                         particlesWerePlaying[particleIndex] = particles[particleIndex] != null && particles[particleIndex].isPlaying;
                     }
 
-                    Animator[] animators = item.GetComponentsInChildren<Animator>(true);
+                    bool isBossItem = item is GamePlay.Enemies.BossUnit || item.EntityType == GamePlay.Entities.EntityType.Boss;
+                    Animator[] animators = isBossItem ? EmptyAnimators : item.GetComponentsInChildren<Animator>(true);
                     bool[] animatorsWereEnabled = new bool[animators.Length];
                     for (int animatorIndex = 0; animatorIndex < animators.Length; animatorIndex++)
                     {
@@ -311,6 +313,11 @@ namespace GamePlay.Rendering
                 Animator animator = entry.Animators[i];
                 if (animator == null) continue;
 
+                if (animator.cullingMode == AnimatorCullingMode.AlwaysAnimate)
+                {
+                    continue;
+                }
+
                 if (!visible)
                 {
                     entry.AnimatorsWereEnabled[i] = animator.enabled;
@@ -318,7 +325,16 @@ namespace GamePlay.Rendering
                 }
                 else
                 {
-                    animator.enabled = entry.AnimatorsWereEnabled[i];
+                    bool wasEnabled = entry.AnimatorsWereEnabled[i];
+                    if (!animator.enabled && wasEnabled)
+                    {
+                        animator.enabled = true;
+                        var animComp = animator.GetComponentInParent<GamePlay.AnimationSystems.AnimationComponent>();
+                        if (animComp != null)
+                        {
+                            animComp.ReplayCurrentAnimation();
+                        }
+                    }
                 }
             }
         }

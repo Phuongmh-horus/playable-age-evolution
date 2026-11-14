@@ -136,6 +136,33 @@ namespace GamePlay.AnimationSystems
 
         private Coroutine _delayedCallRoutine;
 
+        private void OnEnable()
+        {
+            if (animator != null && animator.isActiveAndEnabled)
+            {
+                ReplayCurrentAnimation();
+            }
+        }
+
+        public void ReplayCurrentAnimation()
+        {
+            if (_lastPlayedStateHashes != null)
+            {
+                for (int i = 0; i < _lastPlayedStateHashes.Length; i++)
+                {
+                    _lastPlayedStateHashes[i] = 0;
+                    _lastPlayedFrames[i] = 0;
+                }
+            }
+            for (int i = 0; i < _currentAnimationTypes.Length; i++)
+            {
+                if (_currentAnimationTypes[i] != AnimationType.None)
+                {
+                    PlayAnimation(_currentAnimationTypes[i], 0f, null, i);
+                }
+            }
+        }
+
         public void PlayAnimation(AnimationType animationType, float waitForAction = 0.5f, Action onComplete = null, int layer = 0)
         {
             if (layer >= 0 && layer < _currentAnimationTypes.Length)
@@ -143,20 +170,24 @@ namespace GamePlay.AnimationSystems
 
             if (animator != null)
             {
+                if (!animator.enabled)
+                {
+                    animator.enabled = true;
+                }
                 int typeIndex = (int)animationType;
-                int stateHash = 0;
+                string stateName;
 
                 if (_cache != null && typeIndex >= 0 && typeIndex < _cache.Length && !string.IsNullOrEmpty(_cache[typeIndex].StateName))
                 {
-                    stateHash = GetOrCreateStateHash(animationType, _cache[typeIndex].StateName);
+                    stateName = _cache[typeIndex].StateName;
                 }
                 else
                 {
-                    string targetState = ResolveFallbackStateName(animationType);
-                    stateHash = GetOrCreateStateHash(animationType, targetState);
+                    stateName = ResolveFallbackStateName(animationType);
                 }
 
-                PlayStateIfNeeded(stateHash, layer);
+                int stateHash = GetOrCreateStateHash(animationType, stateName);
+                PlayStateIfNeeded(stateHash, stateName, layer);
             }
 
             if (onComplete == null)
@@ -268,7 +299,7 @@ namespace GamePlay.AnimationSystems
         private int[] _lastPlayedStateHashes = new int[4];
         private int[] _lastPlayedFrames = new int[4];
 
-        private void PlayStateIfNeeded(int stateHash, int layer = 0)
+        private void PlayStateIfNeeded(int stateHash, string stateName, int layer = 0)
         {
             int frame = Time.frameCount;
             if (layer >= 0 && layer < _lastPlayedStateHashes.Length)
@@ -286,8 +317,14 @@ namespace GamePlay.AnimationSystems
             else
             {
 #if UNITY_LUNA
-                // Luna has issues with CrossFade and immediate Update(0f) cancelling transitions
-                animator.Play(stateHash, layer, 0f);
+                if (!string.IsNullOrEmpty(stateName))
+                {
+                    animator.Play(stateName, layer, 0f);
+                }
+                else
+                {
+                    animator.Play(stateHash, layer, 0f);
+                }
 #else
                 animator.CrossFadeInFixedTime(stateHash, 0.1f, layer);
 #endif

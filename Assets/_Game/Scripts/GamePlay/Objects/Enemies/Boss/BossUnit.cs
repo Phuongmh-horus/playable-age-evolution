@@ -37,6 +37,9 @@ namespace GamePlay.Enemies
 
             base.Initialize();
 
+            bool isGameplayActive = GameplayManager.IsGameStarted && (EnemyManager.Instance == null || !EnemyManager.Instance.IsGameplayPaused);
+            PlayAnimation(isGameplayActive ? AnimationType.Move : AnimationType.Idle, 0f, null, 0);
+
             // Disable fly text on boss per user request
             var flyText = GetComponentInChildren<HitTextFlyEffect>(true);
             if (flyText != null)
@@ -249,6 +252,10 @@ namespace GamePlay.Enemies
             _pendingArmyHitTarget = null;
             _isAttacked = false;
             _nextAttackTime = Time.time + Mathf.Max(0f, delayBetweenAttacks);
+            if (GameplayManager.IsGameStarted && !(Pack.Healable?.IsDead ?? false))
+            {
+                PlayAnimation(AnimationType.Move);
+            }
         }
     }
 }

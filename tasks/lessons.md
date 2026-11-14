@@ -1,5 +1,13 @@
 # Lessons Learned
 
+## 2026-09-16: Preserve blocker gameplay contracts when throttling movement
+**Pattern**: Replacing a full-rate movement gate with a swept position clamp can prevent tunneling but still changes the contract from "do not advance while the wall exists" to "advance until the wall". Multiple moving entities then accumulate at the same blocker and collide with the army simultaneously when it is destroyed.
+**Rule**: Before optimizing a movement scheduler, identify whether a blocker means pause-at-current-position or clamp-at-boundary. Preserve that semantic state explicitly across near/far ticks, and regression-test multiple entities waiting behind one blocker and resuming without stacking.
+
+## 2026-09-16: Compile success is not a runtime performance result
+**Pattern**: Static hotspot analysis and successful Unity compilation can remove obvious allocation and loop costs while the playable still has high CPU/RAM because native rendering, particle, animation, retained-pool, or duplicated scheduler costs were never measured in the real stress scenario.
+**Rule**: After one systemic optimization pass, do not continue broad refactors from static guesses alone. Capture a runtime baseline for the exact stress flow, rank CPU samples and retained object counts, then change the highest verified owner and re-measure.
+
 ## 2026-07-17: Resources.Load is unreliable on Luna/WebGL
 **Pattern**: Never use `Resources.Load<T>(path)` in code that must work on Luna/WebGL playable ad builds. Luna strips assets that aren't hard-referenced in serialized fields (ScriptableObject, MonoBehaviour). String-based dynamic loading will silently fail or return wrong assets.
 **Rule**: Always use hard-reference `[SerializeField]` fields for assets needed on Luna. If a previous fix introduces `Resources.Load` as a "Luna compatibility fix", it is WRONG — remove it immediately.
@@ -234,3 +242,23 @@
 ## 2026-07-29: Do not initialize MaterialPropertyBlock in MonoBehaviour field initializers
 **Pattern**: Calling `new MaterialPropertyBlock()` in an instance field initializer of a `MonoBehaviour` (e.g. `private readonly MaterialPropertyBlock _mpb = new MaterialPropertyBlock();`) executes inside the class constructor before Unity initialization, throwing `UnityException: CreateImpl is not allowed to be called from a MonoBehaviour constructor (or instance field initializer)`.
 **Rule**: Declare the field as `private MaterialPropertyBlock _mpb;` and initialize it lazily on first use (`if (_mpb == null) _mpb = new MaterialPropertyBlock();`) or inside `Awake()`/`Start()`.
+
+## 2026-09-12: Validate collection APIs against the playable build profile
+**Pattern**: Unity Editor's API profile accepts `HashSet<T>(int capacity)`, but the Luna/playable build profile may only expose the comparer overload, producing CS1503 when an integer is passed.
+**Rule**: In runtime code, use the parameterless `HashSet<T>()` constructor unless the playable build target has explicitly compiled the capacity overload. Do not treat Editor compilation alone as proof of build-profile compatibility.
+
+## 2026-09-12: Optimize frame ownership before isolated micro-hotspots
+**Pattern**: Pool tuning and local allocation fixes can reduce hitches while total CPU remains high when several gameplay modules still scan or tick the same army, projectile, collision, item, and effect state independently each frame.
+**Rule**: For persistent CPU regressions, first map every per-frame owner and measure call frequency/work cardinality across the full gameplay flow. Consolidate scheduling and dirty/event-driven updates at the system level before applying additional local micro-optimizations.
+
+## 2026-10-13: Luna WebGL Animator drops Play calls and resets state when disabled
+**Pattern**: In Luna WebGL (Mecanim WASM engine), calling `Animator.Play(...)` while `animator.enabled == false` logs `"Game object with animator is inactive"` and silently drops the transition without queuing it. When `animator.enabled` is later set to `true`, the Mecanim runtime re-initializes to the default state (`Idle`), losing any in-flight or desired animations (e.g., `Move`). As a result, distant units culled at scene start slide forward stuck in `Idle`.
+**Rule**:
+1. Never disable animators of key entities (like Bosses or units with `CullingMode.AlwaysAnimate`) in visibility culling systems.
+2. In `AnimationComponent.PlayAnimation`, ensure `animator.enabled = true` before calling `animator.Play(...)`.
+3. Cache the desired animation state in `AnimationComponent` and replay it upon `OnEnable()` or when visibility is restored so re-enabled animators do not get stuck in default `Idle`.
+4. For script-driven translations, disable `ApplyRootMotion` on the Animator/Prefab (`m_ApplyRootMotion: 0`).
+
+## 2026-10-13: Do not use System.Array.Empty<T>() in Luna / Playable build scripts
+**Pattern**: Luna's Stage 3 C# compiler / BCL bridge lacks proper generic `System.Array.Empty<T>()` support and treats the return type as `System.Array`, producing compiler error CS0266 (`Cannot implicitly convert type 'System.Array' to 'T[]'`).
+**Rule**: Always use a cached `private static readonly T[] Empty = new T[0];` or allocate `new T[0]` directly instead of `System.Array.Empty<T>()`.

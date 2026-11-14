@@ -22,6 +22,7 @@ namespace GamePlay.Enemies
 
         private EnemyData _currentEnemy;
         private bool _isGameplayPaused = true;
+        public bool IsGameplayPaused => _isGameplayPaused;
         private bool _needsCleanup;
         private readonly List<AttackComponent> _attackComponentsBuffer = new List<AttackComponent>(8);
 

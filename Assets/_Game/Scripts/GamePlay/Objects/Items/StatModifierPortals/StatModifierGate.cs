@@ -292,7 +292,7 @@ namespace GamePlay.Items
                 _nextAudioTime = Time.time + 0.1f;
                 if (SoundManager.Instance != null)
                     SoundManager.Instance.PlayOneShot(hitByWheelSound);
-                
+
                 Pack.Effector?.PlayEffect(EffectType.Land);
             }
         }
@@ -678,8 +678,8 @@ namespace GamePlay.Items
 
             float armorPercent = _maxArmor > 0 ? (float)Data.Armor / _maxArmor : 0f;
 
-            float min = 0.532f;
-            float max = 0.792f;
+            float min = 0f;
+            float max = 1f;
             float fillAmount = Mathf.Lerp(min, max, armorPercent);
 
             if (progressSprite.sharedMaterials == null || progressSprite.sharedMaterials.Length == 0) return;

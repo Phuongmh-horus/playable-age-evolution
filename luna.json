@@ -182,8 +182,6 @@
                 "Assets/Kho/Main_charater/mesh/clo_t1_a1_lv5.fbx"
             ],
             "includes": [
-                "Assets/AnimationBaker/UnityAnimations/Body_base/Body_base_60_CasualRunner_anim_jump.anim",
-                "Assets/AnimationBaker/UnityAnimations/Body_base/Body_base_60_runner_anim_victory.anim",
                 "Assets/Kho/Main_charater/material/enermy/M_body_enemy.mat",
                 "Assets/Kho/Main_charater/material/enermy/M_clo_enemy.mat",
                 "Assets/Kho/Main_charater/material/enermy/M_clo_enemy_t1.mat",
@@ -17705,11 +17703,11 @@
                     },
                     {
                         "name": "GetSiblingIndex",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetSiblingIndex",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetAsFirstSibling",
@@ -18623,7 +18621,7 @@
                     },
                     {
                         "name": "bounds#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "sortingLayerName#get",
@@ -23484,14 +23482,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "RegisterTargetInternal",
-                        "excluded": false
-                    },
-                    {
-                        "name": "UnregisterTargetInternal",
-                        "excluded": false
-                    },
-                    {
                         "name": "ClearAllProjectilesInternal",
                         "excluded": false
                     },
@@ -23517,10 +23507,6 @@
                     },
                     {
                         "name": "SegmentIntersectsCylinder",
-                        "excluded": false
-                    },
-                    {
-                        "name": "RemoveExtraTargetAtSwapBack",
                         "excluded": false
                     },
                     {
@@ -23557,6 +23543,14 @@
                     },
                     {
                         "name": "CanRegisterProjectile",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddTargetMask",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RemoveTargetMask",
                         "excluded": false
                     }
                 ]
@@ -23608,6 +23602,10 @@
                     {
                         "name": "ManualUpdate",
                         "excluded": false
+                    },
+                    {
+                        "name": "IsGameplayPaused#get",
+                        "excluded": true
                     }
                 ]
             },
@@ -24399,7 +24397,7 @@
                     },
                     {
                         "name": "ReleaseGeneratedContent",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -26177,7 +26175,7 @@
                 "instanceMethods": [
                     {
                         "name": "shortNameHash#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "IsName",
@@ -29037,7 +29035,7 @@
                     },
                     {
                         "name": "Play$4",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Play",
@@ -35752,7 +35750,23 @@
                         "excluded": true
                     },
                     {
-                        "name": "CoFlyTo",
+                        "name": "OnDisable",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CacheReferences",
+                        "excluded": true
+                    },
+                    {
+                        "name": "TrackInFlight",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UntrackInFlight",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CancelInFlightAnimations",
                         "excluded": true
                     }
                 ]
@@ -35779,14 +35793,6 @@
                     },
                     {
                         "name": "SetupUnknown",
-                        "excluded": true
-                    },
-                    {
-                        "name": "RevealCard",
-                        "excluded": true
-                    },
-                    {
-                        "name": "FlyTo",
                         "excluded": true
                     }
                 ]
@@ -35945,6 +35951,30 @@
                     },
                     {
                         "name": "RecalculateMaxHorizontalColliderExtent",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetMaxHorizontalColliderExtent",
+                        "excluded": false
+                    },
+                    {
+                        "name": "InvalidateMaskedExtentCache",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ExpandMaskedExtentCache",
+                        "excluded": false
+                    },
+                    {
+                        "name": "QueryCandidatesNearSegment",
+                        "excluded": false
+                    },
+                    {
+                        "name": "InvalidateMaskedExtentCache$1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetFramePosition",
                         "excluded": false
                     }
                 ]
@@ -36858,6 +36888,14 @@
                     {
                         "name": "ShowCustomNumber",
                         "excluded": false
+                    },
+                    {
+                        "name": "ShowCustomSignedNumber",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ClearAll",
+                        "excluded": false
                     }
                 ]
             },
@@ -36896,6 +36934,10 @@
                     {
                         "name": "ResetRuntimeState",
                         "excluded": false
+                    },
+                    {
+                        "name": "Stop",
+                        "excluded": true
                     }
                 ]
             },
@@ -37296,11 +37338,11 @@
                         "excluded": false
                     },
                     {
-                        "name": "SecondsSinceLastSpawn#get",
+                        "name": "TrimInactive",
                         "excluded": false
                     },
                     {
-                        "name": "TrimInactive",
+                        "name": "SetMinimumInactiveRetention",
                         "excluded": false
                     }
                 ]
@@ -38186,6 +38228,14 @@
                     {
                         "name": "CoDelayedCall",
                         "excluded": false
+                    },
+                    {
+                        "name": "OnEnable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ReplayCurrentAnimation",
+                        "excluded": false
                     }
                 ]
             },
@@ -38553,6 +38603,14 @@
                     },
                     {
                         "name": "CleanupDestroyedRuntimeCaches",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EnsureLastPlayTimeCapacity",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CollectVfxPrefabs",
                         "excluded": false
                     }
                 ]
@@ -39234,10 +39292,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "BuildOccupiedArmyIndices",
-                        "excluded": false
-                    },
-                    {
                         "name": "FindNextAvailableArmyIndex",
                         "excluded": false
                     },
@@ -39270,7 +39324,23 @@
                         "excluded": true
                     },
                     {
-                        "name": "RemovePendingProjectileAttackAtSwapBack",
+                        "name": "ClearPendingSpawns",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DequeuePendingProjectileAttack",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EnsureOccupiedArmyIndices",
+                        "excluded": false
+                    },
+                    {
+                        "name": "MarkUnitTopologyDirty",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsInsideNoProjectileZoneThisFrame",
                         "excluded": false
                     }
                 ]
@@ -39735,6 +39805,22 @@
                     },
                     {
                         "name": "AddCharacter",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CacheTextDepthTargets",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnDisable",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RestoreOwnedTimeScale",
                         "excluded": true
                     }
                 ]
@@ -42018,10 +42104,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "TryBlockMovingGate",
-                        "excluded": false
-                    },
-                    {
                         "name": "IsCompleted",
                         "excluded": false
                     },
@@ -42047,6 +42129,14 @@
                     },
                     {
                         "name": "RegisterItem",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ManualUpdateAt",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryPauseMovingGateAtBlocker",
                         "excluded": false
                     }
                 ]
@@ -42324,15 +42414,19 @@
                         "excluded": true
                     },
                     {
-                        "name": "OnEnable",
-                        "excluded": false
-                    },
-                    {
                         "name": "OnDisable",
                         "excluded": false
                     },
                     {
                         "name": "Tick",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ClearFeedbackTicks",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UnregisterFeedbackTick",
                         "excluded": false
                     }
                 ]
@@ -42464,6 +42558,10 @@
                     {
                         "name": "CoBendPulse",
                         "excluded": false
+                    },
+                    {
+                        "name": "RestoreArmorParts",
+                        "excluded": false
                     }
                 ]
             },
@@ -42528,24 +42626,6 @@
                     {
                         "name": "PulseRoutine",
                         "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "GamePlay.Effects.VFX_SyncParticleColor",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SyncColorFrom",
-                        "excluded": true
                     }
                 ]
             },
@@ -43054,6 +43134,18 @@
                     {
                         "name": "ApplyVisibility",
                         "excluded": false
+                    },
+                    {
+                        "name": "IsExternallyVisible#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HasExternalCullingOwner#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetExternalCullingOwner",
+                        "excluded": false
                     }
                 ]
             },
@@ -43306,6 +43398,10 @@
                     {
                         "name": "OnDestroy",
                         "excluded": true
+                    },
+                    {
+                        "name": "RemoveRegisteredAnimator",
+                        "excluded": false
                     }
                 ]
             },
@@ -43606,6 +43702,10 @@
                     {
                         "name": "ContainsPosition",
                         "excluded": true
+                    },
+                    {
+                        "name": "ClearAll",
+                        "excluded": false
                     }
                 ]
             },
@@ -43627,6 +43727,10 @@
                     },
                     {
                         "name": "Tick",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Clear",
                         "excluded": false
                     }
                 ]
@@ -43730,16 +43834,44 @@
                         "excluded": true
                     },
                     {
-                        "name": "RefreshVisibility",
-                        "excluded": false
-                    },
-                    {
                         "name": "SetAllVisible",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "RemoveAtSwapBack",
                         "excluded": true
+                    },
+                    {
+                        "name": "ApplyVisibility",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RefreshVisibilityImmediate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ProcessVisibilityBudget",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetParticleVisibility",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetAnimatorVisibility",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetAudioVisibility",
+                        "excluded": false
+                    },
+                    {
+                        "name": "WorldRadiusToLocal",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ReleaseExternalCullingOwnership",
+                        "excluded": false
                     }
                 ]
             },
@@ -43796,6 +43928,10 @@
                     {
                         "name": "$clone",
                         "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
                     }
                 ]
             },
@@ -43805,6 +43941,92 @@
                 "instanceMethods": [
                     {
                         "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "GamePlay.Items.StatModifierGate.ArmorPartState",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "PlayerArmy.PlayerArmySystem.PendingSpawnBatch",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "GamePlay.CollisionSystems.CollisionCandidate",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
                         "excluded": false
                     },
                     {
@@ -43836,7 +44058,7 @@
         },
         "playerPrefs": true,
         "enableStaticBatching": true,
-        "enableDynamicBatching": true,
+        "enableDynamicBatching": false,
         "forceSourcesBasedCompilation": false
     },
     "assets": {
@@ -43916,7 +44138,7 @@
                         "maxWidth": 512,
                         "maxHeight": 512,
                         "format": "png32",
-                        "compression": "quantQuality",
+                        "compression": "quantSize",
                         "quality": 65,
                         "script": "",
                         "ext": "",
@@ -43926,7 +44148,7 @@
                         "maxWidth": 512,
                         "maxHeight": 512,
                         "format": "png32",
-                        "compression": "quantQuality",
+                        "compression": "quantSize",
                         "quality": 65,
                         "script": "",
                         "ext": "",
@@ -44207,7 +44429,7 @@
                         "maxHeight": 256,
                         "format": "jpeg",
                         "compression": "quantSize",
-                        "quality": 70,
+                        "quality": 65,
                         "script": "",
                         "ext": "",
                         "name": "Assets/_Game/Resources/Sprites/Mob Era_Icon.png"
@@ -44217,7 +44439,7 @@
                         "maxHeight": 512,
                         "format": "jpeg",
                         "compression": "none",
-                        "quality": 70,
+                        "quality": 65,
                         "script": "",
                         "ext": "",
                         "name": "Assets/Kho/New_mode/texture/T_clo_enemy_mode1.tga"
@@ -44237,7 +44459,7 @@
                         "maxHeight": 256,
                         "format": "jpeg",
                         "compression": "none",
-                        "quality": 70,
+                        "quality": 65,
                         "script": "",
                         "ext": "",
                         "name": "Assets/Kho/Main_charater/texture/T_clo_enemy.png"
@@ -44581,6 +44803,26 @@
                         "script": "",
                         "ext": "",
                         "name": "Assets/Scenes/MTD_VFX/Age_evolution/Texture_materials/cfxr spikes impact.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantQuality",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_FrameWork/Sprites/MainMenu/BG_Progress_Gameplay.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantQuality",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_FrameWork/Sprites/MainMenu/Progress_Gameplay.png"
                     }
                 ]
             },
