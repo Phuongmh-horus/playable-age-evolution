@@ -10,19 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c41ba36745491cd42ad4c4ad47beb1cb, type: 3}
-  m_Name: EraConfig_T2E1_P
+  m_Name: EraConfig_T2A1
   m_EditorClassIdentifier: 
   EraIndex: 8
   EraName: ui_mainmenu_era8
   BackgroundSprite: {fileID: 0}
   CashOnStartEra: 170
-  MapData: {fileID: 11400000, guid: a62d6f53020796144bd9d218dae14237, type: 2}
+  MapData: {fileID: 11400000, guid: 61a2e0c72dc85ee4daa5f55113182e95, type: 2}
   Milestone: {fileID: -5449997642435284869, guid: 97c3b4b5644eb034da2747a11d57758e, type: 3}
   Contents:
-  - {fileID: 11400000, guid: b43e81717757ce14a9883140bfdc1acc, type: 2}
-  - {fileID: 11400000, guid: 31008b45e634ac44896a24b6514098f9, type: 2}
-  CharacterList: {fileID: 11400000, guid: a0a4046a522e97b4ca8b615cafd20aa6, type: 2}
+  - {fileID: 11400000, guid: 6902568862987f34aa1267d9cd219557, type: 2}
+  - {fileID: 11400000, guid: 5f6f6e2003e1c0247806123dc7c03375, type: 2}
+  CharacterList: {fileID: 11400000, guid: 911202c9d8d9c8a4282e9151081bb19d, type: 2}
   Turntable: {fileID: 0}
-  EvolutionConfig: {fileID: 11400000, guid: 2aecc8a88bb487143b2a694172a24939, type: 2}
+  EvolutionConfig: {fileID: 11400000, guid: 1bc848ed51f01bd4c8cb5259e14698c9, type: 2}
   CharacterFactoryUpgradeConfig: {fileID: 0}
   ItemConfig: {fileID: 0}
+  WeaponCraftConfig: {fileID: 11400000, guid: 2f029c2daba903348b544f0929357426, type: 2}

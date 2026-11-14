@@ -2849,7 +2849,7 @@ MonoBehaviour:
   teleEnterGate: {fileID: 1565189796280998860}
   teleExitGate: {fileID: 3294615922570736667}
   cellCanvas: {fileID: 9076215818714254373}
-  teleFadeDuration: 1
+  teleFadeDuration: 1.5
   teleLengthFadeMax: 3
   spendResolveDuration: 0.2
   spendUpdateInterval: 0.02

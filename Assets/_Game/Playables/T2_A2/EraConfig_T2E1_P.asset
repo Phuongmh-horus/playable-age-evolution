@@ -26,3 +26,4 @@ MonoBehaviour:
   EvolutionConfig: {fileID: 11400000, guid: 2aecc8a88bb487143b2a694172a24939, type: 2}
   CharacterFactoryUpgradeConfig: {fileID: 0}
   ItemConfig: {fileID: 0}
+  WeaponCraftConfig: {fileID: 11400000, guid: edb556704d37f0e4296e40eece523fd3, type: 2}

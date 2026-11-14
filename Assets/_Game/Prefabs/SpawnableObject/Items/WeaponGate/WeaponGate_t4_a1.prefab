@@ -100,7 +100,7 @@ GameObject:
   - component: {fileID: 1678741046219893698}
   - component: {fileID: 3028520764305204673}
   m_Layer: 0
-  m_Name: WeaponGate_t1_a1 8
+  m_Name: WeaponGate_t4_a1
   m_TagString: Gate
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -380,7 +380,7 @@ MonoBehaviour:
   - {fileID: 7905673205033771295}
   - {fileID: 4801179725799721516}
   - {fileID: 6676640613593648569}
-  - {fileID: 682380286774871848}
+  - {fileID: 0}
 --- !u!1 &1188966019918710847
 GameObject:
   m_ObjectHideFlags: 0
@@ -573,7 +573,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2445506320358081140}
-  m_Mesh: {fileID: 2454181985063481572, guid: 0fd5abf98e1596a4c8d0c9b23e12e1e7, type: 3}
+  m_Mesh: {fileID: 7922515825721880739, guid: 5a640fa608cfc8e4b97bbd1b1f93ca6b, type: 3}
 --- !u!23 &6676640613593648569
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1450,7 +1450,7 @@ PrefabInstance:
     - target: {fileID: -7139319905358673122, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 2454181985063481572, guid: 0fd5abf98e1596a4c8d0c9b23e12e1e7, type: 3}
+      objectReference: {fileID: 7922515825721880739, guid: 5a640fa608cfc8e4b97bbd1b1f93ca6b, type: 3}
     - target: {fileID: -4317362898343085900, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -1458,7 +1458,7 @@ PrefabInstance:
     - target: {fileID: -1267990955313158157, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: -441135069087269775, guid: 0fd5abf98e1596a4c8d0c9b23e12e1e7, type: 3}
+      objectReference: {fileID: 2190833992986613295, guid: 5a640fa608cfc8e4b97bbd1b1f93ca6b, type: 3}
     - target: {fileID: -301379431914255054, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -1500,18 +1500,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1969709322522731793, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
-      insertIndex: 2
+      insertIndex: -1
       addedObject: {fileID: 4125689037985714972}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
---- !u!23 &682380286774871848 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 4998147661412627459, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}
-  m_PrefabInstance: {fileID: 5486705480082453291}
-  m_PrefabAsset: {fileID: 0}
 --- !u!23 &4801179725799721516 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 1046389916081682695, guid: 4b92879ba55be8e4c9d5a512589c63be, type: 3}

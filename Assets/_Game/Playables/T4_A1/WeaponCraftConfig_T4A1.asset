@@ -29,7 +29,7 @@ MonoBehaviour:
   - Tier: 2
     TypeId: 
     Prefab: {fileID: 7617573824665440852, guid: 2760dcb1d2c22d64c9e16fe1a6e1d583, type: 3}
-    Icon: {fileID: 21300000, guid: 2b169b99431cdea48bb49ec7793b170c, type: 3}
+    Icon: {fileID: 21300000, guid: a9153ac4b3c79844e98fed60ed77fa02, type: 3}
   - Tier: 3
     TypeId: 
     Prefab: {fileID: 7617573824665440852, guid: cf629779fb4f7324f89f2a4c823709c1, type: 3}

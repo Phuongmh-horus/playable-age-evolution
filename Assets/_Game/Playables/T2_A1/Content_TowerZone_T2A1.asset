@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c2079c0368c943943aafbc09708e34e6, type: 3}
-  m_Name: Content_TowerZone_T2E1_P
+  m_Name: Content_TowerZone_T2A1
   m_EditorClassIdentifier: 
   ContentId: 1
   ContentName: 
@@ -40,7 +40,7 @@ MonoBehaviour:
       overrideMaxHp: 0
       maxHp: 0
   SpawnableObjects:
-  - Prefab: {fileID: 339970361375460278, guid: d5db77003663d6c478f26ea378e544ca, type: 3}
+  - Prefab: {fileID: 5541669518165071482, guid: fc29c1413a53f114c8d72068c39ef0c7, type: 3}
     PositionOnMap: 220
     PositionOffset: {x: 0, y: 0, z: 0}
     Rotation: {x: 0, y: 0, z: 0}

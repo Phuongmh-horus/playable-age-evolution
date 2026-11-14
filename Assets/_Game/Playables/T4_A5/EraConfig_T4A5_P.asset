@@ -16,7 +16,7 @@ MonoBehaviour:
   EraName: ui_mainmenu_era8
   BackgroundSprite: {fileID: 0}
   CashOnStartEra: 170
-  MapData: {fileID: 11400000, guid: a62d6f53020796144bd9d218dae14237, type: 2}
+  MapData: {fileID: 11400000, guid: 14ef8247b50224042989aa51b0b59dc8, type: 2}
   Milestone: {fileID: -5449997642435284869, guid: 97c3b4b5644eb034da2747a11d57758e, type: 3}
   Contents:
   - {fileID: 11400000, guid: 6d864bf0c3131d9439459c218b0caca5, type: 2}

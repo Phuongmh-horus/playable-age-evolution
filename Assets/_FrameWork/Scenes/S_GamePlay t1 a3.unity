@@ -515,6 +515,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -2241,6 +2242,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -3633,6 +3635,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -4134,6 +4137,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -10930,6 +10934,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -13143,6 +13148,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -15663,83 +15669,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 196778553}
   m_Mesh: {fileID: -5615151260469471222, guid: 3ae368180d0dc2c42a9677957d257c1d, type: 3}
---- !u!1001 &200447705
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 659021913}
-    m_Modifications:
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.65
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8945795331178423522, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_Name
-      value: CHARACTER (4)
-      objectReference: {fileID: 0}
-    - target: {fileID: 9026976409138068484, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: poolEntity
-      value: 
-      objectReference: {fileID: 200447706}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 84048d40d6e22a542880a79087b52656, type: 3}
---- !u!114 &200447706 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6269225836784746350, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-  m_PrefabInstance: {fileID: 200447705}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fe6219d92d94c2e9c663ba8e6f1239e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!4 &200447707 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-  m_PrefabInstance: {fileID: 200447705}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &200489974
 GameObject:
   m_ObjectHideFlags: 0
@@ -16649,6 +16578,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -17148,6 +17078,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -18679,6 +18610,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -19050,6 +18982,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -22235,6 +22168,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -22828,6 +22762,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -23162,6 +23097,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -28704,6 +28640,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -35494,6 +35431,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -37132,6 +37070,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -37351,6 +37290,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -37689,6 +37629,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -44361,6 +44302,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -45850,6 +45792,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -46894,6 +46837,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -48005,6 +47949,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -48470,7 +48415,7 @@ MonoBehaviour:
   teleEnterGate: {fileID: 1008990970}
   teleExitGate: {fileID: 2028550417}
   cellCanvas: {fileID: 544504208}
-  teleFadeDuration: 1
+  teleFadeDuration: 1.5
   teleLengthFadeMax: 3
   spendResolveDuration: 0.2
   spendUpdateInterval: 0.02
@@ -56007,7 +55952,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4191607503265218018, guid: 55a1a62cb86aacf40b7570ec31de7f0d, type: 3}
       propertyPath: fallbackCharacterLevel
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4191607503265218018, guid: 55a1a62cb86aacf40b7570ec31de7f0d, type: 3}
       propertyPath: weaponProjectilePrefab
@@ -56015,7 +55960,7 @@ PrefabInstance:
       objectReference: {fileID: 6916156542717555112, guid: 3e41ce0114d2cbe44ab6548e4b0e4fa7, type: 3}
     - target: {fileID: 4191607503265218018, guid: 55a1a62cb86aacf40b7570ec31de7f0d, type: 3}
       propertyPath: characterUnits.Array.size
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4191607503265218018, guid: 55a1a62cb86aacf40b7570ec31de7f0d, type: 3}
       propertyPath: characterUnits.Array.data[0]
@@ -56032,11 +55977,11 @@ PrefabInstance:
     - target: {fileID: 4191607503265218018, guid: 55a1a62cb86aacf40b7570ec31de7f0d, type: 3}
       propertyPath: characterUnits.Array.data[3]
       value: 
-      objectReference: {fileID: 642785542}
+      objectReference: {fileID: 0}
     - target: {fileID: 4191607503265218018, guid: 55a1a62cb86aacf40b7570ec31de7f0d, type: 3}
       propertyPath: characterUnits.Array.data[4]
       value: 
-      objectReference: {fileID: 200447706}
+      objectReference: {fileID: 0}
     - target: {fileID: 4729732253109107188, guid: 55a1a62cb86aacf40b7570ec31de7f0d, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.5
@@ -56111,12 +56056,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4003252130411642508, guid: 55a1a62cb86aacf40b7570ec31de7f0d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 15874778}
-    - targetCorrespondingSourceObject: {fileID: 4003252130411642508, guid: 55a1a62cb86aacf40b7570ec31de7f0d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 642785543}
-    - targetCorrespondingSourceObject: {fileID: 4003252130411642508, guid: 55a1a62cb86aacf40b7570ec31de7f0d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 200447707}
     - targetCorrespondingSourceObject: {fileID: 4003252130411642508, guid: 55a1a62cb86aacf40b7570ec31de7f0d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2111713417}
@@ -61100,6 +61039,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -61402,6 +61342,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -63837,7 +63778,7 @@ MonoBehaviour:
   initialCards:
   - Id: 0
     Level: 0
-    Amount: 5
+    Amount: 3
     CardType: 1
   winEndcardSfx: 11
   explosionShotRadius: 4
@@ -64148,7 +64089,7 @@ MonoBehaviour:
   teleEnterGate: {fileID: 88277815}
   teleExitGate: {fileID: 376063838}
   cellCanvas: {fileID: 1039158593}
-  teleFadeDuration: 1
+  teleFadeDuration: 1.5
   teleLengthFadeMax: 3
   spendResolveDuration: 0.2
   spendUpdateInterval: 0.02
@@ -64495,6 +64436,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -70577,6 +70519,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -72175,6 +72118,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -73910,6 +73854,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -79130,83 +79075,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!1001 &642785541
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 659021913}
-    m_Modifications:
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.65
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8945795331178423522, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: m_Name
-      value: CHARACTER (3)
-      objectReference: {fileID: 0}
-    - target: {fileID: 9026976409138068484, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-      propertyPath: poolEntity
-      value: 
-      objectReference: {fileID: 642785542}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 84048d40d6e22a542880a79087b52656, type: 3}
---- !u!114 &642785542 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6269225836784746350, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-  m_PrefabInstance: {fileID: 642785541}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fe6219d92d94c2e9c663ba8e6f1239e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!4 &642785543 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4839683856078174234, guid: 84048d40d6e22a542880a79087b52656, type: 3}
-  m_PrefabInstance: {fileID: 642785541}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &644425687
 GameObject:
   m_ObjectHideFlags: 0
@@ -79322,6 +79190,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -82301,6 +82170,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -83906,6 +83776,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -84125,6 +83996,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -84662,6 +84534,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -86382,6 +86255,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -97027,6 +96901,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -98394,6 +98269,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -98807,6 +98683,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -107653,6 +107530,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -108585,6 +108463,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -119232,6 +119111,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -120094,6 +119974,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -128720,6 +128601,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -129621,6 +129503,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -132180,6 +132063,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -137935,6 +137819,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -139508,6 +139393,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -139727,6 +139613,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -141499,6 +141386,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -156865,6 +156753,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -165108,6 +164997,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -167206,6 +167096,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -168367,6 +168258,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -168636,6 +168528,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -169889,6 +169782,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -170342,6 +170236,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -170561,6 +170456,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -171035,6 +170931,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -171937,6 +171834,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 7
   upwardForce: 4
   spawnRadius: 2
@@ -172981,6 +172879,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -180222,6 +180121,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -180488,6 +180388,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -180909,6 +180810,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -181241,6 +181143,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -182834,6 +182737,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -183089,6 +182993,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -191662,6 +191567,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -192467,6 +192373,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -193073,6 +192980,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -194609,6 +194517,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -195894,6 +195803,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -196999,6 +196909,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -197218,6 +197129,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -198883,6 +198795,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -214739,6 +214652,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -222750,6 +222664,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -223941,6 +223856,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -237302,6 +237218,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -238680,6 +238597,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -239091,6 +239009,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -244323,6 +244242,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -245436,6 +245356,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -250862,6 +250783,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -251112,6 +251034,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
@@ -253256,6 +253179,7 @@ MonoBehaviour:
   currencyDropItemPrefab: {fileID: 5758147707504516460, guid: 35bf57ff68288e345bac122013e6377a, type: 3}
   currencyItems: 1
   CurrencyValue: {x: 10, y: 10}
+  usePrefabAmount: 1
   explosionForce: 5
   upwardForce: 3
   spawnRadius: 1
